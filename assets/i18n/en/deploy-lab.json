@@ -1,0 +1,453 @@
+{
+ "_": {
+  "area": "deploy-lab",
+  "v": 255,
+  "nota": "Launch Lab 2 (/deploy-lab.html, assets/launch/app.js) + mensajes de api/deploy-lab.js, lib/deploy-engine.js y lib/ll-run.js. T3 (labs de sistema). Los registros (pre.ll-log) no se traducen: son la salida de la app y de la compilación.",
+  "no": [
+   ".ll-item[data-app] .b > b",
+   ".ll-head h1",
+   ".ll-var code",
+   ".ll-kv .url .mono"
+  ]
+ },
+ "t": {
+  "Launch Lab · Bytgon": "Launch Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Launch": "Launch",
+  "Secciones": "Sections",
+  "Abriendo el Launch Lab…": "Opening the Launch Lab…",
+  "Apps": "Apps",
+  "Nueva app": "New app",
+  "Guía": "Guide",
+  "Resumen": "Overview",
+  "Registro": "Log",
+  "Versiones": "Versions",
+  "Variables": "Variables",
+  "No he podido copiar: selecciona el texto y cópialo a mano.": "I couldn't copy it: select the text and copy it manually.",
+  "desplegando…": "deploying…",
+  "en marcha": "running",
+  "el último despliegue falló": "the last deployment failed",
+  "sin desplegar": "not deployed",
+  "parada": "stopped",
+  "solo desde el propio equipo": "only from this machine",
+  "sin dirección todavía": "no address yet",
+  "ZIP subido": "Uploaded ZIP",
+  "Leyendo…": "Loading…",
+  "No se pudo leer el estado.": "Couldn't read the status.",
+  "El Launch Lab trabaja en un servidor.": "The Launch Lab works on a server.",
+  "Abre este panel desde el dominio de tu servidor.": "Open this panel from your server's domain.",
+  "El aislamiento llega al reiniciar Bytgon.": "Isolation takes effect when Bytgon restarts.",
+  "El servidor en marcha es anterior: hasta entonces lo que despliegues corre sin aislar, y «cancelar» no está disponible.": "The running server is an older version: until then, whatever you deploy runs without isolation, and “cancel” isn't available.",
+  "con entorno mínimo (este equipo no tiene systemd o no es root)": "with a minimal environment (this machine doesn't have systemd or isn't root)",
+  "Cómo se ejecutan": "How they run",
+  "Motor": "Engine",
+  "Aisladas": "Isolated",
+  "Entorno mínimo": "Minimal environment",
+  "Sin aislar": "Not isolated",
+  "anterior": "older",
+  "(cancelado)": "(canceled)",
+  "(falló: sigue en marcha la anterior)": "(failed: the previous one is still running)",
+  "(falló)": "(failed)",
+  "Ver": "View",
+  "Desplegar": "Deploy",
+  "Tus apps": "Your apps",
+  "Webs y apps desplegadas en este servidor. Cada una corre aparte de tu Bytgon, guarda sus últimas versiones para volver atrás, y desplegar una versión nueva no corta la que está en marcha.": "Websites and apps deployed on this server. Each one runs separately from your Bytgon, keeps its latest versions so you can go back, and deploying a new version doesn't interrupt the one that's running.",
+  "Todavía no hay ninguna app.": "No apps yet.",
+  "Despliega la primera": "Deploy the first one",
+  ": un repositorio de GitHub, una carpeta del proyecto o un ZIP.": ": a GitHub repository, a project folder or a ZIP.",
+  "Despliegue en marcha: sigue el registro.": "Deployment started: follow the log.",
+  "Arrancada.": "Started.",
+  "Parada.": "Stopped.",
+  "Reiniciada.": "Restarted.",
+  "Cancelando…": "Canceling…",
+  "No se pudo:": "Something went wrong:",
+  "Se para, se quita su sitio de nginx y se borran sus archivos y sus versiones de este servidor. No se puede deshacer.": "It's stopped, its nginx site is removed, and its files and versions are deleted from this server. This can't be undone.",
+  "Borrar la app": "Delete the app",
+  "App borrada.": "App deleted.",
+  "Arrancar": "Start",
+  "Reiniciar": "Restart",
+  "Ver el registro": "View the log",
+  "Borrar la app…": "Delete the app…",
+  "Esta app se despliega subiendo un ZIP: hazlo desde su ficha → Ajustes.": "This app is deployed by uploading a ZIP: do it from its page → Settings.",
+  "Esa app no existe (o se ha borrado).": "That app doesn't exist (or was deleted).",
+  "Más acciones": "More actions",
+  "Cancelar el despliegue": "Cancel the deployment",
+  "Cancelar llega al reiniciar Bytgon": "Canceling becomes available when Bytgon restarts",
+  "Desplegando…": "Deploying…",
+  "Despliegue": "Deployment",
+  "Ejecución": "Run",
+  "Se conservan en el servidor las cinco últimas que funcionaron.": "The last five versions that worked are kept on the server.",
+  "la que está puesta": "the current one",
+  "cancelada": "canceled",
+  "falló": "failed",
+  "Volver a esta": "Go back to this one",
+  "Todavía no se ha desplegado ninguna versión.": "No version has been deployed yet.",
+  "Variables de esta app": "This app's variables",
+  "La app": "The app",
+  "no recibe las variables de tu Bytgon": "doesn't get your Bytgon's variables",
+  ": solo las que pongas aquí. Se guardan en el servidor (solo las lee el administrador), nunca se vuelven a enseñar, y se aplican en el siguiente despliegue o arranque.": ": only the ones you set here. They're stored on the server (only the administrator can read them), they're never shown again, and they apply on the next deployment or start.",
+  "Valor": "Value",
+  "Guardar variable": "Save variable",
+  "Sin variables propias.": "No variables of its own.",
+  "Dominios (separados por comas; apunta antes su DNS a este servidor)": "Domains (comma-separated; point their DNS to this server first)",
+  "Orden de compilación propia (opcional)": "Custom build command (optional)",
+  "Carpeta de salida (webs estáticas)": "Output folder (static sites)",
+  "Guardar ajustes": "Save settings",
+  "Repositorio": "Repository",
+  "Rama": "Branch",
+  "Carpeta del proyecto": "Project folder",
+  "Subir una versión nueva (ZIP)": "Upload a new version (ZIP)",
+  "Subir y desplegar": "Upload and deploy",
+  "Mantenerla viva": "Keep it running",
+  "Si se cae, se vuelve a levantar sola.": "If it goes down, it comes back up automatically.",
+  "Desplegar sola cuando cambie el repositorio": "Deploy automatically when the repository changes",
+  "Se mira la rama cada pocos minutos.": "The branch is checked every few minutes.",
+  "Cómo se ejecuta": "How it runs",
+  "Fuente": "Source",
+  "Tipo": "Type",
+  "Último despliegue": "Last deployment",
+  "Variables propias": "Own variables",
+  "aislada: usuario sin privilegios, sin acceso a tu Bytgon, con límite de memoria": "isolated: unprivileged user, no access to your Bytgon, with a memory limit",
+  "con entorno mínimo (sin las variables de tu Bytgon)": "with a minimal environment (without your Bytgon's variables)",
+  "sin aislar (llega al reiniciar Bytgon)": "not isolated (takes effect when Bytgon restarts)",
+  "ninguno todavía": "none yet",
+  "correcto": "successful",
+  "Copiar la dirección interna": "Copy the internal address",
+  "Dirección copiada": "Address copied",
+  "Arranca esa versión en otro puerto y, solo si responde, pasa a ser la buena: no hay corte.": "It starts that version on another port and, only if it responds, it becomes the live one: no downtime.",
+  "Dejará de pasarse a la app en el siguiente arranque.": "It will no longer be passed to the app on the next start.",
+  "El nombre solo puede llevar letras, cifras y guion bajo, y no empezar por cifra.": "The name can only have letters, digits and underscores, and can't start with a digit.",
+  "Escribe el valor.": "Type the value.",
+  "Guardada. Se aplicará en el siguiente despliegue o arranque.": "Saved. It'll apply on the next deployment or start.",
+  "Ajustes guardados. Los dominios se aplican en el siguiente despliegue.": "Settings saved. Domains apply on the next deployment.",
+  "Elige un archivo ZIP.": "Choose a ZIP file.",
+  "Desplegando… el registro se actualiza solo.": "Deploying… the log updates automatically.",
+  "Todavía no hay ningún despliegue.": "No deployments yet.",
+  "Lo que escribe la app mientras funciona.": "What the app writes while it's running.",
+  "La app todavía no ha escrito nada.": "The app hasn't written anything yet.",
+  "El ZIP pasa de 80 MB. Súbelo a un repositorio o ponlo en una carpeta del proyecto.": "The ZIP is over 80 MB. Upload it to a repository or put it in a project folder.",
+  "No se pudo leer el archivo.": "Couldn't read the file.",
+  "Dile de dónde sale el código. El Launch Lab lo descarga, instala sus dependencias, lo compila, lo arranca y comprueba que responde.": "Tell it where the code comes from. The Launch Lab downloads it, installs its dependencies, builds it, starts it and checks that it responds.",
+  "Qué desplegar": "What to deploy",
+  "Nombre (letras minúsculas, cifras y guiones)": "Name (lowercase letters, digits and hyphens)",
+  "mi-web": "my-site",
+  "De dónde sale": "Where it comes from",
+  "Un ZIP": "A ZIP",
+  "Dominio (opcional; puedes ponerlo después)": "Domain (optional; you can add it later)",
+  "Crear y desplegar": "Create and deploy",
+  "Repositorio (usuario/repositorio o su dirección)": "Repository (user/repo or its URL)",
+  "usuario/mi-web": "user/my-site",
+  "Los repositorios privados necesitan GitHub conectado en tu Bytgon.": "Private repositories need GitHub connected in your Bytgon.",
+  "Carpeta dentro del proyecto": "Folder inside the project",
+  "assets/webs/mi-web": "assets/webs/mi-web",
+  "Una carpeta concreta, nunca la raíz. No se copian": "A specific folder, never the root. Your",
+  "ni archivos de claves.": "and key files are never copied.",
+  "Archivo ZIP (hasta 80 MB)": "ZIP file (up to 80 MB)",
+  "Pon un nombre: minúsculas, cifras y guiones (por ejemplo «mi-web»).": "Give it a name: lowercase letters, digits and hyphens (for example “my-site”).",
+  "Ya hay una app con ese nombre.": "There's already an app with that name.",
+  "Escribe el repositorio.": "Type the repository.",
+  "Escribe la carpeta (no la raíz).": "Type the folder (not the root).",
+  "Elige el archivo ZIP.": "Choose the ZIP file.",
+  "Creando…": "Creating…",
+  "Cómo funciona": "How it works",
+  "Qué hace.": "What it does.",
+  "Toma el código de un repositorio de GitHub, de una carpeta del proyecto o de un ZIP; instala sus dependencias, lo compila, lo arranca y comprueba que responde. Si le pones un dominio, escribe su sitio en nginx y pide el certificado.": "It takes the code from a GitHub repository, a project folder or a ZIP; installs its dependencies, builds it, starts it and checks that it responds. If you give it a domain, it writes its nginx site and requests the certificate.",
+  "Cada app, aparte de tu Bytgon.": "Each app, separate from your Bytgon.",
+  "Lo que despliegas no es código de Bytgon y se trata como tal: en un servidor corre con un usuario sin privilegios, no puede leer la carpeta de Bytgon ni las de las otras apps, solo escribe en la suya y tiene un límite de memoria.": "What you deploy isn't Bytgon code and is treated as such: on a server it runs as an unprivileged user, can't read Bytgon's folder or the other apps' folders, only writes to its own and has a memory limit.",
+  "No recibe tus claves": "It doesn't get your keys",
+  ": si necesita una variable, pónsela en su ficha → Variables.": ": if it needs a variable, set it on its page → Variables.",
+  "Sin cortes.": "No downtime.",
+  "Una versión nueva arranca en otro puerto; si responde, pasa a ser la buena y se para la anterior. Si no responde, no se cambia nada. Puedes": "A new version starts on another port; if it responds, it becomes the live one and the previous one stops. If it doesn't respond, nothing changes. You can",
+  "cancelar": "cancel",
+  "un despliegue y": "a deployment and",
+  "volver": "go back",
+  "a cualquiera de las últimas versiones.": "to any of the latest versions.",
+  "La dirección.": "The address.",
+  "Con dominio (y su DNS apuntando aquí) se sirve por": "With a domain (and its DNS pointing here) it's served over",
+  "en cuanto hay certificado; hasta entonces, por": "as soon as there's a certificate; until then, over",
+  ". Sin dominio, la app solo se abre desde el propio servidor.": ". Without a domain, the app only opens from the server itself.",
+  "Límites.": "Limits.",
+  "Fuente de hasta 1 GB, compilación de hasta 20 minutos, y siempre se deja 1 GB libre en el disco.": "Source up to 1 GB, build up to 20 minutes, and 1 GB is always left free on the disk.",
+  "Abrir la terminal": "Open the terminal",
+  "Versión clásica del Launch Lab": "Classic Launch Lab",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Ir al panel": "Go to the panel",
+  "Actualizar": "Refresh",
+  "Body demasiado grande": "Request body too large",
+  "El Launch Lab vive en tu VPS (la central): ahí es donde se despliegan las apps. Abre este panel desde el dominio del VPS. En Vercel no hay disco persistente ni nginx — y precisamente de eso te libera el Launch Lab.": "The Launch Lab lives on your VPS (your server): that's where apps get deployed. Open this panel from the VPS's domain. On Vercel there's no persistent disk or nginx — which is exactly what the Launch Lab frees you from.",
+  "App no encontrada": "App not found",
+  "App registrada. Lanza su primer deploy cuando quieras.": "App registered. Launch its first deployment whenever you like.",
+  "Configuración guardada.": "Settings saved.",
+  "Deploy en marcha — sigue el build log en vivo.": "Deployment running — follow the build log live.",
+  "Cancelar un despliegue llega al reiniciar Bytgon": "Canceling a deployment becomes available when Bytgon restarts",
+  "sin certificado todavía: se sirve por http": "no certificate yet: served over http",
+  "sin dominio: solo se abre desde el propio equipo (ponle un dominio para verla desde fuera)": "no domain: it only opens from this machine (give it a domain to see it from outside)",
+  "source.repo requerido (owner/repo o URL)": "source.repo is required (owner/repo or URL)",
+  "source.path requerido (carpeta del árbol de la central)": "source.path is required (a folder in your server's tree)",
+  "Repo no reconocido: usa owner/repo o URL de github.com": "Repository not recognized: use owner/repo or a github.com URL",
+  "Elige una carpeta del proyecto (no la raíz entera): por ejemplo «assets/webs/mi-web»": "Choose a project folder (not the whole root): for example “assets/webs/my-site”",
+  "El ZIP no se puede leer": "The ZIP can't be read",
+  "aislado: usuario sin privilegios, sin acceso a la casa": "isolated: unprivileged user, no access to your Bytgon",
+  "entorno mínimo": "minimal environment",
+  "Despliegue cancelado": "Deployment canceled",
+  "orden de compilación propia": "custom build command",
+  "App node sin script start ni server.js/index.js": "Node app without a start script or server.js/index.js",
+  "sin dominio": "no domain",
+  "nginx no instalado": "nginx isn't installed",
+  ": la anterior sigue en marcha, sin cambios": ": the previous one is still running, unchanged",
+  "sin dirección aún": "no address yet",
+  "Esa versión no respondió al arrancar: no se ha cambiado nada": "That version didn't respond when it started: nothing has changed",
+  "Sin release desplegado aún — haz un deploy primero": "No version deployed yet — deploy first",
+  "Ya estaba en marcha": "It was already running",
+  "Arrancada, pero todavía no responde: mira el registro de ejecución": "Started, but it isn't responding yet: check the run log",
+  "ahora": "just now",
+  "1 archivos,": "1 file,",
+  "1 apps": "1 app",
+  ".env": ".env",
+  "node": "node",
+  "static": "static",
+  "miweb.com, www.miweb.com": "mysite.com, www.mysite.com",
+  "npm run build:prod": "npm run build:prod",
+  "dist": "dist",
+  "auto": "auto"
+ },
+ "p": [
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "(.+?) · último despliegue (.+?)( \\(cancelado\\)| \\(falló: sigue en marcha la anterior\\)| \\(falló\\))?",
+   "$t1 · last deployment $t2$t3"
+  ],
+  [
+   "GitHub · (.+?) \\((.+)\\)",
+   "GitHub · $1 ($2)"
+  ],
+  [
+   "carpeta del proyecto · /(.+)",
+   "project folder · /$1"
+  ],
+  [
+   "aisladas \\(usuario sin privilegios «(.+)», sin acceso a tu Bytgon\\)",
+   "isolated (unprivileged user “$1”, no access to your Bytgon)"
+  ],
+  [
+   "(.+) en marcha",
+   "$1 running"
+  ],
+  [
+   "servidor (.+)",
+   "server $1"
+  ],
+  [
+   "Más acciones de (.+)",
+   "More actions for $1"
+  ],
+  [
+   "· último despliegue (.+?)( \\(cancelado\\)| \\(falló: sigue en marcha la anterior\\)| \\(falló\\))?",
+   "· last deployment $t1$t2"
+  ],
+  [
+   "No se pudo leer la lista: (.+)",
+   "Couldn't read the list: $t1"
+  ],
+  [
+   "¿Borrar la app «(.+)»\\?",
+   "Delete the app “$1”?"
+  ],
+  [
+   "No se pudo borrar: (.+)",
+   "Couldn't delete it: $t1"
+  ],
+  [
+   "commit (\\S+) · (\\S+) · (.+)",
+   "commit $1 · $2 · $t3"
+  ],
+  [
+   "commit (\\S+) · (.*)",
+   "commit $1 · $2"
+  ],
+  [
+   "Quitar (.+)",
+   "Remove $1"
+  ],
+  [
+   "(.+?) · puerto interno (\\d+)",
+   "$t1 · internal port $2"
+  ],
+  [
+   "(.+?) — correcto",
+   "$t1 — successful"
+  ],
+  [
+   "(\\d{1,2} \\S+?\\.?,? \\d{1,2}:\\d{2}) — (.+)",
+   "$t1 — $t2"
+  ],
+  [
+   "¿Volver a la versión del (.+)\\?",
+   "Go back to the version from $t1?"
+  ],
+  [
+   "¿Quitar la variable (.+)\\?",
+   "Remove the variable $1?"
+  ],
+  [
+   "No se pudo: (.+)",
+   "Something went wrong: $t1"
+  ],
+  [
+   "No se pudo guardar: (.+)",
+   "Couldn't save: $t1"
+  ],
+  [
+   "No se pudo crear: (.+)",
+   "Couldn't create it: $t1"
+  ],
+  [
+   "Creada, pero el despliegue no ha empezado: (.+)",
+   "Created, but the deployment hasn't started: $t1"
+  ],
+  [
+   "(Apps|Nueva app|Guía) · Launch Lab · Bytgon",
+   "$t1 · Launch Lab · Bytgon"
+  ],
+  [
+   "(.+) · Launch Lab · Bytgon",
+   "$1 · Launch Lab · Bytgon"
+  ],
+  [
+   "deploy\\-engine no disponible: (.+)",
+   "deploy-engine not available: $1"
+  ],
+  [
+   "Ya hay un deploy en curso de (.+)",
+   "There's already a deployment of $1 in progress"
+  ],
+  [
+   "Nombre de app inválido o reservado: (.+)",
+   "Invalid or reserved app name: $1"
+  ],
+  [
+   "La fuente pasa de (.+): no se despliega \\(¿es la carpeta correcta\\?\\)",
+   "The source is over $1: it won't be deployed (is it the right folder?)"
+  ],
+  [
+   "No hay disco suficiente: la fuente ocupa (.+?) y quedan (.+?) libres \\(se dejan siempre (.+)\\)",
+   "Not enough disk space: the source takes $1 and only $2 is free ($3 is always kept free)"
+  ],
+  [
+   "(.+) archivos,",
+   "$1 files,"
+  ],
+  [
+   "No hay disco suficiente para desplegar: quedan (.+?) \\(se dejan siempre (.+)\\)",
+   "Not enough disk space to deploy: $1 left ($2 is always kept free)"
+  ],
+  [
+   "git clone falló: (.+)",
+   "git clone failed: $1"
+  ],
+  [
+   "«(.+)» es una zona interna de la casa y no se publica como web",
+   "“$1” is an internal part of your Bytgon and isn't published as a website"
+  ],
+  [
+   "Carpeta no encontrada en la central: /(.+)",
+   "Folder not found on your server: /$1"
+  ],
+  [
+   "«(.+?)» pasó del tiempo máximo \\((.+)\\) y se ha parado",
+   "“$1” went over the time limit ($2) and was stopped"
+  ],
+  [
+   "Falló «(.+?)» \\(código (.+)\\): mira el registro de compilación",
+   "“$1” failed (code $2): check the build log"
+  ],
+  [
+   "(.+?) ya lo sirve otro sitio de este servidor \\((.+)\\)",
+   "$1 is already served by another site on this server ($2)"
+  ],
+  [
+   "No hay ningún despliegue en curso de (.+)",
+   "There's no deployment of $1 in progress"
+  ],
+  [
+   "App no registrada: (.+)",
+   "App not registered: $1"
+  ],
+  [
+   "La versión nueva no respondió(.*) \\(mira el registro de ejecución\\)",
+   "The new version didn't respond$t1 (check the run log)"
+  ],
+  [
+   "Release no disponible en disco: (.+?) \\(solo se conservan las últimas (.+)\\)",
+   "Version not available on disk: $1 (only the last $2 are kept)"
+  ],
+  [
+   "Rollback instantáneo a (.+)",
+   "Instant rollback to $1"
+  ],
+  [
+   "No hay un usuario sin privilegios para las apps \\(«(.+)»\\): no se ejecuta nada como root",
+   "There's no unprivileged user for the apps (“$1”): nothing runs as root"
+  ],
+  [
+   "no se pudo arrancar la app aislada: (.+)",
+   "couldn't start the isolated app: $1"
+  ],
+  [
+   "(\\d{1,2}) ene\\.?,? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2"
+  ],
+  [
+   "(\\d{1,2}) feb\\.?,? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2"
+  ],
+  [
+   "(\\d{1,2}) mar\\.?,? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2"
+  ],
+  [
+   "(\\d{1,2}) abr\\.?,? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2"
+  ],
+  [
+   "(\\d{1,2}) may\\.?,? (\\d{1,2}:\\d{2})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jun\\.?,? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jul\\.?,? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2"
+  ],
+  [
+   "(\\d{1,2}) ago\\.?,? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.?,? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2"
+  ],
+  [
+   "(\\d{1,2}) oct\\.?,? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2"
+  ],
+  [
+   "(\\d{1,2}) nov\\.?,? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2"
+  ],
+  [
+   "(\\d{1,2}) dic\\.?,? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2"
+  ],
+  [
+   "(\\d+) apps",
+   "$1 apps"
+  ]
+ ]
+}

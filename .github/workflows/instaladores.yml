@@ -1,0 +1,391 @@
+# .github/workflows/instaladores.yml — prueba los instaladores de Bytgon en Windows, macOS y Linux contra una semilla hecha del
+# propio repositorio.
+#
+# En cada sistema: 1) comprueba la sintaxis y pasa los comprobadores estáticos de los instaladores de Windows; 2) empaqueta el
+# repositorio como «semilla» (zip + huella) y levanta un servidor local que hace de bytgon.com; 3) lanza el instalador de ese sistema
+# contra él (sin las dependencias de vídeo, para ir rápido); 4) comprueba que Bytgon arranca, que enseña su huevo, que el pase de
+# instalación protege el acceso y que en la carpeta queda el archivo para desinstalar; 5) comprueba que el mando reconoce SU
+# servidor (estado, parar, iniciar: mirando el puerto desde fuera); 6) relanza el instalador (no debe pisar nada); y 7) desinstala
+# y comprueba LAS POSCONDICIONES: ni carpeta, ni servidor contestando, ni arranque automático, ni accesos, ni entrada en
+# «Aplicaciones», y que la desinstalación lo dijo y salió con código 0.
+#
+# Windows se prueba por sus DOS vías —PowerShell 5.1 (el que trae Windows) y el símbolo del sistema (cmd, sin PowerShell)—, con el
+# Node del equipo y con el portable, en la carpeta de siempre y en una con espacios y paréntesis, en español y en inglés, y
+# desinstalando de las cuatro maneras que tiene una persona: la orden, el archivo «Desinstalar Bytgon.cmd», lo que hay apuntado en
+# «Aplicaciones» de Windows y la orden escrita en PowerShell.
+name: Instaladores
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['instaladores/**', 'server.js', 'package.json', 'lib/hv-huevos.js', 'api/huevo.js', 'api/asset.js', 'api/owner.js', 'api/ping.js']
+  push:
+    branches: [main]
+    paths: ['instaladores/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instaladores-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ════════════════════════════════════ Linux y macOS ════════════════════════════════════
+  unix:
+    name: ${{ matrix.so }} · ${{ matrix.idioma }}
+    # Solo corre sola en un repositorio PÚBLICO (el oficial y quien lo bifurque). Quien guarda SU Bytgon en un repositorio privado
+    # recibe este archivo con cada versión: ahí no debe gastarle minutos de Actions. A mano («Run workflow») corre siempre.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.repository.private == false }}
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { so: ubuntu-latest, idioma: es, quitar: 'desinstalar.sh' }
+          - { so: macos-latest, idioma: en, quitar: 'Uninstall Bytgon.command' }
+    env:
+      BYTGON_ORIGEN: http://127.0.0.1:4680
+      BYTGON_SIN_ABRIR: '1'
+      BYTGON_CLOUD: '0'
+      BYTGON_IDIOMA: ${{ matrix.idioma }}
+    steps:
+      # los archivos, con los saltos de línea que llevan en el repositorio (instalar.cmd va con CRLF; lo demás, con LF): en Windows,
+      # git los cambiaría todos a CRLF al bajarlos
+      - name: Git no toca los saltos de línea
+        shell: bash
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      # Node de la máquina de pruebas: SOLO para empaquetar la semilla y servirla. El instalador se lanza con --node-portable
+      # para que baje y use el suyo, como en el equipo de una persona que no tiene Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sintaxis de los guiones y comprobadores estáticos de los instaladores de Windows
+        shell: bash
+        run: |
+          bash -n instaladores/instalar.sh
+          bash -n instaladores/instalar-termux.sh
+          node --check instaladores/local.mjs
+          node --check server.js
+          node instaladores/ci/comprobar-ps1.mjs instaladores/instalar.ps1
+          node instaladores/ci/comprobar-cmd.mjs instaladores/instalar.cmd
+
+      - name: Semilla del repositorio y servidor de pega
+        shell: bash
+        run: node instaladores/ci/semilla-y-servidor.mjs &
+
+      - name: Esperar al servidor de pega
+        shell: bash
+        run: |
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:4680/api/estado && exit 0; sleep 1; done
+          echo "el servidor de pega no arrancó"; exit 1
+
+      - name: «--probar» no toca nada
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL "$BYTGON_ORIGEN/instalar.sh" | bash -s -- --probar --node-portable | tee probar.txt
+          grep -q '^NO_SE_HA_CAMBIADO_NADA=si' probar.txt
+          test ! -e "$HOME/Bytgon"
+
+      - name: Instalar
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL "$BYTGON_ORIGEN/instalar.sh" | bash -s -- --node-portable --ligero --huevo fuego | tee instalar.txt
+          # la primera línea dice QUÉ Bytgon se instala, y al final se dice cómo desinstalarlo
+          grep -Eq 'Bytgon [0-9][0-9.]* · (instalador para|installer for) ' instalar.txt
+          grep -Eq '(Desinstalarlo|Uninstall it):' instalar.txt
+
+      - name: Comprobar la instalación
+        shell: bash
+        run: |
+          node instaladores/ci/comprobar.mjs "$HOME/Bytgon" fuego
+          test -x "$HOME/Bytgon/${{ matrix.quitar }}"
+
+      - name: El mando reconoce su servidor (estado, parar, iniciar)
+        shell: bash
+        run: node instaladores/ci/comprobar-mando.mjs "$HOME/Bytgon"
+
+      - name: Reinstalar no pisa nada
+        shell: bash
+        run: |
+          set -o pipefail
+          antes=$(grep '^SETUP_TOKEN=' "$HOME/Bytgon/app/.env")
+          curl -fsSL "$BYTGON_ORIGEN/instalar.sh" | bash -s -- --node-portable --ligero --huevo agua
+          test "$antes" = "$(grep '^SETUP_TOKEN=' "$HOME/Bytgon/app/.env")"
+          grep -q '^BYTGON_HUEVO=fuego' "$HOME/Bytgon/app/.env"
+          "$HOME/Bytgon/bytgon" estado
+
+      - name: Desinstalar con el archivo de la carpeta, y comprobar que no queda NADA
+        shell: bash
+        run: |
+          puerto=$(sed -n 's/^PORT=//p' "$HOME/Bytgon/app/.env")
+          # sin confirmar y sin terminal no borra nada
+          if sh "$HOME/Bytgon/${{ matrix.quitar }}" < /dev/null > sin-confirmar.txt 2>&1; then echo "ha desinstalado sin confirmar"; cat sin-confirmar.txt; exit 1; fi
+          cat sin-confirmar.txt
+          test -f "$HOME/Bytgon/app/server.js"
+          rc=0; sh "$HOME/Bytgon/${{ matrix.quitar }}" --si > desinstalar.txt 2>&1 || rc=$?
+          cat desinstalar.txt
+          node instaladores/ci/comprobar-desinstalado.mjs "$HOME/Bytgon" "$puerto" desinstalar.txt "$rc"
+
+      - name: Registro del servidor, si algo falló
+        if: failure()
+        shell: bash
+        run: cat "$HOME/Bytgon/app/.bytgon-sync/bytgon.log" 2>/dev/null | tail -n 80 || true
+
+  # ════════════════════════════════════ Windows: PowerShell 5.1 y cmd ════════════════════════════════════
+  windows:
+    name: Windows · ${{ matrix.via }} · Node ${{ matrix.node }} · ${{ matrix.idioma }} · quitar con ${{ matrix.quitar }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.repository.private == false }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # via: por dónde se instala · node: el del equipo o el portable · carpeta: la de siempre o una con espacios y paréntesis
+          # quitar: orden (bytgon.cmd desinstalar) · archivo («Desinstalar Bytgon.cmd») · registro (lo de «Aplicaciones») · powershell (& bytgon.cmd)
+          - { via: powershell, node: portable, carpeta: normal, idioma: es, quitar: orden, repetir: si }
+          - { via: powershell-archivo, node: sistema, carpeta: propia, idioma: en, quitar: powershell, repetir: no }
+          - { via: cmd, node: sistema, carpeta: normal, idioma: es, quitar: archivo, repetir: si }
+          - { via: cmd, node: portable, carpeta: propia, idioma: en, quitar: registro, repetir: no }
+    env:
+      BYTGON_ORIGEN: http://127.0.0.1:4680
+      BYTGON_SIN_ABRIR: '1'
+      BYTGON_SIN_PAUSA: '1'
+      BYTGON_CLOUD: '0'
+      BYTGON_LIGERO: '1'
+      BYTGON_IDIOMA: ${{ matrix.idioma }}
+      BYTGON_NODE_PORTABLE: ${{ matrix.node == 'portable' && '1' || '' }}
+    steps:
+      # los archivos, con los saltos de línea que llevan en el repositorio (instalar.cmd va con CRLF; lo demás, con LF): en Windows,
+      # git los cambiaría todos a CRLF al bajarlos
+      - name: Git no toca los saltos de línea
+        shell: bash
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      # Con «sistema», este es el Node del equipo que usará el instalador. Con «portable», solo sirve para empaquetar la semilla y
+      # comprobar: el instalador baja y usa el suyo (BYTGON_NODE_PORTABLE=1), como en el equipo de quien no tiene Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Comprobadores estáticos (PowerShell y cmd) y sintaxis
+        shell: cmd
+        run: |
+          node --check instaladores\local.mjs || exit /b 1
+          node instaladores\ci\comprobar-ps1.mjs instaladores\instalar.ps1 || exit /b 1
+          node instaladores\ci\comprobar-cmd.mjs instaladores\instalar.cmd || exit /b 1
+
+      - name: instalar.ps1 lo entiende el PowerShell 5.1 de Windows
+        shell: powershell
+        run: |
+          $errores = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path instaladores\instalar.ps1), [ref]$null, [ref]$errores)
+          if ($errores.Count) { $errores | ForEach-Object { Write-Host $_ }; exit 1 }
+          Write-Host "PowerShell $($PSVersionTable.PSVersion): sin errores de sintaxis"
+
+      - name: Carpeta de esta prueba
+        shell: powershell
+        run: |
+          if ('${{ matrix.carpeta }}' -eq 'propia') {
+            $bh = Join-Path $env:RUNNER_TEMP 'Mi Bytgon (prueba)'
+            "BYTGON_DIR=$bh" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          } else { $bh = Join-Path $env:LOCALAPPDATA 'Bytgon' }
+          "BH=$bh" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Write-Host "Bytgon se instalará en: $bh"
+
+      - name: Semilla del repositorio y servidor de pega
+        shell: bash
+        run: node instaladores/ci/semilla-y-servidor.mjs &
+
+      - name: Esperar al servidor de pega
+        shell: bash
+        run: |
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:4680/api/estado && exit 0; sleep 1; done
+          echo "el servidor de pega no arrancó"; exit 1
+
+      # ───────────── desde esta copia del código (quien clona el repositorio): instaladores\instalar.cmd con server.js al lado ─────────────
+      - name: Desde la copia del repositorio · instaladores\instalar.cmd --probar dice que usará ESA carpeta (y no toca nada)
+        if: matrix.via == 'cmd'
+        shell: cmd
+        run: |
+          call instaladores\instalar.cmd --probar > "%RUNNER_TEMP%\copia.txt" 2>&1
+          set "RC=%ERRORLEVEL%"
+          type "%RUNNER_TEMP%\copia.txt"
+          if not "%RC%"=="0" exit /b 1
+          findstr /b /c:"YA_HAY_BYTGON=si" "%RUNNER_TEMP%\copia.txt" >nul || exit /b 1
+          findstr /b /i /c:"APP=%GITHUB_WORKSPACE%" "%RUNNER_TEMP%\copia.txt" >nul || exit /b 1
+          findstr /b /c:"NO_SE_HA_CAMBIADO_NADA=si" "%RUNNER_TEMP%\copia.txt" >nul || exit /b 1
+          if exist "%BH%\" exit /b 1
+          exit /b 0
+
+      # ───────────── vía 1 · PowerShell 5.1, como lo pega una persona: irm … | iex ─────────────
+      - name: Instalar por PowerShell (irm | iex) · antes, «Probar» no toca nada
+        if: matrix.via == 'powershell'
+        shell: powershell
+        run: |
+          $env:BYTGON_PROBAR = '1'
+          irm "$env:BYTGON_ORIGEN/instalar.ps1" | iex
+          if (-not $global:BYTGON_INSTALAR_OK) { Write-Host '«Probar» no ha terminado bien'; exit 1 }
+          if (Test-Path -LiteralPath $env:BH) { Write-Host '«Probar» ha creado la carpeta'; exit 1 }
+          $env:BYTGON_PROBAR = ''; $env:BYTGON_HUEVO = 'fuego'
+          irm "$env:BYTGON_ORIGEN/instalar.ps1" | iex
+          if (-not $global:BYTGON_INSTALAR_OK) { Write-Host 'el instalador no ha terminado bien'; exit 1 }
+          if (-not (Test-Path -LiteralPath (Join-Path $env:BH 'bytgon.cmd'))) { Write-Host 'no se ha creado el mando'; exit 1 }
+
+      # ───────────── vía 1b · PowerShell 5.1 con el archivo guardado y parámetros de verdad: -File … -Probar, -Huevo ─────────────
+      - name: Instalar por PowerShell (archivo guardado, -File) · antes, -Probar no toca nada
+        if: matrix.via == 'powershell-archivo'
+        shell: powershell
+        run: |
+          $f = Join-Path $env:RUNNER_TEMP 'instalar.ps1'
+          Invoke-WebRequest -UseBasicParsing "$env:BYTGON_ORIGEN/instalar.ps1" -OutFile $f
+          $probar = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f -Probar | Out-String)
+          Write-Host $probar
+          if ($probar -notmatch 'NO_SE_HA_CAMBIADO_NADA=si') { Write-Host '-Probar no dice que no ha cambiado nada'; exit 1 }
+          if (Test-Path -LiteralPath $env:BH) { Write-Host '-Probar ha creado la carpeta'; exit 1 }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $f -Huevo fuego -Ligero -SinAbrir
+          if (-not (Test-Path -LiteralPath (Join-Path $env:BH 'bytgon.cmd'))) { Write-Host 'no se ha creado el mando'; exit 1 }
+
+      # ───────────── vía 2 · el símbolo del sistema (cmd), SIN PowerShell: curl + instalar.cmd ─────────────
+      # (dentro de un archivo por lotes hace falta «call»; una persona, en su ventana de cmd, escribe la línea tal cual:
+      #   curl -fsSL "https://bytgon.com/instalar.cmd" -o "%TEMP%\bytgon-instalar.cmd" && "%TEMP%\bytgon-instalar.cmd" )
+      - name: Instalar por cmd (curl + instalar.cmd) · antes, --probar no toca nada
+        if: matrix.via == 'cmd'
+        shell: cmd
+        run: |
+          curl -fsSL "%BYTGON_ORIGEN%/instalar.cmd" -o "%TEMP%\bytgon-instalar.cmd" || exit /b 1
+          call "%TEMP%\bytgon-instalar.cmd" --probar > "%RUNNER_TEMP%\probar.txt" 2>&1
+          set "RC=%ERRORLEVEL%"
+          type "%RUNNER_TEMP%\probar.txt"
+          if not "%RC%"=="0" echo --probar ha salido con %RC%
+          if not "%RC%"=="0" exit /b 1
+          findstr /b /c:"NO_SE_HA_CAMBIADO_NADA=si" "%RUNNER_TEMP%\probar.txt" >nul || exit /b 1
+          if exist "%BH%\" echo --probar ha creado la carpeta
+          if exist "%BH%\" exit /b 1
+          call "%TEMP%\bytgon-instalar.cmd" --huevo fuego
+          if errorlevel 1 exit /b 1
+          if not exist "%BH%\bytgon.cmd" echo no se ha creado el mando
+          if not exist "%BH%\bytgon.cmd" exit /b 1
+          exit /b 0
+
+      # ───────────── lo mismo para las dos vías ─────────────
+      - name: Comprobar la instalación (huevo, pase, archivo de desinstalar, entrada en Aplicaciones)
+        shell: cmd
+        run: node instaladores\ci\comprobar.mjs "%BH%" fuego
+
+      - name: El mando reconoce su servidor (estado, parar, iniciar)
+        shell: cmd
+        run: node instaladores\ci\comprobar-mando.mjs "%BH%"
+
+      - name: Reinstalar no pisa nada
+        if: matrix.repetir == 'si'
+        shell: powershell
+        run: |
+          $envf = Join-Path $env:BH 'app\.env'
+          $antes = (Select-String -LiteralPath $envf -Pattern '^SETUP_TOKEN=').Line
+          $env:BYTGON_HUEVO = 'agua'
+          if ('${{ matrix.via }}' -eq 'cmd') {
+            & $env:ComSpec /d /c "call $env:TEMP\bytgon-instalar.cmd"
+            if ($LASTEXITCODE -ne 0) { Write-Host 'la reinstalación por cmd ha fallado'; exit 1 }
+          } else {
+            irm "$env:BYTGON_ORIGEN/instalar.ps1" | iex
+            if (-not $global:BYTGON_INSTALAR_OK) { Write-Host 'la reinstalación no ha terminado bien'; exit 1 }
+          }
+          $ahora = (Select-String -LiteralPath $envf -Pattern '^SETUP_TOKEN=').Line
+          if ($antes -ne $ahora) { Write-Host 'la reinstalación ha cambiado el pase'; exit 1 }
+          if (-not (Select-String -LiteralPath $envf -Pattern '^BYTGON_HUEVO=fuego')) { Write-Host 'la reinstalación ha cambiado el huevo'; exit 1 }
+
+      - name: Puerto de esta instalación
+        shell: powershell
+        run: |
+          $p = (Select-String -LiteralPath (Join-Path $env:BH 'app\.env') -Pattern '^PORT=(\d+)').Matches[0].Groups[1].Value
+          "PUERTO=$p" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Sin confirmar no se borra nada
+        shell: cmd
+        run: |
+          "%ComSpec%" /d /s /c ""%BH%\bytgon.cmd" desinstalar" < NUL > "%RUNNER_TEMP%\sin-confirmar.txt" 2>&1
+          set "RC=%ERRORLEVEL%"
+          type "%RUNNER_TEMP%\sin-confirmar.txt"
+          if "%RC%"=="0" echo ha desinstalado sin confirmar
+          if "%RC%"=="0" exit /b 1
+          if not exist "%BH%\app\server.js" exit /b 1
+          if not exist "%BH%\bytgon.cmd" exit /b 1
+          exit /b 0
+
+      # ───────────── desinstalar, de las cuatro maneras que tiene una persona ─────────────
+      # (cada una en un cmd propio, como ocurre de verdad: una ventana, un doble clic, «Aplicaciones» o PowerShell lanzan su cmd)
+      # (el código de salida se guarda con la redirección DELANTE: «echo 0> archivo» cmd lo lee como «redirige la entrada 0» y deja
+      #  el archivo vacío)
+      - name: Desinstalar · con la orden (bytgon.cmd desinstalar --si)
+        if: matrix.quitar == 'orden'
+        shell: cmd
+        run: |
+          "%ComSpec%" /d /s /c ""%BH%\bytgon.cmd" desinstalar --si" > "%RUNNER_TEMP%\desinstalar.txt" 2>&1
+          > "%RUNNER_TEMP%\desinstalar.rc" echo %ERRORLEVEL%
+          type "%RUNNER_TEMP%\desinstalar.txt"
+          exit /b 0
+
+      - name: Desinstalar · con el archivo de la carpeta («Desinstalar Bytgon.cmd», el del doble clic)
+        if: matrix.quitar == 'archivo'
+        shell: cmd
+        run: |
+          set "F=%BH%\Desinstalar Bytgon.cmd"
+          if not exist "%F%" set "F=%BH%\Uninstall Bytgon.cmd"
+          "%ComSpec%" /d /s /c ""%F%" --si" < NUL > "%RUNNER_TEMP%\desinstalar.txt" 2>&1
+          > "%RUNNER_TEMP%\desinstalar.rc" echo %ERRORLEVEL%
+          type "%RUNNER_TEMP%\desinstalar.txt"
+          exit /b 0
+
+      - name: Desinstalar · con lo que hay apuntado en «Aplicaciones» de Windows (UninstallString del registro)
+        if: matrix.quitar == 'registro'
+        shell: cmd
+        run: |
+          set "US="
+          for /f "tokens=2,*" %%A in ('reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall" /s /v UninstallString ^| findstr /i "Bytgon"') do set "US=%%B"
+          if not defined US echo Bytgon no esta apuntado en Aplicaciones
+          if not defined US exit /b 1
+          echo UninstallString = %US%
+          "%ComSpec%" /d /s /c "%US% --si" < NUL > "%RUNNER_TEMP%\desinstalar.txt" 2>&1
+          > "%RUNNER_TEMP%\desinstalar.rc" echo %ERRORLEVEL%
+          type "%RUNNER_TEMP%\desinstalar.txt"
+          exit /b 0
+
+      - name: Desinstalar · la orden escrita en PowerShell (& "…\bytgon.cmd" desinstalar --si)
+        if: matrix.quitar == 'powershell'
+        shell: powershell
+        run: |
+          $dicho = (& (Join-Path $env:BH 'bytgon.cmd') desinstalar --si | Out-String)
+          $rc = $LASTEXITCODE
+          Write-Host $dicho
+          [System.IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'desinstalar.txt'), $dicho)
+          [System.IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'desinstalar.rc'), "$rc")
+          exit 0
+
+      - name: Poscondiciones · no queda NADA (carpeta, servidor, arranque, accesos, registro, último paso) y se dijo la verdad
+        shell: cmd
+        run: |
+          set "RC=sin-codigo"
+          set /p RC=<"%RUNNER_TEMP%\desinstalar.rc"
+          node instaladores\ci\comprobar-desinstalado.mjs "%BH%" %PUERTO% "%RUNNER_TEMP%\desinstalar.txt" %RC%
+
+      - name: Lo que quedó, si algo falló
+        if: failure()
+        shell: cmd
+        run: |
+          if exist "%BH%\" dir /a /b "%BH%"
+          if exist "%BH%\app\.bytgon-sync\bytgon.log" type "%BH%\app\.bytgon-sync\bytgon.log"
+          dir /b "%TEMP%\bytgon-*" 2>nul
+          reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall" /s /f Bytgon 2>nul
+          netstat -ano | findstr /c:":%PUERTO% "
+          exit /b 0

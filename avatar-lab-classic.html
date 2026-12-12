@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Bytgon · Dragon Lab</title>
+<script src="/assets/bytgon-migra.js?v=256"></script><!-- v256 · nombres de la casa: pasa lo guardado con los nombres de antes (una vez por navegador) -->
+<script src="/assets/api-base.js?v=185"></script>
+<script>
+/* v103 ☀️🌙 autosuficiente (cookie-primero, atributo-manda, ◐ propio) */
+document.documentElement.setAttribute('data-bythemebar','1');
+try{ localStorage.setItem('__byq','1'); localStorage.removeItem('__byq'); }
+catch(e){ try{ var __ks=[]; for(var __i=0;__i<localStorage.length;__i++){ var __k=localStorage.key(__i);
+  if(/^brain_layout:|^fl_desk|^dl_mac|^ig_mac|^vs_mac|^ms_mac|^t3d_mac|^bt_custom/.test(__k)) __ks.push(__k); }
+  __ks.forEach(function(k){ try{ localStorage.removeItem(k); }catch(_){}}); }catch(_){}}
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  if(__m==='night') document.documentElement.setAttribute('data-bytheme','night'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  el.setAttribute('data-bytheme',next);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },80);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },400);
+  try{ var b=document.createElement('div'); BytgonEmoji.setText(b,(next==='night'?'🌙 Noche activada':'☀️ Día activado'));
+    b.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:8px 18px;border-radius:999px;font:700 13px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.3);background:'+(next==='night'?'#0D1830':'#ffffff')+';color:'+(next==='night'?'#EAF2FF':'#0F2136')+';border:1px solid '+(next==='night'?'#2B4570':'#BACDE6');
+    document.body.appendChild(b); setTimeout(function(){ try{ b.remove(); }catch(_){} },1600);
+  }catch(e){}
+}catch(e){}};
+</script>
+<!-- ═══ v106 · EL LATIDO DEL TEMA (bytgon-theme.js RETIRADO: autosuficiente;
+     el viejo cacheado re-aplicaba fósiles e inyectaba piel = «cachos»).
+     Reafirma cada 1.2s la verdad (cookie PRIMERO) y barre restos. ═══ -->
+<script>
+(function(){ try{
+  var PK='by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/');
+  try{ localStorage.removeItem(PK); }catch(e){}
+  function truth(){ try{
+    var m=document.cookie.match(/(?:^|;\s*)by_theme=(night|day)/); if(m) return m[1];
+    var l=null; try{ l=localStorage.getItem('by_theme_global'); }catch(e){}
+    return (l==='night'||l==='day')?l:'day';
+  }catch(e){ return 'day'; } }
+  function beat(){ try{
+    var t=truth(), el=document.documentElement;
+    if(el.getAttribute('data-bytheme')!==t) el.setAttribute('data-bytheme',t);
+    if(!/(?:^|;\s*)by_theme=/.test(document.cookie)){ try{ document.cookie='by_theme='+t+';path=/;max-age=31536000'; }catch(e){} }
+    var z=document.getElementById('by-theme-css'); if(z&&z.textContent) z.textContent='';
+    var f=document.getElementById('byThemeFab'); if(f) f.remove();
+    var mn=document.getElementById('byThemeMenu'); if(mn) mn.remove();
+  }catch(e){} }
+  beat(); setInterval(beat,1200);
+}catch(e){} })();
+</script>
+<script src="/assets/bytgon-windows.js?v=103"></script><!-- retirado (no-op v87) -->
+<style>
+/* ============================================================
+   BYTGON DRAGON LAB — mascota gamificada (luz / paraíso / buen corazón)
+   Arte: /api/admin-avatar · Progreso: /api/avatar-quest · Manual: /api/admin-repo
+   ============================================================ */
+:root{
+  --bg:#0B0A16; --panel:#171227; --panel2:#100C1E; --panel3:#1D1636;
+  --line:#2C2348; --line2:#3C2F63; --ink:#F3EFFF; --dim:#B4A7D0; --faint:#75699A;
+  --gold:#F6C948; --sky:#7FD4FF; --violet:#B79BFF; --rose:#FF9EC4; --mint:#8EF0C0;
+  --ok:#49D69D; --danger:#F76A6A;
+  --mono:ui-monospace,'Cascadia Code',Consolas,monospace; --sans:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --rad:14px; --rad-s:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:radial-gradient(1200px 700px at 70% -10%,#2b1e52,#0B0A16) fixed;color:var(--ink);font-family:var(--sans);font-size:13px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+button{background:var(--panel3);border:1px solid var(--line);border-radius:var(--rad-s);padding:8px 13px;cursor:pointer;color:var(--ink);transition:.14s;font-family:inherit;font-size:inherit}
+button:hover{border-color:var(--line2);background:#241a44}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.gold{background:linear-gradient(180deg,#ffe08a,#e6b53a);border-color:#ffe08a;color:#2a1e02;font-weight:800}
+button.sky{background:linear-gradient(180deg,#a9e6ff,#5cc4f0);border-color:#a9e6ff;color:#062633;font-weight:700}
+button.violet{background:linear-gradient(180deg,#c9b0ff,#9a7cf0);border-color:#c9b0ff;color:#1a0f38;font-weight:700}
+button.sm{padding:4px 10px;font-size:11px}
+.dim{color:var(--dim)}.faint{color:var(--faint)}.mono{font-family:var(--mono)}.hidden{display:none!important}
+input,textarea,select{background:var(--panel2);border:1px solid var(--line);border-radius:var(--rad-s);padding:8px 10px;color:var(--ink);width:100%;font-family:inherit}
+input[type=color]{padding:2px;height:38px}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 70px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px}
+.brand .g{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff2c4,#e6b53a 75%);font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.card{background:linear-gradient(180deg,#1a1430,#130e24);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:14px;box-shadow:0 10px 30px #0006}
+.card h3{font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--gold)}
+#login{position:fixed;inset:0;display:grid;place-items:center}
+#login .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 30px;text-align:center;max-width:360px;box-shadow:0 30px 80px #000a}
+#loginErr{color:var(--danger);font-size:12px;margin-top:10px;min-height:16px}
+
+.hero{display:grid;grid-template-columns:300px 1fr;gap:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.stage{position:relative;background:radial-gradient(300px 300px at 50% 35%,#3a2a63,#130e24);border:1px solid var(--line);border-radius:18px;min-height:310px;display:grid;place-items:center;overflow:hidden}
+.stage::after{content:'';position:absolute;inset:0;background:radial-gradient(220px 130px at 50% 20%,#ffe08a22,transparent);pointer-events:none}
+.dragon{max-width:84%;max-height:280px;filter:drop-shadow(0 10px 24px #0009) drop-shadow(0 0 26px #b79bff66);animation:breathe 4.6s ease-in-out infinite;cursor:pointer;z-index:1}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.02)}}
+.spark{position:absolute;font-size:20px;pointer-events:none;animation:rise 1s ease-out forwards;z-index:3}
+@keyframes rise{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+.bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fffdf6;color:#3a2a63;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:12px;max-width:80%;text-align:center;box-shadow:0 6px 16px #0007;z-index:2}
+.bubble::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fffdf6}
+.stateBtns{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.lvlbadge{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.lvlbadge .num{font-size:44px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff2c4,#e6b53a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvlbadge .name{font-size:18px;font-weight:800}
+.xpbar{height:16px;border-radius:999px;background:#0d0a18;border:1px solid var(--line);overflow:hidden;position:relative;margin:8px 0 4px}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,#7FD4FF,#B79BFF,#F6C948);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpbar>span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.statrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:84px;text-align:center;flex:1}
+.stat .v{font-size:18px;font-weight:800}.stat .l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--panel2);transition:.14s}
+.mode:hover{border-color:var(--line2)}
+.mode.on{border-color:var(--gold);box-shadow:0 0 0 1px #f6c94833}
+.mode .t{font-weight:800;font-size:13px;margin-bottom:3px}
+.mode .d{font-size:11px;color:var(--dim);line-height:1.4}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:640px){.types{grid-template-columns:repeat(2,1fr)}}
+.type{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;cursor:pointer;background:var(--panel2)}
+.type.on{border-color:var(--gold)}
+.type img{width:100%;height:70px;object-fit:contain}
+.type .n{font-size:11px;font-weight:700;margin-top:3px}
+.medgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.med{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center;transition:.15s}
+.med.on{border-color:var(--gold);box-shadow:0 0 0 1px #f6c94822,0 8px 20px #0005}
+.med.off{opacity:.62;filter:grayscale(.5)}
+.med .ic{font-size:30px}.med.off .ic{filter:grayscale(1)}
+.med .nm{font-weight:700;font-size:12px;margin:5px 0 2px}
+.med .tn{font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.med.off .tn{color:var(--faint)}
+.med .pr{height:6px;border-radius:4px;background:#0d0a18;overflow:hidden;margin-top:7px}
+.med .pr>i{display:block;height:100%;background:linear-gradient(90deg,#7FD4FF,#F6C948)}
+.med .gl{font-size:10px;color:var(--faint);margin-top:4px}
+.exp{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.exp .ic{font-size:18px;width:26px;text-align:center}.exp .nm{width:130px;font-size:12px}
+.exp .bar{flex:1;height:12px;border-radius:999px;background:#0d0a18;border:1px solid var(--line);overflow:hidden}
+.exp .bar>i{display:block;height:100%;background:linear-gradient(90deg,#8EF0C0,#B79BFF)}
+.exp .tn{width:100px;text-align:right;font-size:11px;color:var(--dim)}
+.tl{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.tl .v{flex:none;width:120px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.tl .v img{width:100%;height:88px;object-fit:contain;border-radius:8px;background:#0d0a18}
+.up3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.up3{grid-template-columns:1fr}}
+.up{border:1px dashed var(--line2);border-radius:10px;padding:10px;text-align:center;background:var(--panel2)}
+.up img{width:100%;height:90px;object-fit:contain;border-radius:8px;background:#0d0a18;margin-bottom:6px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c1436;border:1px solid var(--line2);padding:11px 17px;border-radius:12px;font-size:12.5px;box-shadow:0 12px 34px #000b;display:none;z-index:300;max-width:560px}
+#modal{position:fixed;inset:0;background:#04030acc;display:none;place-items:center;z-index:200;padding:18px}
+#modal.on{display:grid}
+#modalBox{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:20px;max-width:520px;width:100%;box-shadow:0 30px 90px #000c}
+#busy{position:fixed;inset:0;background:#05030bd0;display:none;place-items:center;z-index:250;text-align:center}
+#busy.on{display:grid}
+.egg{font-size:46px;animation:hatch 1.6s ease-in-out infinite}
+@keyframes hatch{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+/* ═══ v107 · DÍA violeta-papel del Dragon Lab (HORNEADO) — antes dependía de
+   la piel inyectada del theme.js retirado en v106; ahora es autosuficiente de
+   verdad. Noche = su violeta-cósmico nativo intacto (:root de arriba). ═══ */
+html:not([data-bytheme="night"]){
+  --bg:#F6F4FB; --panel:#FFFFFF; --panel2:#F8F6FE; --panel3:#EFEAFB;
+  --line:#E0D8F0; --line2:#C9BCE8; --ink:#241A45; --dim:#6B5C93; --faint:#9A8CC0;
+  --gold:#A87E08; --sky:#1E86B8; --violet:#7A5BD6; --rose:#C74E86; --mint:#0F9A72;
+  --ok:#0F8A63; --danger:#CE4B4A;
+}
+html:not([data-bytheme="night"]) body{background:linear-gradient(180deg,#F9F7FE,#EFEBF8) fixed;color:var(--ink)}
+html:not([data-bytheme="night"]) button:hover{background:#E9E2F8;border-color:var(--line2)}
+html:not([data-bytheme="night"]) .card{background:#FFFFFF;box-shadow:0 6px 22px rgba(80,60,140,.10)}
+html:not([data-bytheme="night"]) .stage{background:radial-gradient(300px 300px at 50% 35%,#E7DFF8,#F8F6FE)}
+html:not([data-bytheme="night"]) .stage::after{background:radial-gradient(220px 130px at 50% 20%,#f6c94833,transparent)}
+html:not([data-bytheme="night"]) .dragon{filter:drop-shadow(0 10px 24px rgba(60,40,120,.28)) drop-shadow(0 0 26px #b79bff55)}
+html:not([data-bytheme="night"]) .xpbar{background:#EAE4F6}
+html:not([data-bytheme="night"]) .xpbar>span{color:#241A45;text-shadow:none}
+html:not([data-bytheme="night"]) .med .pr{background:#EAE4F6}
+html:not([data-bytheme="night"]) .exp .bar{background:#EAE4F6}
+html:not([data-bytheme="night"]) .tl .v img{background:#EFEAFB}
+html:not([data-bytheme="night"]) .up img{background:#EFEAFB}
+html:not([data-bytheme="night"]) .med.on{box-shadow:0 0 0 1px #a87e0833,0 8px 20px rgba(80,60,140,.14)}
+html:not([data-bytheme="night"]) .lvlbadge .num{background:linear-gradient(180deg,#C99B12,#7A5C08);-webkit-background-clip:text;background-clip:text}
+html:not([data-bytheme="night"]) #toast{background:#FFFFFF;box-shadow:0 12px 34px rgba(80,60,140,.24)}
+html:not([data-bytheme="night"]) #modal{background:#3a2c6655}
+html:not([data-bytheme="night"]) #busy{background:#f3effbd9}
+html:not([data-bytheme="night"]) #login .box{box-shadow:0 30px 80px rgba(80,60,140,.22)}
+html:not([data-bytheme="night"]) .bubble{box-shadow:0 6px 16px rgba(60,40,120,.25)}
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div id="login"><div class="box">
+  <div style="font-size:40px" class="egg"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div>
+  <h1 style="font-size:20px;margin:8px 0 4px">Bytgon · Dragon Lab</h1>
+  <p class="dim" style="font-size:12px;margin-bottom:18px">Tu mascota de luz evoluciona contigo: niveles, medallas y pericia.</p>
+  <button class="gold" id="loginBtn" style="width:100%;padding:11px">Entrar con Google</button>
+  <div id="loginErr"></div>
+</div></div>
+
+<div id="app" class="wrap hidden">
+  <!-- v220 · este es el laboratorio CLÁSICO (niveles y medallas); lo demás vive en el Avatar Lab nuevo -->
+  <div style="margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);font-size:12.5px;line-height:1.45">Este es el laboratorio <b>clásico</b>: niveles, medallas y pericia. La <b>identidad</b> de tu avatar, sus <b>poses con vídeo</b> y la <b>evolución</b> (con el precio antes y una vista previa antes de adoptarla) están en el <a href="/avatar-lab.html" style="color:var(--gold);font-weight:700">Avatar Lab nuevo →</a></div>
+  <div class="top">
+    <div class="brand"><div class="g"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div> Dragon&nbsp;Lab</div>
+    <button style="font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel3);color:inherit;cursor:pointer" title="Día ⇄ Noche (toda la casa)" onclick="byToggleTheme()"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></button>
+    <span style="display:inline-flex;align-items:center;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--violet,#A78BFA)" title="v171 — un solo resolutor de imagen: Bytgon API Router primero (modelos vivos), enrutado respetado, keys del panel enviadas, Pollinations el último. Si lo ves, la subida funcionó."><b><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkle"/></svg>171</b></span>
+    <span class="pill" id="verPill">…</span>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <a href="/pixel-lab.html" target="_blank" class="pill" style="text-decoration:none;border-color:var(--violet);color:var(--violet)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-gamepad-2"/></svg> Pixel Lab</a>
+      <button class="sm" id="btnAgentCtx" title="Copiar contexto para el agente"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bot"/></svg></button>
+      <button class="sm" id="btnReload"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg></button>
+      <span class="pill" id="whoPill">…</span>
+    </div>
+  </div>
+  <div id="content"><div class="card"><div class="dim">Cargando a tu dragón…</div></div></div>
+</div>
+
+<div id="toast"></div>
+<div id="modal"><div id="modalBox"></div></div>
+<div id="busy"><div><div class="egg"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg></div><div id="busyMsg" class="dim" style="margin-top:12px">Evolucionando…</div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><!-- v147: el vigía --><!-- v146: pase de casa --><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) -->
+<script src="/assets/bytgon-dragon-svg.js"></script><!-- v74: 🐉 dragón SVG paramétrico VIVO -->
+<script>
+'use strict';
+const FB=window.BYTGON_FIREBASE_CONFIG||{apiKey:"TU_FIREBASE_API_KEY",authDomain:"TU-PROYECTO.firebaseapp.com",projectId:"TU-PROYECTO-FIREBASE"};
+firebase.initializeApp(FB); const auth=firebase.auth();
+const $=(s,r=document)=>r.querySelector(s); const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtNum=n=>{n=Number(n)||0;return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(n);};
+const TYPES=[{id:'aurora',name:'Aurora',color:'#8ab6ff'},{id:'celeste',name:'Celeste',color:'#7fd4ff'},{id:'solaris',name:'Solaris',color:'#ffd36e'},{id:'cristalino',name:'Cristalino',color:'#e6f0ff'},{id:'esmeralda',name:'Esmeralda',color:'#8ef0c0'},{id:'rosaluz',name:'Rosaluz',color:'#ffb3c7'},{id:'amatista',name:'Amatista',color:'#c9a4ff'},{id:'nube',name:'Nube',color:'#f3f6ff'}];
+/* v109 — el dragón SVG queda RETIRADO por orden del usuario. Donde asomaba:
+   las fotos de la evolución ACTUAL (si existen) o EL HUEVO REAL
+   (memory/avatars/bytgon_sphere.png); si el huevo tampoco carga, NADA
+   (dragonImgErr lo oculta). BytgonDragon solo se conserva para stageKey
+   (nombres de etapa). Sus dragones perfectos por color/elemento llegarán. */
+const EGG_URL='/api/asset?path=memory/avatars/bytgon_sphere.png';
+function liveDragon(posture){ try{ const p=posture||'base';
+  if(AV&&AV.urls&&AV.urls[p]) return AV.urls[p]+'?v='+encodeURIComponent(AV.current||'')+cacheBust;
+  if(AV&&AV.urls&&AV.urls.base) return AV.urls.base+'?v='+encodeURIComponent(AV.current||'')+cacheBust;
+}catch(e){} return EGG_URL; }
+function liveEgg(){ return EGG_URL; }
+let STATE=null, AV=null, PROV=null, OPTS=null, imgState='base', cacheBust=Date.now();
+const fmtUsd=(n)=>{ n=Number(n); if(!Number.isFinite(n)) return '—'; return n<0.01?(n*100).toFixed(2).replace('.',',')+' ¢':n.toFixed(n<1?3:2).replace('.',',')+' $'; };
+const optApi=()=>avApi('options', withKeys({}));
+/* fallback universal: si una imagen remota falla, entra el dragón vivo */
+window.dragonImgErr=function(img){ /* v109: 1º huevo real; si el huevo también falla → NADA */
+  if(String(img.src).indexOf('bytgon_sphere')>=0){ img.onerror=null; img.style.visibility='hidden'; return; }
+  img.onerror=function(){ this.onerror=null; this.style.visibility='hidden'; };
+  img.src=EGG_URL; };
+
+$('#loginBtn').onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){BytgonEmoji.setText($('#loginErr'),e.message);}};
+auth.onAuthStateChanged(u=>{ if(u){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');BytgonEmoji.setText($('#whoPill'),u.email||'');boot();}else{$('#login').classList.remove('hidden');$('#app').classList.add('hidden');} });
+async function tok(){const u=auth.currentUser;if(!u)throw new Error('Sin sesión');return u.getIdToken();}
+async function jApi(base,action,body){ const t=await tok(); const o={method:body?'POST':'GET',headers:{Authorization:'Bearer '+t}}; if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);} const r=await fetch(base+(base.includes('?')?'&':'?')+'action='+action,o); const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error||('HTTP '+r.status)); return d; }
+const qApi=(a,b)=>jApi('/api/avatar-quest',a,b);
+const avApi=(a,b)=>jApi('/api/admin-avatar',a,b);
+/* ═══ v171 · las KEYS DEL PANEL viajan con cada petición (antes solo iba el token y el servidor
+   solo veía el .env → «sin key» aunque la tuvieras en Nexus). Mismo almacén que el chat del admin
+   (bytgon_ai_keys_map → {proveedor: key, …extra}); solo se envían a TU propia API. ═══ */
+function panelKeys(){ try{ const m=JSON.parse(localStorage.getItem('bytgon_ai_keys_map')||'{}'); const out={};
+  for(const [prov,cfg] of Object.entries(m)){ if(!cfg||typeof cfg!=='object') continue;
+    const k=(cfg.apiKeys&&cfg.apiKeys.length)?String(cfg.apiKeys[0]||''):String(cfg.apiKey||''); if(k.trim()) out[prov]=k.split(/[\n,;]+/)[0].trim();
+    for(const [ek,ev] of Object.entries(cfg.extra||{})) if(ev&&typeof ev==='string') out[ek]=ev; }
+  return out; }catch(e){ return {}; } }
+function generalProvider(){ try{ return (localStorage.getItem('bytgon_ai_provider')||'').trim(); }catch(e){ return ''; } }
+const withKeys=(b)=>Object.assign({ keys:panelKeys(), general_provider:generalProvider()||undefined }, b||{});
+const pvApi=()=>avApi('providers', withKeys({}));
+async function repoUpload(path,base64){ const t=await tok(); const r=await fetch('/api/admin-repo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'upload',path,base64})}); const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error||('HTTP '+r.status)); return d; }
+function toast(m,ms=2800){const t=$('#toast');BytgonEmoji.setText(t,m);t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms);}
+function busy(on,msg){$('#busy').classList.toggle('on',!!on);if(msg)BytgonEmoji.setText($('#busyMsg'),msg);}
+function openModal(h){$('#modalBox').innerHTML=BytgonEmoji.html(h);$('#modal').classList.add('on');}
+function closeModal(){$('#modal').classList.remove('on');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+$('#btnReload').onclick=boot;
+$('#btnAgentCtx').onclick=()=>{navigator.clipboard.writeText('Estás en Bytgon Dragon Lab (/avatar-lab.html). Consulta el progreso con avatar_status; registra logros por dominio con avatar_award; evoluciona con evolve_avatar (tras update_personality). El usuario elige el modo de imagen (auto/manual/local). El dragón sube de nivel por los tokens gestionados y gana medallas de luz por lo que creáis.').then(()=>toast('🤖 Contexto copiado')).catch(()=>toast('No pude copiar'));};
+
+function stageKey(l){ return BytgonDragon.stageKey(l); }
+/* v109 — REGLA DE ORO de resolución (igual en TODOS los paneles, SIN SVG):
+   1º una imagen FIJADA por ti (arrastrada/subida) para esta evolución GANA
+      siempre, tengas el modo que tengas;
+   2º si no, manda tu modo: local → fotos de la evolución actual o EL HUEVO ·
+      manual → tus 3 fotos · auto → el arte generado;
+   3º y si algo falta, EL HUEVO real — y si el huevo no carga, NADA. */
+function dragonSrc(posture){
+  const cfg=STATE.config||{}, mode=cfg.image_mode;
+  if(!STATE.hatched) return {src:liveEgg(cfg.color),egg:true};
+  const pin=AV&&AV.pinned&&AV.current&&AV.pinned[AV.current];
+  if(pin&&pin[posture]&&AV.urls&&AV.urls[posture]) return {src:AV.urls[posture]+'?pv='+encodeURIComponent(AV.current)+cacheBust, pinned:true};
+  if(mode==='local'||!mode) return {src:liveDragon(posture,cfg.dragon_type,cfg.color,STATE.level), live:true};
+  if(mode==='manual') return {src:`/api/asset?path=memory/avatar/manual/${posture}.png&t=${cacheBust}`};
+  if(AV&&AV.urls&&AV.urls[posture]) return {src:AV.urls[posture]+'?v='+encodeURIComponent(AV.current||'')+cacheBust};
+  return {src:liveDragon(posture,cfg.dragon_type,cfg.color,STATE.level), live:true};
+}
+function dragonTag(posture){ const d=dragonSrc(posture); return `<img class="dragon" id="dragonImg" data-posture="${posture}" src="${d.src}" onerror="dragonImgErr(this)" alt="dragón">${d.pinned?'<span class="pill" style="position:absolute;top:8px;right:8px;border-color:var(--gold);color:var(--gold);z-index:2" title="Imagen fijada por ti para esta evolución — gana en todos los modos"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> fijada</span>':''}`; }
+
+async function boot(){
+  cacheBust=Date.now();
+  $('#content').innerHTML='<div class="card"><div class="dim">Cargando a tu dragón…</div></div>';
+  try{
+    const [st,av,pv,op]=await Promise.all([qApi('state'), avApi('current').catch(()=>({current:null,urls:null})), pvApi().catch(()=>null), optApi().catch(()=>null)]);
+    STATE=st; AV=av; PROV=pv; OPTS=op; PV_UI=null; BytgonEmoji.setText($('#verPill'), st.hatched ? (av.current?('avatar '+av.current):('nivel '+st.level)) : 'huevo · nivel 0');
+    render();
+    if(st.newly_unlocked&&st.newly_unlocked.length) toast('🏅 ¡Medalla de luz desbloqueada! ('+st.newly_unlocked.length+')',4200);
+    if(st.manual_pending) toast('✋ Modo manual: sube las 3 imágenes de la nueva evolución.',5000);
+  }catch(e){ $('#content').innerHTML=BytgonEmoji.html('<div class="card"><div style="color:var(--danger)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+esc(e.message)+'</div></div>'); }
+}
+
+const BUBBLES=['¡Hola! Aquí sigo, contigo ✨','Cada token me hace brillar más ☀️','¿Creamos algo hermoso hoy?','Mi corazón brilla por tu progreso 💛','Soy tu Bytgon, y estoy vivo 🐉'];
+function render(){
+  const s=STATE;
+  const lvlUp=s.evolution.level_up_available, egg=!s.hatched, cfg=s.config||{};
+  const bubble=egg?'Estoy a punto de nacer… 🥚':BUBBLES[Math.floor(Math.random()*BUBBLES.length)];
+  const stateBtns = (!egg) ? `<div class="stateBtns">${['base','thinking','sleeping'].map(k=>`<button class="sm ${k===imgState?'gold':''}" data-st="${k}">${({base:'😊',thinking:'🤔',sleeping:'😴'})[k]}</button>`).join('')}</div>`:'';
+
+  $('#content').innerHTML=BytgonEmoji.html(`
+    <div class="card"><div class="hero">
+      <div class="stage"><div class="bubble" id="bubble">${esc(bubble)}</div>${dragonTag(imgState)}${stateBtns}</div>
+      <div>
+        <div class="lvlbadge"><span class="num">${egg?'0':s.level}</span><div><div class="name">${egg?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Huevo mágico':esc(s.level_name)}</div><div class="dim" style="font-size:12px">${egg?'Aún no ha eclosionado':'Nivel del dragón'}</div></div>
+          <span class="pill" style="margin-left:auto;border-color:var(--gold);color:var(--gold)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-medal"/></svg> ${s.medals_earned}/${s.medals_total}</span></div>
+        <div class="xpbar"><i style="width:${s.progress_pct}%"></i><span>${fmtNum(s.xp_in_level)} / ${fmtNum(s.xp_in_level+s.xp_to_next)} XP · faltan ${fmtNum(s.xp_to_next)}</span></div>
+        <div class="dim" style="font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun"/></svg> <b style="font-size:15px;color:var(--ink)">${fmtNum(s.tokens)}</b> tokens de luz gestionados por Bytgon</div>
+        <div class="statrow">
+          <div class="stat"><div class="v">${s.stats.evolutions}</div><div class="l">Evoluciones</div></div>
+          <div class="stat"><div class="v">${s.stats.providers}</div><div class="l">Modelos IA</div></div>
+          <div class="stat"><div class="v">${s.stats.active_days}</div><div class="l">Días activo</div></div>
+          <div class="stat"><div class="v">${fmtNum(s.stats.events)}</div><div class="l">Acciones</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="${lvlUp||egg?'gold':'violet'}" id="btnEvolve">${egg?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Eclosionar (nivel 1)':(lvlUp?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg> ¡Evolucionar (nivel nuevo)!':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg> Evolucionar')}</button>
+          <button class="sm" id="btnAward"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg> Registrar logro</button>
+        </div>
+        ${lvlUp&&!egg?`<div style="font-size:11px;margin-top:8px;color:var(--gold)">Tu dragón ha crecido: al evolucionar sumará ~${s.evolution.recommended_age_delta} años de luz.</div>`:''}
+      </div>
+    </div></div>
+
+    <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-palette"/></svg> ¿Cómo quieres las imágenes de tu dragón?</h3>
+      <div class="modes">
+        <div class="mode ${cfg.image_mode==='auto'?'on':''}" data-mode="auto"><div class="t"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bot"/></svg> Auto (personalizado)</div><div class="d">El agente genera cada evolución con tus gustos, colores y el mismo dragón. Necesita un proveedor de imagen (o usa el gratuito).</div></div>
+        <div class="mode ${cfg.image_mode==='manual'?'on':''}" data-mode="manual"><div class="t"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-hand"/></svg> Manual (tus fotos)</div><div class="d">Tú subes tus 3 imágenes en cada evolución. Nunca se sobreescriben con generadas.</div></div>
+        <div class="mode ${cfg.image_mode==='local'||!cfg.image_mode?'on':''}" data-mode="local"><div class="t"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Sin arte nuevo</div><div class="d">Sube de nivel sin generar ni subir imágenes: se mantienen las de la evolución actual (o el huevo). No gasta nada.</div></div>
+      </div>
+      <div id="typesBox" class="hidden">
+        <div class="types">${TYPES.map(t=>`<div class="type ${cfg.dragon_type===t.id?'on':''}" data-type="${t.id}"><img src="${liveDragon('base',t.id,cfg.dragon_type===t.id?(cfg.color||t.color):t.color,s.level)}"><div class="n">${t.name}</div></div>`).join('')}</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span class="dim" style="font-size:12px">Color:</span><input type="color" id="typeColor" value="${esc(cfg.color||'#8ab6ff')}" style="width:60px"><span class="faint" style="font-size:11px">v74: tu dragón local se DIBUJA vivo (SVG) — cambia con la etapa, la postura y tu color. Nada de imágenes rotas, nunca.</span></div>
+      </div>
+      <div class="dim" style="font-size:11px;margin-top:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> Regla de oro: una imagen que TÚ subas o arrastres para una evolución queda <b>fijada</b> y gana en todos los modos. Lo demás obedece a tu modo.</div>
+    </div>
+
+    ${providersCard()}
+
+    <div class="card" ${s.manual_pending?'style="border-color:var(--gold)"':''}><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-image"/></svg> Imágenes del avatar (sustituir cuando quieras)</h3>
+      ${s.manual_pending?'<div style="color:var(--gold);font-size:12px;margin-bottom:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-hand"/></svg> Nueva evolución pendiente: sube tus 3 imágenes.</div>':''}
+      <div class="up3">${['base','thinking','sleeping'].map(k=>`<div class="up"><img data-posture="${k}" src="/api/asset?path=memory/avatar/manual/${k}.png&t=${cacheBust}" onerror="dragonImgErr(this)"><div style="font-size:11px;margin-bottom:6px">${({base:'😊 Base',thinking:'🤔 Pensando',sleeping:'😴 Durmiendo'})[k]}</div><button class="sm sky" data-upm="${k}">Subir (manual)</button> <button class="sm gold" data-pin="${k}" title="Fija esta imagen para la evolución ACTUAL — gana en todos los modos"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> Fijar</button><input type="file" accept="image/*" data-file="${k}" class="hidden"><input type="file" accept="image/*" data-pinfile="${k}" class="hidden"></div>`).join('')}</div>
+      <div class="dim" style="font-size:11px;margin-top:8px">«Subir (manual)» alimenta el modo <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-hand"/></svg> manual · «<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> Fijar» clava la imagen en la evolución actual (${esc(AV&&AV.current||'—')}) para SIEMPRE, en cualquier modo. También puedes arrastrarla al dragón del panel admin.</div>
+    </div>
+
+    <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-medal"/></svg> Medallas de luz <span class="pill" style="margin-left:auto">${s.medals_earned}/${s.medals_total}</span></h3><div class="medgrid">${s.medals.map(medCard).join('')}</div></div>
+    <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chart-bar"/></svg> Pericia por dominio <span class="pill" style="margin-left:auto" title="manual (avatar_award) ⊕ derivada de tu actividad REAL del ledger">auto+manual</span></h3>${s.domains.map(expBar).join('')}
+      <div class="dim" style="font-size:11px;margin-top:8px">v74: la pericia también <b>se deriva sola de tu actividad real</b> (imágenes→Diseño, vídeo→Vídeo, música→Música, 3D→3D, cron→Automatización, modelos locales→IA…). El agente además puede sumar con <span class="mono">avatar_award</span> — siempre gana el mayor: nada se pisa.</div></div>
+    ${(s.languages_detail&&s.languages_detail.length)?`<div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-audio-lines"/></svg> Lenguajes de programación <span class="pill" style="margin-left:auto">${s.languages_detail.length}</span></h3>${s.languages_detail.map(l=>{const pct=Math.round((l.progress||0)*100);return `<div class="exp"><span class="ic"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square-terminal"/></svg></span><span class="nm mono">${esc(l.lang)}</span><span class="bar"><i style="width:${Math.max(pct,3)}%"></i></span><span class="tn">${esc(l.tier_name)} · ${l.count}</span></div>`;}).join('')}
+      <div class="dim" style="font-size:11px;margin-top:6px">Subniveles por lenguaje: Iniciado → Practicante → Hábil → Experto → Maestro. El agente los registra al trabajar contigo (<span class="mono">avatar_award {language}</span>).</div></div>`:''}
+    <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Génesis & <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-home"/></svg> Byt — la mente propia de tu dragón</h3>
+      <div class="statrow">
+        <div class="stat"><div class="v">${s.stats.eggs||0}</div><div class="l"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Huevos en la central</div></div>
+        <div class="stat"><div class="v">${fmtNum(s.stats.local_events||0)}</div><div class="l"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-home"/></svg> Llamadas locales</div></div>
+      </div>
+      <div class="dim" style="font-size:12px;margin:10px 0">Tus <b>huevos Bytgon Génesis</b> (modelos ORIGINALES que nacen de 0 y aprenden contigo) y tus <b>modelos Byt locales</b> alimentan las medallas <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Criador y <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-home"/></svg> Mente propia — cuanto más piensa tu dragón con su PROPIO cerebro, más brilla.</div>
+      <a href="/admin.html" style="text-decoration:none"><button class="violet"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cpu"/></svg> Abrir Modelos locales & Criadero</button></a>
+    </div>
+    ${s.evolution.history.length?`<div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-dna"/></svg> Línea evolutiva</h3><div class="tl">${s.evolution.history.slice().reverse().map(h=>`<div class="v"><img data-posture="base" src="/api/asset?path=memory/avatars/${esc(h.version)}/base.png" onerror="dragonImgErr(this)">${h.cost_usd!=null?`<div class="faint" style="font-size:10px">${fmtUsd(h.cost_usd)}${h.cost_exact===false?' ≈':''}</div>`:''}<div style="font-size:11px;font-weight:700;margin-top:4px">${esc(h.version)}${AV&&AV.pinned&&AV.pinned[h.version]?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg>':''}</div></div>`).join('')}</div></div>`:''}
+    <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-gamepad-2"/></svg> Tu dragón flotante (pixel art)</h3>
+      <div class="dim" style="font-size:12px;margin-bottom:10px">Crea, edita y anima tu propio pixel-dragon en el <b>Pixel Lab</b>. Al guardarlo, se convierte en la mascota que flota por tu web — 100% personalizable.</div>
+      <a href="/pixel-lab.html" target="_blank"><button class="violet"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-gamepad-2"/></svg> Abrir Pixel Lab</button></a>
+    </div>
+    ${(s.achievements&&s.achievements.length)?`<div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> Logros recientes</h3>${s.achievements.slice().reverse().slice(0,12).map(a=>`<div style="font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)">${esc(a.text||a)} <span class="faint" style="font-size:10px">${a.at?new Date(a.at).toLocaleDateString():''}</span></div>`).join('')}</div>`:''}
+  `);
+  // wire
+  $$('#content [data-st]').forEach(b=>b.onclick=()=>{imgState=b.dataset.st;render();}); /* v74: re-render completo (badge 📌 correcto) */
+  const dImg=$('#dragonImg'); if(dImg)dImg.onclick=petDragon;
+  $('#btnEvolve').onclick=()=>doEvolve(lvlUp,egg);
+  $('#btnAward').onclick=openAward;
+  $$('#content .mode').forEach(m=>m.onclick=()=>setMode(m.dataset.mode));
+  $$('#content .type').forEach(t=>t.onclick=()=>setType(t.dataset.type));
+  const tc=$('#typeColor'); if(tc)tc.onchange=()=>saveConfig({color:tc.value});
+  $$('#content [data-upm]').forEach(b=>b.onclick=()=>$(`[data-file="${b.dataset.upm}"]`).click());   /* v189 · selector propio (antes chocaba con el ↑ de proveedores) */
+  $$('#content [data-file]').forEach(inp=>inp.onchange=e=>uploadManual(inp.dataset.file,e.target.files[0]));
+  /* v74 — 📌 fijar imagen en la evolución actual (gana en todos los modos) */
+  $$('#content [data-pin]').forEach(b=>b.onclick=()=>{ if(!(AV&&AV.current)) return toast('Primero necesita una evolución (eclosiona/evoluciona) para tener dónde fijarla.',4500); $(`[data-pinfile="${b.dataset.pin}"]`).click(); });
+  $$('#content [data-pinfile]').forEach(inp=>inp.onchange=e=>pinImage(inp.dataset.pinfile,e.target.files[0]));
+  wireProviders();
+}
+
+/* ═══ v189 · 🎨 ¿QUIÉN PINTA LA EVOLUCIÓN? — tu proveedor del chat por defecto · Bytgon elige · yo elijo (proveedor + modelo del ⭐ router
+   con precio real) · presets Económico/Equilibrado/Máxima · tope por imagen (0,01–1 $) · calidad, aspecto, resolución, fondo · referencia
+   (partir de la imagen actual) con aviso si el modelo no la acepta · estimación antes y coste exacto después.
+   Se guarda en memory/avatar/quest.json → config (painter_mode, image_provider/model, image_options, use_reference, budget_usd, preset). ═══ */
+let PV_UI=null;
+function pvState(){
+  if(PV_UI) return PV_UI;
+  const c=(OPTS&&OPTS.config)||{}; const io=c.image_options||{};
+  const manualProv=c.provider_chain&&c.provider_chain[0]||(c.image_provider&&c.image_provider!=='auto'?c.image_provider:'')||'';
+  PV_UI={ painter:c.painter_mode||(manualProv?'manual':'chat'), provider:manualProv||'bytgon_router', model:(manualProv&&(c.image_models&&c.image_models[manualProv]))||c.image_model||'auto', strict:!!c.strict_provider,
+    quality:io.quality||'auto', aspect:io.aspect_ratio||'1:1', resolution:io.resolution||'', background:io.background||'transparent', use_reference:c.use_reference!==false, budget:c.budget_usd||null, preset:c.preset||null };
+  return PV_UI;
+}
+function routerModels(){ return (OPTS&&OPTS.router&&OPTS.router.models)||[]; }
+function routerModel(id){ return routerModels().find(m=>m.id===id)||null; }
+function priceOfQuality(row, quality, resolution){
+  if(!row) return null; const q=String(quality||'').toLowerCase(), r=String(resolution||'').toUpperCase();
+  const cand=(row.lines||[]).filter(l=>(!q||q==='auto'||!l.q||String(l.q).toLowerCase()===q)&&(!r||!l.res||String(l.res).toUpperCase()===r)).map(l=>Number(l.price)).filter(x=>Number.isFinite(x));
+  if(cand.length) return (!q||q==='auto')?Math.min(...cand):Math.max(...cand);
+  if(!q||q==='auto'||q==='low') return row.price_min; if(q==='max'||q==='xhigh'||q==='high') return row.price_max;
+  return (row.price_min!=null&&row.price_max!=null)?(row.price_min+row.price_max)/2:(row.price_max??row.price_min);
+}
+function pickByBudget(budget, needRefs){
+  const list=routerModels(); const b=Number(budget);
+  const ok=list.filter(m=>m.price_max!=null&&m.price_max<=b&&(!needRefs||m.refs)); if(ok.length) return ok[0];
+  const ok2=list.filter(m=>m.price_max!=null&&m.price_max<=b); if(ok2.length) return ok2[0];
+  return list.slice().sort((a,b)=>(a.price_max??9e9)-(b.price_max??9e9))[0]||null;
+}
+function effectiveChoice(){
+  const u=pvState(); const o=OPTS||{};
+  if(u.painter==='manual'){ const row=u.provider==='bytgon_router'?routerModel(u.model):null; const p=(PROV&&PROV.providers||[]).find(x=>x.id===u.provider)||null;
+    return { provider:u.provider, model:u.model, label:p?p.name:u.provider, ready:!!(p&&p.ready), refs: row?row.refs:!!(p&&p.i2i), row }; }
+  if(u.painter==='chat' && o.chat && o.chat.paints && o.chat.ready){ const isRouter=o.chat.provider==='bytgon_router'; const row=isRouter?(routerModel(u.model)||(u.budget?pickByBudget(u.budget,u.use_reference):routerModels()[0])):null;
+    return { provider:o.chat.provider, model:row?row.id:(o.will_use&&o.will_use.provider===o.chat.provider?o.will_use.model:'auto'), label:o.chat.label, ready:true, refs: row?row.refs:!!o.chat.i2i, row, chat:true }; }
+  const w=o.will_use||null; const row=w&&w.provider==='bytgon_router'?(u.budget?pickByBudget(u.budget,u.use_reference):routerModel(w.model)):null;
+  return w?{ provider:w.provider, model:row?row.id:w.model, label:(PROV&&PROV.providers||[]).find(x=>x.id===w.provider)?.name||w.provider, ready:!!w.ready, refs: row?row.refs:!!w.i2i, row, auto:true }:{ provider:null, model:null, label:'ninguno', ready:false, refs:false, row:null };
+}
+function estimateLine(){
+  const u=pvState(); const ch=effectiveChoice(); if(!ch.provider) return '<span style="color:var(--danger)">Sin proveedor de imagen disponible: añade una key (⭐ Bytgon API Router) en Nexus → Proveedores.</span>';
+  const per=ch.row?priceOfQuality(ch.row,u.quality,u.resolution):null; const free=(PROV&&PROV.providers||[]).find(x=>x.id===ch.provider)?.free;
+  const refTxt=u.use_reference?(ch.refs?'<span style="color:var(--ok)">partirá del dragón actual (referencia)</span>':'<span style="color:var(--danger)">⚠ este modelo NO acepta imagen de referencia: el resultado no partirá del dragón actual</span>'):'<span class="dim">sin referencia (evolución libre)</span>';
+  const cost=per!=null?`≈ <b>${fmtUsd(per)}</b> por imagen · ≈ <b>${fmtUsd(per*3)}</b> la evolución (3 posturas) · coste exacto al terminar`:(free?'gratis':'precio no publicado por este proveedor (se anota lo que informe)');
+  return `Pintará: <b>${esc(ch.label)}</b> · <span class="mono">${esc(ch.model||'auto')}</span> · ${cost}<br>${refTxt}`;
+}
+function providersCard(){
+  if(!OPTS&&!PROV) return `<div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-palette"/></svg> ¿Quién pinta la evolución?</h3><div class="dim">No se pudo leer la configuración de proveedores (¿api/admin-avatar.js sin actualizar?).</div></div>`;
+  const u=pvState(); const o=OPTS||{}; const chat=o.chat||{}; const router=o.router||{ready:false,models:[]}; const presets=o.presets||{};
+  const provs=(PROV&&PROV.providers||[]).slice().sort((a,b)=>(b.ready?1:0)-(a.ready?1:0)||a.order-b.order);
+  const modeBtn=(id,t,d,on)=>`<div class="mode ${on?'on':''}" data-pvmode="${id}"><div class="t">${t}</div><div class="d">${d}</div></div>`;
+  const chatTxt=chat.provider?`${esc(chat.label||chat.provider)} · ${esc(chat.note||'')}`:'No hay proveedor de chat seleccionado: elige uno en el panel (Proveedor de IA) o usa «Bytgon elige».';
+  const modelOpts=(pv)=>{ if(pv==='bytgon_router'){ const list=routerModels(); if(!list.length) return `<option value="auto">auto — el mejor del catálogo${router.ready?'':' (pega la key del router para ver los modelos)'}</option>`;
+      return `<option value="auto" ${u.model==='auto'?'selected':''}>auto — el mejor del catálogo</option>`+list.map(m=>`<option value="${esc(m.id)}" ${m.id===u.model?'selected':''}>${esc(m.id)}${m.price_hint?' · '+esc(m.price_hint):''}${m.refs?'':' · sin referencias'}</option>`).join(''); }
+    const p=provs.find(x=>x.id===pv); return `<option value="auto" ${u.model==='auto'?'selected':''}>auto — por defecto</option>`+((p&&p.models)||[]).map(m=>`<option value="${esc(m)}" ${m===u.model?'selected':''}>${esc(m)}</option>`).join(''); };
+  const manualBox=u.painter==='manual'?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div><label class="dim" style="font-size:11px">Proveedor</label><select id="pvProv">${provs.map(p=>`<option value="${esc(p.id)}" ${p.id===u.provider?'selected':''}>${esc(p.name)}${p.ready?'':' (sin key)'}${p.i2i?'':' · sin referencias'}</option>`).join('')}</select></div>
+      <div><label class="dim" style="font-size:11px">Modelo</label><select id="pvModel">${modelOpts(u.provider)}</select></div>
+    </div><label style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim);margin-top:8px"><input type="checkbox" id="pvStrict" style="width:auto" ${u.strict?'checked':''}> Solo este proveedor (sin respaldo si falla)</label>`:'';
+  const presetBtn=(k,label,hint)=>{ const pr=presets[k]; return `<button class="sm ${u.preset===k?'gold':''}" data-preset="${k}" ${pr?'':'disabled'} title="${pr?esc(pr.model+' · '+(pr.price_hint||'')):'sin modelo del router en ese rango'}">${label} <span class="faint">${hint}${pr?' · '+esc(pr.model):''}</span></button>`; };
+  const budgetVal=u.budget||0.25; const bPick=router.ready?pickByBudget(budgetVal,u.use_reference):null;
+  const routerBox=router.ready?`<div style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)">
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-coins"/></svg> Precio por imagen (⭐ Bytgon API Router · ${routerModels().length} modelos de imagen con precio real)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${presetBtn('cheap','Económico','≈ 1–2 ¢')}${presetBtn('balanced','Equilibrado','≈ 10 ¢')}${presetBtn('best','Máxima calidad','≈ 30 ¢')}</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="dim" style="font-size:12px">Tope por imagen</span><input type="range" id="pvBudget" min="0.01" max="1" step="0.01" value="${budgetVal}" style="flex:1;min-width:160px;width:auto"><b id="pvBudgetV" style="min-width:56px">${fmtUsd(budgetVal)}</b><label style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)"><input type="checkbox" id="pvBudgetOn" style="width:auto" ${u.budget?'checked':''}> aplicar tope</label></div>
+      <div class="faint" style="font-size:11px;margin-top:4px" id="pvBudgetPick">${bPick?`Con ese tope se usaría <b>${esc(bPick.id)}</b> (${esc(bPick.price_hint||'')})${bPick.refs?'':' · sin referencias'}`:''}</div>
+    </div>`:`<div class="faint" style="font-size:11px;margin-top:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Con la key del <b>Bytgon API Router</b> (Nexus → Proveedores) tendrás presets de precio, tope por imagen y estimación exacta.${router.note?' · '+esc(router.note):''}</div>`;
+  const ch=effectiveChoice(); const row=ch.row; const qOpts=(row&&row.quality)||['auto','low','medium','high','max']; const rOpts=(row&&row.resolution)||[];
+  const optionsBox=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
+      <div><label class="dim" style="font-size:11px">Calidad</label><select id="pvQuality">${['auto',...qOpts.filter(q=>q!=='auto')].map(q=>`<option value="${esc(q)}" ${q===u.quality?'selected':''}>${esc(q)}</option>`).join('')}</select></div>
+      <div><label class="dim" style="font-size:11px">Aspecto</label><select id="pvAspect">${['1:1','3:4','4:3'].map(a=>`<option value="${a}" ${a===u.aspect?'selected':''}>${a}${a==='1:1'?' (recomendado)':''}</option>`).join('')}</select></div>
+      <div><label class="dim" style="font-size:11px">Resolución</label><select id="pvRes"><option value="">auto</option>${rOpts.map(r=>`<option value="${esc(r)}" ${r===u.resolution?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+      <div><label class="dim" style="font-size:11px">Fondo</label><select id="pvBg"><option value="transparent" ${u.background!=='opaque'?'selected':''}>transparente (recomendado)</option><option value="opaque" ${u.background==='opaque'?'selected':''}>con fondo</option></select></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:10px"><input type="checkbox" id="pvRef" style="width:auto;margin-top:2px" ${u.use_reference?'checked':''}> <span><b>Partir de la imagen actual</b> (base, pensando y durmiendo como referencia): la evolución mantiene a tu dragón. Desmárcalo solo si quieres un dragón nuevo.</span></label>
+    <div id="pvEstimate" style="margin-top:10px;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);font-size:12px;line-height:1.5">${estimateLine()}</div>`;
+  return `<div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-palette"/></svg> ¿Quién pinta la evolución? <span class="pill" style="margin-left:auto">${({chat:'mi proveedor del chat',auto:'Bytgon elige',manual:'yo elijo'})[u.painter]||u.painter}</span></h3>
+    <div class="modes">
+      ${modeBtn('chat','<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-message-circle"/></svg> Mi proveedor del chat','El mismo proveedor que tienes seleccionado en el chat del panel, sea cual sea. Si no genera imágenes o no tiene key, se avisa y pinta el siguiente.',u.painter==='chat')}
+      ${modeBtn('auto','<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Bytgon elige','Tu enrutado de imagen (Nexus) → ⭐ Bytgon API Router → otros con key → Pollinations el último.',u.painter==='auto')}
+      ${modeBtn('manual','<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-hand"/></svg> Yo elijo','Proveedor y modelo concretos (con el router ves el precio real de cada modelo).',u.painter==='manual')}
+    </div>
+    ${u.painter==='chat'?`<div style="margin-top:10px;font-size:12px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-message-circle"/></svg> Proveedor del chat: ${chatTxt}</div>`:''}
+    ${manualBox}
+    ${routerBox}
+    ${optionsBox}
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+      <button class="gold" id="pvSave"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> Guardar</button>
+      <button class="sm sky" id="pvTestBtn" title="Genera una imagen de prueba con el pintor elegido (no se guarda; se cobra lo que cueste esa imagen)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flask-conical"/></svg> Probar</button>
+      <span class="faint" style="font-size:11px">${o.plan?esc(o.plan):''}</span>
+    </div>
+    <div id="pvTest" style="margin-top:10px"></div>
+  </div>`;
+}
+function refreshEstimate(){ const e=$('#pvEstimate'); if(e) e.innerHTML=BytgonEmoji.html(estimateLine()); const u=pvState(); const bp=$('#pvBudgetPick'); if(bp&&u.budget){ const m=pickByBudget(u.budget,u.use_reference); bp.innerHTML=BytgonEmoji.html(m?`Con ese tope se usaría <b>${esc(m.id)}</b> (${esc(m.price_hint||'')})${m.refs?'':' · sin referencias'}`:''); } }
+function wireProviders(){
+  if(!OPTS&&!PROV) return; const u=pvState();
+  $$('#content [data-pvmode]').forEach(m=>m.onclick=()=>{ u.painter=m.dataset.pvmode; render(); });
+  const pp=$('#pvProv'); if(pp) pp.onchange=()=>{ u.provider=pp.value; u.model='auto'; render(); };
+  const pm=$('#pvModel'); if(pm) pm.onchange=()=>{ u.model=pm.value; u.preset=null; refreshEstimate(); };
+  const st=$('#pvStrict'); if(st) st.onchange=()=>{ u.strict=st.checked; };
+  const bind=(id,key,after)=>{ const el=$(id); if(el) el.onchange=()=>{ u[key]=el.value; u.preset=null; if(after) after(); refreshEstimate(); }; };
+  bind('#pvQuality','quality'); bind('#pvAspect','aspect'); bind('#pvRes','resolution'); bind('#pvBg','background');
+  const rf=$('#pvRef'); if(rf) rf.onchange=()=>{ u.use_reference=rf.checked; refreshEstimate(); };
+  const bud=$('#pvBudget'), bOn=$('#pvBudgetOn'), bV=$('#pvBudgetV');
+  if(bud){ bud.oninput=()=>{ const v=Math.round(Number(bud.value)*100)/100; if(bV) BytgonEmoji.setText(bV,fmtUsd(v)); if(bOn&&!bOn.checked) bOn.checked=true; u.budget=v; u.preset=null; if(u.painter==='manual'){ u.provider='bytgon_router'; const m=pickByBudget(v,u.use_reference); if(m){ u.model=m.id; const sel=$('#pvModel'); if(sel){ sel.value=m.id; } } } refreshEstimate(); }; }
+  if(bOn){ bOn.onchange=()=>{ u.budget=bOn.checked?(Math.round(Number(bud.value)*100)/100):null; refreshEstimate(); }; }
+  $$('#content [data-preset]').forEach(b=>b.onclick=()=>{ const pr=(OPTS&&OPTS.presets||{})[b.dataset.preset]; if(!pr) return; u.preset=b.dataset.preset; u.budget=pr.cap; u.quality=({cheap:'low',balanced:'medium',best:'high'})[b.dataset.preset]; if(u.painter==='manual'||u.painter==='chat'&&OPTS.chat&&OPTS.chat.provider!=='bytgon_router'){ u.painter='manual'; } u.provider='bytgon_router'; u.model=pr.model; render(); });
+  const tb=$('#pvTestBtn'); if(tb) tb.onclick=()=>{ const ch=effectiveChoice(); if(!ch.provider) return toast('No hay proveedor de imagen listo',3500); testProvider(ch.provider, ch.model&&ch.model!=='auto'?ch.model:null); };
+  const sv=$('#pvSave'); if(sv) sv.onclick=async()=>{
+    busy(true,'Guardando…');
+    try{
+      const patch={ painter_mode:u.painter, image_options:{ quality:u.quality, aspect_ratio:u.aspect, resolution:u.resolution||undefined, background:u.background }, use_reference:!!u.use_reference, budget_usd:u.budget||null, preset:u.preset||null, strict_provider: u.painter==='manual'?!!u.strict:false };
+      if(u.painter==='manual'){ patch.image_provider=u.provider; patch.image_model=u.model&&u.model!=='auto'?u.model:null; patch.image_models=u.model&&u.model!=='auto'?{[u.provider]:u.model}:{}; patch.provider_chain=[u.provider]; }
+      else { patch.image_provider='auto'; patch.image_model=null; patch.provider_chain=[]; if(u.model&&u.model!=='auto'&&(u.painter==='chat')) patch.image_models={ bytgon_router:u.model }; }
+      const r=await qApi('config',patch); STATE=r.state; PV_UI=null;
+      [PROV,OPTS]=await Promise.all([pvApi().catch(()=>PROV), optApi().catch(()=>OPTS)]);
+      busy(false); toast('🎨 Guardado: '+(OPTS&&OPTS.plan?OPTS.plan:'pintor configurado'),4500); render();
+    }catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+  };
+}
+async function testProvider(id, model){
+  const box=$('#pvTest'); if(box) box.innerHTML=BytgonEmoji.html('<div class="dim"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flask-conical"/></svg> Probando '+esc(id)+(model?' · '+esc(model):'')+'… (10-60 s)</div>');
+  try{
+    const u=pvState(); const r=await avApi('test_provider', withKeys({ provider:id, model:model||undefined, image_options:{ quality:u.quality, aspect_ratio:u.aspect, resolution:u.resolution||undefined, background:u.background } }));
+    if(r.ok) box.innerHTML=BytgonEmoji.html('<div style="display:flex;gap:12px;align-items:center"><img src="'+r.data_url+'" style="width:110px;height:110px;object-fit:contain;border-radius:10px;background:#0d0a18"><div><b style="color:var(--ok)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+esc(r.provider)+'</b>'+(r.cost_usd!=null?' · <b>'+esc(fmtUsd(r.cost_usd))+'</b> (coste real)':'')+' · '+esc(r.model||'')+' · '+Math.round(r.ms/1000)+' s<div class="faint" style="font-size:11px">Imagen de prueba (no se guarda). Este proveedor funciona con tus keys.</div></div></div>');
+    else box.innerHTML=BytgonEmoji.html('<div style="color:var(--danger)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc(r.provider||id)+': '+esc(r.error||'falló')+'</div>'+(r.tried&&r.tried.length?'<div class="faint" style="font-size:11px">'+r.tried.map(t=>esc(t.provider+(t.model?' · '+t.model:'')+': '+(t.ok?'ok':(t.skipped||t.error||'')))).join(' · ')+'</div>':''));
+  }catch(e){ if(box) box.innerHTML=BytgonEmoji.html('<div style="color:var(--danger)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc(e.message)+'</div>'); }
+}
+/* v74 — sube y FIJA una imagen para la evolución actual */
+async function pinImage(posture,file){
+  if(!file)return; busy(true,'📌 Fijando imagen en '+(AV&&AV.current||'la evolución actual')+'…');
+  try{
+    const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result||''));r.onerror=rej;r.readAsDataURL(file);});
+    await avApi('upload_state_image',{ state:posture, imageBase64:dataUrl, version:AV&&AV.current });
+    cacheBust=Date.now(); busy(false); toast('📌 Imagen FIJADA para '+(AV&&AV.current)+' — gana en todos los modos'); await boot();
+  }catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+}
+function petDragon(e){ const st=$('.stage'); if(!st)return; const sp=document.createElement('div'); sp.className='spark'; BytgonEmoji.setText(sp,['✨','💛','⭐','🌟'][Math.floor(Math.random()*4)]); sp.style.left=(e.offsetX)+'px'; sp.style.top=(e.offsetY)+'px'; st.appendChild(sp); setTimeout(()=>sp.remove(),1000); const b=$('#bubble'); if(b)BytgonEmoji.setText(b,['¡Gracias! ✨','Me encanta 💛','¡Hola J!','*ronroneo de dragón*'][Math.floor(Math.random()*4)]); }
+function medCard(m){ const pct=Math.round((m.progress||0)*100); const goal=m.goal===null?'MÁX':(m.big?fmtNum(m.goal):m.goal); const cur=m.big?fmtNum(m.current):m.current;
+  return `<div class="med ${m.earned?'on':'off'}" title="${esc(m.desc||'')}"><div class="ic">${m.icon}</div><div class="nm">${esc(m.name)}</div><div class="tn">${m.earned?esc(m.tier_name):'bloqueada'}</div><div class="pr"><i style="width:${pct}%"></i></div><div class="gl">${cur}${m.goal!==null?' / '+goal:''}</div></div>`; }
+function expBar(d){ const pct=Math.round((d.progress||0)*100); return `<div class="exp"><span class="ic">${d.icon}</span><span class="nm">${esc(d.name)}</span><span class="bar"><i style="width:${d.earned?pct:2}%"></i></span><span class="tn">${d.earned?esc(d.tier_name):'—'} · ${d.xp}xp</span></div>`; }
+
+async function setMode(mode){ await saveConfig({image_mode:mode}); toast('Modo: '+({auto:'auto (generado)',manual:'manual (tus fotos)',local:'sin arte nuevo'})[mode]||mode); }
+async function setType(type){ const t=TYPES.find(x=>x.id===type); await saveConfig({image_mode:'local',dragon_type:type, color:(STATE.config&&STATE.config.color)||(t&&t.color)}); }
+async function saveConfig(patch){ busy(true,'Guardando…'); try{ const r=await qApi('config',patch); STATE=r.state; busy(false); render(); }catch(e){ busy(false); toast('⚠ '+e.message,4000); } }
+
+async function uploadManual(posture,file){
+  if(!file)return; busy(true,'Subiendo imagen…');
+  try{
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(file);});
+    await repoUpload('memory/avatar/manual/'+posture+'.png', b64);
+    if(STATE.manual_pending) try{ await qApi('config',{clear_manual_pending:true,hatched:true}); }catch{}
+    cacheBust=Date.now(); busy(false); toast('🖼️ Imagen actualizada'); await boot();
+  }catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+}
+
+async function doEvolve(levelUp,egg){
+  const cfg=STATE.config||{}, mode=cfg.image_mode||'local';
+  // Local: solo sube de etapa (imágenes locales), sin generar.
+  if(mode==='local'){
+    busy(true,'Evolucionando…'); try{ await qApi('evolve',{reason:'Evolución local'}); await qApi('config',{hatched:true}); busy(false); toast('🐉 Tu dragón subió de etapa'); await boot(); }catch(e){ busy(false); toast('⚠ '+e.message,4000); }
+    return;
+  }
+  // Manual: sube de nivel y pide imágenes (no genera).
+  if(mode==='manual'){
+    busy(true,'Preparando evolución…'); try{ await qApi('evolve',{reason:'Evolución manual'}); busy(false); await boot(); toast('✋ Sube tus 3 imágenes de la nueva evolución',5000); const c=$$('.card').find(x=>x.querySelector('h3')&&/Imágenes del avatar/.test(window.BytgonI18n ? window.BytgonI18n.orig(x.querySelector('h3')) : x.querySelector('h3').textContent)); if(c)c.scrollIntoView({behavior:'smooth'}); }catch(e){ busy(false); toast('⚠ '+e.message,4000); }
+    return;
+  }
+  // v220 — la evolución con arte generado se prepara en el Avatar Lab nuevo: precio antes de pintar y vista previa antes de adoptar.
+  location.href='/avatar-lab.html#/evolucion'; return;
+  // (lo de abajo era el formulario de antes: ya no se llega) Auto: genera arte con la cadena de proveedores.
+  const defReason=egg?'Nacimiento del dragón':(levelUp?`Subida al nivel ${STATE.level} (${STATE.level_name})`:'Nueva evolución');
+  const chainTxt=(PROV&&PROV.effective_chain)?PROV.effective_chain.filter(id=>(PROV.providers||[]).some(p=>p.id===id&&p.ready)).slice(0,4).join(' → '):'';
+  const estHtml=`<div style="font-size:12px;margin-bottom:10px;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);line-height:1.5">${estimateLine()}</div>`;
+  openModal(`<h3 style="color:var(--gold);margin-bottom:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg> Evolucionar (auto)</h3>
+    <p class="dim" style="font-size:12px;margin-bottom:10px">${egg?'Se creará la primera forma de tu dragón de luz.':'El dragón crecerá reflejando tu progreso y personalidad. Se genera arte nuevo (base, pensando, durmiendo).'}</p>
+    ${chainTxt?`<p class="dim" style="font-size:11px;margin-bottom:10px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-palette"/></svg> ${PROV.plan?esc(PROV.plan):'Pintará: <b>'+esc(chainTxt)+'</b>'} (${PROV.mode==='manual'?'tu elección':'elección de Bytgon'} — cámbialo en la tarjeta <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-palette"/></svg> del lab).</p>`:'<p style="font-size:11px;color:var(--danger);margin-bottom:10px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> Ningún proveedor de imagen tiene key: añade una (<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Bytgon API Router recomendado; Gemini es gratis) o la evolución fallará.</p>'}
+    ${estHtml}
+    <label style="font-size:11px;color:var(--dim)">Motivo / indicación (opcional)</label>
+    <textarea id="ev_reason" rows="2" placeholder="${esc(defReason)}"></textarea>
+    <label style="font-size:11px;color:var(--dim);margin-top:8px;display:block">Años a sumar (opcional)</label>
+    <input id="ev_age" type="number" min="1" max="60" placeholder="auto (${STATE.evolution.recommended_age_delta})">
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="gold" id="ev_go"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg> Evolucionar</button><button style="margin-left:auto" onclick="document.getElementById('modal').classList.remove('on')">Cancelar</button></div>`);
+  $('#ev_go').onclick=async()=>{
+    const reason=$('#ev_reason').value.trim()||defReason; const age=+$('#ev_age').value||0;
+    closeModal(); busy(true,egg?'Incubando el huevo…':'Evolucionando… (30-90s)');
+    try{ let ageDelta=age; if(!egg){ const q=await qApi('evolve',{reason,ageDelta:age||undefined}); ageDelta=q.ageDelta||age||10; } else { await qApi('config',{hatched:true}); }
+      busy(true,'Generando el arte del dragón… (3 imágenes)');
+      const u=pvState(); const evBody={ reason, ...(ageDelta?{ageDelta}:{}), force:true, painter:u.painter, use_reference:!!u.use_reference, image_options:{ quality:u.quality, aspect_ratio:u.aspect, resolution:u.resolution||undefined, background:u.background }, ...(u.budget?{budget_usd:u.budget}:{}) };
+      if(u.painter==='manual'){ evBody.provider=u.provider; if(u.model&&u.model!=='auto') evBody.model=u.model; if(u.strict) evBody.strict=true; }
+      const r=await avApi('evolve', withKeys(evBody));
+      busy(false); const c=r&&r.costs; toast('🐉 ¡Evolución completada!'+(c&&c.total!=null?' · coste '+fmtUsd(c.total)+(c.exact?' (exacto)':' (parcial: algún proveedor no informó el coste)'):''),6000);
+      if(r&&r.notes&&r.notes.length) setTimeout(()=>toast('ℹ '+r.notes.join(' · '),8000),1800);
+      await boot();
+    }catch(e){ busy(false); toast('⚠ '+e.message,6000); }
+  };
+}
+function openAward(){
+  const doms=[['code','⌨️ Código'],['design','🎨 Diseño'],['video','🎬 Vídeo'],['finance','💰 Finanzas'],['writing','✍️ Escritura'],['social','📣 Social'],['data','📊 Datos'],['research','🔎 Investigación'],['automation','⚙️ Automatización']];
+  openModal(`<h3 style="color:var(--gold);margin-bottom:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg> Registrar logro / pericia</h3>
+    <label style="font-size:11px;color:var(--dim)">Dominio</label>
+    <select id="aw_dom">${doms.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select>
+    <label style="font-size:11px;color:var(--dim);margin-top:8px;display:block">Lenguaje (opcional)</label>
+    <input id="aw_lang" placeholder="python, javascript…">
+    <label style="font-size:11px;color:var(--dim);margin-top:8px;display:block">Logro (opcional)</label>
+    <input id="aw_note" placeholder="Ej: Terminé el dashboard de finanzas">
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="violet" id="aw_go">Registrar</button><button style="margin-left:auto" onclick="document.getElementById('modal').classList.remove('on')">Cancelar</button></div>`);
+  $('#aw_go').onclick=async()=>{ busy(true,'Guardando…'); try{ await qApi('award',{domain:$('#aw_dom').value,amount:3,language:$('#aw_lang').value.trim()||undefined,achievement:$('#aw_note').value.trim()||undefined}); busy(false);closeModal();toast('🏅 Registrado');await boot(); }catch(e){ busy(false); toast('⚠ '+e.message,5000); } };
+}
+</script>
+</body>
+</html>

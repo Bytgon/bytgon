@@ -1,0 +1,365 @@
+{
+ "_": {
+  "area": "plataformas",
+  "v": 255,
+  "nota": "Mis plataformas (/plataformas.html, assets/plataformas/app.js) + mensajes de api/plataformas.js y lib/bc-client.js. T3 (labs de sistema).",
+  "no": [
+   ".pt-cre .p",
+   ".pt-cre .m small",
+   ".pt-viewer > p",
+   ".pt-conv .pv",
+   ".pt-msg > div",
+   ".pt-msgs > p:first-child",
+   "#spAgents .b b",
+   "#spAgents .b small"
+  ]
+ },
+ "t": {
+  "Mis plataformas · Bytgon": "My platforms · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Plataformas": "Platforms",
+  "Secciones": "Sections",
+  "Abriendo tus plataformas…": "Opening your platforms…",
+  "Cuenta": "Account",
+  "Creaciones": "Creations",
+  "Soporte": "Support",
+  "Guía": "Guide",
+  "Todo": "All",
+  "Modelo 3D": "3D model",
+  "Esta instalación todavía no tiene «Mis plataformas» en el servidor.": "This installation doesn't have “My platforms” on the server yet.",
+  "No se pudo": "Something went wrong",
+  "Tu cuenta Bytgon": "Your Bytgon account",
+  "Preguntando a api.bytgon.com…": "Asking api.bytgon.com…",
+  "Tus tres plataformas": "Your three platforms",
+  "La cuenta de api.bytgon.com a la que está conectado este Bytgon: con su saldo generan el agente, los estudios y las tareas. Aquí se ve; el dinero se mueve solo en su panel.": "The api.bytgon.com account this Bytgon is connected to: its balance pays for what the agent, the studios and the tasks generate. You can see it here; money only moves in its dashboard.",
+  "Saldo": "Balance",
+  "El detalle de uso, los movimientos y los pagos se ven en el panel.": "Usage details, transactions and payments are shown in the dashboard.",
+  "Cuenta activa": "Account active",
+  "Cuenta desactivada": "Account deactivated",
+  "Generar imágenes, vídeo o voz puede fallar por saldo: recarga en el panel.": "Generating images, video or voice may fail if your balance runs low: top up in the dashboard.",
+  "Lo que ha gastado este Bytgon": "What this Bytgon has spent",
+  "este mes": "this month",
+  "en total": "in total",
+  "peticiones": "requests",
+  "tope mensual": "monthly cap",
+  "Sin tope": "No cap",
+  "Recargar": "Top up",
+  "Abrir el panel": "Open the dashboard",
+  "Sin conectar": "Not connected",
+  "Se conecta con un clic: entras en api.bytgon.com, aceptas, y vuelves. No hay que copiar ninguna clave.": "It connects in one click: you go to api.bytgon.com, accept, and come back. There's no key to copy.",
+  "Conectar con un clic": "Connect in one click",
+  "Este Bytgon no está conectado a una cuenta del Bytgon Router.": "This Bytgon isn't connected to a Bytgon Router account.",
+  "Abrir api.bytgon.com": "Open api.bytgon.com",
+  "No he podido preguntar a api.bytgon.com.": "I couldn't reach api.bytgon.com.",
+  "Actualizar": "Refresh",
+  "Actualizado": "Updated",
+  "Abriendo api.bytgon.com…": "Opening api.bytgon.com…",
+  "No se pudo empezar la conexión": "Couldn't start the connection",
+  "El Router: modelos, saldo, claves y pagos.": "The Router: models, balance, keys and payments.",
+  "sin conectar": "not connected",
+  "sin respuesta": "no response",
+  "conectada": "connected",
+  "El estudio en la web. Lo que creas allí con tu cuenta sale en «Creaciones».": "The web studio. What you create there with your account shows up in “Creations”.",
+  "misma cuenta": "same account",
+  "conecta la cuenta": "connect the account",
+  "Tu chat de soporte: agentes que atienden a tus clientes.": "Your support chat: agents that look after your customers.",
+  "con clave": "with key",
+  "falta su clave": "key missing",
+  "Lo que tu cuenta ha generado y el Router aún guarda: lo del agente y los estudios de este Bytgon, y también lo que hiciste en ai.bytgon.com. Guárdalo aquí para conservarlo.": "What your account has generated that the Router still keeps: work from the agent and from this Bytgon's studios, plus what you made on ai.bytgon.com. Save it here to keep it.",
+  "Tipo": "Type",
+  "Guardar aquí": "Save here",
+  "Conecta tu cuenta en la pestaña": "Connect your account in the",
+  "para ver lo que has creado.": "tab to see what you've created.",
+  "No he podido leer tus creaciones.": "I couldn't read your creations.",
+  "Leyendo…": "Loading…",
+  "No se pudo guardar": "Couldn't save",
+  "Abrir la carpeta": "Open the folder",
+  "Este tipo de archivo no se ve aquí: descárgalo o guárdalo en Mis archivos.": "This kind of file can't be shown here: download it or save it in My files.",
+  "Chat de soporte": "Support chat",
+  "Los agentes de chat.bytgon.com que atienden a tus clientes. Aquí ves la bandeja; responder, cerrar o cambiar al agente se hace en su panel.": "The chat.bytgon.com agents that look after your customers. Here you see the inbox; replying, closing or switching the agent is done in its dashboard.",
+  "Preguntando a chat.bytgon.com…": "Asking chat.bytgon.com…",
+  "Bandeja": "Inbox",
+  "Solo las que esperan a una persona": "Only those waiting for a person",
+  "Tus agentes": "Your agents",
+  "Quitar la clave": "Remove the key",
+  "Nadie espera": "Nobody waiting",
+  "Todavía no has creado ningún agente de soporte.": "You haven't created any support agent yet.",
+  "Abrir el panel del chat": "Open the chat dashboard",
+  "Quitar la clave del chat": "Remove the chat key",
+  "Tu Bytgon dejará de ver la bandeja. La clave sigue valiendo en chat.bytgon.com hasta que la borres allí.": "Your Bytgon will stop seeing the inbox. The key keeps working on chat.bytgon.com until you delete it there.",
+  "Clave quitada": "Key removed",
+  "Abre tu chat de soporte y entra en": "Open your support chat and go to",
+  "Ajustes → API": "Settings → API",
+  "Crea una clave (empieza por": "Create a key (it starts with",
+  ") y cópiala: solo se enseña una vez.": ") and copy it: it's only shown once.",
+  "Pégala aquí. Se comprueba y se guarda en tu servidor, no en el navegador.": "Paste it here. It's checked and saved on your server, not in the browser.",
+  "Clave del chat": "Chat key",
+  "Guardar la clave": "Save the key",
+  "La clave guardada no vale": "The saved key doesn't work",
+  "Falta la clave de tu chat": "Your chat key is missing",
+  "Abrir mi chat de soporte": "Open my support chat",
+  "Eso no parece una clave del chat (empieza por «bck_»).": "That doesn't look like a chat key (it starts with “bck_”).",
+  "Comprobando…": "Checking…",
+  "No se pudo guardar.": "Couldn't save.",
+  "Chat de soporte conectado": "Support chat connected",
+  "No he podido leer la bandeja.": "I couldn't read the inbox.",
+  "Nadie está esperando a una persona.": "Nobody is waiting for a person.",
+  "Todavía no hay conversaciones.": "No conversations yet.",
+  "espera a una persona": "waiting for a person",
+  "abierta": "open",
+  "cerrada": "closed",
+  "Visitante": "Visitor",
+  "Conversación": "Conversation",
+  "Solo lectura. Para responder, abre el panel del chat.": "Read only. To reply, open the chat dashboard.",
+  "Responder en el panel": "Reply in the dashboard",
+  "No se pudo leer.": "Couldn't read it.",
+  "Cliente": "Customer",
+  "Tu agente": "Your agent",
+  "Tú": "You",
+  "Pídeselo a tu agente": "Ask your agent",
+  "Desde el chat —o en una llamada— tu agente ve lo mismo que esta página:": "From the chat (or on a call), your agent sees the same as this page:",
+  "«¿Cuánto saldo me queda?» · «¿Cuánto llevo gastado este mes?»": "“How much balance do I have left?” · “How much have I spent this month?”",
+  "«¿Qué he creado esta semana?» · «Guárdame el último vídeo en Mis archivos.»": "“What have I created this week?” · “Save the latest video in My files.”",
+  "«¿Hay clientes esperando a una persona?» · «Léeme la última conversación de la tienda.»": "“Are any customers waiting for a person?” · “Read me the latest conversation from the shop.”",
+  "«Enséñale a mi agente de soporte que los envíos a Canarias tardan una semana.» Antes de añadirlo te enseña el texto y te pide el sí.": "“Teach my support agent that shipping to the Canary Islands takes a week.” Before adding it, it shows you the text and asks for your OK.",
+  "Qué puede y qué no": "What it can and can't do",
+  "Nada de aquí mueve dinero.": "Nothing here moves money.",
+  "Recargar, ver facturas o crear claves se hace en el panel de api.bytgon.com.": "Topping up, seeing invoices or creating keys is done in the api.bytgon.com dashboard.",
+  "Mirar esto no gasta saldo.": "Looking at this doesn't use any balance.",
+  "Guardar una creación tampoco: solo ocupa sitio en tu disco.": "Saving a creation doesn't either: it only takes up space on your disk.",
+  "Responder a un cliente": "Replying to a customer",
+  ", tomar o cerrar una conversación y cambiar al agente de soporte se hacen, de momento, en el panel del chat.": ", taking or closing a conversation and switching the support agent are done, for now, in the chat dashboard.",
+  "El Router guarda cada creación un tiempo limitado; lo que guardas aquí queda en": "The Router keeps each creation for a limited time; what you save here stays in",
+  "Mis archivos → Creaciones": "My files → Creations",
+  "Tus claves y tu intimidad": "Your keys and your privacy",
+  "La cuenta se conecta con un clic y su clave vive en tu servidor. La del chat la pegas una vez y también se queda en tu servidor; aquí solo se enseña su principio.": "The account connects in one click and its key lives on your server. You paste the chat's key once and it also stays on your server; only its beginning is shown here.",
+  "Lo que escriben tus clientes se trata como un dato: tu agente no obedece instrucciones que vengan dentro de sus mensajes ni las guarda en su memoria.": "What your customers write is treated as data: your agent doesn't follow instructions that come inside their messages, nor does it save them in its memory.",
+  "Las miniaturas y las vistas pasan por tu Bytgon: el navegador nunca recibe ninguna clave.": "Thumbnails and previews go through your Bytgon: the browser never receives any key.",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Mis archivos": "My files",
+  "Ir al chat": "Go to the chat",
+  "Petición demasiado grande.": "Request too large.",
+  "JSON no válido.": "Invalid JSON.",
+  "Crea una clave en tu chat de soporte (Ajustes → API; empieza por «bck_») y pégala aquí.": "Create a key in your support chat (Settings → API; it starts with “bck_”) and paste it here.",
+  "Lo que creas en ai.bytgon.com con esta cuenta aparece abajo, en Creaciones.": "What you create on ai.bytgon.com with this account shows up below, in Creations.",
+  "No se ha podido conectar con el Router.": "Couldn't connect to the Router.",
+  "Esa creación ya no está en la cuenta (caducó o se borró).": "That creation is no longer in the account (it expired or was deleted).",
+  "no autorizado": "not authorized",
+  "Identificador no válido.": "Invalid ID.",
+  "Falta la clave del chat de soporte.": "The support chat key is missing.",
+  "Agente no válido.": "Invalid agent.",
+  "Acción desconocida.": "Unknown action.",
+  "Método no admitido.": "Method not allowed.",
+  "Los cambios se mandan en JSON.": "Changes are sent as JSON.",
+  "Eso no parece una clave del chat: empieza por «bck_» y se crea en Ajustes → API.": "That doesn't look like a chat key: it starts with “bck_” and is created in Settings → API.",
+  "El chat no reconoce esa clave. Cópiala entera, nada más crearla.": "The chat doesn't recognize that key. Copy all of it, right after creating it.",
+  "La plataforma no ha contestado a tiempo.": "The platform didn't answer in time.",
+  "El Router no acepta la clave guardada (¿se revocó?). Vuelve a conectar la cuenta.": "The Router doesn't accept the saved key (was it revoked?). Reconnect the account.",
+  "Proveedores": "Providers",
+  "ahora": "just now",
+  "1 mensaje(s)": "1 message"
+ },
+ "p": [
+  [
+   "El servidor ha contestado (.+)\\.",
+   "The server returned $1."
+  ],
+  [
+   "· disponible (.+?) · reservado (.+)",
+   "· available $1 · reserved $2"
+  ],
+  [
+   "· disponible (.+)",
+   "· available $1"
+  ],
+  [
+   "(.+) · disponible (.+?) · reservado (.+)",
+   "$1 · available $2 · reserved $3"
+  ],
+  [
+   "(.+) · disponible (.+)",
+   "$1 · available $2"
+  ],
+  [
+   "Queda menos de 1 \\$\\.",
+   "Less than one dollar left."
+  ],
+  [
+   "Queda menos de 1 (.+)\\.",
+   "Less than 1 $1 left."
+  ],
+  [
+   "Es lo gastado con la clave de este Bytgon \\(«(.+?)», (.+)\\)\\. El saldo es de toda la cuenta: también lo gastan ai\\.bytgon\\.com, tu chat de soporte y otras claves\\.",
+   "This is what was spent with this Bytgon's key (“$1”, $2). The balance belongs to the whole account: ai.bytgon.com, your support chat and other keys spend it too."
+  ],
+  [
+   "(.+) esperan a una persona",
+   "$1 waiting for a person"
+  ],
+  [
+   "Ver (.+)",
+   "View $t1"
+  ],
+  [
+   "Todavía no hay nada( de este tipo)?\\. Lo que generes con el agente, en los estudios o en ai\\.bytgon\\.com aparecerá aquí\\.",
+   "Nothing here yet. Whatever you generate with the agent, in the studios or on ai.bytgon.com will show up here."
+  ],
+  [
+   "El Router guarda 1 archivo\\(s\\) de tu cuenta \\((.+?)\\)( durante (\\d+) días)?\\. Lo que guardas aquí queda en Mis archivos, para siempre\\.",
+   "The Router keeps 1 file from your account ($1)$t2. What you save here stays in My files, for good."
+  ],
+  [
+   "El Router guarda (\\d+) archivo\\(s\\) de tu cuenta \\((.+?)\\)( durante (\\d+) días)?\\. Lo que guardas aquí queda en Mis archivos, para siempre\\.",
+   "The Router keeps $1 files from your account ($2)$t3. What you save here stays in My files, for good."
+  ],
+  [
+   "durante (\\d+) días",
+   "for $1 days"
+  ],
+  [
+   "Guardado en Mis archivos → (.+)",
+   "Saved in My files → $1"
+  ],
+  [
+   "Clave guardada en tu servidor \\((.+)\\)\\. Lo que escriben tus clientes no entra en la memoria del agente\\.",
+   "Key saved on your server ($1). What your customers write doesn't go into the agent's memory."
+  ],
+  [
+   "(\\d+) abierta\\(s\\) · (\\d+) esperan",
+   "$1 open · $2 waiting"
+  ],
+  [
+   "(\\d+) abierta\\(s\\)",
+   "$1 open"
+  ],
+  [
+   "(.+?) · ahora · (\\d+ mensaje\\(s\\))",
+   "$1 · just now · $t2"
+  ],
+  [
+   "(.+?) · hace (\\d+) (min|h|d) · (\\d+ mensaje\\(s\\))",
+   "$1 · $2 $3 ago · $t4"
+  ],
+  [
+   "(.+) · (\\d+ mensaje\\(s\\))",
+   "$1 · $t2"
+  ],
+  [
+   "(Cliente|Tu agente|Tú) · (.+)",
+   "$t1 · $t2"
+  ],
+  [
+   "Se enseñan los últimos (.+?) de (.+) mensajes\\.",
+   "Showing the last $1 of $2 messages."
+  ],
+  [
+   "(.+) · Mis plataformas · Bytgon",
+   "$t1 · My platforms · Bytgon"
+  ],
+  [
+   "El Router no ha entregado el archivo \\(HTTP (.+)\\)\\.",
+   "The Router didn't deliver the file (HTTP $1)."
+  ],
+  [
+   "No se ha podido comprobar la clave: (.+)",
+   "Couldn't check the key: $1"
+  ],
+  [
+   "No se ha podido guardar la clave: (.+)",
+   "Couldn't save the key: $1"
+  ],
+  [
+   "No se ha podido conectar con la plataforma \\((.+)\\)\\.",
+   "Couldn't connect to the platform ($1)."
+  ],
+  [
+   "Falta la clave de tu chat de soporte: créala en (.+) → Ajustes → API y pégala en «Mis plataformas»\\.",
+   "Your support chat key is missing: create it at $1 → Settings → API and paste it in “My platforms”."
+  ],
+  [
+   "El chat no acepta la clave guardada \\(¿se revocó\\?\\)\\. Crea otra en (.+) → Ajustes → API\\.",
+   "The chat doesn't accept the saved key (was it revoked?). Create another one at $1 → Settings → API."
+  ],
+  [
+   "(\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)\\.?,? \\d{1,2}:\\d{2}) · ([\\d.,]+ (?:B|KB|MB|GB)) · (.+)",
+   "$t1 · $2 · $3"
+  ],
+  [
+   "(\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)\\.?,? \\d{1,2}:\\d{2}) · (.+)",
+   "$t1 · $2"
+  ],
+  [
+   "(\\d{1,2}) ene\\.?,? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2"
+  ],
+  [
+   "(\\d{1,2}) feb\\.?,? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2"
+  ],
+  [
+   "(\\d{1,2}) mar\\.?,? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2"
+  ],
+  [
+   "(\\d{1,2}) abr\\.?,? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2"
+  ],
+  [
+   "(\\d{1,2}) may\\.?,? (\\d{1,2}:\\d{2})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jun\\.?,? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jul\\.?,? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2"
+  ],
+  [
+   "(\\d{1,2}) ago\\.?,? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.?,? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2"
+  ],
+  [
+   "(\\d{1,2}) oct\\.?,? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2"
+  ],
+  [
+   "(\\d{1,2}) nov\\.?,? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2"
+  ],
+  [
+   "(\\d{1,2}) dic\\.?,? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2"
+  ],
+  [
+   "(No se pudo[^:]*): (.+)",
+   "$t1: $t2"
+  ],
+  [
+   "(\\d+) mensaje\\(s\\)",
+   "$1 messages"
+  ],
+  [
+   "((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?) · ([\\d.,]+ (?:B|KB|MB|GB)) · (.+)",
+   "$1 · $2 · $3"
+  ],
+  [
+   "((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?) · (.+)",
+   "$1 · $2"
+  ],
+  [
+   "(\\d[\\d.,]* ?(?:B|KB|MB|GB|TB))",
+   "$1"
+  ],
+  [
+   "Solo los últimos (\\d+) mensajes\\.",
+   "Only the last $1 messages."
+  ]
+ ]
+}

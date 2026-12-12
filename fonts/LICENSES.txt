@@ -1,0 +1,12 @@
+Tipografías incluidas en Bytgon Video Studio
+============================================
+Todas descargadas del repositorio oficial github.com/google/fonts.
+
+SIL Open Font License 1.1 (OFL):
+  Anton (Vernon Adams) · Archivo Black (Omnibus-Type) · Bebas Neue (Ryoichi
+  Tsunekawa) · Poppins (Indian Type Foundry) · Titan One (Rodrigo Fuenzalida)
+  · PT Serif (ParaType) · Space Mono (Colophon Foundry)
+Apache License 2.0:
+  Permanent Marker (Font Diner)
+
+Los textos completos de las licencias están en los repositorios de origen.

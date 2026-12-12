@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Escudo Bytgon</title>
+<script src="/assets/bytgon-migra.js?v=256"></script><!-- v256 · nombres de la casa: pasa lo guardado con los nombres de antes (una vez por navegador) -->
+<meta name="color-scheme" content="light dark">
+<script>
+/* v233 · tema de la casa (atributo data-bytheme; manda la cookie, luego lo guardado en este navegador; sin preferencia, día) */
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+}catch(e){}};
+</script>
+<script src="/assets/api-base.js?v=185"></script>
+<style>
+  :root{--bg:#070d09;--panel:#0d1712;--panel2:#111f17;--line:#1e3a2a;--tx:#d7efdd;--dim:#7fa88c;--acc:#37d47e;--warn:#ffb454;--bad:#ff6b6b;--r:14px}
+  /* v233 · modo día (el de la casa): misma página, paleta clara */
+  html[data-bytheme="day"]{--bg:#f2f7f3;--panel:#ffffff;--panel2:#eaf2ed;--line:#c9dfd1;--tx:#12301f;--dim:#4a6a57;--acc:#0b7a41;--warn:#8a4b00;--bad:#b3261e;color-scheme:light}
+  html[data-bytheme="night"]{color-scheme:dark}
+  html[data-bytheme="day"] button.pri,html[data-bytheme="day"] .tabs button.on{background:#d3efde}
+  html[data-bytheme="day"] button.danger{border-color:#e3b4b4;color:#a32020}
+  html[data-bytheme="day"] input,html[data-bytheme="day"] textarea,html[data-bytheme="day"] select{background:#ffffff}
+  html[data-bytheme="day"] .switch .tr{background:#d9e6dd} html[data-bytheme="day"] .switch .tr::after{background:#7d9486}
+  html[data-bytheme="day"] .switch.on .tr{background:#bfe6cf} html[data-bytheme="day"] .switch.on .tr::after{background:var(--acc)}
+  html[data-bytheme="day"] .code{background:#e6f0ea}
+  html[data-bytheme="day"] .hero .ic{filter:none;color:var(--acc)}
+  html[data-bytheme="day"] dialog::backdrop{background:rgba(18,48,31,.35)}
+  .hero .thm{margin-left:auto;align-self:flex-start;flex:none;white-space:nowrap}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+  a{color:var(--acc)}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:22px;margin:8px 0 2px} h2{font-size:16px;margin:0 0 10px} .sub{color:var(--dim);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit}
+  button:hover{border-color:var(--acc)} button.pri{background:#123524;border-color:var(--acc);font-weight:600}
+  button.danger{border-color:#5c2a2a;color:#ffb3b3} button.danger:hover{border-color:var(--bad)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input,textarea,select{background:#0a130e;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;width:100%}
+  textarea{min-height:84px;resize:vertical}
+  label{font-size:12px;color:var(--dim);display:block;margin:10px 0 4px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+  .tabs button{border-radius:20px;padding:7px 14px} .tabs button.on{background:#123524;border-color:var(--acc);font-weight:600}
+  .lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .lvl .c{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--panel2)}
+  .lvl .c.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .lvl .c h3{margin:0 0 6px;font-size:14px} .lvl .c p{margin:0;font-size:12px;color:var(--dim)}
+  .pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;border:1px solid var(--line);color:var(--dim)}
+  .pill.ok{color:var(--acc);border-color:var(--acc)} .pill.warn{color:var(--warn);border-color:var(--warn)} .pill.bad{color:var(--bad);border-color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px} td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{color:var(--dim);font-weight:500}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .switch .tr{width:40px;height:22px;border-radius:20px;background:#20261f;border:1px solid var(--line);position:relative;transition:.15s}
+  .switch .tr::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#5b6b60;transition:.15s}
+  .switch.on .tr{background:#123524;border-color:var(--acc)} .switch.on .tr::after{left:20px;background:var(--acc)}
+  .muted{color:var(--dim);font-size:12px}
+  .hero{display:flex;gap:16px;align-items:center}
+  .hero .ic{font-size:44px;filter:drop-shadow(0 0 12px rgba(55,212,126,.35))}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1b12;color:#c9f7d2;border:1px solid #2e7d4f;border-radius:12px;padding:10px 16px;display:none;z-index:9999;max-width:min(560px,92vw);white-space:pre-wrap}
+  .code{font-family:ui-monospace,monospace;background:#0a130e;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px}
+  dialog{background:var(--panel);color:var(--tx);border:1px solid var(--acc);border-radius:var(--r);max-width:520px;width:92vw;padding:20px}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="ic"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-shield"/></svg></div>
+    <div><h1>Escudo Bytgon</h1>
+      <p class="sub">Seguridad por capas, 100% opcional. Tú decides cuándo encenderla, apagarla o blindarla. Nivel 0 = tu Bytgon exactamente como siempre. <a href="/admin.html"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-left"/></svg> volver al panel</a></p>
+    </div>
+    <button type="button" class="thm" onclick="byToggleTheme()" aria-label="Cambiar entre modo día y modo noche">Día / noche</button>
+  </div>
+
+  <!-- ======== LOGIN ======== -->
+  <div id="loginView" class="card">
+    <h2>Entrar</h2>
+    <p class="muted">Usa la misma cuenta Google de tu panel admin (whitelist ADMIN_EMAILS).</p>
+    <div class="row"><button class="pri" id="loginBtn">Entrar con Google</button><span id="loginErr" style="color:var(--bad)"></span></div>
+    <hr style="border-color:var(--line);margin:18px 0">
+    <details>
+      <summary style="cursor:pointer"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-siren"/></svg> ¿Bloqueado por tus propias reglas? Recuperación de emergencia</summary>
+      <p class="muted">Introduce un código de tu Kit de Recuperación. Restaura tus leyes anteriores con las puertas desarmadas. Un solo uso. Nadie sin tu Kit puede hacerlo.</p>
+      <div class="row"><input id="recCodeLogin" placeholder="BYT-XXXX-XXXX-XXXX" style="max-width:260px"><button id="recBtnLogin" class="danger">Recuperar acceso</button></div>
+      <p id="recMsgLogin" class="muted"></p>
+    </details>
+  </div>
+
+  <!-- ======== APP ======== -->
+  <div id="appView" style="display:none">
+    <div class="row" style="justify-content:space-between">
+      <div><span id="who" class="pill"></span> <span id="stPill" class="pill"></span> <span id="storagePill" class="pill"></span></div>
+      <div class="row"><button id="refreshBtn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Actualizar</button><button id="logoutBtn">Salir</button></div>
+    </div>
+
+    <div id="warnBox" class="card" style="display:none;border-color:var(--warn);color:var(--warn)"></div>
+
+    <div class="tabs" id="tabs">
+      <button data-t="estado" class="on">Estado</button>
+      <button data-t="cofre"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock-keyhole"/></svg> Cofre</button>
+      <button data-t="reglas"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scale"/></svg> Reglas</button>
+      <button data-t="recu"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-fire-extinguisher"/></svg> Recuperación</button>
+      <button data-t="audit"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> Auditoría</button>
+      <button data-t="inst"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-puzzle"/></svg> Instalación</button>
+    </div>
+
+    <!-- ESTADO -->
+    <div id="tab-estado">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0">Interruptor del Escudo</h2>
+          <span class="switch" id="pauseSw"><span class="tr"></span><b id="pauseLbl"></b></span>
+        </div>
+        <p class="muted">En pausa, el Escudo no actúa en nada (como nivel 0) pero conserva toda tu configuración y tu Cofre para cuando lo reactives.</p>
+      </div>
+      <div class="card">
+        <h2>Nivel de protección <span class="muted">(haz clic para cambiar)</span></h2>
+        <div class="lvl" id="lvlCards">
+          <div class="c" data-l="0"><h3>0 · LIBRE</h3><p>Sin seguridad. Todo como siempre: instala, prueba, pega claves temporales en el chat si quieres. Cero fricción, cero condiciones.</p></div>
+          <div class="c" data-l="1"><h3>1 · AVISO</h3><p>Solo avisa si vas a enviar una API key por el chat. No bloquea ni cambia nada. Requiere tener instalada la protección de chat (pestaña Instalación).</p></div>
+          <div class="c" data-l="2"><h3>2 · PROTEGIDO</h3><p>Cofre cifrado (AES-256-GCM) para tus llaves + enmascarado automático en el chat: la clave se guarda y viaja como {{shield:nombre}}. Mismo uso, cero exposición.</p></div>
+          <div class="c" data-l="3"><h3>3 · BLINDADO</h3><p>Todo lo anterior + confirmaciones (login fresco / código al correo) y reglas de acceso por dispositivo/IP aplicables en servidor y Edge. Con Kit anti-bloqueo obligatorio.</p></div>
+        </div>
+        <p class="muted" id="lvlNote" style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h2>Protección del chat</h2>
+        <div class="row">
+          <span class="switch" id="maskSw"><span class="tr"></span> Enmascarar claves automáticamente (nivel 2+)</span>
+        </div>
+        <p class="muted">Si lo apagas, en nivel 2+ solo se te avisará. En nivel 0-1 este ajuste no aplica. Siempre puedes decidir tú: el Escudo jamás te impide enviar lo que quieras.</p>
+      </div>
+    </div>
+
+    <!-- COFRE -->
+    <div id="tab-cofre" style="display:none">
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock-keyhole"/></svg> Cofre de llaves <span id="vaultCount" class="pill"></span></h2>
+        <p class="muted">Tus API keys viven cifradas (AES-256-GCM) en <span class="code">memory/.shield/vault.json</span>. La clave maestra NUNCA está en el repo. En el chat se usan como <span class="code">{{shield:nombre}}</span> — el programa y el agente las usan igual que siempre, pero nadie las ve.</p>
+        <table id="vaultTable"><thead><tr><th>Nombre</th><th>Tipo</th><th>Destino env</th><th>Pista</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h2>Añadir llave</h2>
+        <div class="grid2">
+          <div><label>Nombre</label><input id="vName" placeholder="openai-main"></div>
+          <div><label>Tipo</label><select id="vKind"><option value="provider">provider (LLM, para el chat)</option><option value="generic">generic</option><option value="social">social</option><option value="infra">infra</option></select></div>
+        </div>
+        <label>Valor (la llave)</label><input id="vValue" placeholder="sk-..." autocomplete="off">
+        <div class="grid2">
+          <div><label>Destino env opcional (para que el agente pueda APLICARLA sin verla)</label><input id="vEnvKey" placeholder="OPENAI_API_KEY"></div>
+          <div><label>Frase personal opcional (blindaje extra: se cifra EN tu navegador)</label><input id="vPass" type="password" placeholder="(vacío = sin capa extra)"></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="pri" id="vAddBtn">Guardar en el Cofre</button></div>
+      </div>
+      <div class="card">
+        <h2>Pegar varias llaves de golpe</h2>
+        <p class="muted">Una por línea: <span class="code">NOMBRE=valor</span> o <span class="code">NOMBRE: valor</span>. Se cifran todas al guardar.</p>
+        <textarea id="vBulk" placeholder="OPENAI_API_KEY=sk-...&#10;GROQ_API_KEY=gsk_..."></textarea>
+        <div class="row" style="margin-top:10px"><button id="vBulkBtn">Importar todas</button></div>
+      </div>
+      <div class="card">
+        <h2>Migrar las claves de este navegador al Cofre</h2>
+        <p class="muted">Mueve tus claves LLM de <span class="code">localStorage</span> al Cofre cifrado y deja en su lugar <span class="code">{{shield:...}}</span>. El chat sigue funcionando igual (inyección justo-a-tiempo). Reversible con el botón Deshacer.</p>
+        <div class="row"><button id="migBtn">Migrar ahora</button><button id="migUndoBtn">Deshacer migración</button><button id="migClearBackupBtn" class="danger">Borrar copia local</button></div>
+        <p id="migMsg" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>Permisos del Cofre</h2>
+        <div class="row" style="flex-direction:column;align-items:flex-start;gap:12px">
+          <span class="switch" id="agentApplySw"><span class="tr"></span> El agente puede APLICAR llaves a su destino env (sin verlas nunca)</span>
+          <span class="switch" id="freshRevealSw"><span class="tr"></span> Revelar/desbloquear exige login reciente (nivel 3)</span>
+          <span class="switch" id="mailRevealSw"><span class="tr"></span> Revelar exige además código al correo (nivel 3)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGLAS -->
+    <div id="tab-reglas" style="display:none">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scale"/></svg> Puertas de acceso (nivel 3)</h2>
+          <span class="switch" id="enforceSw"><span class="tr"></span><b id="enforceLbl"></b></span>
+        </div>
+        <p class="muted">Armadas: quien no cumpla TODAS tus capas activas no puede hablar con el agente ni tocar los endpoints protegidos — ni desde fuera ni desde dentro. Anti-bloqueo: exige Kit confirmado, auto-admite tu acceso actual y abre 15 min de gracia.</p>
+        <p class="muted" id="graceMsg"></p>
+        <p class="muted" id="gateMsg">Dónde se aplican: <b>VPS/Desktop</b> → arranca con <span class="code">node server.shield.js</span>. <b>Vercel</b> → activa la puerta Edge (pestaña Instalación). El panel del Escudo y la recuperación jamás se bloquean.</p>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Capa: dispositivos admitidos</h2><span class="switch" id="devSw"><span class="tr"></span></span></div>
+        <table id="devTable"><thead><tr><th>Dispositivo</th><th>Registrado</th><th></th></tr></thead><tbody></tbody></table>
+        <div class="row" style="margin-top:10px">
+          <input id="devLabel" placeholder="nombre de ESTE dispositivo (ej: portátil casa)" style="max-width:320px">
+          <button class="pri" id="devRegBtn">Registrar este dispositivo</button>
+          <span id="devMe" class="muted"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Capa: IPs admitidas</h2><span class="switch" id="ipSw"><span class="tr"></span></span></div>
+        <p class="muted">Una por línea. Acepta IP exacta o rango CIDR (ej: <span class="code">83.44.10.7</span> o <span class="code">10.0.0.0/8</span>). Tu IP actual: <span class="code" id="myIp">…</span> <button id="ipAddMine" style="padding:3px 10px;font-size:12px">añadir la mía</button></p>
+        <textarea id="ipList" placeholder="83.44.10.7"></textarea>
+        <div class="row" style="margin-top:10px"><button id="ipSaveBtn">Guardar lista de IPs</button></div>
+      </div>
+      <!-- v176 · actividad del Pase de Casa (quién ha entrado o lo ha intentado) -->
+      <div class="card" id="paseActCard">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Actividad del Pase de Casa</h2><button class="sm" id="paseActReload">Actualizar</button></div>
+        <p class="muted">Dispositivos con pase, su último uso, y todos los intentos de entrar en este Bytgon (contraseña, código, Google, pases revocados). La gestión fina y el modo «solo Google» están en <a href="/pase.html">/pase.html</a>.</p>
+        <div id="paseActBody"><span class="muted">…</span></div>
+      </div>
+      <div class="card">
+        <h2>Confirmaciones y modo estricto</h2>
+        <div class="row" style="flex-direction:column;align-items:flex-start;gap:12px">
+          <span class="switch" id="mailChangesSw"><span class="tr"></span> Cambios de seguridad exigen código al correo <span class="pill" id="mailAvail"></span></span>
+          <span class="switch" id="strictSw"><span class="tr"></span> Modo estricto (si la infraestructura falla, BLOQUEA en vez de abrir) — solo para expertos</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Rutas protegidas</h2>
+        <p class="muted">Endpoints /api que las puertas vigilan cuando están armadas. Una por línea.</p>
+        <textarea id="pathsList"></textarea>
+        <div class="row" style="margin-top:10px"><button id="pathsSaveBtn">Guardar rutas</button></div>
+      </div>
+    </div>
+
+    <!-- RECUPERACIÓN -->
+    <div id="tab-recu" style="display:none">
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-fire-extinguisher"/></svg> Kit de Recuperación <span id="kitPill" class="pill"></span></h2>
+        <p class="muted">5 códigos de un solo uso. Son TU salvavidas: restauran tus leyes anteriores con las puertas desarmadas, incluso si te bloqueas por completo. Solo se guardan sus huellas (scrypt): si los pierdes, genera un Kit nuevo. Nadie sin un código puede usar la recuperación.</p>
+        <div class="row"><button class="pri" id="kitNewBtn">Generar Kit nuevo</button></div>
+      </div>
+      <div class="card">
+        <h2>Confirmar Kit</h2>
+        <p class="muted">Escribe UNO de tus códigos para demostrar que lo guardaste (no se consume). Obligatorio antes de armar las puertas del nivel 3.</p>
+        <div class="row"><input id="kitConfirmCode" placeholder="BYT-XXXX-XXXX-XXXX" style="max-width:260px"><button id="kitConfirmBtn">Confirmar</button></div>
+      </div>
+      <div class="card">
+        <h2>Volver a las leyes anteriores (rollback)</h2>
+        <p class="muted">Usa un código del Kit (se consume). Restaura la configuración previa en modo seguro (puertas desarmadas) y te avisa al correo. También disponible sin login en la portada de esta página.</p>
+        <div class="row"><input id="recCode" placeholder="BYT-XXXX-XXXX-XXXX" style="max-width:260px"><button class="danger" id="recBtn">Ejecutar rollback</button></div>
+      </div>
+    </div>
+
+    <!-- AUDITORÍA -->
+    <div id="tab-audit" style="display:none">
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> Auditoría <span id="chainPill" class="pill"></span></h2>
+        <p class="muted">Todas las acciones de seguridad, encadenadas con hashes (si alguien tocara el historial, la cadena se rompe y aquí se vería).</p>
+        <table id="auditTable"><thead><tr><th>Cuándo</th><th>Acción</th><th>Quién</th><th>Detalle</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <!-- INSTALACIÓN -->
+    <div id="tab-inst" style="display:none">
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-puzzle"/></svg> Protección del chat en admin.html <span id="uiPill" class="pill"></span></h2>
+        <p class="muted">Añade UNA línea (<span class="code">&lt;script src="/assets/shield.js" defer&gt;</span>) a tu admin.html. Totalmente reversible. Sin ella, los niveles 1-2 no pueden actuar en el chat.</p>
+        <div class="row"><button class="pri" id="uiInstallBtn">Instalar en admin</button><button class="danger" id="uiUninstallBtn">Quitar de admin</button></div>
+      </div>
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-zap"/></svg> Puerta Edge en Vercel <span id="edgePill" class="pill"></span></h2>
+        <p class="muted">Copia la plantilla <span class="code">shield-middleware.js</span> → <span class="code">middleware.js</span> (commit reversible). Doble seguro: además debes poner la env <span class="code">SHIELD_EDGE=1</span> en Vercel. Sin la env, aunque exista el archivo, no hace nada.</p>
+        <div class="row"><button class="pri" id="edgeInstallBtn">Activar puerta Edge</button><button class="danger" id="edgeUninstallBtn">Desactivar puerta Edge</button></div>
+      </div>
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg> Puerta en VPS / Desktop</h2>
+        <p class="muted">Arranca con <span class="code">node server.shield.js</span> en lugar de <span class="code">node server.js</span> (o cambia ExecStart en systemd). Cero instalación, cero cambios en server.js; para volver atrás, arranca como siempre.</p>
+      </div>
+      <div class="card">
+        <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-key-round"/></svg> Clave maestra <span id="masterPill" class="pill"></span></h2>
+        <p class="muted" id="masterMsg"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- modal códigos del kit -->
+<dialog id="kitDlg">
+  <h2 style="margin-top:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-fire-extinguisher"/></svg> Tus códigos de recuperación</h2>
+  <p class="muted">Guárdalos AHORA (papel o gestor de contraseñas). No se volverán a mostrar jamás.</p>
+  <pre id="kitCodes" class="code" style="display:block;padding:14px;font-size:15px;line-height:2"></pre>
+  <div class="row"><button class="pri" id="kitDl">Descargar .txt</button><button id="kitClose">Ya los guardé</button></div>
+</dialog>
+
+<!-- Firebase (mismo patrón que admin.html) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) --><!-- v147: el vigía -->
+<script>
+'use strict';
+/* Misma config publicable que admin.html */
+const FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || {
+  apiKey: "TU_FIREBASE_API_KEY",
+  authDomain: "TU-PROYECTO.firebaseapp.com",
+  projectId: "TU-PROYECTO-FIREBASE"
+};
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
+const $ = (s, r=document) => r.querySelector(s);
+
+let me = null, ST = null;
+
+function toast(msg, ms){ const t=$('#toast'); BytgonEmoji.setText(t,msg); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms||5200); }
+
+async function authedFetch(url, opts={}){
+  const tok = await auth.currentUser.getIdToken(false);
+  const dev = localStorage.getItem('bshield_dev');
+  return fetch(url, {...opts, headers:{...(opts.headers||{}), 'Authorization':'Bearer '+tok,
+    ...(dev?{'X-Shield-Device':dev}:{}), ...(opts.body?{'Content-Type':'application/json'}:{})}});
+}
+
+/* Llamada con escalado automático: reintenta tras login fresco o código email */
+async function shieldApi(action, body, _retried){
+  const r = await authedFetch('/api/shield?action='+encodeURIComponent(action), body?{method:'POST', body:JSON.stringify(body)}:{});
+  let j; try{ j = await r.json(); }catch(e){ throw new Error('Respuesta no válida del servidor ('+r.status+')'); }
+  if (j.ok) return j;
+  if (r.status === 428 && !_retried){
+    if (j.need === 'fresh-auth'){
+      toast('🛡️ Confirma tu identidad (se abrirá el login de Google)…');
+      try{ await auth.signInWithPopup(provider); }catch(e){ throw new Error('Confirmación cancelada'); }
+      return shieldApi(action, body, true);
+    }
+    if (j.need === 'email-code'){
+      const s = await shieldApi('email-code-send', {purpose:j.purpose||'config'});
+      if (!s.ok) throw new Error(s.error||'no se pudo enviar el código');
+      const code = prompt('🛡️ Escribe el código que te llegó al correo ('+(s.to||'')+'):');
+      if (!code) throw new Error('Sin código, sin cambios');
+      return shieldApi(action, {...(body||{}), emailCode: code.trim()}, true);
+    }
+  }
+  const err = new Error(j.error || ('Error '+r.status)); err.data = j; throw err;
+}
+
+/* ------------------------------ RENDER ------------------------------ */
+
+function setSwitch(el, on){ el.classList.toggle('on', !!on); }
+
+function render(){
+  if (!ST) return;
+  BytgonEmoji.setText($('#who'), me?.email || '');
+  const s = ST;
+  BytgonEmoji.setText($('#stPill'), 'Nivel '+s.level+' · '+s.levelName+(s.paused?' · EN PAUSA':''));
+  $('#stPill').className = 'pill ' + (s.paused||s.level===0 ? '' : (s.level>=3?'warn':'ok'));
+  BytgonEmoji.setText($('#storagePill'), s.storage==='repo' ? 'almacén: OK' : 'almacén: falta GitHub');
+  $('#storagePill').className = 'pill ' + (s.storage==='repo'?'ok':'bad');
+  const warnBox = $('#warnBox');
+  if (s.warnings && s.warnings.length){ warnBox.style.display=''; warnBox.innerHTML = BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+s.warnings.map(esc).join('<br><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> ')); }
+  else warnBox.style.display='none';
+
+  setSwitch($('#pauseSw'), !s.paused);
+  BytgonEmoji.setText($('#pauseLbl'), s.paused ? 'APAGADO (en pausa)' : 'ENCENDIDO');
+  document.querySelectorAll('#lvlCards .c').forEach(c => c.classList.toggle('on', (c.dataset.l|0)===s.level));
+  BytgonEmoji.setText($('#lvlNote'), s.level>=3 ? 'BLINDADO: los cambios de seguridad exigen login reciente'+(s.rules.emailConfirmChanges?' + código al correo':'')+'.' :
+    (s.level===0?'LIBRE: el Escudo no interviene en nada. Actívalo cuando tengas algo que proteger.':''));
+
+  setSwitch($('#maskSw'), s.chat.autoMask);
+  setSwitch($('#agentApplySw'), s.vaultPrefs.agentApply);
+  setSwitch($('#freshRevealSw'), s.vaultPrefs.requireFreshAuthReveal);
+  setSwitch($('#mailRevealSw'), s.vaultPrefs.requireEmailCodeReveal);
+  BytgonEmoji.setText($('#vaultCount'), s.vaultCount + ' llave(s)');
+
+  setSwitch($('#enforceSw'), s.rules.enforce);
+  BytgonEmoji.setText($('#enforceLbl'), s.rules.enforce ? 'ARMADAS' : 'desarmadas');
+  /* v231 · la verdad sobre las puertas en ESTE servidor (el servidor lo dice en su estado; uno anterior no: se deja el texto de siempre) */
+  if (s.gate && !s.gate.edge) { const g = $('#gateMsg'); if (g) { g.style.cssText = s.gate.active ? '' : 'color:var(--warn);font-weight:600'; g.textContent = s.gate.active ? '✔ En este servidor las puertas están puestas: armadas, bloquean de verdad. El panel del Escudo y la recuperación jamás se bloquean.' : '⚠ En este servidor las puertas NO están puestas (Bytgon arranca sin ellas): armarlas no bloquearía nada, y por eso no se dejan armar. Para ponerlas, arranca con «node server.shield.js» en vez de «node server.js» (o cambia el arranque del servicio).'; } }
+  BytgonEmoji.setText($('#graceMsg'), (s.rules.enforce && s.rules.graceUntil > Date.now()) ? ('⏳ Gracia anti-bloqueo activa hasta '+new Date(s.rules.graceUntil).toLocaleTimeString()+': nada se bloquea todavía.') : '');
+  setSwitch($('#devSw'), s.rules.devices.enabled);
+  setSwitch($('#ipSw'), s.rules.ips.enabled);
+  setSwitch($('#mailChangesSw'), s.rules.emailConfirmChanges);
+  setSwitch($('#strictSw'), s.rules.strict);
+  BytgonEmoji.setText($('#mailAvail'), s.email.available ? 'email OK' : 'configura RESEND_API_KEY');
+  $('#mailAvail').className = 'pill '+(s.email.available?'ok':'warn');
+  if (document.activeElement !== $('#ipList')) $('#ipList').value = (s.rules.ips.list||[]).join('\n');
+  if (document.activeElement !== $('#pathsList')) $('#pathsList').value = (s.rules.protectedPaths||[]).join('\n');
+  BytgonEmoji.setText($('#myIp'), s.me.ip || '?');
+
+  const devTb = $('#devTable tbody'); devTb.innerHTML='';
+  const myTok = localStorage.getItem('bshield_dev')||''; const myId = myTok.split('.')[0];
+  (s.rules.devices.list||[]).forEach(d=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = BytgonEmoji.html('<td>'+esc(d.label)+(d.id===myId?' <span class="pill ok">este equipo</span>':'')+'<div class="muted">'+esc(d.id)+'</div></td>'+
+      '<td class="muted">'+esc((d.created||'').slice(0,16).replace('T',' '))+'</td>'+
+      '<td><button class="danger" data-rev="'+esc(d.id)+'">Revocar</button></td>');
+    devTb.appendChild(tr);
+  });
+  devTb.querySelectorAll('[data-rev]').forEach(b=> b.onclick = ()=> run(async()=>{
+    if(!confirm('¿Revocar este dispositivo?')) return;
+    await shieldApi('device-revoke', {id:b.dataset.rev}); toast('Dispositivo revocado'); await refresh();
+  }));
+  BytgonEmoji.setText($('#devMe'), myId ? (s.rules.devices.list||[]).some(d=>d.id===myId) ? '✔ Este dispositivo ya está registrado' : '⚠ Hay token local pero no está en la lista (re-registra)' : 'Este dispositivo aún no está registrado');
+
+  BytgonEmoji.setText($('#kitPill'), s.recovery.kitConfirmed ? ('confirmado · '+s.recovery.codesLeft+' código(s)') : (s.recovery.kitCreatedAt ? 'SIN CONFIRMAR' : 'sin kit'));
+  $('#kitPill').className = 'pill '+(s.recovery.kitConfirmed?'ok':'warn');
+
+  BytgonEmoji.setText($('#masterPill'), s.master.dedicated ? 'dedicada' : (s.master.available ? 'derivada' : 'NO DISPONIBLE'));
+  $('#masterPill').className = 'pill '+(s.master.dedicated?'ok':(s.master.available?'warn':'bad'));
+  $('#masterMsg').innerHTML = BytgonEmoji.html(s.master.dedicated
+    ? 'Usas una clave maestra dedicada (env <span class="code">SHIELD_MASTER_KEY</span>). Máxima solidez.'
+    : (s.master.available
+      ? 'Clave maestra derivada de tus secretos actuales (funciona ya, cero configuración). Para el máximo blindaje, define la env <span class="code">SHIELD_MASTER_KEY</span> (larga y aleatoria) ANTES de guardar llaves: si la cambias después, tendrás que re-importar el Cofre.'
+      : 'No hay clave maestra: define <span class="code">CRON_SECRET</span> o <span class="code">SHIELD_MASTER_KEY</span> en el entorno.'));
+}
+
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function refresh(){
+  ST = await shieldApi('status');
+  render();
+}
+
+async function loadVault(){
+  const r = await shieldApi('vault-list');
+  const tb = $('#vaultTable tbody'); tb.innerHTML='';
+  (r.entries||[]).forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = BytgonEmoji.html('<td><b>'+esc(e.name)+'</b>'+(e.passLayer?' <span class="pill warn">frase personal</span>':'')+'</td>'+
+      '<td class="muted">'+esc(e.kind)+'</td><td class="muted">'+esc(e.envKey||'—')+'</td><td class="muted">'+esc(e.hint||'')+'</td>'+
+      '<td class="row"><button data-rv="'+esc(e.name)+'">Revelar</button><button class="danger" data-del="'+esc(e.name)+'">Borrar</button></td>');
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('[data-del]').forEach(b=> b.onclick = ()=> run(async()=>{
+    if(!confirm('¿Borrar «'+b.dataset.del+'» del Cofre?')) return;
+    await shieldApi('vault-delete', {name:b.dataset.del}); toast('Borrada'); loadVault(); refresh();
+  }));
+  tb.querySelectorAll('[data-rv]').forEach(b=> b.onclick = ()=> run(async()=>{
+    const r2 = await shieldApi('vault-reveal', {name:b.dataset.rv});
+    let v = r2.value;
+    if (r2.passLayer){
+      const pass = prompt('Esta llave está blindada con TU frase personal. Escríbela para descifrarla aquí (solo en tu navegador):');
+      if (!pass) return;
+      v = await passDecrypt(v, pass).catch(()=>null);
+      if (v===null){ toast('Frase incorrecta'); return; }
+    }
+    prompt('Valor de «'+b.dataset.rv+'» (Ctrl+C para copiar):', v);
+  }));
+}
+
+async function loadAudit(){
+  const r = await shieldApi('audit-list');
+  BytgonEmoji.setText($('#chainPill'), r.chainOk ? 'cadena íntegra ✓' : '⚠ CADENA ROTA');
+  $('#chainPill').className = 'pill '+(r.chainOk?'ok':'bad');
+  const tb = $('#auditTable tbody'); tb.innerHTML='';
+  (r.entries||[]).forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = BytgonEmoji.html('<td class="muted">'+esc((e.at||'').slice(0,19).replace('T',' '))+'</td><td><b>'+esc(e.action)+'</b></td>'+
+      '<td class="muted">'+esc(e.by||'')+'</td><td class="muted">'+esc(JSON.stringify(e.detail||{}).slice(0,120))+'</td>');
+    tb.appendChild(tr);
+  });
+}
+
+async function loadInstallState(){
+  try{
+    const r = await shieldApi('install-status');
+    BytgonEmoji.setText($('#uiPill'), r.uiInstalled?'instalada':'no instalada'); $('#uiPill').className='pill '+(r.uiInstalled?'ok':'');
+    if (r.edgeInstalled){
+      BytgonEmoji.setText($('#edgePill'), r.edgeEnvOn?'ACTIVA (archivo + env)':'archivo listo · falta env SHIELD_EDGE=1');
+      $('#edgePill').className='pill '+(r.edgeEnvOn?'ok':'warn');
+    } else { $('#edgePill').textContent='inactiva'; $('#edgePill').className='pill'; }
+  }catch(_){ $('#uiPill').textContent='?'; $('#edgePill').textContent='?'; }
+}
+
+/* frase personal (cp1) — igual que assets/shield.js */
+function b64u(buf){ let s=btoa(String.fromCharCode(...new Uint8Array(buf))); return s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; const b=atob(s),a=new Uint8Array(b.length); for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i); return a; }
+async function deriveKey(pass, salt){ const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:310000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']); }
+async function passEncrypt(plain, pass){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pass, salt); const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(plain));
+  return 'cp1.'+b64u(salt)+'.'+b64u(iv)+'.'+b64u(ct); }
+async function passDecrypt(blob, pass){ const p=String(blob).split('.'); if(p.length!==4||p[0]!=='cp1') throw new Error('formato');
+  const key = await deriveKey(pass, unb64u(p[1])); const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64u(p[2])}, key, unb64u(p[3]));
+  return new TextDecoder().decode(pt); }
+
+/* ------------------------------ ACCIONES ------------------------------ */
+
+async function run(fn){ try{ await fn(); }catch(e){ toast('⚠ '+(e.message||e)); } }
+
+$('#loginBtn').onclick = () => run(async()=>{ $('#loginErr').textContent=''; try{ await auth.signInWithPopup(provider); }catch(e){ BytgonEmoji.setText($('#loginErr'),e.message); } });
+$('#logoutBtn').onclick = () => auth.signOut();
+$('#refreshBtn').onclick = () => run(async()=>{ await refresh(); toast('Actualizado'); });
+
+/* recuperación SIN login (portada) */
+$('#recBtnLogin').onclick = () => run(async()=>{
+  const code = $('#recCodeLogin').value.trim(); if(!code) return;
+  const r = await fetch('/api/shield?action=recovery-rollback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})});
+  const j = await r.json();
+  BytgonEmoji.setText($('#recMsgLogin'), j.ok ? ('✔ '+(j.note||'Recuperado.')+' Códigos restantes: '+j.codesLeft) : ('✖ '+(j.error||'error')));
+});
+
+$('#tabs').onclick = (ev) => {
+  const b = ev.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  ['estado','cofre','reglas','recu','audit','inst'].forEach(t=> $('#tab-'+t).style.display = (b.dataset.t===t?'':'none'));
+  if (b.dataset.t==='cofre') run(loadVault);
+  if (b.dataset.t==='audit') run(loadAudit);
+  if (b.dataset.t==='inst') run(loadInstallState);
+};
+
+$('#pauseSw').onclick = () => run(async()=>{
+  await shieldApi(ST.paused?'resume':'pause', {});
+  toast(ST.paused?'🛡️ Escudo reactivado':'🛡️ Escudo en pausa (todo vuelve a funcionar como sin Escudo; tu config se conserva)');
+  await refresh();
+});
+
+$('#lvlCards').onclick = (ev) => {
+  const c = ev.target.closest('.c'); if(!c) return;
+  run(async()=>{
+    const to = c.dataset.l|0;
+    if (to===3 && !confirm('Nivel 3 BLINDADO: los cambios de seguridad pasarán a exigir confirmaciones. Tendrás que generar y confirmar un Kit de Recuperación para armar puertas. ¿Continuar?')) return;
+    await shieldApi('level-set', {level: to});
+    toast('Nivel cambiado a '+to);
+    await refresh();
+  });
+};
+
+function bindToggle(sel, patchFn, msg){
+  $(sel).onclick = () => run(async()=>{
+    await shieldApi('config-set', {patch: patchFn()});
+    if (msg) toast(msg);
+    await refresh();
+  });
+}
+bindToggle('#maskSw', ()=>({chat:{autoMask: !ST.chat.autoMask}}));
+bindToggle('#agentApplySw', ()=>({vault:{agentApply: !ST.vaultPrefs.agentApply}}));
+bindToggle('#freshRevealSw', ()=>({vault:{requireFreshAuthReveal: !ST.vaultPrefs.requireFreshAuthReveal}}));
+bindToggle('#mailRevealSw', ()=>({vault:{requireEmailCodeReveal: !ST.vaultPrefs.requireEmailCodeReveal}}));
+bindToggle('#devSw', ()=>({rules:{devices:{enabled: !ST.rules.devices.enabled}}}));
+bindToggle('#ipSw', ()=>({rules:{ips:{enabled: !ST.rules.ips.enabled}}}));
+bindToggle('#mailChangesSw', ()=>({rules:{emailConfirmChanges: !ST.rules.emailConfirmChanges}}));
+bindToggle('#strictSw', ()=>({rules:{strict: !ST.rules.strict}}));
+
+$('#enforceSw').onclick = () => run(async()=>{
+  const arming = !ST.rules.enforce;
+  if (arming && !confirm('¿Armar las puertas de acceso? Tu dispositivo/IP actual queda auto-admitido y tienes 15 minutos de gracia. Necesitas el Kit confirmado.')) return;
+  try{
+    await shieldApi('config-set', {patch:{rules:{enforce: arming}}});
+    toast(arming?'⚖️ Puertas ARMADAS (gracia 15 min)':'Puertas desarmadas');
+  }catch(e){
+    if (e.data?.need==='gate'){ toast('En este servidor las puertas no están puestas: armarlas no bloquearía nada.'); }
+    else if (e.data?.need==='recovery-kit'){ toast('Primero genera y confirma tu Kit (pestaña Recuperación)'); }
+    else if (e.data?.need==='device-register'){ toast('Primero registra ESTE dispositivo (capa dispositivos)'); }
+    else throw e;
+  }
+  await refresh();
+});
+
+$('#ipAddMine').onclick = () => { const v=$('#ipList').value.trim(); const ip=$('#myIp').textContent; if(ip && !v.includes(ip)) $('#ipList').value = (v?v+'\n':'')+ip; };
+$('#ipSaveBtn').onclick = () => run(async()=>{
+  const list = $('#ipList').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  await shieldApi('config-set', {patch:{rules:{ips:{enabled: ST.rules.ips.enabled, list}}}});
+  toast('IPs guardadas ('+list.length+')'); await refresh();
+});
+$('#pathsSaveBtn').onclick = () => run(async()=>{
+  const list = $('#pathsList').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  await shieldApi('config-set', {patch:{rules:{protectedPaths: list}}});
+  toast('Rutas guardadas'); await refresh();
+});
+
+$('#devRegBtn').onclick = () => run(async()=>{
+  const label = $('#devLabel').value.trim() || ('dispositivo '+new Date().toLocaleDateString());
+  const r = await shieldApi('device-register', {label});
+  localStorage.setItem('bshield_dev', r.token);
+  document.cookie = 'bshield_dev='+encodeURIComponent(r.token)+'; path=/; SameSite=Lax; max-age=31536000'+(location.protocol==='https:'?'; Secure':'');
+  toast('✔ Dispositivo registrado como «'+r.label+'»'); await refresh();
+});
+
+$('#vAddBtn').onclick = () => run(async()=>{
+  const name=$('#vName').value.trim(), kind=$('#vKind').value, envKey=$('#vEnvKey').value.trim(), pass=$('#vPass').value;
+  let value=$('#vValue').value.trim();
+  if(!name || !value){ toast('Nombre y valor son obligatorios'); return; }
+  if (pass) value = await passEncrypt(value, pass);
+  await shieldApi('vault-set', {name, value, kind, envKey: envKey||null, passLayer: !!pass, force:true});
+  $('#vName').value=$('#vValue').value=$('#vEnvKey').value=$('#vPass').value='';
+  toast('🔐 Guardada cifrada en el Cofre'); loadVault(); refresh();
+});
+
+$('#vBulkBtn').onclick = () => run(async()=>{
+  const text = $('#vBulk').value; if(!text.trim()) return;
+  const r = await shieldApi('vault-import', {text});
+  const okN = r.results.filter(x=>x.ok).length;
+  toast('Importadas '+okN+' de '+r.results.length); $('#vBulk').value=''; loadVault(); refresh();
+});
+
+/* migración localStorage → Cofre
+   Respeta el formato REAL de admin.html: m[prov].apiKeys (array, prioritario)
+   + m[prov].apiKey (string legacy). Migramos CADA clave a su propia entrada y
+   dejamos placeholders en AMBOS campos, para que aiProviderEnvValue/aiAllUserKeys
+   envíen {{shield:...}} y el chat las inyecte al vuelo. */
+const PH = /^\{\{shield:[\w.-]+\}\}$/;
+function looksSecret(s){ return typeof s==='string' && s.trim().length>=8 && !PH.test(s.trim()); }
+function splitKeys(v){ const arr = Array.isArray(v)?v:String(v||'').split(/[\n,;]+/); const seen=new Set();
+  return arr.map(x=>String(x||'').trim()).filter(x=>x && !seen.has(x) && seen.add(x)); }
+
+$('#migBtn').onclick = () => run(async()=>{
+  const MAP='bytgon_ai_keys_map', LEG='bytgon_ai_apikey';
+  const raw = localStorage.getItem(MAP);
+  let map = {}; try{ map = raw?JSON.parse(raw):{}; }catch(_){}
+  const legacy = localStorage.getItem(LEG);
+  const backup = {map: raw, legacy};
+  const items = []; let moved = 0;
+
+  for (const prov of Object.keys(map)){
+    const cfg = map[prov] || {};
+    const src = (cfg.apiKeys && cfg.apiKeys.length) ? cfg.apiKeys : cfg.apiKey;
+    const keys = splitKeys(src).filter(looksSecret);
+    if (!keys.length) continue;
+    const placeholders = keys.map((k,i)=>{
+      const nm = keys.length>1 ? ('llm-'+prov+'-'+i) : ('llm-'+prov);
+      items.push({name:nm, value:k}); return '{{shield:'+nm+'}}';
+    });
+    cfg.apiKeys = placeholders;
+    cfg.apiKey = placeholders.join('\n'); // admin.html mantiene ambos sincronizados
+    map[prov] = cfg; moved += keys.length;
+  }
+  if (looksSecret(legacy)){ items.push({name:'llm-legacy', value:legacy.trim()}); moved++; }
+
+  if (!items.length){ $('#migMsg').textContent='No había claves en texto plano que migrar.'; return; }
+  // guardado atómico en el Cofre (un solo commit)
+  const r = await shieldApi('vault-import', {text: items.map(it=>it.name+'='+it.value).join('\n'), kind:'provider'});
+  const okN = (r.results||[]).filter(x=>x.ok).length;
+  if (okN < items.length){ BytgonEmoji.setText($('#migMsg'),'⚠ Solo se guardaron '+okN+'/'+items.length+' en el Cofre. NO se tocó tu localStorage (evito dejarte sin claves). Revisa y reintenta.'); return; }
+
+  localStorage.setItem('bshield_backup_keys', JSON.stringify(backup));
+  localStorage.setItem(MAP, JSON.stringify(map));
+  if (looksSecret(legacy)) localStorage.setItem(LEG, '{{shield:llm-legacy}}');
+  $('#migMsg').innerHTML = BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+moved+' clave(s) migrada(s) al Cofre. En este navegador quedan placeholders {{shield:...}}; el chat las inyecta al vuelo. <b>IMPORTANTE</b>: instala la protección de chat (pestaña Instalación) en TODOS tus dispositivos y mantén nivel ≥2. Se guardó una copia local para «Deshacer»: bórrala con el botón cuando confirmes que todo va bien.');
+  loadVault(); refresh();
+});
+$('#migUndoBtn').onclick = () => run(async()=>{
+  const b = localStorage.getItem('bshield_backup_keys');
+  if(!b){ $('#migMsg').textContent='No hay copia de la migración en este navegador.'; return; }
+  const backup = JSON.parse(b);
+  if (backup.map!==null && backup.map!==undefined) localStorage.setItem('bytgon_ai_keys_map', backup.map);
+  else localStorage.removeItem('bytgon_ai_keys_map');
+  if (backup.legacy!==null && backup.legacy!==undefined) localStorage.setItem('bytgon_ai_apikey', backup.legacy);
+  BytgonEmoji.setText($('#migMsg'),'✔ Claves restauradas a localStorage tal y como estaban (las del Cofre siguen ahí; puedes borrarlas si quieres).');
+});
+$('#migClearBackupBtn').onclick = () => run(async()=>{
+  localStorage.removeItem('bshield_backup_keys');
+  BytgonEmoji.setText($('#migMsg'),'✔ Copia local en claro eliminada. (Ya no podrás usar «Deshacer migración» en este navegador.)');
+});
+
+/* kit */
+$('#kitNewBtn').onclick = () => run(async()=>{
+  if (ST.recovery.kitCreatedAt && !confirm('Ya existe un Kit. Generar uno nuevo INVALIDA los códigos anteriores. ¿Continuar?')) return;
+  const r = await shieldApi('recovery-kit-new', {});
+  BytgonEmoji.setText($('#kitCodes'), r.codes.join('\n'));
+  $('#kitDlg').showModal();
+  await refresh();
+});
+$('#kitDl').onclick = () => {
+  const blob = new Blob(['ESCUDO BYTGON — KIT DE RECUPERACIÓN\nGuárdalo fuera del ordenador si puedes.\nCada código vale UNA vez y desarma las puertas restaurando tu config anterior.\nÚsalos en /shield.html (portada, sin login) o pestaña Recuperación.\n\n'+$('#kitCodes').textContent+'\n'], {type:'text/plain'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bytgon-escudo-kit-recuperacion.txt'; a.click();
+};
+$('#kitClose').onclick = () => $('#kitDlg').close();
+$('#kitConfirmBtn').onclick = () => run(async()=>{
+  const code = $('#kitConfirmCode').value.trim(); if(!code) return;
+  await shieldApi('recovery-kit-confirm', {code});
+  $('#kitConfirmCode').value='';
+  toast('✔ Kit confirmado: ya puedes armar puertas'); await refresh();
+});
+$('#recBtn').onclick = () => run(async()=>{
+  const code = $('#recCode').value.trim(); if(!code) return;
+  if(!confirm('El rollback consume el código y desarma las puertas restaurando la config anterior. ¿Continuar?')) return;
+  const r = await fetch('/api/shield?action=recovery-rollback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})});
+  const j = await r.json();
+  toast(j.ok ? '✔ '+(j.note||'Hecho') : '✖ '+(j.error||'error'));
+  $('#recCode').value=''; await refresh();
+});
+
+/* instalación */
+$('#uiInstallBtn').onclick = () => run(async()=>{ const r=await shieldApi('install-ui', {}); toast(r.already?'Ya estaba instalada':'✔ Línea añadida a admin.html (en Vercel tardará un redeploy)'); loadInstallState(); });
+$('#uiUninstallBtn').onclick = () => run(async()=>{ const r=await shieldApi('uninstall-ui', {}); toast(r.already?'No estaba instalada':'✔ Línea retirada de admin.html'); loadInstallState(); });
+$('#edgeInstallBtn').onclick = () => run(async()=>{ const r=await shieldApi('edge-install', {}); toast('✔ middleware.js creado. '+(r.note||'')); loadInstallState(); });
+$('#edgeUninstallBtn').onclick = () => run(async()=>{ await shieldApi('edge-uninstall', {}); toast('✔ middleware.js eliminado'); loadInstallState(); });
+
+/* sesión */
+auth.onAuthStateChanged(async (user) => {
+  me = user;
+  $('#loginView').style.display = user ? 'none' : '';
+  $('#appView').style.display = user ? '' : 'none';
+  if (user) run(refresh);
+});
+</script>
+<script>
+/* v176 · actividad del Pase de Casa: lee /api/owner?action=list con el pase de este navegador */
+(function(){
+  var EVK={ claim:'reclamación del pase', password:'entrada con contraseña', 'code-request':'código pedido', code:'entrada con código', google:'entrada con Google', session:'uso del pase', security:'seguridad', revoke:'acceso quitado', logout:'pase cerrado', pair:'aparato emparejado' };   /* v222 */
+  function agoS(iso){ try{ var t=Date.parse(iso); if(!t) return ''; var s=Math.round((Date.now()-t)/1000); if(s<60) return 'hace '+s+' s'; if(s<3600) return 'hace '+Math.round(s/60)+' min'; if(s<86400) return 'hace '+Math.round(s/3600)+' h'; return 'hace '+Math.round(s/86400)+' d'; }catch(e){ return ''; } }
+  function e2(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  async function load(){ var box=document.getElementById('paseActBody'); if(!box) return; box.innerHTML='<span class="muted">cargando…</span>';
+    try{ var dev=''; try{ dev=localStorage.getItem('bytgon_device')||''; }catch(e){}
+      var r=await fetch('/api/owner?action=list',{credentials:'include',headers:dev?{'x-bytgon-device':dev}:{}}); var j=await r.json();
+      if(!j||!j.ok){ box.innerHTML='<span class="muted">'+(r.status===403||r.status===401?'Entra con tu <a href="/pase.html">Pase de Casa</a> en este navegador para ver la actividad.':e2((j&&j.error)||('HTTP '+r.status)))+'</span>'; return; }
+      var s=j.summary||{}; var h='';
+      h+='<p class="muted"><b>'+(s.security&&s.security.google_only?'Solo Google activo':'Código, contraseña y Google permitidos')+'</b> · '+(s.devices||[]).length+' dispositivos con pase · '+(s.emails||[]).length+' correos</p>';
+      h+='<table><thead><tr><th>Dispositivo</th><th>Último uso</th><th>IP</th><th>Alta</th></tr></thead><tbody>'+(s.devices||[]).map(function(d){ return '<tr><td>'+e2(d.label||'dispositivo')+(d.current?' <span class="pill">este navegador</span>':'')+'<br><span class="muted">'+e2(String(d.ua||'').slice(0,60))+'</span></td><td>'+(d.lastSeenAt?e2(agoS(d.lastSeenAt)):'—')+'</td><td class="code">'+e2(d.lastIp||d.ip||'—')+'</td><td>'+e2(agoS(d.addedAt))+' · '+e2(d.addedBy||'')+'</td></tr>'; }).join('')+'</tbody></table>';
+      var ev=(s.events||[]).slice(0,80);
+      h+='<h3 style="margin:14px 0 6px">Intentos y entradas ('+ev.length+')</h3>';
+      h+=ev.length?'<table><thead><tr><th>Cuándo</th><th>Qué</th><th>Resultado</th><th>Correo</th><th>IP</th><th>Navegador</th></tr></thead><tbody>'+ev.map(function(e){ return '<tr><td title="'+e2(e.at)+'">'+e2(agoS(e.at))+'</td><td>'+e2(EVK[e.kind]||e.kind)+(e.detail?'<br><span class="muted">'+e2(e.detail)+'</span>':'')+'</td><td>'+(e.ok?'<span class="pill">ok</span>':'<b style="color:#f87171">fallo</b>')+'</td><td>'+e2(e.email||'—')+'</td><td class="code">'+e2(e.ip||'—')+'</td><td class="muted">'+e2(String(e.ua||'').slice(0,50))+'</td></tr>'; }).join('')+'</tbody></table>':'<span class="muted">Sin movimientos registrados todavía.</span>';
+      box.innerHTML=h;
+    }catch(e){ box.innerHTML='<span class="muted">No se pudo leer la actividad: '+e2(e.message)+'</span>'; } }
+  document.addEventListener('DOMContentLoaded',function(){ var b=document.getElementById('paseActReload'); if(b) b.onclick=load; load(); });
+})();
+</script>
+</body>
+</html>

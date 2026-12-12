@@ -1,0 +1,179 @@
+{
+ "_": {
+  "area": "motor",
+  "v": 255,
+  "nota": "Motor del agente (/motor.html: la página NUEVA del Motor 3, v240) + mensajes de api/agent-engine.js. T3 (labs de sistema). Ojo: el aviso «Escribe LIMPIAR para confirmar» conserva la palabra LIMPIAR en inglés porque el código compara exactamente esa palabra (if (w !== 'LIMPIAR'))."
+ },
+ "t": {
+  "Sin conexión con el servidor.": "No connection to the server.",
+  "El servidor todavía no tiene el motor del agente: falta instalar la actualización.": "The server doesn't have the agent engine yet: the update needs to be installed.",
+  "Resultados de herramientas más cortos y resumen del hilo antes. Para tareas rutinarias.": "Shorter tool results and the thread gets summarized sooner. For routine tasks.",
+  "El punto medio recomendado: resultados amplios y resumen cuando el contexto ya pesa.": "The recommended middle ground: generous results, and a summary once the context gets heavy.",
+  "Resultados casi enteros y contexto largo. Para trabajos donde cada detalle importa; cuesta más.": "Almost-complete results and long context. For work where every detail matters; it costs more.",
+  "Económico": "Economy",
+  "Equilibrado": "Balanced",
+  "Motor": "Engine",
+  "sin detalle": "no details",
+  "El motor está en marcha y atiende": "The engine is running and handling",
+  "todas": "all",
+  "El motor está en marcha y atiende las conversaciones con modelos de Anthropic (API nativa). Con el resto de proveedores el agente sigue usando el bucle anterior.": "The engine is running and handling conversations with Anthropic models (native API). With the other providers the agent keeps using the previous loop.",
+  "Falta reiniciar Bytgon.": "Bytgon needs a restart.",
+  "El motor se ha apartado solo": "The engine has stepped aside on its own",
+  "Falta reiniciar Bytgon para estrenar el Motor 3.": "Restart Bytgon to start using Engine 3.",
+  "Ya está instalado, pero el motor que hay en memoria es el anterior: hasta el reinicio solo atiende a la API nativa de Anthropic, y «Ayudantes a la vez», «Herramientas a la vez» y «Atender a todos los proveedores» no tienen efecto.": "It's already installed, but the engine in memory is the previous one: until the restart it only handles Anthropic's native API, and “Helpers at a time”, “Tools at a time” and “Handle every provider” have no effect.",
+  "El motor está": "The engine is",
+  "apagado": "off",
+  ": el agente trabaja con el bucle anterior.": ": the agent is working with the previous loop.",
+  "ahorrado por la caché": "saved by the cache",
+  "llamadas al modelo": "calls to the model",
+  "resúmenes del hilo": "thread summaries",
+  "llamadas fallidas": "failed calls",
+  "Todavía no hay conversaciones atendidas por el motor.": "No conversations handled by the engine yet.",
+  "Llamadas": "Calls",
+  "De caché": "From cache",
+  "Coste": "Cost",
+  "Sin caché": "Without cache",
+  "Trabajando ahora": "Working now",
+  "Todavía no hay ninguna. Aparecerán aquí en cuanto el agente atienda una conversación del panel.": "None yet. They'll show up here as soon as the agent handles a conversation from the panel.",
+  "Conversación": "Conversation",
+  "No se pudo leer el estado del motor.": "Couldn't read the engine's status.",
+  "No se pudo guardar.": "Couldn't save.",
+  "No se pudo calcular.": "Couldn't calculate it.",
+  "Ahora mismo no hay nada que liberar: solo se limpian los resultados guardados de conversaciones sin actividad desde hace más de 14 días y las conversaciones sin actividad desde hace más de 60.": "There's nothing to free right now: only saved results from conversations with no activity for more than 14 days, and conversations with no activity for more than 60, are cleaned up.",
+  "Esto borra del disco los resultados antiguos y las conversaciones del motor sin actividad desde hace más de 60 días. No se puede deshacer. Escribe LIMPIAR para confirmar.": "This deletes from disk the old results and the engine's conversations with no activity for more than 60 days. It can't be undone. Type LIMPIAR to confirm.",
+  "Esto borra del disco los resultados antiguos y las conversaciones del motor sin actividad desde hace más de 60 días. No se puede deshacer.": "This deletes from disk the old results and the engine's conversations with no activity for more than 60 days. It can't be undone.",
+  "Escribe LIMPIAR para confirmar.": "Type LIMPIAR to confirm.",
+  "No se pudo limpiar.": "Couldn't clean up.",
+  "Bytgon · Motor del agente": "Bytgon · Agent engine",
+  "Estado, ajustes y gasto del motor del agente de tu instalación.": "Status, settings and spending of your installation's agent engine.",
+  "Entrar con Google": "Sign in with Google",
+  "Volver al panel": "Back to the panel",
+  "Motor del agente": "Agent engine",
+  "Actualizar": "Refresh",
+  "Qué ha pasado en las conversaciones guardadas": "What happened in the saved conversations",
+  "Motor encendido": "Engine on",
+  "Apagado, el agente vuelve al bucle anterior (tandas de 265 s con «continúa»). No hace falta reiniciar.": "When it's off, the agent goes back to the previous loop (265 s batches with “continue”). No restart needed.",
+  "Perfil": "Profile",
+  "Tope de gasto por ejecución": "Spending cap per run",
+  "Al llegar, el agente se detiene, lo guarda todo y te pregunta. Avisa al 80 %. 0 = sin tope.": "When it's reached, the agent stops, saves everything and asks you. It warns you at 80%. 0 = no cap.",
+  "Duración máxima de una ejecución": "Maximum length of a run",
+  "Minutos seguidos de trabajo antes de pausar y preguntar.": "Minutes of continuous work before pausing to ask.",
+  "min": "min",
+  "Esfuerzo de razonamiento": "Reasoning effort",
+  "«Automático» lo ajusta al tamaño de la tarea (poco para lo rápido, alto para lo largo). El esfuerzo que elijas en el chat para un mensaje manda sobre esto.": "“Automatic” adjusts it to the size of the task (low for quick things, high for long ones). The effort you choose in the chat for a message takes priority over this.",
+  "Automático": "Automatic",
+  "Bajo": "Low",
+  "Medio": "Medium",
+  "Alto": "High",
+  "Muy alto": "Very high",
+  "Máximo": "Maximum",
+  "Mantener la caché mientras trabaja una herramienta lenta": "Keep the cache warm while a slow tool is working",
+  "Si un paso tarda más de 4 minutos (un render, una generación de vídeo), una llamada mínima evita que caduque la caché y haya que pagar todo el contexto otra vez.": "If a step takes more than 4 minutes (a render, a video generation), a minimal call keeps the cache from expiring so you don't pay for the whole context again.",
+  "Mantener la caché": "Keep the cache warm",
+  "Subagentes": "Subagents",
+  "Deja que el agente encargue búsquedas y lecturas largas a un ayudante y reciba solo la conclusión. Varios ayudantes pueden trabajar a la vez.": "Lets the agent hand long searches and reads off to a helper and get back just the conclusion. Several helpers can work at the same time.",
+  "Ayudantes a la vez": "Helpers at a time",
+  "Cuántos ayudantes pueden trabajar al mismo tiempo cuando el agente lanza varios en una misma respuesta.": "How many helpers can work at the same time when the agent launches several in a single reply.",
+  "Herramientas a la vez": "Tools at a time",
+  "Las llamadas independientes de una misma respuesta (leer, buscar, descargar, generar imágenes o vídeo) se ejecutan a la vez. Lo que cambia cosas va siempre de una en una y en orden. 1 = todo de una en una.": "Independent calls in a single reply (reading, searching, downloading, generating images or video) run at the same time. Anything that changes things always runs one at a time and in order. 1 = everything one at a time.",
+  "Atender a todos los proveedores": "Handle every provider",
+  "El motor trabaja también con el Bytgon Router, los proveedores compatibles con OpenAI, tu plan de ChatGPT y Gemini: una tarea = una ejecución, sin tandas ni «continúa». Apagado, solo atiende a la API nativa de Anthropic y el resto vuelve al bucle anterior.": "The engine also works with the Bytgon Router, OpenAI-compatible providers, your ChatGPT plan and Gemini: one task = one run, with no batches or “continue”. When it's off, it only handles Anthropic's native API and the rest goes back to the previous loop.",
+  "Conversaciones recientes": "Recent conversations",
+  "Espacio en disco": "Disk space",
+  "Ver qué se podría liberar": "See what could be freed",
+  "Liberar": "Free up",
+  "El motor guarda el hilo exacto de cada conversación en": "The engine keeps the exact thread of every conversation in",
+  "data/agent/": "data/agent/",
+  "de tu servidor. Las cifras de coste salen de lo que informa el proveedor en cada llamada, a la tarifa pública de": "on your server. Cost figures come from what the provider reports on each call, at the public rate as of",
+  ". Documentación:": ". Documentation:",
+  "Esta página necesita JavaScript.": "This page needs JavaScript.",
+  "Petición demasiado grande": "Request too large",
+  "JSON no válido": "Invalid JSON",
+  "no autorizado": "not authorized",
+  "acción desconocida": "unknown action",
+  "método no permitido": "method not allowed",
+  "Simulación: no se ha borrado nada. Para borrar, envía dry:false y confirm:\"LIMPIAR\".": "Dry run: nothing has been deleted. To delete, send dry:false and confirm:\"LIMPIAR\"."
+ },
+ "p": [
+  [
+   "Motor (\\d+) · v(\\S+)",
+   "Engine $1 · v$2"
+  ],
+  [
+   "Motor · v(\\S+)",
+   "Engine · v$1"
+  ],
+  [
+   "las conversaciones: Bytgon Router, proveedores compatibles con OpenAI, tu plan de ChatGPT, Gemini y Anthropic\\. Las llamadas independientes van en paralelo \\(hasta (.+) a la vez\\)\\.",
+   "conversations: Bytgon Router, OpenAI-compatible providers, your ChatGPT plan, Gemini and Anthropic. Independent calls run in parallel (up to $1 at a time)."
+  ],
+  [
+   "El agente que está en memoria es el anterior \\(v(.+?)\\): hasta que se reinicie el servicio, el chat sigue funcionando con el bucle antiguo y estos ajustes no tienen efecto\\.",
+   "The agent in memory is the previous one (v$1): until the service restarts, the chat keeps working with the old loop and these settings have no effect."
+  ],
+  [
+   "tras dos fallos internos seguidos \\((.*)\\)\\. El agente usa el bucle anterior hasta (.+) y después lo vuelve a intentar\\.",
+   "after two internal failures in a row ($t1). The agent uses the previous loop until $2 and then tries again."
+  ],
+  [
+   "gastado en 1 conversación\\(es\\)",
+   "spent across 1 conversation"
+  ],
+  [
+   "gastado en (\\d+) conversación\\(es\\)",
+   "spent across $1 conversations"
+  ],
+  [
+   "Sin caché, esas mismas llamadas habrían costado (.+)\\. Las llamadas fallidas no cuestan\\.",
+   "Without the cache, those same calls would have cost $1. Failed calls don't cost anything."
+  ],
+  [
+   "· 1 resumen\\(es\\)",
+   "· 1 summary"
+  ],
+  [
+   "· (\\d+) resumen\\(es\\)",
+   "· $1 summaries"
+  ],
+  [
+   "(.+ · )?(ahora mismo|hace \\d+ (?:min|h|días))( · \\d+ resumen\\(es\\))? · (.+)",
+   "$1$t2$t3 · $4"
+  ],
+  [
+   "1 conversación\\(es\\) · (.+?) de hilos y resultados · (.+?) de prefijos compartidos\\.",
+   "1 conversation · $1 of threads and results · $2 of shared prefixes."
+  ],
+  [
+   "(\\d+) conversación\\(es\\) · (.+?) de hilos y resultados · (.+?) de prefijos compartidos\\.",
+   "$1 conversations · $2 of threads and results · $3 of shared prefixes."
+  ],
+  [
+   "Guardado (\\d{1,2}:\\d{2})",
+   "Saved $1"
+  ],
+  [
+   "Se liberarían (.+?): (\\d+) resultado\\(s\\) antiguo\\(s\\) y (\\d+) conversación\\(es\\) sin actividad desde hace más de 60 días\\. Los hilos recientes no se tocan y el historial del chat tampoco \\(esto es solo la copia de trabajo del motor\\)\\.",
+   "This would free $1 — old results: $2 · conversations inactive for more than 60 days: $3. Recent threads and the chat history aren't touched (this is only the engine's working copy)."
+  ],
+  [
+   "Liberados (.+)\\.",
+   "Freed $1."
+  ],
+  [
+   "El motor del agente no está instalado correctamente: (.+)",
+   "The agent engine isn't installed correctly: $1"
+  ],
+  [
+   "Guardado (\\d{1,2}:\\d{2}(?::\\d{2})? ?[AP]M)",
+   "Saved $1"
+  ],
+  [
+   "(\\d[\\d.,]* ?(?:B|KB|MB|GB|TB))",
+   "$1"
+  ],
+  [
+   "HTTP (\\d+)",
+   "HTTP $1"
+  ]
+ ]
+}

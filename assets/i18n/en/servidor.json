@@ -1,0 +1,231 @@
+{
+ "_": {
+  "area": "servidor",
+  "v": 255,
+  "nota": "Lo que el SERVIDOR devuelve y la persona ve (errores y avisos de api/ y lib/) en cualquier página. La v255 trae lo de la entrada, el Inicio y el panel; los correos que manda el servidor (código del pase, prueba) siguen en español: no pasan por la capa."
+ },
+ "t": {
+  "Esta casa solo admite entrar con Google: pulsa «Continuar con Google» en /pase.html.": "This house only allows signing in with Google: press “Continue with Google” on /pase.html.",
+  "Para crear el acceso de este Bytgon hace falta el enlace que te dio el instalador: lleva tu pase de instalación.": "To create this Bytgon's access you need the link the installer gave you: it carries your installation pass.",
+  "¿No lo tienes a mano? En el servidor: sudo bash scripts/instalar-bytgon.sh --enlace": "Don't have it handy? On the server: sudo bash scripts/instalar-bytgon.sh --enlace",
+  "Esta acción solo se acepta por POST.": "This action is only accepted via POST.",
+  "En Vercel se usa el login con Google/Firebase.": "On Vercel, sign-in uses Google/Firebase.",
+  "Este servidor ya tiene login con Google/Firebase. Entra con tu cuenta, o añade BYTGON_LOCAL_MODE=1 para permitir sesión local sin cuenta.": "This server already has Google/Firebase sign-in. Sign in with your account, or add BYTGON_LOCAL_MODE=1 to allow a local session without an account.",
+  "sesión local no disponible en este servidor": "local session not available on this server",
+  "pase inválido o revocado": "invalid or revoked pass",
+  "no eres dueño de este Bytgon": "you're not the owner of this Bytgon",
+  "cuenta de Google no autorizada": "Google account not authorized",
+  "ya tiene dueño": "already has an owner",
+  "Este Bytgon ya tiene dueño.": "This Bytgon already has an owner.",
+  "Entra con tu correo: pide un código de 6 dígitos o usa tu contraseña en /pase.html. Si no puedes, abre /pase.html en tu dispositivo ya autorizado y añade este.": "Sign in with your email: ask for a 6-digit code or use your password on /pase.html. If you can't, open /pase.html on your already authorized device and add this one.",
+  "sin el pase de instalación": "without the installation pass",
+  "Este dispositivo": "This device",
+  "ese correo no parece válido": "that email doesn't look valid",
+  "la contraseña debe tener al menos 6 caracteres": "the password must have at least 6 characters",
+  "IP de reclamación": "claim IP",
+  "correo sin contraseña": "email without a password",
+  "Ese correo aún no tiene contraseña. Pide un código de 6 dígitos (📩) para entrar, o ponle contraseña desde tu dispositivo autorizado en /pase.html.": "That email doesn't have a password yet. Ask for a 6-digit code (📩) to sign in, or set a password for it from your authorized device on /pase.html.",
+  "contraseña incorrecta": "wrong password",
+  "email o contraseña incorrectos": "wrong email or password",
+  "escribe un correo válido": "type a valid email",
+  "El servidor no tiene correo configurado (ni relay de Bytgon Cloud ni RESEND_API_KEY). Entra con contraseña o con el enlace del pase, o configura el correo en Setup → Opciones avanzadas → ✉ Correo.": "The server has no email set up (neither the Bytgon Cloud relay nor RESEND_API_KEY). Sign in with a password or with the pass link, or set up email in Setup → Advanced options → ✉ Email.",
+  "correo no registrado": "email not registered",
+  "Añade ese correo en la lista de accesos del pase.": "Add that email to the pass's access list.",
+  "Bytgon Cloud limita los envíos: espera un rato y vuelve a pedir el código (o entra con contraseña).": "Bytgon Cloud limits sending: wait a while and ask for the code again (or sign in with a password).",
+  "solo el dueño puede gestionar accesos": "only the owner can manage access",
+  "Entra primero con tu correo (código o contraseña) en /pase.html.": "First sign in with your email (code or password) on /pase.html.",
+  "google_only debe ser true o false": "google_only must be true or false",
+  "· todos los pases y sesiones cerrados": "· all passes and sessions closed",
+  "código y contraseña permitidos de nuevo": "code and password allowed again",
+  "no hay ningún correo de dueño: añade uno primero": "there's no owner email: add one first",
+  "Sin RESEND_API_KEY ni relay de Bytgon Cloud": "No RESEND_API_KEY and no Bytgon Cloud relay",
+  "IP inválida": "invalid IP",
+  "dispositivo no encontrado": "device not found",
+  "Es tu único acceso: añade antes un correo con contraseña u otro dispositivo, o te quedarías fuera.": "It's your only access: first add an email with a password or another device, or you'd be locked out.",
+  "Es la única cuenta de Google con la que se puede entrar: desactiva antes «solo Google» o entra con otra cuenta de Google.": "It's the only Google account that can sign in: turn off “Google only” first or sign in with another Google account.",
+  "no encontrado": "not found",
+  "Es el único acceso a este Bytgon: si lo cierras, no podrás volver a entrar desde fuera.": "It's the only access to this Bytgon: if you close it, you won't be able to get back in from outside.",
+  "Añade antes un correo en «Accesos» (podrás entrar con un código), o confirma que quieres cerrarlo igualmente.": "First add an email under “Access” (you'll be able to sign in with a code), or confirm that you want to close it anyway.",
+  "pase de este dispositivo revocado": "this device's pass revoked",
+  "Este código ya no vale: ha caducado o ya se usó. Pide otro en el aparato donde ya tienes tu Bytgon abierto.": "This code is no longer valid: it has expired or was already used. Ask for another one on the device where your Bytgon is already open.",
+  "no disponible en este despliegue": "not available in this deployment",
+  "solo el dueño": "owner only",
+  "GET o POST": "GET or POST",
+  "Demasiados intentos desde esta conexión. Espera un minuto y pide un código nuevo.": "Too many attempts from this connection. Wait a minute and ask for a new code.",
+  "Solo el dueño puede emparejar un aparato: entra primero con tu pase.": "Only the owner can pair a device: sign in with your pass first.",
+  "Esta casa solo admite entrar con Google: el otro aparato entra con «Continuar con Google».": "This house only allows signing in with Google: the other device signs in with “Continue with Google”.",
+  "acción desconocida": "unknown action",
+  "email inválido": "invalid email",
+  "ese email ya está registrado": "that email is already registered",
+  "Entra primero con Google al menos una vez (Continuar con Google en el pase): así sabemos qué cuenta será la llave.": "Sign in with Google at least once first (Continue with Google on the pass): that's how we know which account will be the key.",
+  "ese email no está registrado como dueño": "that email isn't registered as an owner",
+  "espera un momento antes de pedir otro código": "wait a moment before asking for another code",
+  "código incorrecto": "wrong code",
+  "Una sola key para GPT, Claude, Gemini, DeepSeek… La creas en api.bytgon.com → API Keys (también llega al panel en un clic).": "A single key for GPT, Claude, Gemini, DeepSeek… You create it at api.bytgon.com → API Keys (it also reaches the panel in one click).",
+  "El pase de instalación ya se usó: solo sirve para crear el primer acceso.": "The installation pass has already been used: it's only for creating the first access.",
+  "No hay setup token en el servidor. Accede desde el VPS en localhost o define SETUP_TOKEN en el .env.": "There's no setup token on the server. Access it from the VPS on localhost or set SETUP_TOKEN in the .env.",
+  "Este Bytgon está recién instalado y aún no tiene dueño. Ábrelo con el enlace que te dio el instalador (lleva tu pase de instalación). ¿No lo tienes? En el servidor: sudo bash scripts/instalar-bytgon.sh --enlace": "This Bytgon has just been installed and doesn't have an owner yet. Open it with the link the installer gave you (it carries your installation pass). Don't have it? On the server: sudo bash scripts/instalar-bytgon.sh --enlace",
+  "Pega tu SETUP_TOKEN (o VERCEL_TOKEN / ADMIN_TOKEN / CRON_SECRET) para desbloquear el instalador.": "Paste your SETUP_TOKEN (or VERCEL_TOKEN / ADMIN_TOKEN / CRON_SECRET) to unlock the installer.",
+  "Este Bytgon ya tiene dueño: entra con tu pase de casa (/pase.html) en este navegador y vuelve.": "This Bytgon already has an owner: sign in with your House Pass (/pase.html) in this browser and come back.",
+  "El pase de instalación ya se usó: solo sirve para crear el primer acceso. Este Bytgon ya tiene dueño: entra con tu pase de casa (/pase.html) en este navegador y vuelve.": "The installation pass has already been used: it's only for creating the first access. This Bytgon already has an owner: sign in with your House Pass (/pase.html) in this browser and come back.",
+  "no valid keys": "no valid keys",
+  "Guardado en este equipo (.env). Ya está en uso, sin reiniciar.": "Saved on this machine (.env). It's already in use, without restarting.",
+  "En uso en este proceso. En un despliegue sin disco, ponla también en las variables del proyecto.": "In use in this process. In a deployment without a disk, also put it in the project's variables.",
+  "Emparejamiento desactivado: añade BYTGON_LOCAL_MODE=1 al .env de tu VPS/Desktop y reinicia el servidor (el login Google del panel sigue funcionando igual).": "Pairing is off: add BYTGON_LOCAL_MODE=1 to the .env on your VPS/Desktop and restart the server (the panel's Google sign-in keeps working the same).",
+  "código inválido": "invalid code",
+  "código no válido o revocado": "invalid or revoked code",
+  "código caducado: genera otro en el panel": "expired code: generate another one in the panel",
+  "Escribe al menos dos letras.": "Type at least two letters.",
+  "No he encontrado resultados para esa búsqueda.": "I couldn't find any results for that search.",
+  "id no válido": "invalid id",
+  "cuerpo demasiado grande": "body too large",
+  "el cuerpo no es JSON": "the body isn't JSON",
+  "solo JSON": "JSON only",
+  "hace falta la sesión del dueño": "the owner's session is required",
+  "idioma no válido (es | en)": "invalid language (es | en)",
+  "Ahora mismo hay demasiadas subidas grandes a la vez. Vuelve a intentarlo en unos segundos.": "There are too many large uploads at once right now. Try again in a few seconds.",
+  "Los cambios se mandan como JSON.": "Changes are sent as JSON.",
+  "Ese huevo no existe. Hay cuatro: agua, fuego, tierra y viento.": "That egg doesn't exist. There are four: water, fire, earth and wind.",
+  "Ese huevo no está en esta instalación.": "That egg isn't in this installation.",
+  "Elegir huevo necesita un servidor u ordenador con disco.": "Choosing an egg needs a server or computer with a disk.",
+  "Eclosionar necesita un servidor u ordenador con disco.": "Hatching needs a server or computer with a disk.",
+  "El huevo ya se está abriendo: espera un momento.": "The egg is already hatching: wait a moment.",
+  "Tu Bytgon ya tiene avatar: el huevo no lo sustituye. Para cambiarlo, usa «Evolución» o pon tus imágenes en «Poses».": "Your Bytgon already has an avatar: the egg doesn't replace it. To change it, use “Evolution” or put your images in “Poses”.",
+  "Tienes una evolución en vista previa: adóptala o descártala antes de eclosionar un huevo.": "You have an evolution in preview: adopt it or discard it before hatching an egg.",
+  "actualización RECHAZADA: no trae VERSION-SEMILLA.json y esta instalación exige la firma de Bytgon. No se ha instalado nada.": "update REJECTED: it has no VERSION-SEMILLA.json and this installation requires Bytgon's signature. Nothing was installed.",
+  "actualización RECHAZADA: VERSION-SEMILLA.json ilegible. No se ha instalado nada.": "update REJECTED: VERSION-SEMILLA.json can't be read. Nothing was installed.",
+  "actualización RECHAZADA: el manifiesto del paquete no es el que se firmó. No se ha instalado nada.": "update REJECTED: the package's manifest isn't the one that was signed. Nothing was installed.",
+  "el paquete no lleva la firma de Bytgon": "the package doesn't carry Bytgon's signature",
+  "firma de un tipo que no se acepta": "the signature is of a type that isn't accepted",
+  "el paquete está firmado con una clave en la que esta instalación no confía": "the package is signed with a key this installation doesn't trust",
+  "la firma del paquete no es válida (lo han cambiado después de firmarlo)": "the package's signature isn't valid (it was changed after being signed)",
+  "esta instalación es la CENTRAL publicadora: no se auto-actualiza": "this installation is the SERVER that publishes updates: it doesn't update itself",
+  "no hay ninguna versión nueva (comprueba primero)": "there's no new version (check first)",
+  "no hay ninguna versión nueva que reclamar (comprueba primero)": "there's no new version to claim (check first)",
+  "hay una actualización en marcha": "an update is already in progress",
+  "no hay versión que silenciar": "there's no version to mute",
+  "versión no válida": "invalid version",
+  "el cloud no devolvió una URL de descarga": "the cloud didn't return a download URL",
+  "descarga demasiado grande": "the download is too large",
+  "zip vacío o truncado": "empty or truncated zip",
+  "falta scripts/aplicar-update.sh": "scripts/aplicar-update.sh is missing",
+  "la actualización no trae VERSION-SEMILLA.json": "the update has no VERSION-SEMILLA.json",
+  "la actualización no declara una versión válida": "the update doesn't declare a valid version",
+  "Sin Resend propio: los códigos de 6 dígitos salen por el relay de Bytgon Cloud (api.bytgon.com), sin configurar nada. Opcional: tu propio Resend aquí abajo.": "No Resend account of your own: the 6-digit codes go out through the Bytgon Cloud relay (api.bytgon.com), with nothing to set up. Optional: add your own Resend below.",
+  "Sube de nivel con experiencia REAL (tokens + quests) — curva de experiencia cúbica, la clásica de los juegos de rol.": "Level up with REAL experience (tokens + quests) — a cubic experience curve, the classic one in role-playing games."
+ },
+ "p": [
+  [
+   "Demasiados intentos\\. Espera (\\d+) minutos y vuelve a probar, o entra con un código al correo\\.",
+   "Too many attempts. Wait $1 minutes and try again, or sign in with a code sent to your email."
+  ],
+  [
+   "Demasiados intentos\\. Espera (\\d+) segundos y vuelve a probar, o entra con un código al correo\\.",
+   "Too many attempts. Wait $1 seconds and try again, or sign in with a code sent to your email."
+  ],
+  [
+   "Demasiados intentos\\. Espera (.+) y vuelve a probar, o entra con un código al correo\\.",
+   "Too many attempts. Wait $1 and try again, or sign in with a code sent to your email."
+  ],
+  [
+   "contraseña incorrecta · frenado (\\d+) s",
+   "wrong password · slowed down $1 s"
+  ],
+  [
+   "No se pudo enviar el correo por Bytgon Cloud: (.*)",
+   "Couldn't send the email through Bytgon Cloud: $1"
+  ],
+  [
+   "no llego al Bytgon Cloud \\((.+?)\\): (.*)",
+   "can't reach Bytgon Cloud ($1): $2"
+  ],
+  [
+   "No se pudo enviar el correo: (.*)",
+   "Couldn't send the email: $1"
+  ],
+  [
+   "acción no reconocida: (.+)",
+   "unrecognized action: $1"
+  ],
+  [
+   "El instalador no guarda esa variable: (.+)",
+   "The installer doesn't save that variable: $1"
+  ],
+  [
+   "En uso en este proceso, pero NO se pudo escribir el \\.env: (.+)",
+   "In use in this process, but the .env could NOT be written: $1"
+  ],
+  [
+   "El buscador no ha respondido: (.+)",
+   "The search engine didn't respond: $1"
+  ],
+  [
+   "El motor del agente no está instalado correctamente: (.+)",
+   "The agent engine isn't installed correctly: $1"
+  ],
+  [
+   "El Motor 2 no está instalado correctamente: (.+)",
+   "Engine 2 isn't installed correctly: $1"
+  ],
+  [
+   "Demasiados intentos fallidos con códigos para ese correo: espera (.+?) o entra de otra forma \\(contraseña, Google o un aparato tuyo\\)\\.",
+   "Too many failed code attempts for that email: wait $t1 or sign in another way (password, Google or one of your devices)."
+  ],
+  [
+   "Se han pedido demasiados códigos para ese correo: espera (.+?) o entra de otra forma\\.",
+   "Too many codes have been requested for that email: wait $t1 or sign in another way."
+  ],
+  [
+   "La petición es demasiado grande para esta ruta \\(máximo (.+?)\\)\\.",
+   "The request is too large for this route (maximum $1)."
+  ],
+  [
+   "unas (\\d+) h",
+   "about $1 h"
+  ],
+  [
+   "actualización RECHAZADA: trae un archivo que la firma no cubre → (.+)\\. No se ha instalado nada\\.",
+   "update REJECTED: it carries a file the signature doesn't cover → $1. Nothing was installed."
+  ],
+  [
+   "actualización RECHAZADA: trae rutas no permitidas → (.+)",
+   "update REJECTED: it carries paths that aren't allowed → $1"
+  ],
+  [
+   "actualización RECHAZADA: (.+)\\. No se ha instalado nada\\.",
+   "update REJECTED: $t1. Nothing was installed."
+  ],
+  [
+   "sha256 de la descarga no coincide \\(esperado (.+?), recibido (.+?)\\)",
+   "the download's sha256 doesn't match (expected $1, received $2)"
+  ],
+  [
+   "sha256 de (.+?) no coincide con el declarado por el release",
+   "the sha256 of $1 doesn't match the one the release declares"
+  ],
+  [
+   "descarga rechazada: HTTP (\\d+)",
+   "download rejected: HTTP $1"
+  ],
+  [
+   "la actualización dice ser v(.+?) pero se reclamó v(.+)",
+   "the update says it's v$1 but v$2 was claimed"
+  ],
+  [
+   "ya hay una actualización en marcha \\(v(.+?)\\)",
+   "an update is already in progress (v$1)"
+  ],
+  [
+   "no hay copia de seguridad de v(.+?) \\((.+)\\)",
+   "there's no backup of v$1 ($2)"
+  ],
+  [
+   "node --check falló: (.+)",
+   "node --check failed: $1"
+  ],
+  [
+   "el manifiesto que trae la actualización no carga: (.+)",
+   "the manifest in the update doesn't load: $1"
+  ]
+ ]
+}

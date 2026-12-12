@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="same-origin" />
+<meta name="color-scheme" content="light dark" />
+<title>Instalador · Bytgon</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<script>
+/* Instalador (v222) · tema de la casa (atributo data-bytheme; la cookie manda) */
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+}catch(e){}};
+</script>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<link rel="stylesheet" href="/assets/studio-kit/kit.css?v=2011">
+<link rel="stylesheet" href="/assets/entrada/entrada.css?v=222">
+<script src="/assets/api-base.js?v=185"></script>
+<style>
+  /* v222 — la piel de la casa sobre los tokens del kit (día de fábrica, noche por data-bytheme). Las clases son las de siempre. */
+  body.ins{--panel2:var(--soft);--line:var(--soft-2);--txt:var(--ink);--brand:var(--blue);--brand2:var(--blue-ink);--ok:var(--ok-ink);--warn:var(--warn-ink);--err:var(--bad-ink);--gold:var(--accent);--radius:18px}
+  .ins .wrap{max-width:860px;margin:0 auto;padding:6px 16px calc(60px + env(safe-area-inset-bottom))}
+  .ins .wrap h1{font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.2;margin:0}
+  .ins .sub{color:var(--muted);margin:6px 0 0;font-size:15px;line-height:1.5}
+  .ins .card{background:var(--panel);border-radius:var(--radius);padding:18px;margin:14px 0 0;box-shadow:var(--shadow)}
+  .ins .card h2{font-size:16.5px;font-weight:750;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ins .card .desc{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+  .ins .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+  .ins .field{flex:1 1 240px;min-width:0}
+  .ins label{display:block;font-size:13px;font-weight:650;color:var(--ink);margin-bottom:6px;user-select:text;-webkit-user-select:text}
+  .ins input[type=text],.ins input[type=password],.ins input[type=email],.ins textarea{width:100%;background:var(--panel-2);border:0;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;outline:none;font-family:inherit;line-height:1.4}
+  html[data-bytheme="night"] .ins input[type=text],html[data-bytheme="night"] .ins input[type=password],html[data-bytheme="night"] .ins input[type=email],html[data-bytheme="night"] .ins textarea{background:var(--work)}
+  .ins input:focus,.ins textarea:focus{box-shadow:0 0 0 2px var(--ring)}
+  .ins .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:10px 16px;min-height:48px;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer;text-decoration:none;line-height:1.2;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .ins .btn:hover{background:var(--soft-2);text-decoration:none}
+  .ins .btn:disabled{opacity:.5;cursor:not-allowed}
+  .ins .btn.ghost{background:var(--soft);color:var(--ink)}
+  .ins .btn.gold{background:var(--accent);color:var(--accent-ink)}.ins .btn.gold:hover{background:var(--accent-2)}
+  .ins .btn.small{padding:8px 12px;font-size:13.5px;min-height:44px}
+  .ins .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft-2);color:var(--muted);min-height:22px;white-space:nowrap}
+  .ins .pill.ok{background:rgba(12,163,12,.13);color:var(--ok-ink)}
+  .ins .pill.miss{background:rgba(250,178,25,.2);color:var(--warn-ink)}
+  .ins .pill.err{background:rgba(192,57,43,.13);color:var(--bad-ink)}
+  .ins .pill.rec{background:var(--accent);color:var(--accent-ink)}
+  .ins .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .ins .prov{border-radius:14px;padding:12px;background:var(--soft)}
+  .ins .prov.rec{box-shadow:inset 0 0 0 2px var(--accent)}
+  .ins .prov h3{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .ins .prov .k{display:flex;gap:6px}
+  .ins .prov .k input{flex:1;min-width:0;background:var(--panel)}
+  .ins .muted{color:var(--muted);font-size:13px;line-height:1.5}
+  .ins .gate{max-width:560px;margin:24px auto 0}
+  .ins .fatal{max-width:720px;margin:24px auto 0;text-align:left}
+  .ins .fatal pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:12px;padding:12px;color:var(--muted);font-size:12px;max-height:260px;overflow:auto}
+  .ins .hidden{display:none}
+  .ins .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:0}
+  .ins .badge{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .ins hr{border:0;border-top:1px solid var(--soft-2);margin:18px 0}
+  .ins .list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+  .ins .item{display:flex;gap:10px;align-items:center;padding:10px 12px;flex-wrap:wrap;font-size:14px;background:var(--soft);border-radius:14px}
+  .ins .item .grow{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+  .ins .msg{min-height:18px;font-size:13.5px;margin-top:6px;line-height:1.45}.ins .msg:empty{min-height:0;margin:0}
+  .ins details.adv{margin-top:6px}
+  .ins details.adv>summary{cursor:pointer;color:var(--blue-ink);font-weight:650;font-size:14.5px;padding:10px 0;min-height:44px;line-height:1.5}
+  .ins code{font-size:12.5px;background:var(--soft);padding:2px 7px;border-radius:8px;overflow-wrap:anywhere}
+  .ins span.ok,.ins .muted .ok{color:var(--ok-ink)}.ins span.err{color:var(--bad-ink)}.ins span.warn{color:var(--warn-ink)}
+  @media (max-width:620px){
+    .ins .wrap{padding-left:12px;padding-right:12px}
+    .ins .card{padding:14px;border-radius:16px}
+    .ins .wrap h1{font-size:21px}
+    .ins .row .btn,.ins .foot .btn{flex:1 1 100%}
+    .ins .item .grow{flex-basis:100%}.ins .item .btn{flex:1 1 auto}
+    .ins .prov .k{flex-wrap:wrap}.ins .prov .k .btn{flex:1 1 100%}
+  }
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body class="en ins">
+<header class="en-top" id="enTop"><a class="en-brand" href="/admin.html" aria-label="Bytgon"><img src="/assets/bytgon-mark.svg?v=216" alt="" width="28" height="28"><b>Bytgon</b></a></header>
+<div class="wrap">
+  <section class="en-hero">
+    <h1>Instalador de Bytgon</h1>
+    <div class="badge" id="nodeBadge"></div>
+    <p class="sub" id="subLine">Un solo paso: <b>crea tu acceso y entra</b>. Sin claves, sin tarjetas, sin configurar nada: todo lo demás es opcional y está abajo, en «Opciones avanzadas».</p>
+  </section>
+
+  <!-- GATE -->
+  <div id="gate" class="gate card hidden">
+    <div id="gateOwner">
+      <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock"/></svg> Este Bytgon ya tiene dueño</h2>
+      <p class="desc" id="gateDesc">Para configurarlo, entra con tu pase: con tu correo, con Google o desde un aparato que ya esté dentro. Volverás aquí automáticamente.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn gold" href="/pase.html?next=%2Fsetup.html" id="gatePase"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> Entrar con mi pase</a>
+        <button class="btn ghost" id="gateRetry" title="Si entraste en otra pestaña, vuelve a comprobar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Ya he entrado</button>
+      </div>
+      <details class="adv" style="margin-top:14px"><summary>¿Tienes una clave de administración del servidor? (<code>ADMIN_TOKEN</code> o <code>CRON_SECRET</code> de su <code>.env</code>)</summary>
+        <p class="muted" style="margin:6px 0 0">El pase de instalación ya no vale aquí: solo sirve para crear el primer acceso.</p>
+        <div class="row" style="margin-top:8px"><div class="field"><input id="gateToken" type="password" autocomplete="off" placeholder="la clave" /></div><button class="btn small" id="gateBtn">Desbloquear</button></div>
+      </details>
+      <p class="muted" id="gateMsg"></p>
+    </div>
+    <!-- v222 · recién instalado y sin el pase de instalación: se explica y se deja pegar el enlace -->
+    <div id="gatePass" class="hidden"><h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Crea tu acceso <span class="pill miss">primer arranque</span></h2><div id="gatePassMount"></div></div>
+  </div>
+
+  <!-- ERROR -->
+  <div id="fatal" class="fatal card hidden">
+    <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> El instalador no puede arrancar</h2>
+    <p class="desc" id="fatalText">El servidor no ha devuelto JSON válido.</p>
+    <pre id="fatalDetail"></pre>
+    <div class="card" style="background:var(--panel2);margin:0 0 14px">
+      <h2 style="font-size:14px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> Conectar con otro servidor del API (respaldo)</h2>
+      <p class="desc">Pega la URL de otro dominio del VPS que sí funcione (o <code>https://LA-IP-DE-TU-VPS</code>, aceptando el aviso del navegador una vez). Se guardará en este navegador y todas las llamadas /api irán allí; además se pedirá la reparación automática de este dominio.</p>
+      <div class="row" style="margin-bottom:6px">
+        <div class="field"><input type="text" id="altBase" placeholder="https://tu-otro-dominio.com" /></div>
+        <button class="btn small" id="altBaseBtn">Conectar</button>
+      </div>
+      <p class="muted">Arreglo automático en el VPS: <code>sudo systemctl restart bytgon</code> — el servidor detecta y repara este dominio solo.<br>
+      Manual (equivalente): <code>sudo bash scripts/bytgon-add-domain.sh TU-DOMINIO 4000 "$(pwd)" --disable-conflicts</code></p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="fatalRetry">Reintentar</button>
+      <a class="btn ghost" href="/admin.html">Volver al admin</a>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <!-- v171 · UN SOLO PASO: la tarjeta del acceso (o el estado del dueño) -->
+    <div id="cards"></div>
+
+    <div class="card" id="statusCard">
+      <div class="foot" style="align-items:center">
+        <div class="muted" id="progLabel" style="flex:1 1 300px">Estado</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn small gold" id="goAdmin" disabled><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Entrar al panel</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="adv card" id="advCard">
+      <summary><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-settings"/></svg> Opciones avanzadas — todo opcional (<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cpu"/></svg> IA propia · ✉ correo propio · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flame"/></svg> Firebase · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg> dominio/HTTPS · GitHub · Vercel)</summary>
+      <p class="desc" style="margin-top:8px">Nada de esto hace falta para entrar. La IA la conectas cuando quieras desde el panel (la key de <a href="https://api.bytgon.com/panel#keys" target="_blank" rel="noopener">api.bytgon.com</a> llega en un clic); aquí solo si prefieres dejarla guardada en el servidor.</p>
+      <div id="advCards"></div>
+      <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cloud"/></svg> GitHub y Vercel <span class="pill" id="corePill">…</span></h2>
+      <p class="desc" id="coreDesc">Solo si quieres espejo del proyecto en GitHub o deploys en Vercel para el agente.</p>
+      <div id="coreFields"></div>
+      <button class="btn" id="saveCore">Guardar</button>
+      <hr>
+      <p class="muted" id="socialMoved"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-megaphone"/></svg> Las <b>redes sociales</b> ya no se configuran aquí: se conectan dentro del panel, en <a href="/admin.html?chat=1&abrir=redes">Redes</a>.</p>
+      <div id="resyncBox" class="hidden"><hr>
+      <button class="btn ghost small" id="resyncBtn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Resync de variables desde Vercel</button></div>
+    </details>
+  </div>
+</div>
+
+
+<script type="module">
+/* v222 — módulo: diálogos y avisos del kit de la casa, y la tarjeta común «Crea tu acceso» (sabe del pase de instalación) */
+import { confirm as kConfirm, prompt as kPrompt, toast as kToast } from '/assets/studio-kit/kit.js?v=2550';
+import { topbar, mountClaim, installPass, setInstallPass, passFromText } from '/assets/entrada/core.js?v=255';
+topbar(document.getElementById('enTop'));
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* el pase de instalación llega en la dirección que da el instalador (…?token=…): assets/entrada/core.js lo guarda en esta pestaña
+   y lo quita de la barra de direcciones */
+let TOKEN = installPass();
+let STATE = null;
+
+function toast(msg, kind='ok'){ kToast(String(msg).replace(/^[✅❌🐲]\s*/u,''), { kind: kind==='err' ? 'bad' : 'ok', ms: 3800 }); }
+function headers(json=true){
+  const h={}; if(json) h['Content-Type']='application/json';
+  if(TOKEN) h['x-setup-token']=TOKEN;
+  /* v166 — el dueño (🎫 Pase de Casa) entra por su cookie firmada; de respaldo, el token de dispositivo */
+  try{ const dt = localStorage.getItem('bytgon_device'); if(dt) h['x-bytgon-device']=dt; }catch(e){}
+  return h;
+}
+async function api(path, opts={}){
+  try{
+    const r = await fetch(path, Object.assign({ credentials:'same-origin' }, opts));
+    const text = await r.text();
+    let j = null;
+    try { j = text ? JSON.parse(text) : null; }
+    catch { return { status:r.status, ok:false, j:null, text, parseError:true, contentType:r.headers.get('content-type') || '' }; }
+    return { status:r.status, ok:r.ok, j, text, parseError:false, contentType:r.headers.get('content-type') || '' };
+  }catch(e){
+    return { status:0, ok:false, j:null, text:String(e?.message||e), networkError:true };
+  }
+}
+/* /api/owner: cookie del pase (include) + cabecera de dispositivo */
+async function owner(action, body){
+  return api('/api/owner?action='+action, body ? { method:'POST', credentials:'include', headers:headers(), body:JSON.stringify(body) } : { credentials:'include', headers:headers(false) });
+}
+
+async function loadStatus(){
+  hideFatal();
+  const res = await api('/api/setup-status', { headers: headers(false) });
+  const { status, j } = res;
+  if(status===401){ showGate(j); return null; }
+  if(status!==200 || !j || j.ok === false){ showFatal(res); return null; }
+  return j;
+}
+function showGate(j){
+  $('#app').classList.add('hidden');
+  $('#fatal').classList.add('hidden');
+  $('#gate').classList.remove('hidden');
+  /* v222 — recién instalado y sin el pase de instalación: se explica y se deja pegar el enlace (la misma tarjeta que en el pase) */
+  const needPass = !!(j && j.needs_install_pass);
+  $('#gateOwner').classList.toggle('hidden', needPass); $('#gatePass').classList.toggle('hidden', !needPass);
+  if(needPass){ setInstallPass(''); TOKEN=''; mountClaim($('#gatePassMount'), { st:{ claim_needs_pass:true }, onPass:(v)=>{ TOKEN=v; reload(); } }); return; }
+  if(j && j.reason==='install-pass-spent'){ setInstallPass(''); TOKEN=''; }   /* el pase de instalación ya se usó: no se sigue mandando */
+  BytgonEmoji.setText($('#gateMsg'), j?.hint || '');
+  if(j && !j.claimed){ $('#gate h2').textContent='Instalador cerrado'; $('#gateDesc').textContent='Este Bytgon aún no tiene dueño, pero su acceso se gestiona fuera de aquí (Firebase): entra desde el propio equipo o con una clave de administración del servidor.'; }
+}
+function showFatal(res){
+  $('#app').classList.add('hidden');
+  $('#gate').classList.add('hidden');
+  $('#fatal').classList.remove('hidden');
+  const msg = res.networkError
+    ? 'No se pudo contactar con /api/setup-status.'
+    : (res.parseError
+      ? 'La ruta /api/setup-status devolvió HTML/texto en vez de JSON. Causa típica: este dominio está sirviendo SOLO los archivos estáticos (Nginx u hosting sin proxy /api hacia el backend Node), por eso funciona por IP pero no por el dominio. Usa el respaldo de abajo o ejecuta el comando de arreglo definitivo.'
+      : 'La ruta /api/setup-status respondió con error.');
+  BytgonEmoji.setText($('#fatalText'), msg);
+  const preview = (res.text || JSON.stringify(res.j || {}, null, 2) || '').slice(0, 4000);
+  BytgonEmoji.setText($('#fatalDetail'), `HTTP ${res.status || 'sin respuesta'}\ncontent-type: ${res.contentType || '-'}\n\n${preview || '(sin cuerpo)'}`);
+}
+function hideFatal(){ $('#fatal').classList.add('hidden'); }
+
+const CORE = [
+  { key:'GITHUB_TOKEN', label:'GitHub token (scope repo)', req:false, url:'https://github.com/settings/tokens', ph:'ghp_…', validate:'github' },
+  { key:'GITHUB_REPO', label:'GitHub repo', req:false, url:'', ph:'usuario/repositorio' },
+  { key:'GITHUB_BRANCH', label:'GitHub branch (opcional)', req:false, url:'', ph:'main' },
+  { key:'VERCEL_TOKEN', label:'Vercel token', req:false, url:'https://vercel.com/account/tokens', ph:'…', validate:'vercel' },
+  { key:'VERCEL_PROJECT_ID', label:'Vercel Project ID', req:false, url:'https://vercel.com/dashboard', ph:'prj_…' },
+];
+
+function fieldHtml(f, val){
+  const st = val?.present ? '<span class="pill ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> configurada</span>'
+    : (f.req ? '<span class="pill miss">falta</span>' : '<span class="pill">opcional</span>');
+  const link = f.url ? ` · <a href="${f.url}" target="_blank" rel="noopener">obtener</a>` : '';
+  return `<div class="row">
+    <div class="field">
+      <label>${f.label} ${st}${link}</label>
+      <input type="${/TOKEN|SECRET|KEY/.test(f.key)?'password':'text'}" data-k="${f.key}" placeholder="${val?.present?'•••• (guardada, deja vacío para mantener)':(f.ph||'')}" />
+    </div>
+  </div>`;
+}
+
+const VIA = { local:'el propio equipo', token:'pase de instalación', owner:'dueño', 'first-boot':'primer arranque' };
+
+function render(){
+  const s = STATE;
+  const nat = s.native || { available:false };
+  const isOwner = !!(nat.is_owner || s.via==='local' || s.via==='owner');
+  BytgonEmoji.setText($('#nodeBadge'), 'Node '+(s.node||'')+' · acceso: '+(VIA[s.via]||s.via||'')+(s.domain&&s.domain.host?' · '+s.domain.host:''));
+
+  /* v171 — NINGUNA puerta: con el pase reclamado ya se entra (la IA es opcional) */
+  const cloud = s.cloud||{};
+  const mail = s.mail||{};
+  const googleOk = !!(nat.available && cloud.available && cloud.google!==false);
+  const ready = nat.available ? !!s.native_ready : !!s.minimal_ready;
+  $('#goAdmin').disabled = !ready;
+  $('#progLabel').innerHTML = BytgonEmoji.html((nat.available
+      ? (nat.claimed?'<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> acceso creado</span>':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> acceso: <span class="warn">pendiente</span>')
+      : (s.minimal_ready?'<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> listo</span>':'<span class="warn">faltan claves del núcleo</span>'))
+    +' · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cpu"/></svg> IA: '+(s.ai_ready?'<span class="ok">key en el servidor</span>':'<span class="muted">se conecta desde el panel (opcional)</span>')
+    +' · ✉ códigos: '+(mail.ready?'<span class="ok">Resend propio</span>':(mail.relay?'<span class="ok">Bytgon Cloud</span>':'<span class="warn">sin correo</span>'))
+    +(googleOk?' · <span class="ok">Google listo</span>':''));
+  $('#statusCard').classList.toggle('hidden', !nat.available || !nat.claimed || !isOwner);
+
+  let h='';
+  const googleBtn = (label, next) => googleOk
+    ? '<a class="btn ghost" id="googleBtn" href="/api/owner?action=google-start&next='+encodeURIComponent(next)+'" style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.6-5.7l-7.7-6c-2.1 1.4-4.8 2.3-7.9 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> '+label+'</a>'
+    : (nat.available && cloud.enabled && cloud.google===false ? '<span class="muted">Google no disponible todavía en Bytgon Cloud.</span>' : '');
+
+  /* ── EL PASO ÚNICO: crea tu acceso ── */
+  if(!nat.available){
+    h+='<div class="card"><h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> Tu acceso <span class="pill err">solo en tu servidor o tu equipo</span></h2><p class="desc">Este proceso es serverless (Vercel): el pase vive en tu central. Abre el instalador desde el dominio de tu VPS. Aquí el login es con Google (Firebase, en Opciones avanzadas).</p></div>';
+  } else if(!nat.claimed){
+    /* v222 — la tarjeta común (assets/entrada/core.js): correo + contraseña opcional + Google, con el pase de instalación si lo hay */
+    h+='<div class="card" id="claimCard"><h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Crea tu acceso <span class="pill miss">primer arranque</span></h2><div id="claimMount"></div></div>';
+  } else if(isOwner){
+    const ems = nat.emails||[];
+    h+='<div class="card"><h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> Tu acceso está listo <span class="pill ok">eres el dueño</span></h2>'
+      +'<p class="desc">Este navegador es el dueño. Tus correos para entrar desde otros dispositivos (código de 6 dígitos o contraseña):</p><div class="list">'
+      +(ems.length?ems.map(e=>'<div class="item"><div class="grow"><b>'+esc(e.email)+'</b> '+(e.hasPassword?'<span class="pill ok">con contraseña</span>':'<span class="pill miss">sin contraseña · entra con código</span>')+(e.label&&/google/i.test(e.label)?' <span class="pill">Google</span>':'')+'</div><button class="btn small ghost" data-pw="'+esc(e.email)+'">'+(e.hasPassword?'Cambiar contraseña':'Poner contraseña')+'</button></div>').join(''):'<div class="item muted">Sin correo todavía: añade el tuyo (recomendado).</div>')+'</div>'
+      +'<div class="row"><div class="field"><input id="addEmail" type="email" placeholder="añadir correo"></div><div class="field"><input id="addPw" type="password" placeholder="contraseña (opcional, 6+)"></div><button class="btn small" id="addEmailBtn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg> Añadir</button></div>'
+      +'<div class="msg" id="emailMsg"></div>'
+      +'<div class="row" style="align-items:center"><button class="btn gold" id="goAdmin2" style="font-size:16px;padding:12px 22px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Entrar al panel</button>'+googleBtn('Vincular mi cuenta de Google','/setup.html')+'</div>'
+      +'<p class="muted">Dispositivos con pase: '+(nat.devices||0)+' · <a href="/pase.html">gestionar accesos y dispositivos</a></p></div>';
+  } else {
+    h+='<div class="card"><h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock"/></svg> Este Bytgon ya tiene dueño</h2><p class="desc">Este navegador no está autorizado. Entra con tu correo en el <a href="/pase.html?next=%2Fsetup.html"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> pase</a>'+(googleOk?' o ':'')+'</p>'+googleBtn('Continuar con Google','/setup.html')+'</div>';
+  }
+
+  /* ── OPCIONES AVANZADAS (plegadas): IA · correo · Firebase · dominio ── */
+  let a='';
+
+  /* 🧠 IA — api.bytgon.com el primero */
+  a+='<h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cpu"/></svg> Proveedor de IA <span class="pill '+(s.ai_ready?'ok':'')+'">'+(s.ai_ready?'key guardada en el servidor':'opcional')+'</span></h2>'
+    +'<p class="desc">Pega una key y pulsa <b>Validar</b>: se guarda en el servidor y el panel la usa. La más fácil es la de <b>api.bytgon.com</b> (una key, todos los modelos); Groq, Gemini y OpenRouter tienen plan gratis. Si no se puede comprobar (red lenta), se guarda igualmente.</p><div class="grid" id="aiGrid">'
+    + (s.ai||[]).map(p=>{
+      const st = p.present?'<span class="pill ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> guardada</span>':(p.recommended?'<span class="pill rec">recomendado</span>':'');
+      const link = p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener" class="muted">obtener key</a>`:'<span class="muted">sin key</span>';
+      const inp = `<div class="k"><input type="password" data-ai="${esc(p.key)}" placeholder="${p.present?'•••• guardada':'pega la key'}" />
+           <button class="btn small" data-validate="${esc(p.key)}" data-prov="${esc(p.provider||'')}">Validar</button></div>`;
+      return `<div class="prov${p.recommended?' rec':''}"><h3>${esc(p.label)} ${st}</h3>${inp}${p.hint?'<div class="muted" style="margin-top:6px">'+esc(p.hint)+'</div>':''}<div style="margin-top:8px">${link}</div><div class="muted" data-vres="${esc(p.key)}" style="margin-top:6px"></div></div>`;
+    }).join('')+'</div><hr>';
+
+  /* ✉ CORREO — por defecto el relay de Bytgon Cloud; Resend propio opcional */
+  a+='<h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-mail"/></svg> Correo para los códigos de 6 dígitos <span class="pill '+(mail.ready?'ok':(mail.relay?'ok':''))+'">'+(mail.ready?'Resend propio':(mail.relay?'Bytgon Cloud (de serie)':'sin correo'))+'</span></h2>'
+    +'<p class="desc">'+(mail.ready?'Remitente en uso: <code>'+esc(mail.from||'')+'</code>'+(mail.from_is_fallback?' <span class="warn">(de respaldo)</span>':'')+'.':'De serie, los códigos salen por el relay de <b>Bytgon Cloud</b> (api.bytgon.com) sin configurar nada'+(cloud.enabled&&!cloud.registered?' <span class="warn">(este servidor aún no ha conseguido registrarse: reintenta más tarde)</span>':'')+'. Si prefieres tu propio remitente, pon aquí una key gratis de <a href="https://resend.com/api-keys" target="_blank" rel="noopener">resend.com</a>.')+'</p>'
+    +(mail.note&&(mail.ready||!mail.relay)?'<p class="muted" style="margin:-6px 0 12px">'+esc(mail.note)+'</p>':'')
+    +'<div id="emailFields">'+fieldHtml({key:'RESEND_API_KEY',label:'Resend API key (opcional)',url:'https://resend.com/api-keys',ph:'re_…'}, (s.email||{}).RESEND_API_KEY)
+    +fieldHtml({key:'FROM_EMAIL',label:'Remitente (correo de un dominio verificado en Resend)',ph:'hola@tudominio.com'}, (s.email||{}).FROM_EMAIL)+'</div>'
+    +'<div class="row" style="margin:0"><button class="btn" id="saveEmail">Guardar correo</button>'+(isOwner&&nat.available?'<button class="btn ghost" id="mailTestBtn" '+(mail.codes_ready?'':'disabled')+' title="Envía un código de prueba real a tu correo de dueño"><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-mail"/></svg> Probar envío a mi correo</button>':'')+'</div><div class="msg" id="mailMsg"></div><hr>';
+
+  /* 🔥 FIREBASE propio (flujo v167 intacto) */
+  const fb = s.firebase||{};
+  const cands = fb.candidates||[];
+  a+='<h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flame"/></svg> Firebase propio / login con Google <span class="pill '+(fb.active?'ok':'')+'">'+(fb.active?'activo: '+esc(fb.project_id):(fb.project_id&&fb.project_id!=='bytgon-local'?'servidor: '+esc(fb.project_id):'opcional'))+'</span></h2>'
+    +'<p class="desc">«Continuar con Google» ya funciona de serie por Bytgon Cloud. Esto es solo si quieres usar <b>tu propio proyecto Firebase</b>: actívalo con un clic sin salir de aquí.</p>';
+  if(fb.active) a+='<p class="muted"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> Las páginas usan la config web de <code>'+esc(fb.source||'')+'</code> para el proyecto <b>'+esc(fb.project_id)+'</b> (authDomain '+esc(fb.web&&fb.web.authDomain||'')+').</p>';
+  else if(fb.reason) a+='<p class="muted">'+esc(fb.reason)+'</p>';
+  if(cands.length){
+    a+='<div class="list">'+cands.map(c=>'<div class="item"><div class="grow"><b>'+esc(c.projectId)+'</b> <span class="muted">'+esc(c.source)+' · '+esc(c.authDomain)+'</span>'+(c.matches_server?' <span class="pill ok">en uso</span>':'')+'</div>'+(c.matches_server?'':'<button class="btn small gold" data-fbuse="'+esc(c.projectId)+'">🔥 Usar mi Firebase «'+esc(c.projectId)+'» (1 clic)</button>')+'</div>').join('')+'</div>';
+  }
+  a+='<details class="adv"><summary>Pegar la configuración de otro proyecto Firebase (snippet <code>firebaseConfig</code>)</summary>'
+    +'<p class="muted" style="margin-top:8px">Consola de Firebase → ⚙ Configuración del proyecto → Tus apps → SDK → copia el bloque <code>const firebaseConfig = {…}</code> y pégalo aquí. Activa además Authentication → Google y añade este dominio en «Authorized domains».</p>'
+    +'<textarea id="fbSnippet" rows="5" placeholder="const firebaseConfig = { apiKey: &quot;…&quot;, authDomain: &quot;…&quot;, projectId: &quot;…&quot;, … };"></textarea>'
+    +'<div class="row" style="margin-top:8px"><div class="field"><input id="fbEmails" type="text" placeholder="correos de Google que podrán entrar (coma) — los del pase se añaden solos"></div><button class="btn small" id="fbSnippetBtn">Activar</button></div></details>'
+    +'<div class="msg" id="fbMsg"></div><hr>';
+
+  /* 🌐 DOMINIO Y HTTPS (flujo v167 intacto, no bloqueante, estado real) */
+  const dom = s.domain||null;
+  a+='<h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg> Dominio y HTTPS <span class="pill '+(dom&&dom.current&&dom.current.letsencrypt?'ok':'')+'">'+(dom?(dom.current?(dom.current.letsencrypt?'🔒 HTTPS real':(dom.current.is_ip?'IP · autofirmado':(dom.current.self_signed?'autofirmado':'sin HTTPS'))):'—'):'solo en tu VPS')+'</span></h2>';
+  if(!dom){ a+='<p class="desc">En Vercel el HTTPS lo pone Vercel. En tu VPS, Bytgon crea el vhost de nginx y el certificado Let\'s Encrypt él solo.</p>'; }
+  else {
+    const c=dom.current||{};
+    a+='<p class="desc">Estás entrando por <b>'+esc(dom.host)+'</b>'+(dom.https_now?' por HTTPS ✓':' por HTTP')+'. '
+      +(c.is_ip?'Con la IP el certificado es autofirmado (el navegador avisa una vez; el micrófono funciona). Para un candado verde apunta un dominio a <code>'+esc(c.public_ip||'')+'</code> y añádelo aquí: el HTTPS real se hace solo.'
+        :(c.letsencrypt?'Certificado Let\'s Encrypt activo'+(c.redirect?' con redirección automática a https':'')+'.':(c.self_signed?'Aún con certificado autofirmado: '+esc((c.certbot&&c.certbot.status)||'')+(c.certbot&&c.certbot.next_retry?' · próximo reintento automático: '+new Date(c.certbot.next_retry).toLocaleString():''):'Sin certificado todavía.')))+'</p>';
+    if(!c.is_ip && c.valid_host) a+='<p class="muted">DNS → '+(c.dns_ok===null?'sin comprobar':(c.dns_ok?'<span class="ok">apunta a este servidor ✓</span>':'<span class="err">NO apunta aquí</span> ('+esc((c.dns_ips||[]).join(', ')||'sin registro A')+' · esta IP: '+esc(c.public_ip||'?')+')'))+(c.via_cloudflare?' · vía Cloudflare':'')+' · certbot '+(c.certbot&&c.certbot.available?'instalado':'<span class="warn">no instalado (Bytgon lo instala solo al pedir el certificado)</span>')+'</p>';
+    /* v172 · dominios por INTENCIÓN: rol (propio · web externa · sin confirmar) + acciones reversibles */
+    const roleHtml=(d)=>{ if(d.role==='external') return '<span class="pill" title="Pertenece a otra web de esta máquina: Bytgon no lo toca"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bird"/></svg> web externa</span>';
+      if(d.role==='static') return '<span class="pill ok" title="Web con raíz propia; solo la API va a Bytgon"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folder"/></svg> raíz propia</span>';
+      if(d.by==='legacy'||!d.role) return '<span class="pill miss" title="Aprovisionado por tráfico en versiones anteriores: confírmalo o libéralo"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> sin confirmar</span>';
+      return '<span class="pill ok" title="Asignado por '+esc(d.by||'el dueño')+'"><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> propio</span>'; };
+    const actsHtml=(d)=>{ const b=(act,label,cls,title)=>'<button class="btn small '+(cls||'ghost')+'" data-dom-act="'+act+'" data-host="'+esc(d.host)+'" title="'+esc(title||'')+'">'+label+'</button>';
+      if(d.role==='external') return b('assign','Asignar a Bytgon','ghost','Bytgon volverá a administrarlo (si otra web lo sirve, pedirá confirmación para tomar el control)');
+      let h=''; if(d.by==='legacy'||!d.role) h+=b('confirm','Confirmar','ghost','Confirmar que este dominio es de Bytgon (pide HTTPS real)');
+      h+=b('release','Liberar','ghost','Bytgon deja de servirlo: copia de seguridad del vhost, y no vuelve a tocarlo');
+      if(d.by==='legacy'||!d.role) h+=b('forget','Olvidar','ghost','Quitar del todo (basura de escáneres, nombres que no usas)');
+      return h; };
+    if((dom.domains||[]).length) a+='<div class="list">'+dom.domains.map(d=>'<div class="item" style="flex-wrap:wrap;gap:6px"><div class="grow"><b>'+esc(d.host)+'</b> '+roleHtml(d)+' '+(d.role==='external'?'':(d.letsencrypt?'<span class="pill ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock"/></svg> Let\'s Encrypt</span>':(d.self_signed?'<span class="pill miss">autofirmado</span>':'<span class="pill">sin HTTPS</span>')))+(d.dns_ok===false&&d.role!=='external'?' <span class="pill err">DNS no apunta</span>':'')+((d.conflicts||[]).length&&d.role!=='external'?' <span class="pill err" title="'+esc(d.conflicts.join(', '))+'">⚠ otro vhost también lo reclama</span>':'')+(d.takeover?' <span class="pill" title="Se tomó el control de un vhost ajeno (reversible con Liberar)">control tomado</span>':'')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+actsHtml(d)+(d.role!=='external'?'<a class="muted" style="align-self:center" href="https://'+esc(d.host)+'/setup.html" target="_blank" rel="noopener">abrir</a>':'')+'</div></div>').join('')+'</div>';
+    const ov=dom.overview||null;
+    if(ov&&(ov.observed||[]).length) a+='<p class="muted" style="margin-top:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-eye"/></svg> Tráfico visto con otros nombres (solo información; Bytgon no hace nada con ellos): '+ov.observed.slice(0,8).map(o=>'<code>'+esc(o.host)+'</code> <button class="btn small ghost" data-dom-act="assign" data-host="'+esc(o.host)+'" title="Asignarlo a Bytgon (si otra web lo sirve, se pedirá confirmación)">asignar</button>').join(' · ')+'</p>';
+    a+='<p class="muted" style="margin-top:6px">Regla de la casa (v172): Bytgon solo administra los dominios que TÚ le asignas aquí. Ver tráfico con un nombre nunca crea nada; si otra web de este servidor ya sirve un dominio, Bytgon no lo captura. Desde el VPS: <code>sudo bash scripts/bytgon-domain.sh audit</code>.</p>';
+    a+='<div class="row" style="margin:10px 0 0"><div class="field"><label>Añadir un dominio (apunta antes su DNS tipo A a '+esc(c.public_ip||'la IP del VPS')+')</label><input id="domInput" type="text" placeholder="midominio.com"></div><button class="btn small" id="domAddBtn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg> Añadir y pedir HTTPS</button><button class="btn small ghost" id="domCheckBtn">Comprobar DNS</button></div><div class="msg" id="domMsg"></div>';
+  }
+  a+='<hr>';
+
+  $('#cards').innerHTML=BytgonEmoji.html(h);
+  { const cm=$('#claimMount'); if(cm) mountClaim(cm, { st:{ claim_needs_pass:false, google_login:googleOk, cloud }, next:'/admin.html', label:'Instalador', onDone:()=>{ toast('Acceso creado: entrando en tu panel…'); setTimeout(()=>{ location.href='/admin.html'; }, 700); } }); }
+  $('#advCards').innerHTML=BytgonEmoji.html(a);
+
+  /* avanzado */
+  $('#corePill').className = 'pill '+(s.can_persist_github?'ok':'');
+  BytgonEmoji.setText($('#corePill'), s.can_persist_github ? 'GitHub conectado' : 'opcional');
+  /* v222 — en modo local los valores de GitHub son virtuales (el proyecto vive en este equipo): no se pintan como «configurada» */
+  const coreVal = (k) => (s.github_local && /^GITHUB_/.test(k)) ? { present:false } : s.core[k];
+  $('#coreFields').innerHTML = BytgonEmoji.html(CORE.map(f=>fieldHtml(f, coreVal(f.key))).join(''));
+  $('#coreDesc').textContent = s.github_local ? 'Este Bytgon guarda su proyecto en el propio equipo. Solo si quieres, además, un espejo en GitHub o despliegues en Vercel.' : 'Solo si quieres espejo del proyecto en GitHub o despliegues en Vercel para el agente.';
+  /* v222 — «Resync desde Vercel» solo si hay Vercel configurado (en un servidor propio viene apagado de fábrica) */
+  $('#resyncBox').classList.toggle('hidden', !(s.core && s.core.VERCEL_TOKEN && s.core.VERCEL_TOKEN.present));
+
+  wire();
+}
+
+async function save(keys, okMsg){
+  if(!Object.keys(keys).length){ toast('Nada que guardar','err'); return false; }
+  const res = await api('/api/setup-save', { method:'POST', headers:headers(), body:JSON.stringify({ keys }) });
+  const { status, j } = res;
+  if(status===200 && j?.ok){ toast(okMsg||'Guardado ✓','ok'); await reload(); return true; }
+  if(res.parseError || status >= 500 || status === 0) showFatal(res);
+  toast('Error: '+(j?.error||status),'err');
+  return false;
+}
+async function reload(){ const s=await loadStatus(); if(s){ STATE=s; $('#app').classList.remove('hidden'); render(); } }
+function msgAt(id, html){ const el=$(id); if(el) el.innerHTML=BytgonEmoji.html(html); }
+
+function wire(){
+  /* ① el acceso lo crea la tarjeta común (mountClaim, arriba) */
+  const ga=$('#goAdmin2'); if(ga) ga.onclick=()=>{ location.href='/admin.html'; };
+  const addBtn=$('#addEmailBtn');
+  if(addBtn) addBtn.onclick=async()=>{
+    const em=($('#addEmail').value||'').trim(), pw=$('#addPw').value||'';
+    if(!em) return msgAt('#emailMsg','<span class="err">escribe un correo</span>');
+    if(pw&&pw.length<6) return msgAt('#emailMsg','<span class="err">contraseña de 6+ caracteres</span>');
+    const r=await owner('email-register',{ email:em, password:pw, label:'Instalador' });
+    if(r.j&&r.j.ok){ toast('Correo guardado ✓'); await reload(); } else msgAt('#emailMsg','<span class="err">'+esc((r.j&&r.j.error)||'no se pudo guardar')+'</span>');
+  };
+  $$('#cards [data-pw]').forEach(b=>b.onclick=async()=>{
+    const pw=await kPrompt({ title:'Contraseña para entrar', label:b.dataset.pw, type:'password', placeholder:'6 caracteres o más', ok:'Guardar', validate:(x)=>(x.length>=6?'':'Necesita 6 caracteres o más.') }); if(pw==null) return;
+    const r=await owner('email-password',{ email:b.dataset.pw, password:pw });
+    if(r.j&&r.j.ok){ toast('Contraseña guardada ✓'); await reload(); } else msgAt('#emailMsg','<span class="err">'+esc((r.j&&r.j.error)||'error')+'</span>');
+  });
+
+  /* ② IA */
+  $$('#aiGrid [data-validate]').forEach(b=>{
+    b.onclick = async ()=>{
+      const key=b.dataset.validate; const prov=b.dataset.prov;
+      const inp=$(`#aiGrid input[data-ai="${key}"]`); const v=inp.value.trim();
+      const res=$(`[data-vres="${key}"]`);
+      if(!v){ res.textContent='pega la key primero'; return; }
+      res.textContent='validando…'; b.disabled=true;
+      const apiRes = await api('/api/setup-validate',{method:'POST',headers:headers(),body:JSON.stringify({provider:prov,key:v})});
+      const { j } = apiRes;
+      b.disabled=false;
+      if(apiRes.parseError || apiRes.status >= 500 || apiRes.status === 0){ showFatal(apiRes); res.innerHTML='<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> endpoint no disponible</span>'; return; }
+      /* v171 — tri-estado: válida → guardar · rechazada → no · no verificable → se guarda igualmente */
+      if(j?.valid){ res.innerHTML=BytgonEmoji.html('<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+esc(j.detail)+' — guardando…</span>'); await save({[key]:v}); }
+      else if(j && j.valid===null){ res.innerHTML=BytgonEmoji.html('<span class="warn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+esc(j.detail||'no se pudo comprobar')+'</span>'); await save({[key]:v}, 'Key guardada (sin comprobar)'); }
+      else res.innerHTML=BytgonEmoji.html('<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc(j?.detail||'no válida')+'</span>');
+    };
+  });
+
+  /* ③ correo */
+  $('#saveEmail').onclick = async ()=>{
+    const keys={}; $$('#emailFields input').forEach(i=>{ if(i.value.trim()) keys[i.dataset.k]=i.value.trim(); });
+    if(keys.RESEND_API_KEY){
+      msgAt('#mailMsg','validando la key de Resend…');
+      const v = await api('/api/setup-validate',{method:'POST',headers:headers(),body:JSON.stringify({provider:'resend',key:keys.RESEND_API_KEY})});
+      if(v.j && v.j.valid===false){ msgAt('#mailMsg','<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> La key de Resend no es válida ('+esc(v.j.detail||'')+')</span>'); return; }
+    }
+    if(await save(keys,'Correo guardado ✓')) msgAt('#mailMsg','<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> guardado. Pulsa «Probar envío» para comprobar que llega.</span>');
+  };
+  const mt=$('#mailTestBtn');
+  if(mt) mt.onclick=async()=>{
+    mt.disabled=true; msgAt('#mailMsg','enviando un correo de prueba…');
+    const r=await owner('mail-test',{});
+    mt.disabled=false;
+    if(r.j&&r.j.ok) msgAt('#mailMsg','<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-inbox"/></svg> Enviado a '+esc(r.j.to||'')+(r.j.via==='bytgon-cloud'?' por Bytgon Cloud':' desde '+esc(r.j.from||''))+(r.j.fallback?' (remitente de respaldo)':'')+'. Mira la bandeja (y spam).</span>'+(r.j.warning?'<br><span class="muted">'+esc(r.j.warning)+'</span>':''));
+    else msgAt('#mailMsg','<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> No se pudo enviar'+(r.j&&r.j.detail?': '+esc(r.j.detail):(r.j&&r.j.error?': '+esc(r.j.error):''))+'</span>'+(r.j&&r.j.hint?'<br><span class="muted"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lightbulb"/></svg> '+esc(r.j.hint)+'</span>':''));
+  };
+
+  /* ④ firebase */
+  $$('[data-fbuse]').forEach(b=>b.onclick=async()=>{   /* v222: estos botones viven en «Opciones avanzadas», no en #cards: nadie los escuchaba */
+    b.disabled=true; msgAt('#fbMsg','activando '+b.dataset.fbuse+'…');
+    const r=await api('/api/firebase-config',{method:'POST',credentials:'include',headers:headers(),body:JSON.stringify({action:'activate',projectId:b.dataset.fbuse})});
+    b.disabled=false; fbResult(r);
+  });
+  const fbs=$('#fbSnippetBtn');
+  if(fbs) fbs.onclick=async()=>{
+    const sn=$('#fbSnippet').value.trim(); if(!sn) return msgAt('#fbMsg','<span class="err">pega el snippet firebaseConfig</span>');
+    fbs.disabled=true; msgAt('#fbMsg','activando…');
+    const r=await api('/api/firebase-config',{method:'POST',credentials:'include',headers:headers(),body:JSON.stringify({action:'activate',snippet:sn,admin_emails:$('#fbEmails').value})});
+    fbs.disabled=false; fbResult(r);
+  };
+  async function fbResult(r){
+    if(r.j&&r.j.ok){ msgAt('#fbMsg','<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flame"/></svg> Firebase '+esc(r.j.project_id)+' activo'+(r.j.admin_emails&&r.j.admin_emails.length?' · Google admitido para: '+esc(r.j.admin_emails.join(', ')):'')+'</span><br><span class="muted">'+(r.j.next_steps||[]).map(esc).join('<br>')+'</span>'); toast('Firebase activado ✓'); await reload(); }
+    else msgAt('#fbMsg','<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc((r.j&&r.j.error)||('HTTP '+r.status))+(r.j&&r.j.hint?' — '+esc(r.j.hint):'')+'</span>');
+  }
+
+  /* ⑤ dominio */
+  const da=$('#domAddBtn');
+  if(da) da.onclick=async()=>{
+    const host=($('#domInput').value||'').trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0];
+    if(!host) return msgAt('#domMsg','<span class="err">escribe el dominio</span>');
+    da.disabled=true; msgAt('#domMsg','creando el vhost y pidiendo el certificado…');
+    await domAssign(host, false);
+    da.disabled=false;
+  };
+  /* v172 · asignar con confirmación explícita si otro vhost ya sirve el dominio (tomar el control es reversible) */
+  async function domAssign(host, takeover){
+    const r=await api('/api/domain-register',{method:'POST',credentials:'include',headers:headers(),body:JSON.stringify({host,action:'assign',allow:true,takeover:!!takeover})});
+    if(r.j&&r.j.ok){ msgAt('#domMsg','<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+esc(r.j.note||'listo')+'</span>'+domLine(r.j.status)); setTimeout(reload,1500); return; }
+    if(r.j&&r.j.error==='foreign-vhost'){
+      const files=(r.j.conflicts||[]).join(', ');
+      msgAt('#domMsg','<span class="warn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+esc(host)+' ya lo sirve otra web de este servidor ('+esc(files)+'). Bytgon no lo captura.</span>');
+      if(await kConfirm({ title:'Ese dominio ya lo sirve otra web', text: host+' lo atiende otra web de este servidor ('+files+'). ¿Quieres que Bytgon tome el control de ese dominio?', detail:'Esa otra web dejará de responder en ese nombre. Se guarda copia de su configuración en /etc/nginx/bytgon-disabled/ y es reversible con «Liberar». Si solo querías que esa web use la API de Bytgon, cancela: ya funciona sin ceder el dominio.', ok:'Tomar el control', danger:true })) return domAssign(host, true);
+      return;
+    }
+    msgAt('#domMsg','<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc((r.j&&(r.j.note||r.j.error))||('HTTP '+r.status))+'</span>');
+  }
+  document.querySelectorAll('[data-dom-act]').forEach(b=>{ b.onclick=async()=>{
+    const host=b.dataset.host, act=b.dataset.domAct; b.disabled=true;
+    if(act==='assign'||act==='confirm'){ msgAt('#domMsg','asignando '+esc(host)+'…'); await domAssign(host,false); b.disabled=false; return; }
+    if(act==='release' && !(await kConfirm({ title:'Liberar '+host, text:'Bytgon dejará de servirlo.', detail:'Se guarda copia de su configuración; el dominio queda marcado como de otra web y Bytgon no volverá a tocarlo.', ok:'Liberar', danger:true }))) { b.disabled=false; return; }
+    if(act==='forget' && !(await kConfirm({ title:'Olvidar '+host, text:'Se quita su configuración (con copia) y desaparece de la lista.', ok:'Olvidar', danger:true }))) { b.disabled=false; return; }
+    msgAt('#domMsg',(act==='release'?'liberando ':'olvidando ')+esc(host)+'…');
+    const r=await api('/api/domain-register',{method:'POST',credentials:'include',headers:headers(),body:JSON.stringify({host,action:act})});
+    b.disabled=false;
+    if(r.j&&r.j.ok){ msgAt('#domMsg','<span class="ok"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+esc(r.j.note||'hecho')+'</span>'); setTimeout(reload,1200); }
+    else msgAt('#domMsg','<span class="err"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc((r.j&&(r.j.note||r.j.error))||('HTTP '+r.status))+'</span>');
+  }; });
+  const dc=$('#domCheckBtn');
+  if(dc) dc.onclick=async()=>{
+    const host=($('#domInput').value||'').trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0] || (STATE.domain&&STATE.domain.host) || '';
+    if(!host) return; dc.disabled=true; msgAt('#domMsg','comprobando DNS de '+esc(host)+'…');
+    const r=await api('/api/domain-diag?host='+encodeURIComponent(host)+'&dns=1',{credentials:'include'});
+    dc.disabled=false;
+    if(r.j&&r.j.host) msgAt('#domMsg',domLine(r.j.host)); else msgAt('#domMsg','<span class="err">sin respuesta</span>');
+  };
+  function domLine(st){ if(!st) return ''; return '<br><span class="muted">'+esc(st.host)+': DNS '+(st.dns_ok?'<span class="ok">apunta aquí ✓</span>':'<span class="err">no apunta</span> ('+esc((st.dns_ips||[]).join(', ')||'sin registro')+' → debe ser '+esc(st.public_ip||'?')+')')+' · HTTPS: '+esc(st.https)+(st.certbot&&st.certbot.status?' · certbot: '+esc(st.certbot.status):'')+'</span>'; }
+
+  /* avanzado */
+  $('#saveCore').onclick = ()=>{
+    const keys={}; $$('#coreFields input').forEach(i=>{ if(i.value.trim()) keys[i.dataset.k]=i.value.trim(); });
+    save(keys,'Guardado ✓');
+  };
+}
+
+$('#resyncBtn').onclick = async ()=>{
+  $('#resyncBtn').disabled=true; toast('Resincronizando…');
+  const apiRes = await api('/api/admin-resync',{method:'POST',headers:{'x-admin-token':TOKEN}});
+  const j = apiRes.j;
+  $('#resyncBtn').disabled=false;
+  if(apiRes.status===200 && j?.ok){ toast(`Resync ✓ (+${j.added||0} nuevas, ${j.replaced||0} reparadas)`,'ok'); await reload(); }
+  else { if(apiRes.parseError || apiRes.status >= 500 || apiRes.status === 0) showFatal(apiRes); toast('Resync: '+(j?.error||apiRes.status),'err'); }
+};
+$('#goAdmin').onclick = ()=> location.href='/admin.html';
+/* v171 — si el panel te mandó aquí con ?abrir=avanzado (o #avanzado), despliega las opciones */
+try{ if(/avanzado|advanced/i.test(location.hash+location.search)) $('#advCard').open = true; }catch(e){}
+$('#fatalRetry').onclick = reload;
+$('#altBaseBtn').onclick = async ()=>{
+  const v = ($('#altBase').value||'').trim();
+  if(!v) return toast('Escribe una URL (ej: https://tu-otro-dominio.com)','err');
+  if(!window.BytgonAPI) return toast('api-base.js no cargó; recarga la página.','err');
+  $('#altBaseBtn').disabled = true;
+  const r = await BytgonAPI.setBase(v);
+  $('#altBaseBtn').disabled = false;
+  if(r.ok){ toast('Conectado. Reparando este dominio y recargando…'); setTimeout(()=>location.reload(), 1200); }
+  else toast(r.error||'No respondió JSON', 'err');
+};
+$('#gateBtn').onclick = async ()=>{
+  TOKEN = passFromText($('#gateToken').value) || $('#gateToken').value.trim();
+  setInstallPass(TOKEN);
+  const s = await loadStatus();
+  if(s){ STATE=s; $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden'); render(); }
+};
+$('#gateRetry').onclick = async ()=>{
+  try{ sessionStorage.removeItem('bytgon_no_owner'); }catch(e){}
+  const s = await loadStatus();
+  if(s){ STATE=s; $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden'); render(); }
+  else toast('Todavía no: entra con tu pase en ESTE navegador y vuelve.','err');
+};
+
+reload();
+</script>
+</body>
+</html>

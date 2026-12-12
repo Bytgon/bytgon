@@ -1,0 +1,6 @@
+{
+  "name": "bytgon-guia-agente",
+  "description": "El manual de Bytgon sobre SÍ MISMO: quién es, dónde corre (Vercel/VPS/Desktop), cuál es la central del usuario, qué herramienta usar para cada intención, sus 3 memorias, sus estudios, y las reglas de oro (jamás SSH, jamás sobrescribir sin files_diff, guardar en la central). Léela cuando dudes de dónde estás, de qué herramienta toca, o al empezar tareas grandes.",
+  "version": "1.0.0",
+  "tags": ["bytgon", "identidad", "mapa", "herramientas", "central", "vps", "memoria", "v55"]
+}

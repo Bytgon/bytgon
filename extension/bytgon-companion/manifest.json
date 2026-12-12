@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Bytgon Pixel Companion",
+  "version": "2.1.0",
+  "description": "Tu dragón Bytgon pixel-art te acompaña en CUALQUIER web: chatea con tu súper agente IA, automatiza tareas encadenadas en varias webs y pestañas SIN pararse, rellena formularios, controla todo tu navegador y sincroniza en tiempo real con tu panel admin.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "alarms",
+    "contextMenus",
+    "notifications",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "dragon-frames.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "icons/*",
+        "panel.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "toggle-pet": {
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "Mostrar / ocultar a Bytgon"
+    },
+    "open-chat": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Abrir chat con Bytgon"
+    }
+  }
+}

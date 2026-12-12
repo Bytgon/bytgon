@@ -1,0 +1,1017 @@
+{
+ "_": {
+  "area": "deploy-lab-classic",
+  "v": 255,
+  "nota": "Launch Lab clásico (/deploy-lab-classic.html, en línea) + assets/bytgon-terminal.js (terminal de comandos) + assets/bytgon-windows.js; incluye deploy-lab. T3 (labs de sistema).",
+  "no": [
+   "#whoPill",
+   ".appcard .nm"
+  ]
+ },
+ "t": {
+  "☀️ Día activado": "☀️ Day mode on",
+  "📱 Móvil": "📱 Mobile",
+  "no configurado": "not set up",
+  "Sin GITHUB_TOKEN/GITHUB_REPO. Bytgon funciona 100% en la central (Modo Autónomo).": "No GITHUB_TOKEN/GITHUB_REPO. Bytgon works 100% on your server (Standalone mode).",
+  "APAGADO": "OFF",
+  ": nada toca GitHub. Todo vive en la central. Enciéndelo para volver a usarlo como espejo.": ": nothing touches GitHub. Everything lives on your server. Turn it on to use it as a mirror again.",
+  "EN CALIENTE": "LIVE",
+  "Tu central es el VPS: te recomiendo «": "Your server is the VPS: I recommend “",
+  "Según la central» para ahorrar commits y builds.": "Depends on the server” to save commits and builds.",
+  "ESPEJO": "MIRROR",
+  "en la central": "on your server",
+  "Sin credenciales de Vercel. No hace falta: el Launch Lab hace su trabajo aquí.": "No Vercel credentials. Not needed: the Launch Lab does its work here.",
+  "Vercel disponible como espejo/CDN opcional.": "Vercel available as an optional mirror/CDN.",
+  "La central manda": "Your server is in charge",
+  ": Vercel jamás es el orquestador salvo que sea tu única opción.": ": Vercel is never the orchestrator unless it's your only option.",
+  ": Bytgon no usa Vercel para nada. Puedes cancelar la cuenta cuando quieras — todo sigue perfecto en tu central.": ": Bytgon doesn't use Vercel for anything. You can cancel the account whenever you like — everything keeps working perfectly on your server.",
+  "Ojo:": "Careful:",
+  "con GitHub en caliente + auto-builds ON, cada mensaje/acción puede disparar un build en Vercel (eso infla la factura). Recomendado: modo «": "with GitHub live + auto-builds ON, every message/action can trigger a build on Vercel (that inflates the bill). Recommended: “",
+  "Según la central» y auto-builds OFF.": "Depends on the server” mode and auto-builds OFF.",
+  "Auto-builds bloqueados: ni los push manuales disparan builds en Vercel.": "Auto-builds blocked: not even manual pushes trigger builds on Vercel.",
+  "🔌 error": "🔌 error",
+  "Guardando conexiones…": "Saving connections…",
+  "¿Apagar GitHub del todo? Nada se pierde: chats, memoria y archivos siguen en tu central. Solo dejarán de existir los espejos hasta que lo reenciendas.": "Turn GitHub off completely? Nothing is lost: chats, memory and files stay on your server. Only the mirrors will stop existing until you turn it back on.",
+  "Encendiendo GitHub…": "Turning GitHub on…",
+  "Apagando GitHub…": "Turning GitHub off…",
+  "Cambiando modo…": "Changing mode…",
+  "¿Apagar Vercel? Bytgon dejará de usarlo para todo (deploys, orquestación, imports de env). Tu central asume el 100%. Además te ofreceré bloquear sus auto-builds por commit.": "Turn Vercel off? Bytgon will stop using it for everything (deploys, orchestration, env imports). Your server takes over 100%. I'll also offer to block its auto-builds on commit.",
+  "Apagando Vercel…": "Turning Vercel off…",
+  "¿Bloqueo también los auto-builds de Vercel por commit (git.deploymentEnabled=false)? Así, aunque subas código a GitHub, Vercel no construye ni factura.": "Should I also block Vercel's auto-builds on commit (git.deploymentEnabled=false)? That way, even if you push code to GitHub, Vercel won't build or bill.",
+  "Encendiendo Vercel…": "Turning Vercel on…",
+  "Activando auto-builds…": "Turning auto-builds on…",
+  "Bloqueando auto-builds de Vercel…": "Blocking Vercel auto-builds…",
+  "Ya hay una sincronización en marcha — mira el progreso.": "A sync is already running — check the progress.",
+  "no pude lanzar el trabajo": "couldn't launch the job",
+  "Subiendo": "Uploading",
+  "Bajando": "Downloading",
+  "Sync": "Sync",
+  "· nada nuevo": "· nothing new",
+  "✅ Sync completo hecho": "✅ Full sync done",
+  "falló": "failed",
+  "Mensaje del volcado a GitHub:": "Commit message for the push to GitHub:",
+  "Ponle nombre a la app": "Give the app a name",
+  "Indica el repo (owner/repo)": "Enter the repo (owner/repo)",
+  "Indica la carpeta de la central": "Enter your server's folder",
+  "🚀 Deploy en marcha — build log en vivo": "🚀 Deployment running — live build log",
+  "falló el deploy": "the deployment failed",
+  "Aún no hay apps. Crea la primera arriba — en 2 minutos tienes tu web corriendo en TU VPS.": "No apps yet. Create the first one above — in 2 minutes you'll have your website running on YOUR VPS.",
+  "Deploy": "Deploy",
+  "Releases": "Releases",
+  "Build log": "Build log",
+  "Run log": "Run log",
+  "sin URL aún": "no URL yet",
+  "desplegando…": "deploying…",
+  "auto-deploy vigilando GitHub": "auto-deploy watching GitHub",
+  "auto": "auto",
+  "no pude lanzar el deploy": "couldn't launch the deployment",
+  "Elige el .zip actualizado del proyecto — se crea una release nueva (la anterior queda para rollback).": "Choose the project's updated .zip — a new release is created (the previous one stays for rollback).",
+  "Desplegar": "Deploy",
+  "Enviando ZIP…": "Sending ZIP…",
+  "🚀 Deploy ZIP en marcha": "🚀 ZIP deployment running",
+  "mira el build log": "check the build log",
+  "cargando…": "loading…",
+  "se actualiza solo cada 4s": "updates automatically every 4 s",
+  "(vacío)": "(empty)",
+  "Rollback instantáneo: el symlink": "Instant rollback: the symlink",
+  "vuelve a la release elegida y el proceso se relanza desde ahí. Solo se conservan en disco las últimas 5 buenas.": "goes back to the chosen release and the process restarts from there. Only the last 5 good ones are kept on disk.",
+  "FALLÓ": "FAILED",
+  "ACTIVA": "ACTIVE",
+  "Rollback": "Rollback",
+  "Sin releases aún.": "No releases yet.",
+  "Dominio(s) (coma)": "Domains (comma-separated)",
+  "Tipo": "Type",
+  "detectar": "detect",
+  "estático": "static",
+  "node": "node",
+  "Carpeta de salida": "Output folder",
+  "Build extra": "Extra build",
+  "mantener viva": "keep it running",
+  "Variables de entorno — parche:": "Environment variables — patch:",
+  "añade/cambia ·": "adds/changes ·",
+  "Repo": "Repo",
+  "Rama": "Branch",
+  "auto-deploy cada": "auto-deploy every",
+  "min": "min",
+  "Actuales:": "Current:",
+  "(ninguna aún)": "(none yet)",
+  "(🔑 env aplicará en el próximo deploy/arranque)": "(🔑 env will apply on the next deployment/start)",
+  "— haz Deploy para aplicar cambios de fuente/dominio": "— deploy to apply source/domain changes",
+  "Filtra tus apps por nombre, dominio o estado (en vivo)": "Filter your apps by name, domain or status (live)",
+  "Auto-actualizar la lista cada 15s (estado y releases al día sin tocar nada)": "Refresh the list every 15 s (status and releases up to date without touching anything)",
+  "Escribe: nombre de app, deploy, github, terminal…": "Type: app name, deploy, github, terminal…",
+  "Nuevo deploy (GitHub / central / ZIP)": "New deployment (GitHub / server / ZIP)",
+  "Subir a GitHub ahora": "Push to GitHub now",
+  "Bajar de GitHub ahora": "Pull from GitHub now",
+  "Sync completo con GitHub": "Full sync with GitHub",
+  "Ir a Conexiones": "Go to Connections",
+  "Ir a la Terminal": "Go to the Terminal",
+  "Actualizar lista de apps": "Refresh the app list",
+  "Abrir Files Lab": "Open Files Lab",
+  "Abrir Panel admin": "Open the admin panel",
+  "Sin resultados…": "No results…",
+  "Conexiones": "Connections",
+  "Apps": "Apps",
+  "ventanas Mac: arrastra su barra ●●● · 🟡 dock · 🟢/2·click encajar": "Mac-style windows: drag their ●●● bar · 🟡 dock · 🟢/double-click snap",
+  "Cerrar (reabre en el lanzador)": "Close (reopens from the launcher)",
+  "Minimizar al dock": "Minimize to the dock",
+  "Encajar en el tablero ⇄ flotante (también doble-click)": "Snap to the board ⇄ floating (also double-click)",
+  "Día ⇄ Noche (toda la casa)": "Day ⇄ Night (all of Bytgon)",
+  "arrastra = ventana · 2·click = encajar": "drag = window · double-click = snap",
+  "Launch Lab (versión clásica) · Bytgon": "Launch Lab (classic version) · Bytgon",
+  "Esta es la": "This is the",
+  "versión clásica": "classic version",
+  "del Launch Lab. La nueva está en": "of the Launch Lab. The new one is at",
+  "— hace lo mismo, con el diseño nuevo, y se usa bien en el teléfono.": "— it does the same, with the new design, and works well on a phone.",
+  "Bytgon · Launch Lab": "Bytgon · Launch Lab",
+  "El «Vercel» de TU VPS: deploys ilimitados desde GitHub, la central o un ZIP — con dominios, HTTPS, releases y rollback. Y el mando": "The “Vercel” of YOUR VPS: unlimited deployments from GitHub, your server or a ZIP — with domains, HTTPS, releases and rollback. And the control center",
+  "de Conexiones.": "for Connections.",
+  "Entrar con Google": "Sign in with Google",
+  "El Bytgon principal (la central)": "The main Bytgon (your server)",
+  "Estado de las conexiones — clic para ir a la sección": "Connection status — click to go to the section",
+  "Panel": "Panel",
+  "Conexiones — tú decides qué usa Bytgon": "Connections — you decide what Bytgon uses",
+  "Tu Bytgon vive en": "Your Bytgon lives on",
+  "tu central": "your server",
+  ". GitHub y Vercel son": ". GitHub and Vercel are",
+  "opcionales": "optional",
+  ": espejos y aceleradores que solo trabajan cuando tú quieres. Nada deja de funcionar al apagarlos — chats, memoria, scheduler, estudios y archivos siguen al 100% en la central (Modo Autónomo).": ": mirrors and accelerators that only work when you want them to. Nothing stops working when you turn them off — chats, memory, scheduler, studios and files keep working 100% on your server (Standalone mode).",
+  "Modo:": "Mode:",
+  "GitHub 'en caliente' SOLO si la central es GitHub. Con central=VPS, los guardados viven en el VPS y GitHub es espejo manual/programado.": "GitHub “live” ONLY if your server is GitHub. With a VPS as your server, saves live on the VPS and GitHub is a manual/scheduled mirror.",
+  "Según la central": "Depends on the server",
+  "GitHub solo cuando tú pulses ⬆/⬇ (o lo programes abajo).": "GitHub only when you press ⬆/⬇ (or schedule it below).",
+  "Solo manual": "Manual only",
+  "Como el Bytgon clásico: cada guardado también commitea a GitHub al instante.": "Like classic Bytgon: every save is also committed to GitHub right away.",
+  "Siempre auto": "Always automatic",
+  "Dónde busca el botón del chat del admin. Con central=VPS lo natural es Solo VPS.": "Where the admin chat's search button looks. With a VPS as your server, the natural choice is VPS only.",
+  "Buscador del chat:": "Chat search:",
+  "Buscar SOLO en tu VPS (recomendado con central=VPS y GitHub manual)": "Search ONLY your VPS (recommended with a VPS server and manual GitHub)",
+  "Solo VPS": "VPS only",
+  "Buscar en tu VPS y también en GitHub (dos secciones)": "Search your VPS and also GitHub (two sections)",
+  "VPS + GitHub": "VPS + GitHub",
+  "Preguntar en cada búsqueda dónde buscar": "Ask where to search each time",
+  "Elegir cada vez": "Choose each time",
+  "Programar:": "Schedule:",
+  "subir cada": "push every",
+  "nunca": "never",
+  "semana": "week",
+  "bajar cada": "pull every",
+  "Sync completo": "Full sync",
+  "Interruptor maestro de GitHub": "GitHub master switch",
+  "Con esto en OFF, Vercel NO construye con cada commit a GitHub (git.deploymentEnabled=false en vercel.json). Adiós builds y facturas sorpresa.": "With this OFF, Vercel does NOT build on every commit to GitHub (git.deploymentEnabled=false in vercel.json). Goodbye surprise builds and bills.",
+  "auto-builds de Vercel en cada commit": "Vercel auto-builds on every commit",
+  "Interruptor maestro de Vercel": "Vercel master switch",
+  "Desplegar una app en TU VPS": "Deploy an app on YOUR VPS",
+  "release": "release",
+  "con rollback instantáneo.": "with instant rollback.",
+  "Nombre de la app (minúsculas y guiones)": "App name (lowercase and hyphens)",
+  "mi-web": "my-site",
+  "Dominio(s) — opcional, separados por coma (apunta su DNS a este VPS)": "Domains — optional, comma-separated (point their DNS to this VPS)",
+  "Fuente:": "Source:",
+  "Carpeta de la central": "Folder on your server",
+  "ZIP": "ZIP",
+  "Repo (owner/repo o URL) — privados OK con tu GITHUB_TOKEN": "Repo (owner/repo or URL) — private ones OK with your GITHUB_TOKEN",
+  "Carpeta dentro del árbol de la central (p. ej.": "Folder inside your server's tree (e.g.",
+  "Archivo .zip del proyecto": "The project's .zip file",
+  "Avanzado (tipo, build, salida, auto-deploy)": "Advanced (type, build, output, auto-deploy)",
+  "detectar solo": "detect automatically",
+  "sitio estático": "static site",
+  "app Node": "Node app",
+  "Carpeta de salida (estáticos; vacío = detectar dist/build/out/public)": "Output folder (static sites; empty = detect dist/build/out/public)",
+  "dist": "dist",
+  "Comando de build extra (opcional, tras npm install/build)": "Extra build command (optional, after npm install/build)",
+  "mantener viva (el supervisor la revive si se cae)": "keep it running (the supervisor revives it if it goes down)",
+  "auto-deploy: vigilar GitHub cada": "auto-deploy: watch GitHub every",
+  "Crear y desplegar": "Create and deploy",
+  "Solo registrar (deploy después)": "Just register (deploy later)",
+  "Tus apps": "Your apps",
+  "Cada app corre en tu VPS con su release activa.": "Every app runs on your VPS with its active release.",
+  "crea una release nueva sin tocar la anterior;": "creates a new release without touching the previous one;",
+  "permite volver a cualquier versión al instante; los": "lets you go back to any version instantly; the build and run",
+  "logs": "logs",
+  "de build y de ejecución están a un clic.": "are one click away.",
+  "Terminal de tu VPS": "Your VPS's terminal",
+  "nivel dios v70": "god-tier v70",
+  "La MISMA terminal con paleta de comandos de files-lab y del panel admin: un clic = ejecutar, Shift+clic = pegar para editar,": "The SAME terminal with the command palette from Files Lab and the admin panel: one click = run, Shift+click = paste to edit,",
+  "guarda los tuyos. Reinicia bytgon tras un deploy y mira cómo se reconecta sola.": "saves your own. Restart bytgon after a deployment and watch it reconnect automatically.",
+  "Launch Lab · Bytgon": "Launch Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Launch": "Launch",
+  "Secciones": "Sections",
+  "Abriendo el Launch Lab…": "Opening the Launch Lab…",
+  "Nueva app": "New app",
+  "Guía": "Guide",
+  "Resumen": "Overview",
+  "Registro": "Log",
+  "Versiones": "Versions",
+  "Variables": "Variables",
+  "No he podido copiar: selecciona el texto y cópialo a mano.": "I couldn't copy it: select the text and copy it manually.",
+  "en marcha": "running",
+  "el último despliegue falló": "the last deployment failed",
+  "sin desplegar": "not deployed",
+  "parada": "stopped",
+  "solo desde el propio equipo": "only from this machine",
+  "sin dirección todavía": "no address yet",
+  "ZIP subido": "Uploaded ZIP",
+  "Leyendo…": "Loading…",
+  "No se pudo leer el estado.": "Couldn't read the status.",
+  "El Launch Lab trabaja en un servidor.": "The Launch Lab works on a server.",
+  "Abre este panel desde el dominio de tu servidor.": "Open this panel from your server's domain.",
+  "El aislamiento llega al reiniciar Bytgon.": "Isolation takes effect when Bytgon restarts.",
+  "El servidor en marcha es anterior: hasta entonces lo que despliegues corre sin aislar, y «cancelar» no está disponible.": "The running server is an older version: until then, whatever you deploy runs without isolation, and “cancel” isn't available.",
+  "con entorno mínimo (este equipo no tiene systemd o no es root)": "with a minimal environment (this machine doesn't have systemd or isn't root)",
+  "Cómo se ejecutan": "How they run",
+  "Motor": "Engine",
+  "Aisladas": "Isolated",
+  "Entorno mínimo": "Minimal environment",
+  "Sin aislar": "Not isolated",
+  "anterior": "older",
+  "(cancelado)": "(canceled)",
+  "(falló: sigue en marcha la anterior)": "(failed: the previous one is still running)",
+  "(falló)": "(failed)",
+  "Ver": "View",
+  "Webs y apps desplegadas en este servidor. Cada una corre aparte de tu Bytgon, guarda sus últimas versiones para volver atrás, y desplegar una versión nueva no corta la que está en marcha.": "Websites and apps deployed on this server. Each one runs separately from your Bytgon, keeps its latest versions so you can go back, and deploying a new version doesn't interrupt the one that's running.",
+  "Todavía no hay ninguna app.": "No apps yet.",
+  "Despliega la primera": "Deploy the first one",
+  ": un repositorio de GitHub, una carpeta del proyecto o un ZIP.": ": a GitHub repository, a project folder or a ZIP.",
+  "Despliegue en marcha: sigue el registro.": "Deployment started: follow the log.",
+  "Arrancada.": "Started.",
+  "Parada.": "Stopped.",
+  "Reiniciada.": "Restarted.",
+  "Cancelando…": "Canceling…",
+  "No se pudo:": "Something went wrong:",
+  "Se para, se quita su sitio de nginx y se borran sus archivos y sus versiones de este servidor. No se puede deshacer.": "It's stopped, its nginx site is removed, and its files and versions are deleted from this server. This can't be undone.",
+  "Borrar la app": "Delete the app",
+  "App borrada.": "App deleted.",
+  "Arrancar": "Start",
+  "Reiniciar": "Restart",
+  "Ver el registro": "View the log",
+  "Borrar la app…": "Delete the app…",
+  "Esta app se despliega subiendo un ZIP: hazlo desde su ficha → Ajustes.": "This app is deployed by uploading a ZIP: do it from its page → Settings.",
+  "Esa app no existe (o se ha borrado).": "That app doesn't exist (or was deleted).",
+  "Más acciones": "More actions",
+  "Cancelar el despliegue": "Cancel the deployment",
+  "Cancelar llega al reiniciar Bytgon": "Canceling becomes available when Bytgon restarts",
+  "Desplegando…": "Deploying…",
+  "Despliegue": "Deployment",
+  "Ejecución": "Run",
+  "Se conservan en el servidor las cinco últimas que funcionaron.": "The last five versions that worked are kept on the server.",
+  "la que está puesta": "the current one",
+  "cancelada": "canceled",
+  "Volver a esta": "Go back to this one",
+  "Todavía no se ha desplegado ninguna versión.": "No version has been deployed yet.",
+  "Variables de esta app": "This app's variables",
+  "La app": "The app",
+  "no recibe las variables de tu Bytgon": "doesn't get your Bytgon's variables",
+  ": solo las que pongas aquí. Se guardan en el servidor (solo las lee el administrador), nunca se vuelven a enseñar, y se aplican en el siguiente despliegue o arranque.": ": only the ones you set here. They're stored on the server (only the administrator can read them), they're never shown again, and they apply on the next deployment or start.",
+  "Valor": "Value",
+  "Guardar variable": "Save variable",
+  "Sin variables propias.": "No variables of its own.",
+  "Dominios (separados por comas; apunta antes su DNS a este servidor)": "Domains (comma-separated; point their DNS to this server first)",
+  "Orden de compilación propia (opcional)": "Custom build command (optional)",
+  "Carpeta de salida (webs estáticas)": "Output folder (static sites)",
+  "Guardar ajustes": "Save settings",
+  "Repositorio": "Repository",
+  "Carpeta del proyecto": "Project folder",
+  "Subir una versión nueva (ZIP)": "Upload a new version (ZIP)",
+  "Subir y desplegar": "Upload and deploy",
+  "Mantenerla viva": "Keep it running",
+  "Si se cae, se vuelve a levantar sola.": "If it goes down, it comes back up automatically.",
+  "Desplegar sola cuando cambie el repositorio": "Deploy automatically when the repository changes",
+  "Se mira la rama cada pocos minutos.": "The branch is checked every few minutes.",
+  "Cómo se ejecuta": "How it runs",
+  "Fuente": "Source",
+  "Último despliegue": "Last deployment",
+  "Variables propias": "Own variables",
+  "aislada: usuario sin privilegios, sin acceso a tu Bytgon, con límite de memoria": "isolated: unprivileged user, no access to your Bytgon, with a memory limit",
+  "con entorno mínimo (sin las variables de tu Bytgon)": "with a minimal environment (without your Bytgon's variables)",
+  "sin aislar (llega al reiniciar Bytgon)": "not isolated (takes effect when Bytgon restarts)",
+  "ninguno todavía": "none yet",
+  "correcto": "successful",
+  "Copiar la dirección interna": "Copy the internal address",
+  "Dirección copiada": "Address copied",
+  "Arranca esa versión en otro puerto y, solo si responde, pasa a ser la buena: no hay corte.": "It starts that version on another port and, only if it responds, it becomes the live one: no downtime.",
+  "Dejará de pasarse a la app en el siguiente arranque.": "It will no longer be passed to the app on the next start.",
+  "El nombre solo puede llevar letras, cifras y guion bajo, y no empezar por cifra.": "The name can only have letters, digits and underscores, and can't start with a digit.",
+  "Escribe el valor.": "Type the value.",
+  "Guardada. Se aplicará en el siguiente despliegue o arranque.": "Saved. It'll apply on the next deployment or start.",
+  "Ajustes guardados. Los dominios se aplican en el siguiente despliegue.": "Settings saved. Domains apply on the next deployment.",
+  "Elige un archivo ZIP.": "Choose a ZIP file.",
+  "Desplegando… el registro se actualiza solo.": "Deploying… the log updates automatically.",
+  "Todavía no hay ningún despliegue.": "No deployments yet.",
+  "Lo que escribe la app mientras funciona.": "What the app writes while it's running.",
+  "La app todavía no ha escrito nada.": "The app hasn't written anything yet.",
+  "El ZIP pasa de 80 MB. Súbelo a un repositorio o ponlo en una carpeta del proyecto.": "The ZIP is over 80 MB. Upload it to a repository or put it in a project folder.",
+  "No se pudo leer el archivo.": "Couldn't read the file.",
+  "Dile de dónde sale el código. El Launch Lab lo descarga, instala sus dependencias, lo compila, lo arranca y comprueba que responde.": "Tell it where the code comes from. The Launch Lab downloads it, installs its dependencies, builds it, starts it and checks that it responds.",
+  "Qué desplegar": "What to deploy",
+  "Nombre (letras minúsculas, cifras y guiones)": "Name (lowercase letters, digits and hyphens)",
+  "De dónde sale": "Where it comes from",
+  "Un ZIP": "A ZIP",
+  "Dominio (opcional; puedes ponerlo después)": "Domain (optional; you can add it later)",
+  "Repositorio (usuario/repositorio o su dirección)": "Repository (user/repo or its URL)",
+  "usuario/mi-web": "user/my-site",
+  "Los repositorios privados necesitan GitHub conectado en tu Bytgon.": "Private repositories need GitHub connected in your Bytgon.",
+  "Carpeta dentro del proyecto": "Folder inside the project",
+  "assets/webs/mi-web": "assets/webs/mi-web",
+  "Una carpeta concreta, nunca la raíz. No se copian": "A specific folder, never the root. Your",
+  "ni archivos de claves.": "and key files are never copied.",
+  "Archivo ZIP (hasta 80 MB)": "ZIP file (up to 80 MB)",
+  "Pon un nombre: minúsculas, cifras y guiones (por ejemplo «mi-web»).": "Give it a name: lowercase letters, digits and hyphens (for example “my-site”).",
+  "Ya hay una app con ese nombre.": "There's already an app with that name.",
+  "Escribe el repositorio.": "Type the repository.",
+  "Escribe la carpeta (no la raíz).": "Type the folder (not the root).",
+  "Elige el archivo ZIP.": "Choose the ZIP file.",
+  "Creando…": "Creating…",
+  "Cómo funciona": "How it works",
+  "Qué hace.": "What it does.",
+  "Toma el código de un repositorio de GitHub, de una carpeta del proyecto o de un ZIP; instala sus dependencias, lo compila, lo arranca y comprueba que responde. Si le pones un dominio, escribe su sitio en nginx y pide el certificado.": "It takes the code from a GitHub repository, a project folder or a ZIP; installs its dependencies, builds it, starts it and checks that it responds. If you give it a domain, it writes its nginx site and requests the certificate.",
+  "Cada app, aparte de tu Bytgon.": "Each app, separate from your Bytgon.",
+  "Lo que despliegas no es código de Bytgon y se trata como tal: en un servidor corre con un usuario sin privilegios, no puede leer la carpeta de Bytgon ni las de las otras apps, solo escribe en la suya y tiene un límite de memoria.": "What you deploy isn't Bytgon code and is treated as such: on a server it runs as an unprivileged user, can't read Bytgon's folder or the other apps' folders, only writes to its own and has a memory limit.",
+  "No recibe tus claves": "It doesn't get your keys",
+  ": si necesita una variable, pónsela en su ficha → Variables.": ": if it needs a variable, set it on its page → Variables.",
+  "Sin cortes.": "No downtime.",
+  "Una versión nueva arranca en otro puerto; si responde, pasa a ser la buena y se para la anterior. Si no responde, no se cambia nada. Puedes": "A new version starts on another port; if it responds, it becomes the live one and the previous one stops. If it doesn't respond, nothing changes. You can",
+  "cancelar": "cancel",
+  "un despliegue y": "a deployment and",
+  "volver": "go back",
+  "a cualquiera de las últimas versiones.": "to any of the latest versions.",
+  "La dirección.": "The address.",
+  "Con dominio (y su DNS apuntando aquí) se sirve por": "With a domain (and its DNS pointing here) it's served over",
+  "en cuanto hay certificado; hasta entonces, por": "as soon as there's a certificate; until then, over",
+  ". Sin dominio, la app solo se abre desde el propio servidor.": ". Without a domain, the app only opens from the server itself.",
+  "Límites.": "Limits.",
+  "Fuente de hasta 1 GB, compilación de hasta 20 minutos, y siempre se deja 1 GB libre en el disco.": "Source up to 1 GB, build up to 20 minutes, and 1 GB is always left free on the disk.",
+  "Abrir la terminal": "Open the terminal",
+  "Versión clásica del Launch Lab": "Classic Launch Lab",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Ir al panel": "Go to the panel",
+  "Actualizar": "Refresh",
+  "Body demasiado grande": "Request body too large",
+  "El Launch Lab vive en tu VPS (la central): ahí es donde se despliegan las apps. Abre este panel desde el dominio del VPS. En Vercel no hay disco persistente ni nginx — y precisamente de eso te libera el Launch Lab.": "The Launch Lab lives on your VPS (your server): that's where apps get deployed. Open this panel from the VPS's domain. On Vercel there's no persistent disk or nginx — which is exactly what the Launch Lab frees you from.",
+  "App no encontrada": "App not found",
+  "App registrada. Lanza su primer deploy cuando quieras.": "App registered. Launch its first deployment whenever you like.",
+  "Configuración guardada.": "Settings saved.",
+  "Deploy en marcha — sigue el build log en vivo.": "Deployment running — follow the build log live.",
+  "Cancelar un despliegue llega al reiniciar Bytgon": "Canceling a deployment becomes available when Bytgon restarts",
+  "sin certificado todavía: se sirve por http": "no certificate yet: served over http",
+  "sin dominio: solo se abre desde el propio equipo (ponle un dominio para verla desde fuera)": "no domain: it only opens from this machine (give it a domain to see it from outside)",
+  "source.repo requerido (owner/repo o URL)": "source.repo is required (owner/repo or URL)",
+  "source.path requerido (carpeta del árbol de la central)": "source.path is required (a folder in your server's tree)",
+  "Repo no reconocido: usa owner/repo o URL de github.com": "Repository not recognized: use owner/repo or a github.com URL",
+  "Elige una carpeta del proyecto (no la raíz entera): por ejemplo «assets/webs/mi-web»": "Choose a project folder (not the whole root): for example “assets/webs/my-site”",
+  "El ZIP no se puede leer": "The ZIP can't be read",
+  "aislado: usuario sin privilegios, sin acceso a la casa": "isolated: unprivileged user, no access to your Bytgon",
+  "entorno mínimo": "minimal environment",
+  "Despliegue cancelado": "Deployment canceled",
+  "orden de compilación propia": "custom build command",
+  "App node sin script start ni server.js/index.js": "Node app without a start script or server.js/index.js",
+  "sin dominio": "no domain",
+  "nginx no instalado": "nginx isn't installed",
+  ": la anterior sigue en marcha, sin cambios": ": the previous one is still running, unchanged",
+  "sin dirección aún": "no address yet",
+  "Esa versión no respondió al arrancar: no se ha cambiado nada": "That version didn't respond when it started: nothing has changed",
+  "Sin release desplegado aún — haz un deploy primero": "No version deployed yet — deploy first",
+  "Ya estaba en marcha": "It was already running",
+  "Arrancada, pero todavía no responde: mira el registro de ejecución": "Started, but it isn't responding yet: check the run log",
+  "ahora": "just now",
+  "1 archivos,": "1 file,",
+  "1 apps": "1 app",
+  ".env": ".env",
+  "static": "static",
+  "miweb.com, www.miweb.com": "mysite.com, www.mysite.com",
+  "npm run build:prod": "npm run build:prod",
+  "Reinicia el servidor Bytgon (se lanza ⚡ suelto y la terminal se reconecta sola).": "Restarts the Bytgon server (it runs ⚡ detached and the terminal reconnects automatically).",
+  "Estado del servicio: activo, uptime, últimos mensajes.": "Service status: active, uptime, latest messages.",
+  "journalctl -u bytgon -n 60 --no-pager": "journalctl -u bytgon -n 60 --no-pager",
+  "journalctl -u bytgon -p err -n 40 --no-pager": "journalctl -u bytgon -p err -n 40 --no-pager",
+  "Solo los ERRORES del log de Bytgon.": "Only the ERRORS from the Bytgon log.",
+  "Verifica la sintaxis de TODOS los endpoints antes/después de subir código.": "Checks the syntax of ALL the endpoints before/after uploading code.",
+  "Verifica la sintaxis de todas las libs.": "Checks the syntax of all the libs.",
+  "Huellas wc -l de los archivos clave (compáralas con el changelog).": "wc -l fingerprints of the key files (compare them with the changelog).",
+  "💽 Disco y limpieza": "💽 Disk and cleanup",
+  "Cuánto disco queda y cuánto ocupa el proyecto.": "How much disk is left and how much the project takes up.",
+  "Los 20 archivos más gordos del proyecto (sin node_modules).": "The 20 biggest files in the project (without node_modules).",
+  "🗑 ver papelera": "🗑 view trash",
+  "du -sh .bytgon-sync/trash 2>/dev/null || echo \"papelera vacía\"": "du -sh .bytgon-sync/trash 2>/dev/null || echo \"papelera vacía\"",
+  "Cuánto ocupa la papelera del Files Lab.": "How much space the Files Lab trash takes up.",
+  "Borra DEFINITIVAMENTE lo que tiraste a la papelera.": "PERMANENTLY deletes what you threw in the trash.",
+  "¿Vaciar la papelera definitivamente? Lo de dentro ya no se podrá recuperar.": "Empty the trash for good? What's inside can't be recovered.",
+  "🧾 journal del sistema": "🧾 system journal",
+  "Cuánto disco se comen los logs del sistema.": "How much disk the system logs are eating up.",
+  "Recorta los logs del sistema a 100MB (seguro: solo borra logs viejos).": "Trims the system logs to 100MB (safe: it only deletes old logs).",
+  "¿Recortar los logs del sistema a 100MB? (solo se pierden logs antiguos)": "Trim the system logs to 100MB? (only old logs are lost)",
+  "🧹 caché de apt": "🧹 apt cache",
+  "sudo apt-get clean && echo \"caché de apt limpia\"": "sudo apt-get clean && echo \"caché de apt limpia\"",
+  "Vacía la caché de paquetes .deb descargados (seguro, se re-descargan si hacen falta).": "Empties the cache of downloaded .deb packages (safe, they're downloaded again if needed).",
+  "¿Limpiar la caché de apt? (seguro)": "Clean the apt cache? (safe)",
+  "🧹 caché de npm": "🧹 npm cache",
+  "Vacía la caché global de npm (seguro, se regenera sola).": "Empties npm's global cache (safe, it rebuilds itself).",
+  "¿Limpiar la caché de npm? (segura de borrar)": "Clean the npm cache? (safe to delete)",
+  "🧹 tmp del proyecto": "🧹 project tmp",
+  "du -sh tmp 2>/dev/null; find tmp -type f -mtime +2 -delete 2>/dev/null; echo \"tmp/ limpiado (archivos de +2 días)\"": "du -sh tmp 2>/dev/null; find tmp -type f -mtime +2 -delete 2>/dev/null; echo \"tmp/ limpiado (archivos de +2 días)\"",
+  "Borra archivos temporales del proyecto con más de 2 días.": "Deletes the project's temporary files older than 2 days.",
+  "¿Borrar temporales de tmp/ con más de 2 días?": "Delete files in tmp/ older than 2 days?",
+  "Qué hay cambiado sin commitear en la central.": "What has changed on the server without being committed.",
+  "Últimos 15 commits del git local.": "The last 15 commits of the local git.",
+  "Resumen de líneas cambiadas por archivo.": "Summary of changed lines per file.",
+  "Trae de GitHub SOLO si es avance limpio (jamás pisa nada).": "Pulls from GitHub ONLY if it's a clean fast-forward (it never overwrites anything).",
+  "¿git pull --ff-only? (seguro: aborta si hay divergencia)": "git pull --ff-only? (safe: it aborts if there's divergence)",
+  "🌐 Red y Nginx": "🌐 Network and Nginx",
+  "Qué puertos están escuchando y qué proceso los usa.": "Which ports are listening and which process uses them.",
+  "Verifica la configuración de Nginx sin tocar nada.": "Checks the Nginx configuration without touching anything.",
+  "Recarga Nginx (sin cortar conexiones).": "Reloads Nginx (without dropping connections).",
+  "¿Recargar nginx?": "Reload nginx?",
+  "Simulacro de renovación de certificados (sin cambios reales).": "Certificate renewal dry run (no real changes).",
+  "🌍 mi IP": "🌍 my IP",
+  "curl -s ifconfig.me && echo": "curl -s ifconfig.me && echo",
+  "La IP pública de tu VPS.": "Your VPS's public IP.",
+  "Memoria libre y usada.": "Free and used memory.",
+  "CPU top": "CPU top",
+  "Los procesos que más CPU comen ahora mismo.": "The processes using the most CPU right now.",
+  "RAM top": "RAM top",
+  "Los procesos que más memoria comen.": "The processes using the most memory.",
+  "Cuánto lleva encendido el servidor.": "How long the server has been up.",
+  "Carga media vs nº de núcleos.": "Load average vs. number of cores.",
+  "Qué apps tiene el Launch Lab y su registro.": "Which apps the Launch Lab has and its registry.",
+  "peso de las apps": "app sizes",
+  "du -sh /var/www/automaticas/_launchlab/* 2>/dev/null || echo \"sin apps\"": "du -sh /var/www/automaticas/_launchlab/* 2>/dev/null || echo \"sin apps\"",
+  "Cuánto ocupa cada app desplegada (releases incluidas).": "How much space each deployed app takes up (releases included).",
+  "Terminal lista. Un clic en un comando = ejecutar ·": "Terminal ready. One click on a command = run it ·",
+  "Shift+clic = solo pegarlo": "Shift+click = just paste it",
+  "para editarlo.": "to edit it.",
+  "Escucha del agente ON": "Agent listening ON",
+  ": dile a Bytgon «": ": tell Bytgon “",
+  "añade a .bytgon-sync/terminal-queue.txt la línea: <comando>": "add the line <command> to .bytgon-sync/terminal-queue.txt",
+  "» y verás su comando aparecer y ejecutarse AQUÍ, en tu sesión, en vivo.": "” and you'll see its command appear and run HERE, in your session, live.",
+  "raíz del proyecto": "project root",
+  "bytgon:~$": "bytgon:~$",
+  "escribe un comando… (Enter = ejecutar)": "type a command… (Enter = run)",
+  "suelto": "detached",
+  "Escucha del agente: Bytgon puede mandar comandos a ESTA sesión (cola .bytgon-sync/terminal-queue.txt) y los ves ejecutarse en vivo": "Agent listening: Bytgon can send commands to THIS session (queue .bytgon-sync/terminal-queue.txt) and you watch them run live",
+  "Ejecutar": "Run",
+  "Limpiar la salida": "Clear the output",
+  "… esperando a bytgon …": "… waiting for bytgon …",
+  "⚠ Sin respuesta tras 60s: mira « journal».": "⚠ No response after 60 s: check “ journal”.",
+  "( suelto)": "( detached)",
+  "reiniciando…": "restarting…",
+  "cd falló": "cd failed",
+  "⭐ Mis comandos": "⭐ My commands",
+  "Comando guardado por ti. (clic derecho = borrar)": "Command saved by you. (right-click = delete)",
+  "(pide confirmación)": "(asks for confirmation)",
+  "Guardar un comando tuyo": "Save a command of your own",
+  "añadir": "add",
+  "Nombre corto del comando (p. ej. \"🔁 mi deploy\"):": "Short name for the command (e.g. \"🔁 my deploy\"):",
+  "El comando exacto:": "The exact command:",
+  "Descripción (opcional):": "Description (optional):",
+  "¿Borrar este comando guardado?": "Delete this saved command?",
+  "Terminal lista.": "Terminal ready.",
+  "Bytgon envía un comando:": "Bytgon sends a command:",
+  "⌨ Terminal de tu VPS (v70)": "⌨ Your VPS's terminal (v70)",
+  "cerrar": "close",
+  "🐲 Bytgon": "🐲 Bytgon",
+  "🔄 restart": "🔄 restart",
+  "💓 status": "💓 status",
+  "📜 journal": "📜 journal",
+  "🚨 errores": "🚨 errors",
+  "✅ node --check api": "✅ node --check api",
+  "✅ node --check lib": "✅ node --check lib",
+  "📏 huellas": "📏 fingerprints",
+  "📊 espacio": "📊 space",
+  "🐘 top 20 pesados": "🐘 top 20 biggest",
+  "🔥 vaciar papelera": "🔥 empty trash",
+  "🧹 reducir journal a 100M": "🧹 shrink journal to 100M",
+  "🌿 Git": "🌿 Git",
+  "status": "status",
+  "log 15": "log 15",
+  "diff resumen": "diff summary",
+  "⬇ pull ff-only": "⬇ pull ff-only",
+  "🔌 puertos": "🔌 ports",
+  "🧪 nginx -t": "🧪 nginx -t",
+  "♻ reload nginx": "♻ reload nginx",
+  "🔐 renovar SSL": "🔐 renew SSL",
+  "🧠 Sistema": "🧠 System",
+  "RAM": "RAM",
+  "uptime": "uptime",
+  "🌡 carga": "🌡 load",
+  "🚀 Launch Lab": "🚀 Launch Lab",
+  "apps corriendo": "running apps",
+  "git": "git",
+  "⭐ Central:": "⭐ Server:",
+  "1 app(s) · 0 corriendo": "1 app · 0 running",
+  "1 app(s) · 1 corriendo": "1 app · 1 running",
+  "LAUNCH LAB v87 — VENTANAS MAC canon (●●● 16px, tear-to-float, dock, lanzador) + piel + grid + /⏱ + Ctrl+K. FlexDock viejo retirado: cero controles duplicados.": "LAUNCH LAB v87 — Mac-style windows (●●● 16px, tear-to-float, dock, launcher) + skin + grid + /⏱ + Ctrl+K. Old FlexDock retired: no duplicate controls.",
+  "miusuario/mi-web": "myuser/my-site",
+  "filtrar…": "filter…",
+  "assets/webs/miweb": "assets/webs/mysite",
+  "npm run generate": "npm run generate",
+  "ventanas Mac: arrastra su barra ●●● ·": "Mac-style windows: drag their ●●● bar ·",
+  "dock ·": "dock ·",
+  "/2·click encajar": "/double-click snap",
+  "arrastra · 2·click encaja": "drag · double-click snaps",
+  "central": "server",
+  "historial · «cd carpeta» te mueve.": "history · “cd folder” moves you.",
+  "Reinicia el servidor Bytgon (se lanza suelto y la terminal se reconecta sola).": "Restarts the Bytgon server (it runs detached and the terminal reconnects automatically).",
+  "Últimas 60 líneas del log de Bytgon — lo primero que mirar si algo falla.": "The last 60 lines of the Bytgon log — the first thing to check if something fails.",
+  "Lanza el comando SUELTO (setsid) y responde al instante — para restart/reboot/largos": "Runs the command DETACHED (setsid) and returns right away — for restart/reboot/long ones",
+  "Elige el .zip": "Choose the .zip",
+  "local@bytgon": "local@bytgon",
+  "espejo": "mirror",
+  "caliente": "live",
+  "ℹ Deploy terminado": "ℹ Deployment finished",
+  "Día activado": "Day mode on",
+  "Móvil": "Mobile",
+  "error": "error",
+  "Sync completo hecho": "Full sync done",
+  "Deploy en marcha — build log en vivo": "Deployment running — live build log",
+  "Deploy ZIP en marcha": "ZIP deployment running",
+  "Disco y limpieza": "Disk and cleanup",
+  "ver papelera": "view trash",
+  "journal del sistema": "system journal",
+  "caché de apt": "apt cache",
+  "caché de npm": "npm cache",
+  "tmp del proyecto": "project tmp",
+  "Red y Nginx": "Network and Nginx",
+  "mi IP": "my IP",
+  "Sin respuesta tras 60s: mira « journal».": "No response after 60 s: check “ journal”.",
+  "Mis comandos": "My commands",
+  "Terminal de tu VPS (v70)": "Your VPS's terminal (v70)",
+  "Bytgon": "Bytgon",
+  "restart": "restart",
+  "journal": "journal",
+  "errores": "errors",
+  "node --check api": "node --check api",
+  "node --check lib": "node --check lib",
+  "huellas": "fingerprints",
+  "espacio": "space",
+  "top 20 pesados": "top 20 biggest",
+  "vaciar papelera": "empty trash",
+  "reducir journal a 100M": "shrink journal to 100M",
+  "Git": "Git",
+  "pull ff-only": "pull ff-only",
+  "puertos": "ports",
+  "nginx -t": "nginx -t",
+  "reload nginx": "reload nginx",
+  "renovar SSL": "renew SSL",
+  "Sistema": "System",
+  "carga": "load",
+  "Launch Lab": "Launch Lab",
+  "Central:": "Server:",
+  "En tu propia máquina y sin límites: elige la fuente, Bytgon clona/copia, hace el build (npm/pnpm/bun), detecta si es un sitio estático o una app Node, la levanta, le pone dominio con HTTPS si quieres, y guarda cada versión como": "On your own machine and with no limits: choose the source, Bytgon clones/copies it, runs the build (npm/pnpm/bun), detects whether it's a static site or a Node app, starts it, gives it a domain with HTTPS if you want, and keeps each version as a"
+ },
+ "p": [
+  [
+   ": cada guardado \\(chats, memoria, estudios…\\) también commitea a GitHub al instante\\.(.*)",
+   ": every save (chats, memory, studios…) is also committed to GitHub right away.$1"
+  ],
+  [
+   "\\(Modo Autónomo (.*?)\\): los guardados rutinarios viven en tu central; GitHub solo se sincroniza cuando tú pulsas ⬆/⬇ o según el horario\\.",
+   "(Standalone mode $1): routine saves live on your server; GitHub only syncs when you press ⬆/⬇ or on the schedule."
+  ],
+  [
+   "· 📦 (.+) grandes viven solo en tu central \\(GitHub no acepta gigantes\\)",
+   "· 📦 $1 large files live only on your server (GitHub doesn't accept huge files)"
+  ],
+  [
+   "✅ Bajado: (.+?) aplicado\\(s\\) · (.+) retenidos para tu aprobación",
+   "✅ Downloaded: $1 applied · $2 held for your approval"
+  ],
+  [
+   "Build de (.+)",
+   "Build of $1"
+  ],
+  [
+   "release: (.+)",
+   "release: $1"
+  ],
+  [
+   "puerto: (.+)",
+   "port: $1"
+  ],
+  [
+   "1 release\\(s\\)",
+   "1 release"
+  ],
+  [
+   "(\\d+) release\\(s\\)",
+   "$1 releases"
+  ],
+  [
+   "🚀 Deploy de (.+) en marcha — build log en vivo",
+   "🚀 Deployment of $1 running — live build log"
+  ],
+  [
+   "▶ Corriendo en (.+)",
+   "▶ Running at $1"
+  ],
+  [
+   "¿Borrar la app (.+)\\? Se para el proceso, se quita el vhost de nginx y se eliminan sus archivos del VPS\\.",
+   "Delete the app $1? The process is stopped, the nginx vhost is removed and its files are deleted from the VPS."
+  ],
+  [
+   "Redeploy de (.+) con un ZIP nuevo",
+   "Redeploy $1 with a new ZIP"
+  ],
+  [
+   "⚠ El deploy falló: (.+)",
+   "⚠ The deployment failed: $t1"
+  ],
+  [
+   "Releases de (.+)",
+   "Releases of $1"
+  ],
+  [
+   "¿Volver a la release (.+)\\?",
+   "Go back to release $1?"
+  ],
+  [
+   "\\(vacío\\) borra · las no listadas quedan igual\\.(.*)",
+   "(empty) deletes · the ones not listed stay the same.$1"
+  ],
+  [
+   "✅ Guardado(.+)",
+   "✅ Saved$t1"
+  ],
+  [
+   "(.+) — clic: abrir / traer al frente",
+   "$t1 — click: open / bring to front"
+  ],
+  [
+   "(.+) — clic para desplegar",
+   "$t1 — click to expand"
+  ],
+  [
+   "✅ Subido: (\\d+) archivo\\(s\\) en (\\d+) lote\\(s\\) · (\\d+) commit\\(s\\)(.*)",
+   "✅ Uploaded · files: $1 · batches: $2 · commits: $3$t4"
+  ],
+  [
+   "· (Subiendo|Bajando|Sync) · (\\d+)/(\\d+) archivos · (\\d+)%(.*)",
+   "· $t1 · $2/$3 files · $4%$5"
+  ],
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "(.+?) · último despliegue (.+?)( \\(cancelado\\)| \\(falló: sigue en marcha la anterior\\)| \\(falló\\))?",
+   "$t1 · last deployment $t2$t3"
+  ],
+  [
+   "GitHub · (.+?) \\((.+)\\)",
+   "GitHub · $1 ($2)"
+  ],
+  [
+   "carpeta del proyecto · /(.+)",
+   "project folder · /$1"
+  ],
+  [
+   "aisladas \\(usuario sin privilegios «(.+)», sin acceso a tu Bytgon\\)",
+   "isolated (unprivileged user “$1”, no access to your Bytgon)"
+  ],
+  [
+   "(.+) en marcha",
+   "$1 running"
+  ],
+  [
+   "servidor (.+)",
+   "server $1"
+  ],
+  [
+   "Más acciones de (.+)",
+   "More actions for $1"
+  ],
+  [
+   "· último despliegue (.+?)( \\(cancelado\\)| \\(falló: sigue en marcha la anterior\\)| \\(falló\\))?",
+   "· last deployment $t1$t2"
+  ],
+  [
+   "No se pudo leer la lista: (.+)",
+   "Couldn't read the list: $t1"
+  ],
+  [
+   "¿Borrar la app «(.+)»\\?",
+   "Delete the app “$1”?"
+  ],
+  [
+   "No se pudo borrar: (.+)",
+   "Couldn't delete it: $t1"
+  ],
+  [
+   "commit (\\S+) · (\\S+) · (.+)",
+   "commit $1 · $2 · $t3"
+  ],
+  [
+   "commit (\\S+) · (.*)",
+   "commit $1 · $2"
+  ],
+  [
+   "Quitar (.+)",
+   "Remove $1"
+  ],
+  [
+   "(.+?) · puerto interno (\\d+)",
+   "$t1 · internal port $2"
+  ],
+  [
+   "(.+?) — correcto",
+   "$t1 — successful"
+  ],
+  [
+   "(\\d{1,2} \\S+?\\.?,? \\d{1,2}:\\d{2}) — (.+)",
+   "$t1 — $t2"
+  ],
+  [
+   "¿Volver a la versión del (.+)\\?",
+   "Go back to the version from $t1?"
+  ],
+  [
+   "¿Quitar la variable (.+)\\?",
+   "Remove the variable $1?"
+  ],
+  [
+   "No se pudo: (.+)",
+   "Something went wrong: $t1"
+  ],
+  [
+   "No se pudo guardar: (.+)",
+   "Couldn't save: $t1"
+  ],
+  [
+   "No se pudo crear: (.+)",
+   "Couldn't create it: $t1"
+  ],
+  [
+   "Creada, pero el despliegue no ha empezado: (.+)",
+   "Created, but the deployment hasn't started: $t1"
+  ],
+  [
+   "(Apps|Nueva app|Guía) · Launch Lab · Bytgon",
+   "$t1 · Launch Lab · Bytgon"
+  ],
+  [
+   "(.+) · Launch Lab · Bytgon",
+   "$1 · Launch Lab · Bytgon"
+  ],
+  [
+   "deploy\\-engine no disponible: (.+)",
+   "deploy-engine not available: $1"
+  ],
+  [
+   "Ya hay un deploy en curso de (.+)",
+   "There's already a deployment of $1 in progress"
+  ],
+  [
+   "Nombre de app inválido o reservado: (.+)",
+   "Invalid or reserved app name: $1"
+  ],
+  [
+   "La fuente pasa de (.+): no se despliega \\(¿es la carpeta correcta\\?\\)",
+   "The source is over $1: it won't be deployed (is it the right folder?)"
+  ],
+  [
+   "No hay disco suficiente: la fuente ocupa (.+?) y quedan (.+?) libres \\(se dejan siempre (.+)\\)",
+   "Not enough disk space: the source takes $1 and only $2 is free ($3 is always kept free)"
+  ],
+  [
+   "(.+) archivos,",
+   "$1 files,"
+  ],
+  [
+   "No hay disco suficiente para desplegar: quedan (.+?) \\(se dejan siempre (.+)\\)",
+   "Not enough disk space to deploy: $1 left ($2 is always kept free)"
+  ],
+  [
+   "git clone falló: (.+)",
+   "git clone failed: $1"
+  ],
+  [
+   "«(.+)» es una zona interna de la casa y no se publica como web",
+   "“$1” is an internal part of your Bytgon and isn't published as a website"
+  ],
+  [
+   "Carpeta no encontrada en la central: /(.+)",
+   "Folder not found on your server: /$1"
+  ],
+  [
+   "«(.+?)» pasó del tiempo máximo \\((.+)\\) y se ha parado",
+   "“$1” went over the time limit ($2) and was stopped"
+  ],
+  [
+   "Falló «(.+?)» \\(código (.+)\\): mira el registro de compilación",
+   "“$1” failed (code $2): check the build log"
+  ],
+  [
+   "(.+?) ya lo sirve otro sitio de este servidor \\((.+)\\)",
+   "$1 is already served by another site on this server ($2)"
+  ],
+  [
+   "No hay ningún despliegue en curso de (.+)",
+   "There's no deployment of $1 in progress"
+  ],
+  [
+   "App no registrada: (.+)",
+   "App not registered: $1"
+  ],
+  [
+   "La versión nueva no respondió(.*) \\(mira el registro de ejecución\\)",
+   "The new version didn't respond$t1 (check the run log)"
+  ],
+  [
+   "Release no disponible en disco: (.+?) \\(solo se conservan las últimas (.+)\\)",
+   "Version not available on disk: $1 (only the last $2 are kept)"
+  ],
+  [
+   "Rollback instantáneo a (.+)",
+   "Instant rollback to $1"
+  ],
+  [
+   "No hay un usuario sin privilegios para las apps \\(«(.+)»\\): no se ejecuta nada como root",
+   "There's no unprivileged user for the apps (“$1”): nothing runs as root"
+  ],
+  [
+   "no se pudo arrancar la app aislada: (.+)",
+   "couldn't start the isolated app: $1"
+  ],
+  [
+   "(\\d{1,2}) ene\\.?,? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2"
+  ],
+  [
+   "(\\d{1,2}) feb\\.?,? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2"
+  ],
+  [
+   "(\\d{1,2}) mar\\.?,? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2"
+  ],
+  [
+   "(\\d{1,2}) abr\\.?,? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2"
+  ],
+  [
+   "(\\d{1,2}) may\\.?,? (\\d{1,2}:\\d{2})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jun\\.?,? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jul\\.?,? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2"
+  ],
+  [
+   "(\\d{1,2}) ago\\.?,? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.?,? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2"
+  ],
+  [
+   "(\\d{1,2}) oct\\.?,? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2"
+  ],
+  [
+   "(\\d{1,2}) nov\\.?,? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2"
+  ],
+  [
+   "(\\d{1,2}) dic\\.?,? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2"
+  ],
+  [
+   "(\\d+) apps",
+   "$1 apps"
+  ],
+  [
+   "🚀 lanzado en 2º plano \\(pid (.+)\\)",
+   "🚀 launched in the background (pid $1)"
+  ],
+  [
+   "cwd → (.+)",
+   "cwd → $1"
+  ],
+  [
+   "↳ (.+?) code (.+?) · (.+?)ms(.+)",
+   "↳ $1 code $2 · $3ms$4"
+  ],
+  [
+   "⭐ Central: (.+)",
+   "⭐ Server: $t1"
+  ],
+  [
+   "1 app\\(s\\) · (\\d+) corriendo",
+   "1 app · $1 running"
+  ],
+  [
+   "(\\d+) app\\(s\\) · (\\d+) corriendo",
+   "$1 apps · $2 running"
+  ],
+  [
+   "(.+) \\(pide confirmación\\)",
+   "$T1 (asks for confirmation)"
+  ],
+  [
+   "🔌 GitHub: (.+?) · Vercel: (.+)",
+   "🔌 GitHub: $t1 · Vercel: $2"
+  ],
+  [
+   "(caliente|espejo) · Vercel: (.+)",
+   "$t1 · Vercel: $2"
+  ],
+  [
+   "⚠ Conexiones: (.+)",
+   "⚠ Connections: $t1"
+  ],
+  [
+   "· (.+?) · (\\d+)/(\\S+) archivos · (\\d+)% · lote (\\d+)/(\\d+) · (\\d+) commit\\(s\\)",
+   "· $t1 · $2/$3 files · $4% · batch $5/$6 · $7 commits"
+  ],
+  [
+   "· (.+?) · (\\d+)/(\\S+) archivos · (\\d+)% · lote (\\d+)/(\\d+)",
+   "· $t1 · $2/$3 files · $4% · batch $5/$6"
+  ],
+  [
+   "· (.+?) · (\\d+)/(\\S+) archivos · (\\d+)% · (\\d+) commit\\(s\\)",
+   "· $t1 · $2/$3 files · $4% · $5 commits"
+  ],
+  [
+   "· (.+?) · (\\d+)/(\\S+) archivos · (\\d+)%",
+   "· $t1 · $2/$3 files · $4%"
+  ],
+  [
+   "🚀 Registrando (.+)…",
+   "🚀 Registering $1…"
+  ],
+  [
+   "✅ Desplegada: (.+)",
+   "✅ Deployed: $1"
+  ],
+  [
+   "✅ (.+?) desplegada( → .+)?",
+   "✅ $1 deployed$2"
+  ],
+  [
+   "App: (.+)",
+   "App: $1"
+  ],
+  [
+   "Bajado: (.+?) aplicado\\(s\\) · (.+) retenidos para tu aprobación",
+   "Downloaded: $1 applied · $2 held for your approval"
+  ],
+  [
+   "Deploy de (.+) en marcha — build log en vivo",
+   "Deployment of $1 running — live build log"
+  ],
+  [
+   "Corriendo en (.+)",
+   "Running at $1"
+  ],
+  [
+   "El deploy falló: (.+)",
+   "The deployment failed: $t1"
+  ],
+  [
+   "Guardado(.+)",
+   "Saved$t1"
+  ],
+  [
+   "Subido: (\\d+) archivo\\(s\\) en (\\d+) lote\\(s\\) · (\\d+) commit\\(s\\)(.*)",
+   "Uploaded · files: $1 · batches: $2 · commits: $3$t4"
+  ],
+  [
+   "lanzado en 2º plano \\(pid (.+)\\)",
+   "launched in the background (pid $1)"
+  ],
+  [
+   "(.+?) code (.+?) · (.+?)ms(.+)",
+   "$1 code $2 · $3ms$4"
+  ],
+  [
+   "Central: (.+)",
+   "Server: $t1"
+  ],
+  [
+   "GitHub: (.+?) · Vercel: (.+)",
+   "GitHub: $t1 · Vercel: $2"
+  ],
+  [
+   "Conexiones: (.+)",
+   "Connections: $t1"
+  ],
+  [
+   "Registrando (.+)…",
+   "Registering $1…"
+  ],
+  [
+   "Desplegada: (.+)",
+   "Deployed: $1"
+  ],
+  [
+   "(.+?) desplegada( → .+)?",
+   "$1 deployed$2"
+  ]
+ ]
+}

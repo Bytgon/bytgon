@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_panel" android:title="@string/nav_panel" android:icon="@drawable/ic_chat" />
+    <item android:id="@+id/nav_brain" android:title="@string/nav_brain" android:icon="@drawable/ic_brain" />
+    <item android:id="@+id/nav_video" android:title="@string/nav_video" android:icon="@drawable/ic_video" />
+    <item android:id="@+id/nav_image" android:title="@string/nav_image" android:icon="@drawable/ic_image" />
+    <item android:id="@+id/nav_more" android:title="@string/nav_more" android:icon="@drawable/ic_more" />
+</menu>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Firma electrónica · Bytgon Gestoría</title>
+<link rel="icon" href="/assets/bytgon-studio-icons.svg?v=2011#bsi-file-signature" type="image/svg+xml">
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#0c0d0d;--muted:#5a6170;--soft:#eef2f9;--blue:#0c36ad;--ok:#0ca30c;--bad:#d03b3b;--warn:#b26a00;--grid:rgba(12,13,13,.1);--shadow:0 1px 2px rgba(12,54,173,.06),0 8px 24px -12px rgba(12,54,173,.18)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1122;--panel:#121b31;--ink:#eaf2ff;--muted:#9fb0cc;--soft:#1a2440;--blue:#6f9cff;--grid:rgba(234,242,255,.12)}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}header .logo{width:36px;height:36px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}header h1{margin:0;font-size:18px}header small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.card{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
+.doc{background:#fff;color:#0c0d0d;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--grid)}.doc iframe{width:100%;height:min(70vh,900px);border:0;display:block;background:#fff}@media (max-width:760px){.doc iframe{height:52vh}}
+h2{font-size:15px;margin:0 0 8px}p{margin:0 0 8px}.muted{color:var(--muted);font-size:12.5px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=email]{width:100%;height:42px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);padding:0 12px;font-size:15px;outline:none}input:focus{box-shadow:0 0 0 2px var(--blue)}
+canvas{width:100%;height:180px;background:#fff;border-radius:12px;touch-action:none;display:block;box-shadow:inset 0 0 0 1px var(--grid);cursor:crosshair}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row.between{justify-content:space-between}.grow{flex:1}
+.btn{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--blue);color:#fff}.btn.sm{height:34px;padding:0 12px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer}.seg button.on{background:var(--panel);color:var(--ink)}
+.typed{font:italic 32px/1.2 "Brush Script MT","Segoe Script","Snell Roundhand",cursive;padding:20px 16px;background:#fff;color:#0c0d0d;border-radius:12px;min-height:80px;box-shadow:inset 0 0 0 1px var(--grid)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:12px 0}.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted)}.pill.ok{background:rgba(12,163,12,.14);color:var(--ok)}.pill.bad{background:rgba(208,59,59,.14);color:var(--bad)}.pill.warn{background:rgba(250,178,25,.22);color:var(--warn)}
+.hint{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;color:var(--muted)}.hint.ok{background:rgba(12,163,12,.12);color:var(--ok)}.hint.bad{background:rgba(208,59,59,.12);color:var(--bad)}
+.hidden{display:none!important}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+.sticky{position:sticky;bottom:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:20px}
+</style>
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">B</div><div><h1 id="title">Firma electrónica</h1><small id="sub">Bytgon Gestoría</small></div></header>
+  <div id="loading" class="card"><p class="muted">Cargando…</p></div>
+  <div id="verify" class="card hidden"><h2>Verificar un documento firmado</h2><p class="muted">Introduce la huella SHA-256 que aparece en el PDF firmado o en la página de evidencias.</p><input type="text" id="vhash" placeholder="SHA-256…" class="mono"><div class="row" style="margin-top:10px"><button class="btn primary" id="vbtn">Verificar</button></div><div id="vout" style="margin-top:12px"></div></div>
+  <div id="sign" class="hidden">
+    <div class="card"><div class="row between"><div><h2 id="docTitle"></h2><div class="muted" id="docMeta"></div></div><span class="pill" id="docStatus"></span></div></div>
+    <div class="card"><div class="doc"><iframe id="docFrame" title="Documento" sandbox="allow-same-origin"></iframe></div></div>
+    <div class="card" id="signBox">
+      <h2 id="signerLine"></h2>
+      <div class="row between"><div class="seg" id="mode"><button type="button" class="on" data-m="draw">Dibujar</button><button type="button" data-m="type">Escribir</button></div><button class="btn sm" type="button" id="clear">Borrar</button></div>
+      <div id="drawWrap" style="margin-top:10px"><canvas id="pad" width="800" height="300" aria-label="Zona de firma"></canvas><p class="muted" style="margin-top:6px">Firma con el dedo o el ratón.</p></div>
+      <div id="typeWrap" class="hidden" style="margin-top:10px"><input type="text" id="typed" placeholder="Escribe tu nombre completo" autocomplete="name"><div class="typed" id="typedPreview" style="margin-top:8px"></div></div>
+      <label for="fullName">Nombre completo</label><input type="text" id="fullName" autocomplete="name">
+      <div id="otpWrap" class="hidden"><label for="otp">Código recibido por correo</label><div class="row"><input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" style="max-width:200px"><button class="btn sm" type="button" id="sendOtp">Enviar código</button><span class="muted" id="otpMsg"></span></div></div>
+      <label class="check"><input type="checkbox" id="consent"><span id="consentText">Acepto firmar este documento electrónicamente y que mi firma, nombre, fecha, hora y dirección IP queden registrados como evidencia (firma electrónica conforme al Reglamento eIDAS 910/2014, art. 25).</span></label>
+      <div class="sticky"><div class="row between"><span class="muted" id="expires"></span><button class="btn primary" id="signBtn" type="button">Firmar el documento</button></div></div>
+      <div id="err" class="hint bad hidden" style="margin-top:10px"></div>
+    </div>
+    <div class="card hidden" id="done"><div class="hint ok"><span>✓</span><div><b id="doneTitle">Documento firmado</b><div id="doneText" class="muted"></div></div></div><div style="margin-top:12px" id="doneLinks"></div></div>
+  </div>
+  <footer>Bytgon Gestoría · Firma electrónica simple/avanzada con evidencias (huella SHA-256 + sello Ed25519). Los datos se procesan en el servidor del emisor.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search); var token = qs.get('t'); var verifyHash = qs.get('verify'); var lang = (navigator.language || 'es').slice(0, 2);
+  var EN = lang === 'en' || !!(window.BytgonI18n && window.BytgonI18n.lang === 'en'); /* v255 · con la capa de idiomas en inglés, su inglés */ var T = EN ? { title: 'Electronic signature', verify: 'Verify a signed document', loading: 'Loading…', draw: 'Draw', type: 'Type', clear: 'Clear', sign: 'Sign the document', signer: 'You sign as', name: 'Full name', otp: 'Code received by email', sendOtp: 'Send code', consent: 'I agree to sign this document electronically and that my signature, name, date, time and IP address are recorded as evidence (electronic signature under eIDAS Regulation 910/2014, art. 25).', done: 'Document signed', expires: 'Link valid until', invalid: 'This signing link is not valid or has expired.', signed: 'You already signed this document.', need: 'Draw or type your signature, write your name and accept.', sent: 'Code sent. Check your inbox.', waiting: 'Waiting for the other signers.', completed: 'All signatures collected: the sealed PDF is ready.', hash: 'Hash' } : { title: 'Firma electrónica', verify: 'Verificar un documento firmado', loading: 'Cargando…', draw: 'Dibujar', type: 'Escribir', clear: 'Borrar', sign: 'Firmar el documento', signer: 'Firmas como', name: 'Nombre completo', otp: 'Código recibido por correo', sendOtp: 'Enviar código', consent: 'Acepto firmar este documento electrónicamente y que mi firma, nombre, fecha, hora y dirección IP queden registrados como evidencia (firma electrónica conforme al Reglamento eIDAS 910/2014, art. 25).', done: 'Documento firmado', expires: 'Enlace válido hasta', invalid: 'Este enlace de firma no es válido o ha caducado.', signed: 'Ya has firmado este documento.', need: 'Dibuja o escribe tu firma, pon tu nombre y acepta.', sent: 'Código enviado. Mira tu correo.', waiting: 'Esperando a los demás firmantes.', completed: 'Todas las firmas recogidas: el PDF sellado está listo.', hash: 'Huella' };
+  document.getElementById('title').textContent = T.title; document.getElementById('consentText').textContent = T.consent; document.getElementById('signBtn').textContent = T.sign; document.getElementById('clear').textContent = T.clear; document.getElementById('sendOtp').textContent = T.sendOtp; var mb = document.querySelectorAll('#mode button'); mb[0].textContent = T.draw; mb[1].textContent = T.type;
+  var $ = function (id) { return document.getElementById(id); }; var show = function (id, on) { $(id).classList.toggle('hidden', !on); };
+  function api(path, body) { return fetch('/api/gestoria/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); }); }
+  if (verifyHash != null && !token) { show('loading', false); show('verify', true); $('vhash').value = verifyHash; var runV = function () { var h = $('vhash').value.trim(); if (!h) return; $('vout').innerHTML = '<p class="muted">' + T.loading + '</p>'; api('verify?hash=' + encodeURIComponent(h)).then(function (r) { if (r.ok && r.found) { $('vout').innerHTML = '<div class="hint ' + (r.seal_valid === false ? 'bad' : 'ok') + '"><span>' + (r.seal_valid === false ? '✗' : '✓') + '</span><div><b>' + esc(r.title || '') + '</b><div>' + esc(EN ? 'Signed' : 'Firmado') + ' ' + esc(r.signed_at ? new Date(r.signed_at).toLocaleString() : '') + ' · ' + esc((r.signers || []).map(function (s) { return s.name; }).join(', ')) + (r.seal_valid === false ? ' · ' + (EN ? 'SEAL INVALID' : 'SELLO NO VÁLIDO') : '') + '</div></div></div>'; } else $('vout').innerHTML = '<div class="hint bad"><span>✗</span><div>' + esc(EN ? 'No signed document with that hash.' : 'No hay ningún documento firmado con esa huella.') + '</div></div>'; }); }; $('vbtn').onclick = runV; $('vhash').onkeydown = function (e) { if (e.key === 'Enter') runV(); }; if (verifyHash) runV(); return; }
+  if (!token) { show('loading', false); show('verify', true); return; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var info = null, mode = 'draw';
+  api('sign?t=' + encodeURIComponent(token)).then(function (r) { show('loading', false); if (!r.ok) { $('loading').innerHTML = '<div class="hint bad"><span>✗</span><div>' + esc(r.error || T.invalid) + '</div></div>'; show('loading', true); return; } info = r; show('sign', true); $('docTitle').textContent = r.title; $('docMeta').textContent = (r.entity || r.entity_name || '') + (r.message ? ' · ' + r.message : '') + (r.others && r.others.length > 1 ? ' · ' + r.others.map(function (o) { return o.name + (o.status === 'signed' ? ' ✓' : ''); }).join(', ') : ''); $('docStatus').textContent = r.status; $('docStatus').className = 'pill ' + (r.status === 'completed' ? 'ok' : 'warn'); $('docFrame').srcdoc = r.html; $('signerLine').textContent = T.signer + ': ' + r.signer.name + (r.signer.role ? ' (' + r.signer.role + ')' : ''); $('fullName').value = r.signer.name || ''; if (r.expires_at) $('expires').textContent = T.expires + ' ' + new Date(r.expires_at).toLocaleDateString(); if (r.otp || (r.signer && r.signer.otp_required)) show('otpWrap', true); if (r.expired) { $('loading').innerHTML = '<div class="hint bad"><span>✗</span><div>' + esc(T.invalid) + '</div></div>'; show('loading', true); show('signBox', false); } if (r.signer.status === 'signed') { show('signBox', false); show('done', true); $('doneText').textContent = r.status === 'signed' || r.status === 'completed' ? T.completed : T.waiting; if (r.pdf_url) $('doneLinks').innerHTML = '<a class="btn primary" href="' + esc(r.pdf_url) + '" target="_blank" rel="noopener">PDF</a>'; if (r.hash) $('doneLinks').insertAdjacentHTML('beforeend', '<p class="mono" style="margin-top:10px">' + T.hash + ': ' + esc(r.hash) + '</p>'); } });
+  /* lienzo de firma */
+  var pad = $('pad'), ctx = pad.getContext('2d'), drawing = false, last = null, strokes = 0; function pos(e) { var r = pad.getBoundingClientRect(); var p = e.touches ? e.touches[0] : e; return { x: (p.clientX - r.left) * (pad.width / r.width), y: (p.clientY - r.top) * (pad.height / r.height) }; }
+  ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0c1e6a';
+  function start(e) { e.preventDefault(); drawing = true; last = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); } function move(e) { if (!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; strokes++; } function end() { drawing = false; }
+  if (window.PointerEvent) { pad.addEventListener('pointerdown', start); pad.addEventListener('pointermove', move); window.addEventListener('pointerup', end); pad.addEventListener('pointerleave', end); } else { pad.addEventListener('mousedown', start); pad.addEventListener('mousemove', move); window.addEventListener('mouseup', end); } pad.addEventListener('touchstart', start, { passive: false }); pad.addEventListener('touchmove', move, { passive: false }); pad.addEventListener('touchend', end);
+  $('clear').onclick = function () { ctx.clearRect(0, 0, pad.width, pad.height); strokes = 0; $('typed').value = ''; $('typedPreview').textContent = ''; };
+  document.querySelectorAll('#mode button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; document.querySelectorAll('#mode button').forEach(function (x) { x.classList.toggle('on', x === b); }); show('drawWrap', mode === 'draw'); show('typeWrap', mode === 'type'); }; });
+  $('typed').oninput = function () { $('typedPreview').textContent = $('typed').value; if (!$('fullName').value) $('fullName').value = $('typed').value; };
+  $('sendOtp').onclick = function () { $('otpMsg').textContent = '…'; api('sign', { op: 'otp', t: token }).then(function (r) { $('otpMsg').textContent = r.ok ? T.sent : (r.error || 'Error'); }); };
+  $('signBtn').onclick = function () { var err = $('err'); err.classList.add('hidden'); var name = $('fullName').value.trim(); var hasDraw = mode === 'draw' && strokes > 5; var typed = mode === 'type' ? $('typed').value.trim() : ''; if ((!hasDraw && !typed) || !name || !$('consent').checked) { err.textContent = T.need; err.classList.remove('hidden'); return; } $('signBtn').disabled = true; var body = { op: 'sign', t: token, name: name, consent: true, image: hasDraw ? pad.toDataURL('image/png') : null, typed: typed || null, otp: $('otp').value.trim() || null, ua: navigator.userAgent, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }; api('sign', body).then(function (r) { $('signBtn').disabled = false; if (!r.ok) { err.textContent = r.error || 'Error'; err.classList.remove('hidden'); return; } show('signBox', false); show('done', true); $('doneTitle').textContent = T.done; $('doneText').textContent = r.completed ? T.completed : T.waiting; $('docStatus').textContent = r.completed ? T.done : r.status; var links = ''; if (r.pdf_url) links += '<a class="btn primary" href="' + esc(r.pdf_url) + '" target="_blank" rel="noopener">PDF</a>'; if (r.hash) links += '<p class="mono" style="margin-top:10px">' + T.hash + ': ' + esc(r.hash) + '</p>'; $('doneLinks').innerHTML = links; }); };
+})();
+</script>
+</body>
+</html>

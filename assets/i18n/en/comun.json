@@ -1,0 +1,766 @@
+{
+ "_": {
+  "area": "comun",
+  "v": 255,
+  "nota": "Lo común a todas las páginas: palabras de interfaz, el kit de los estudios (assets/studio-kit), el registro de labs (assets/bytgon-apps.js), fechas y tiempos relativos. Glosario: GLOSARIO.md de la v255."
+ },
+ "t": {
+  "Bytgon": "Bytgon",
+  "¿Seguro?": "Are you sure?",
+  "⌘ = Comando · ⌥ = Opción · ⇧ = Mayúsculas": "⌘ = Command · ⌥ = Option · ⇧ = Shift",
+  "Aceptar": "OK",
+  "Cancelar": "Cancel",
+  "Cerrar": "Close",
+  "Aviso": "Notice",
+  "Entendido": "Got it",
+  "Atajos de teclado": "Keyboard shortcuts",
+  "Ctrl, Alt y Shift; Espacio = mano temporal": "Ctrl, Alt and Shift; Space = temporary hand tool",
+  "Escribe un comando o una herramienta…": "Type a command or a tool…",
+  "Busca por nombre, grupo o atajo": "Search by name, group or shortcut",
+  "General": "General",
+  "Recientes": "Recent",
+  "Deshacer": "Undo",
+  "Rehacer": "Redo",
+  "Sin color": "No color",
+  "Mixto": "Mixed",
+  "Paleta": "Palette",
+  "Cuentagotas (I)": "Eyedropper (I)",
+  "Del documento": "From the document",
+  "Suelta aquí tus archivos": "Drop your files here",
+  "No se pudo leer el archivo": "Couldn't read the file",
+  "No se pudo cargar la imagen": "Couldn't load the image",
+  "Esc": "Esc",
+  "Espacio": "Space",
+  "Intro": "Enter",
+  "Retroceso": "Backspace",
+  "Supr": "Delete",
+  "Tab": "Tab",
+  "Shift": "Shift",
+  "Ctrl": "Ctrl",
+  "Alt": "Alt",
+  "Win": "Win",
+  "Mayús": "Shift",
+  "Chat y panel": "Chat and panel",
+  "Dentro del chat": "Inside the chat",
+  "Labs": "Labs",
+  "Estudios": "Studios",
+  "Apps y extensiones": "Apps and extensions",
+  "Juego y dragón": "Game and dragon",
+  "Web pública": "Public website",
+  "Servicios Bytgon": "Bytgon services",
+  "Documentación": "Documentation",
+  "Inicio": "Home",
+  "buscador y escritorio": "search and desktop",
+  "Chat con Bytgon": "Chat with Bytgon",
+  "el agente": "the agent",
+  "Actividad del agente": "Agent activity",
+  "pasos en vivo": "live steps",
+  "Contexto de la respuesta": "Reply context",
+  "qué entra": "what goes in",
+  "Modo documento": "Document mode",
+  "escribir a tus anchas": "room to write",
+  "Buscar en la central": "Search your server",
+  "Editor visual del sitio": "Visual site editor",
+  "Textos y traducciones": "Texts and translations",
+  "Planes y precios": "Plans and pricing",
+  "Enlaces y navegación": "Links and navigation",
+  "botones, nav, footer": "buttons, nav, footer",
+  "SEO y metadatos": "SEO and metadata",
+  "Vídeo del hero": "Hero video",
+  "portada": "homepage",
+  "Imágenes del sitio": "Site images",
+  "Editar HTML": "Edit HTML",
+  "avanzado": "advanced",
+  "Repo y deploy": "Repo and deploy",
+  "Galería de imágenes": "Image gallery",
+  "generadas": "generated",
+  "Skills": "Skills",
+  "recetas del agente": "the agent's recipes",
+  "Propuestas auto-edit": "Auto-edit proposals",
+  "cambios propuestos": "proposed changes",
+  "Tareas programadas": "Scheduled tasks",
+  "cron del agente": "the agent's cron",
+  "Memoria viva": "Living memory",
+  "ideas, hechos, notas": "ideas, facts, notes",
+  "Sync Vercel keys": "Sync Vercel keys",
+  "variables de entorno": "environment variables",
+  "Proveedor de IA": "AI provider",
+  "keys y modelo": "keys and model",
+  "Proveedores & LLMs": "Providers & LLMs",
+  "nexus, uso, enrutado": "nexus, usage, routing",
+  "Conversaciones": "Conversations",
+  "guardadas en tu central": "saved on your server",
+  "Modelos locales": "Local models",
+  "offline · Grid": "offline · Grid",
+  "Bytgon Génesis": "Bytgon Genesis",
+  "modelos originales": "original models",
+  "Conectores MCP": "MCP connectors",
+  "herramientas externas": "external tools",
+  "Hub de Conexiones": "Connections Hub",
+  "apps, packs, suites": "apps, packs, suites",
+  "Redes sociales": "Social networks",
+  "YouTube, Facebook…": "YouTube, Facebook…",
+  "Keys de herramientas": "Tool keys",
+  "Drive, Telegram…": "Drive, Telegram…",
+  "Opciones del chat": "Chat options",
+  "Terminal en el panel": "Terminal in the panel",
+  "la misma, al lado del chat": "the same one, next to the chat",
+  "Control del PC": "PC control",
+  "puente local": "local bridge",
+  "Carpetas del PC": "PC folders",
+  "tus archivos locales": "your local files",
+  "Control remoto": "Remote control",
+  "móvil → PC de casa": "phone → home PC",
+  "Hablar por voz": "Talk by voice",
+  "micrófono": "microphone",
+  "Adjuntar archivos": "Attach files",
+  "imagen, pdf, csv…": "image, pdf, csv…",
+  "Escritorio de ventanas": "Window desktop",
+  "activar / desactivar": "turn on / off",
+  "Files Lab": "Files Lab",
+  "archivos, GitHub, VPS": "files, GitHub, VPS",
+  "Terminal": "Terminal",
+  "en directo, sesiones que no se cortan": "live, sessions that never drop",
+  "Launch Lab": "Launch Lab",
+  "deploys en tu VPS": "deploys on your VPS",
+  "Task Lab": "Task Lab",
+  "calendario y tablero": "calendar and board",
+  "Memoria": "Memory",
+  "esencial, recuerdos, cerebro y notas": "core, memories, brain and notes",
+  "Cerebro en vivo": "Live Brain",
+  "mira pensar al agente y guíale": "watch the agent think and guide it",
+  "Motor del agente": "Agent engine",
+  "cómo trabaja y cuánto gasta": "how it works and what it spends",
+  "Semilla Lab": "Seed Lab",
+  "réplicas y updates": "replicas and updates",
+  "Bytgon Base": "Bytgon Base",
+  "backend de tus apps": "backend for your apps",
+  "Browser": "Browser",
+  "navegador de Bytgon": "Bytgon's browser",
+  "Avatar Lab": "Avatar Lab",
+  "identidad, poses con vídeo, evolución": "identity, poses with video, evolution",
+  "Currículum del agente": "Agent résumé",
+  "lo que ha demostrado, con pruebas": "what it has proven, with evidence",
+  "Carta del avatar": "Avatar card",
+  "se descarga y se comparte viva": "download it or share it live",
+  "Niveles y medallas": "Levels and badges",
+  "el laboratorio clásico del dragón": "the classic dragon lab",
+  "Pixel Lab": "Pixel Lab",
+  "dragón pixel-art": "pixel-art dragon",
+  "Escudo": "Shield",
+  "seguridad de la casa": "your house's security",
+  "Instalador": "Installer",
+  "tu acceso y las opciones avanzadas": "your access and the advanced options",
+  "Pase de casa": "House Pass",
+  "quién puede entrar": "who can get in",
+  "Emparejar otro aparato": "Pair another device",
+  "con un código QR": "with a QR code",
+  "Diagnóstico": "Diagnostics",
+  "tu aparato, toques y micrófono": "your device, taps and microphone",
+  "Medidor de velocidad": "Speed meter",
+  "test real": "real test",
+  "Mis plataformas": "My platforms",
+  "Tu cuenta Bytgon: saldo y gasto, lo creado (también en ai.bytgon.com) y tu chat de soporte": "Your Bytgon account: balance and spending, what you've created (also on ai.bytgon.com) and your support chat",
+  "Proveedores": "Providers",
+  "Bytgon Router, cuentas, modelos, medios, enrutado, gasto y salud": "Bytgon Router, accounts, models, media, routing, spending and health",
+  "Image Studio": "Image Studio",
+  "vectores, píxeles, texto e IA en un lienzo": "vectors, pixels, text and AI on one canvas",
+  "Video Studio": "Video Studio",
+  "corte a fotograma, capas, color, subtítulos y render fiel": "frame-accurate cuts, layers, color, subtitles and faithful renders",
+  "Music Studio": "Music Studio",
+  "DAW: afinación 432/440, piano roll, rack, mixer": "DAW: 432/440 tuning, piano roll, rack, mixer",
+  "3D Studio": "3D Studio",
+  "modelado y motor": "modeling and engine",
+  "Analytics": "Analytics",
+  "visitas, grabaciones y por qué, de tus webs": "visits, recordings and the why, for your websites",
+  "Blog": "Blog",
+  "el blog dentro de tus webs: escribir, SEO e IA, medir": "the blog inside your websites: write, SEO and AI, measure",
+  "Gestoría": "Paperwork",
+  "facturas, impuestos, calendario fiscal, buscador legal y firma": "invoices, taxes, tax calendar, legal search and e-signing",
+  "Pixel Companion": "Pixel Companion",
+  "Chrome · bookmarklet": "Chrome · bookmarklet",
+  "Bytgon Desktop": "Bytgon Desktop",
+  "carpeta desktop/ del repo": "the repo's desktop/ folder",
+  "App móvil": "Mobile app",
+  "conectarla con un código": "connect it with a code",
+  "Telegram": "Telegram",
+  "Bytgon en tu bolsillo": "Bytgon in your pocket",
+  "Google Drive": "Google Drive",
+  "subidas desde el chat": "uploads from the chat",
+  "Bytgon World": "Bytgon World",
+  "conectar el juego": "connect the game",
+  "El Dragón Azul Mágico": "The Magic Blue Dragon",
+  "película": "movie",
+  "Dragón pixel": "Pixel dragon",
+  "Tu web": "Your website",
+  "la portada pública": "the public homepage",
+  "landing": "landing page",
+  "API Router": "API Router",
+  "Bytgon AI": "Bytgon AI",
+  "Bytgon Chat": "Bytgon Chat",
+  "Esquema completo v183": "Full outline v183",
+  "todo lo que hay": "everything there is",
+  "Mapa maestro": "Master map",
+  "arquitectura y guía": "architecture and guide",
+  "Changelogs": "Changelogs",
+  "la historia (Files Lab)": "the history (Files Lab)",
+  "Guardar": "Save",
+  "Guardado": "Saved",
+  "Guardada": "Saved",
+  "Guardando…": "Saving…",
+  "Guardar cambios": "Save changes",
+  "Abrir": "Open",
+  "Borrar": "Delete",
+  "Eliminar": "Delete",
+  "Quitar": "Remove",
+  "Añadir": "Add",
+  "Editar": "Edit",
+  "Copiar": "Copy",
+  "Copiado": "Copied",
+  "Copiado.": "Copied.",
+  "Pegar": "Paste",
+  "Buscar": "Search",
+  "Buscar…": "Search…",
+  "Volver": "Back",
+  "Atrás": "Back",
+  "Siguiente": "Next",
+  "Anterior": "Previous",
+  "Continuar": "Continue",
+  "Sí": "Yes",
+  "No": "No",
+  "Listo": "Done",
+  "Hecho": "Done",
+  "Hecho.": "Done.",
+  "Cargando…": "Loading…",
+  "Cargando...": "Loading...",
+  "Cargando": "Loading",
+  "Error": "Error",
+  "Reintentar": "Retry",
+  "Volver a intentarlo": "Try again",
+  "Ajustes": "Settings",
+  "Opciones": "Options",
+  "Configuración": "Settings",
+  "Ayuda": "Help",
+  "Más": "More",
+  "Menos": "Less",
+  "Ver más": "See more",
+  "Ver menos": "See less",
+  "Ver todo": "See all",
+  "Ver todas": "See all",
+  "Ver todos": "See all",
+  "Todos": "All",
+  "Todas": "All",
+  "Ninguno": "None",
+  "Nada": "Nothing",
+  "Nombre": "Name",
+  "Descripción": "Description",
+  "Correo": "Email",
+  "Correo electrónico": "Email",
+  "Contraseña": "Password",
+  "Entrar": "Sign in",
+  "Cerrar sesión": "Sign out",
+  "Iniciar sesión": "Sign in",
+  "Salir": "Exit",
+  "Enviar": "Send",
+  "Descargar": "Download",
+  "Subir": "Upload",
+  "Activar": "Turn on",
+  "Desactivar": "Turn off",
+  "Activado": "On",
+  "Desactivado": "Off",
+  "Activo": "Active",
+  "Encendido": "On",
+  "Apagado": "Off",
+  "Día": "Day",
+  "Noche": "Night",
+  "Día / noche": "Day / night",
+  "Cambiar entre día y noche": "Switch between day and night",
+  "Hoy": "Today",
+  "hoy": "today",
+  "Ayer": "Yesterday",
+  "ayer": "yesterday",
+  "Mañana": "Tomorrow",
+  "ahora": "now",
+  "Ahora": "Now",
+  "ahora mismo": "right now",
+  "hace un momento": "a moment ago",
+  "Nuevo": "New",
+  "Nueva": "New",
+  "Probar": "Test",
+  "Conectar": "Connect",
+  "Desconectar": "Disconnect",
+  "Conectado": "Connected",
+  "Sin conexión": "Offline",
+  "Elegir": "Choose",
+  "Restablecer": "Reset",
+  "Aplicar": "Apply",
+  "Detener": "Stop",
+  "Parar": "Stop",
+  "Pausar": "Pause",
+  "Reanudar": "Resume",
+  "Empezar": "Start",
+  "Renombrar": "Rename",
+  "Mover": "Move",
+  "Duplicar": "Duplicate",
+  "Compartir": "Share",
+  "Exportar": "Export",
+  "Importar": "Import",
+  "Imprimir": "Print",
+  "Archivo": "File",
+  "Archivos": "Files",
+  "Carpeta": "Folder",
+  "Carpetas": "Folders",
+  "Imagen": "Image",
+  "Imágenes": "Images",
+  "Vídeo": "Video",
+  "Vídeos": "Videos",
+  "Audio": "Audio",
+  "Texto": "Text",
+  "Enlace": "Link",
+  "Enlaces": "Links",
+  "Dirección": "Address",
+  "Estado": "Status",
+  "Detalles": "Details",
+  "Avanzado": "Advanced",
+  "Opcional": "Optional",
+  "opcional": "optional",
+  "Pendiente": "Pending",
+  "Desconocido": "Unknown",
+  "Menú": "Menu",
+  "Más opciones": "More options",
+  "Seleccionar": "Select",
+  "Seleccionar todo": "Select all",
+  "Ocultar": "Hide",
+  "Mostrar": "Show",
+  "Expandir": "Expand",
+  "Contraer": "Collapse",
+  "Pantalla completa": "Full screen",
+  "Salir de pantalla completa": "Exit full screen",
+  "Nueva ventana": "New window",
+  "Abrir en otra ventana": "Open in a new window",
+  "Actualizar": "Update",
+  "Recargar": "Reload",
+  "Recarga la página": "Reload the page",
+  "Sin conexión con tu Bytgon.": "No connection to your Bytgon.",
+  "el servidor no responde": "the server isn't responding",
+  "El servidor no responde.": "The server isn't responding.",
+  "Algo ha fallado.": "Something went wrong.",
+  "Algo ha fallado": "Something went wrong",
+  "No autorizado": "Not authorized",
+  "sin sesión": "not signed in",
+  "Sin sesión": "Not signed in",
+  "Agente": "Agent",
+  "agente": "agent",
+  "Conversación": "Conversation",
+  "Nueva conversación": "New conversation",
+  "Usuario": "User",
+  "Dueño": "Owner",
+  "Clave": "Key",
+  "Claves": "Keys",
+  "Modelo": "Model",
+  "Modelos": "Models",
+  "Proveedor": "Provider",
+  "Saldo": "Balance",
+  "Recargar saldo": "Top up",
+  "Gratis": "Free",
+  "gratis": "free",
+  "De pago": "Paid",
+  "Idioma": "Language",
+  "Idioma / Language": "Idioma / Language",
+  "Español": "Español",
+  "English": "English",
+  "Stripe": "Stripe",
+  "Dragon Player": "Dragon Player",
+  "WYSIWYG": "WYSIWYG",
+  "GitHub": "GitHub",
+  "Vercel": "Vercel",
+  "YouTube": "YouTube",
+  "Facebook": "Facebook",
+  "Instagram": "Instagram",
+  "TikTok": "TikTok",
+  "LinkedIn": "LinkedIn",
+  "Composio": "Composio",
+  "OpenRouter": "OpenRouter",
+  "OpenAI": "OpenAI",
+  "Anthropic": "Anthropic",
+  "Google": "Google",
+  "Gemini": "Gemini",
+  "Groq": "Groq",
+  "Ollama": "Ollama",
+  "Firebase": "Firebase",
+  "Cloudflare": "Cloudflare",
+  "Resend": "Resend",
+  "Remotion": "Remotion",
+  "ffmpeg": "ffmpeg",
+  "Chrome": "Chrome",
+  "Safari": "Safari",
+  "Android": "Android",
+  "iPhone": "iPhone",
+  "Windows": "Windows",
+  "macOS": "macOS",
+  "Linux": "Linux",
+  "Bytgon Router": "Bytgon Router",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Secciones": "Sections",
+  "Guía": "Guide",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Ir al panel": "Go to the panel",
+  "Leyendo…": "Loading…",
+  "No he podido copiar: selecciona el texto y cópialo a mano.": "I couldn't copy it: select the text and copy it by hand.",
+  "Entrar con Google": "Sign in with Google",
+  "Arrastra para cambiar el ancho (doble clic restablece)": "Drag to resize (double-click to reset)",
+  "Barra móvil": "Mobile bar",
+  "Paleta de comandos": "Command palette",
+  "Atajos": "Shortcuts",
+  "Copiar contexto para el agente": "Copy context for the agent",
+  "Este dominio aún no tiene el API conectado (Nginx sin proxy": "This domain doesn't have the API connected yet (Nginx without a proxy for",
+  "). Usando servidor de respaldo:": "). Using the backup server:",
+  "Reparación del dominio ya solicitada: esta página": "Domain repair already requested: this page",
+  "se recargará sola": "will reload by itself",
+  "cuando esté listo (~1 min).": "when it's ready (~1 min).",
+  "Abrir allí": "Open there",
+  "abrir Setup": "open Setup",
+  "Reparar ahora": "Repair now",
+  "Solicitado ✓ (~1 min)": "Requested ✓ (~1 min)",
+  "Este dominio no tiene el API conectado y no se encontró servidor de respaldo.": "This domain doesn't have the API connected and no backup server was found.",
+  "Arreglo automático:": "Automatic fix:",
+  "en el VPS ejecuta": "on the VPS run",
+  "(el servidor detecta y repara este dominio solo; esta página se recargará en cuanto funcione). Comprueba qué versión corre:": "(the server detects and repairs this domain by itself; this page will reload as soon as it works). Check which version is running:",
+  "debe mostrar": "should show",
+  ". O conecta un respaldo (tu URL de Vercel, o": ". Or connect a backup (your Vercel URL, or",
+  "tras aceptar el aviso del navegador una vez):": "after accepting the browser's warning once):",
+  "URL no válida": "Invalid URL",
+  "Ese es ESTE mismo dominio (que está roto): un dominio roto no puede ser su propio respaldo. Pon OTRO origen sano: tu URL de Vercel, otro dominio que funcione, o https://LA-IP-DE-TU-VPS (abre esa URL una vez y acepta el aviso del navegador).": "That's THIS same domain (which is broken): a broken domain can't be its own backup. Enter ANOTHER healthy origin: your Vercel URL, another domain that works, or https://YOUR-VPS-IP (open that URL once and accept the browser's warning).",
+  "Desde una página https no se puede usar un API http (mixed content). Usa https o un dominio con certificado.": "An https page can't use an http API (mixed content). Use https or a domain with a certificate.",
+  "Ese origen no responde JSON en /api/ping ni /api/setup-status.": "That origin doesn't answer JSON at /api/ping or /api/setup-status.",
+  "IA": "AI",
+  "UE": "EU",
+  "IVA": "VAT",
+  "PYME": "SMB",
+  "PYMES": "SMBs",
+  "Volver a Bytgon": "Back to Bytgon",
+  "Cambiar tema": "Change theme",
+  "Preguntar a Bytgon": "Ask Bytgon",
+  "Panel lateral": "Side panel",
+  "Ir al chat": "Go to the chat",
+  "Abrir la versión clásica": "Open the classic version",
+  "moverse": "move",
+  "ejecutar": "run",
+  "Filtrar": "Filter"
+ },
+ "p": [
+  [
+   "Comando desconocido: (.+)",
+   "Unknown command: $1"
+  ],
+  [
+   "Nada coincide con «(.+)»",
+   "Nothing matches “$1”"
+  ],
+  [
+   "hace (\\d+) s",
+   "$1 s ago"
+  ],
+  [
+   "hace (\\d+) seg",
+   "$1 sec ago"
+  ],
+  [
+   "hace 1 segundo",
+   "1 second ago"
+  ],
+  [
+   "hace (\\d+) segundos",
+   "$1 seconds ago"
+  ],
+  [
+   "hace (\\d+) min",
+   "$1 min ago"
+  ],
+  [
+   "hace 1 minuto",
+   "1 minute ago"
+  ],
+  [
+   "hace (\\d+) minutos",
+   "$1 minutes ago"
+  ],
+  [
+   "hace (\\d+) h",
+   "$1 h ago"
+  ],
+  [
+   "hace 1 hora",
+   "1 hour ago"
+  ],
+  [
+   "hace (\\d+) horas",
+   "$1 hours ago"
+  ],
+  [
+   "hace (\\d+) d",
+   "$1 d ago"
+  ],
+  [
+   "hace 1 día",
+   "1 day ago"
+  ],
+  [
+   "hace (\\d+) días",
+   "$1 days ago"
+  ],
+  [
+   "hace 1 semana",
+   "1 week ago"
+  ],
+  [
+   "hace (\\d+) semanas",
+   "$1 weeks ago"
+  ],
+  [
+   "hace 1 mes",
+   "1 month ago"
+  ],
+  [
+   "hace (\\d+) meses",
+   "$1 months ago"
+  ],
+  [
+   "hace 1 año",
+   "1 year ago"
+  ],
+  [
+   "hace (\\d+) años",
+   "$1 years ago"
+  ],
+  [
+   "dentro de (\\d+) min",
+   "in $1 min"
+  ],
+  [
+   "dentro de (\\d+) h",
+   "in $1 h"
+  ],
+  [
+   "dentro de (\\d+) días",
+   "in $1 days"
+  ],
+  [
+   "(\\d{1,2}) ene\\.?",
+   "Jan $1"
+  ],
+  [
+   "(\\d{1,2}) feb\\.?",
+   "Feb $1"
+  ],
+  [
+   "(\\d{1,2}) mar\\.?",
+   "Mar $1"
+  ],
+  [
+   "(\\d{1,2}) abr\\.?",
+   "Apr $1"
+  ],
+  [
+   "(\\d{1,2}) may\\.?",
+   "May $1"
+  ],
+  [
+   "(\\d{1,2}) jun\\.?",
+   "Jun $1"
+  ],
+  [
+   "(\\d{1,2}) jul\\.?",
+   "Jul $1"
+  ],
+  [
+   "(\\d{1,2}) ago\\.?",
+   "Aug $1"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.?",
+   "Sep $1"
+  ],
+  [
+   "(\\d{1,2}) oct\\.?",
+   "Oct $1"
+  ],
+  [
+   "(\\d{1,2}) nov\\.?",
+   "Nov $1"
+  ],
+  [
+   "(\\d{1,2}) dic\\.?",
+   "Dec $1"
+  ],
+  [
+   "(\\d{1,2}) ene\\.? (\\d{4})",
+   "Jan $1, $2"
+  ],
+  [
+   "(\\d{1,2}) feb\\.? (\\d{4})",
+   "Feb $1, $2"
+  ],
+  [
+   "(\\d{1,2}) mar\\.? (\\d{4})",
+   "Mar $1, $2"
+  ],
+  [
+   "(\\d{1,2}) abr\\.? (\\d{4})",
+   "Apr $1, $2"
+  ],
+  [
+   "(\\d{1,2}) may\\.? (\\d{4})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jun\\.? (\\d{4})",
+   "Jun $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jul\\.? (\\d{4})",
+   "Jul $1, $2"
+  ],
+  [
+   "(\\d{1,2}) ago\\.? (\\d{4})",
+   "Aug $1, $2"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.? (\\d{4})",
+   "Sep $1, $2"
+  ],
+  [
+   "(\\d{1,2}) oct\\.? (\\d{4})",
+   "Oct $1, $2"
+  ],
+  [
+   "(\\d{1,2}) nov\\.? (\\d{4})",
+   "Nov $1, $2"
+  ],
+  [
+   "(\\d{1,2}) dic\\.? (\\d{4})",
+   "Dec $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de enero de (\\d{4})",
+   "January $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de febrero de (\\d{4})",
+   "February $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de marzo de (\\d{4})",
+   "March $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de abril de (\\d{4})",
+   "April $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de mayo de (\\d{4})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de junio de (\\d{4})",
+   "June $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de julio de (\\d{4})",
+   "July $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de agosto de (\\d{4})",
+   "August $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de septiembre de (\\d{4})",
+   "September $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de octubre de (\\d{4})",
+   "October $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de noviembre de (\\d{4})",
+   "November $1, $2"
+  ],
+  [
+   "(\\d{1,2}) de diciembre de (\\d{4})",
+   "December $1, $2"
+  ],
+  [
+   "1 archivo",
+   "1 file"
+  ],
+  [
+   "(\\d[\\d.,]*) archivos",
+   "$1 files"
+  ],
+  [
+   "1 carpeta",
+   "1 folder"
+  ],
+  [
+   "(\\d[\\d.,]*) carpetas",
+   "$1 folders"
+  ],
+  [
+   "1 conversación",
+   "1 conversation"
+  ],
+  [
+   "(\\d[\\d.,]*) conversaciones",
+   "$1 conversations"
+  ],
+  [
+   "1 mensaje",
+   "1 message"
+  ],
+  [
+   "(\\d[\\d.,]*) mensajes",
+   "$1 messages"
+  ],
+  [
+   "1 elemento",
+   "1 item"
+  ],
+  [
+   "(\\d[\\d.,]*) elementos",
+   "$1 items"
+  ],
+  [
+   "1 resultado",
+   "1 result"
+  ],
+  [
+   "(\\d[\\d.,]*) resultados",
+   "$1 results"
+  ],
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "Error: (.+)",
+   "Error: $t1"
+  ],
+  [
+   "(\\d+) min",
+   "$1 min"
+  ],
+  [
+   "(.+?) · (.+)",
+   "$T1 · $T2"
+  ],
+  [
+   "(.+?) — (.+)",
+   "$T1 — $T2"
+  ],
+  [
+   "(.+?) \\| (.+)",
+   "$T1 | $T2"
+  ]
+ ]
+}

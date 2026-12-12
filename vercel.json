@@ -1,0 +1,136 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "crons": [
+    {
+      "path": "/api/admin-cron",
+      "schedule": "* * * * *"
+    }
+  ],
+  "functions": {
+    "api/admin-cron.js": {
+      "maxDuration": 300
+    },
+    "api/admin-ai.js": {
+      "maxDuration": 300
+    },
+    "api/admin-mcp.js": {
+      "maxDuration": 300
+    },
+    "api/local-llm.js": {
+      "maxDuration": 300
+    },
+    "api/image-studio.js": {
+      "maxDuration": 300
+    },
+    "api/music-studio.js": {
+      "maxDuration": 300
+    },
+    "api/admin-env.js": {
+      "maxDuration": 60
+    },
+    "api/setup-save.js": {
+      "maxDuration": 60
+    },
+    "api/setup-status.js": {
+      "maxDuration": 20
+    },
+    "api/setup-validate.js": {
+      "maxDuration": 20
+    },
+    "api/admin-providers.js": {
+      "maxDuration": 60
+    },
+    "api/admin-memory.js": {
+      "maxDuration": 60
+    },
+    "api/admin-memory-layers.js": {
+      "maxDuration": 60
+    },
+    "api/3d-studio.js": {
+      "maxDuration": 300
+    },
+    "api/grid.js": {
+      "maxDuration": 300
+    },
+    "api/admin-repo.js": {
+      "maxDuration": 300
+    },
+    "api/sync-primary.js": {
+      "maxDuration": 300
+    },
+    "api/telegram-bridge.js": {
+      "maxDuration": 300
+    },
+    "api/genesis-store.js": {
+      "maxDuration": 60
+    },
+    "api/connections.js": {
+      "maxDuration": 300
+    },
+    "api/deploy-lab.js": {
+      "maxDuration": 60
+    },
+    "api/upload-stream.js": {
+      "maxDuration": 300
+    },
+    "api/terminal.js": {
+      "maxDuration": 180
+    },
+    "api/browser-proxy.js": {
+      "maxDuration": 60
+    },
+    "api/base.js": {
+      "maxDuration": 60
+    },
+    "api/base-admin.js": {
+      "maxDuration": 60
+    },
+    "api/replica.js": {
+      "maxDuration": 300
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

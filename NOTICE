@@ -1,0 +1,57 @@
+Bytgon
+https://bytgon.com
+Copyright 2025-2026 Bytgon
+
+This product includes software developed by the Bytgon team (https://bytgon.com).
+Este producto incluye software desarrollado por el equipo de Bytgon (https://bytgon.com).
+
+License: Apache License, Version 2.0 — see the LICENSE file.
+Licencia: Apache License, versión 2.0 — ver el archivo LICENSE.
+
+ATTRIBUTION
+-----------
+If you redistribute Bytgon or a work derived from its code, keep this NOTICE file with your copy
+(section 4.d of the License). You may add your own notices to your NOTICE; you may not remove these.
+
+We only ask that, for large projects, if you build a similar agent based on most of Bytgon's code or
+by copying a large part of Bytgon's code, you include Bytgon in the license ("based on Bytgon") and
+don't present as your own an agent that is a copied variant of Bytgon without acknowledging it. If
+your project is big, that mention helps us even more.
+
+And if you feel like it, tell us about it: your thanks or your testimonial are a great help.
+
+ATRIBUCIÓN
+----------
+Si redistribuyes Bytgon o un trabajo derivado de su código, conserva este archivo NOTICE junto a tu
+copia (apartado 4.d de la licencia). Dentro de tu propio NOTICE puedes añadir tus avisos, pero no
+puedes quitar estos.
+
+Solo pedimos que, para proyectos grandes, si construyes un agente similar basado en la mayoría del
+código de Bytgon o copiando gran parte del código de Bytgon, incluyas Bytgon en la licencia —«basado
+en Bytgon»— y no presentes como propio un agente que es una variante copiada de Bytgon sin
+reconocerlo. Si tu proyecto es grande, esa mención nos ayuda todavía más.
+
+Y si te apetece, cuéntanoslo: tu agradecimiento o tu testimonio son una gran ayuda.
+
+WHAT YOU CREATE IS YOURS / LO QUE CREAS ES TUYO
+-----------------------------------------------
+The License covers Bytgon's code. It makes no claim on what you create with Bytgon: your websites,
+images, videos, music, texts, and the conversations, memory and files of your own installation are yours.
+La licencia cubre el código de Bytgon. No reclama nada sobre lo que creas con Bytgon: tus webs,
+imágenes, vídeos, música, textos, y las conversaciones, la memoria y los archivos de tu instalación son tuyos.
+
+TRADEMARK / MARCA
+-----------------
+The License does not grant permission to use the project's names or logos (section 6). The use of the
+name "Bytgon" and of its dragon is explained in TRADEMARKS.md.
+La licencia no concede permiso para usar los nombres ni los logotipos del proyecto (apartado 6). El uso
+del nombre «Bytgon» y del dragón se explica en MARCA.md.
+
+THIRD PARTIES / TERCEROS
+------------------------
+Bytgon includes and uses third-party components, each under its own license. The list, with the
+license of each one, is in THIRD_PARTY_LICENSES.md (the full texts travel next to each library in
+assets/vendor/ and in assets/fonts/).
+Bytgon incluye y usa componentes de terceros, cada uno con su licencia. La lista está en
+THIRD_PARTY_LICENSES.md (los textos completos viajan junto a cada librería en assets/vendor/ y en
+assets/fonts/).

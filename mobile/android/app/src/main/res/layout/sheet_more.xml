@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="10dp"
+    android:paddingBottom="20dp"
+    android:background="@color/panel">
+
+    <View android:layout_width="40dp" android:layout_height="4dp"
+        android:layout_gravity="center" android:layout_marginBottom="10dp"
+        android:background="@color/line" />
+
+    <TextView android:id="@+id/mFiles" style="@style/SheetItem" android:text="📁  Files Lab" />
+    <TextView android:id="@+id/mPending" style="@style/SheetItem" android:text="📝  Cambios pendientes" />
+    <TextView android:id="@+id/mSync" style="@style/SheetItem" android:text="🔄  Sincronizar ahora" />
+    <TextView android:id="@+id/mPair" style="@style/SheetItem" android:text="📱  Emparejar otro dispositivo" />
+    <TextView android:id="@+id/mSetup" style="@style/SheetItem" android:text="⚙️  Setup / claves del panel" />
+    <TextView android:id="@+id/mReload" style="@style/SheetItem" android:text="↻  Recargar" />
+    <TextView android:id="@+id/mBrowser" style="@style/SheetItem" android:text="🌐  Abrir en el navegador" />
+    <TextView android:id="@+id/mSettings" style="@style/SheetItem" android:text="🛠  Ajustes de la app" />
+</LinearLayout>

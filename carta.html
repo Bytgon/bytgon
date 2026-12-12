@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070c1a">
+<title>Carta viva · Bytgon</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<style>
+/* Carta viva (v221): página pública y ligera. Solo enseña lo que el dueño ha dejado a la vista; se pone al día sola. */
+:root{--bg:#070c1a;--ink:#e8eefc;--muted:#8f9bbd;--soft:rgba(255,255,255,.07);--blue:#7aa7ff}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#16224a 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+a{color:var(--blue)}
+header{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:16px;letter-spacing:-.01em;margin-bottom:10px;color:var(--ink);text-decoration:none}
+header img{width:26px;height:26px}
+main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#card{width:100%;max-width:min(420px,calc((100dvh - 190px) * 750 / 1050))}
+.msg{max-width:420px;text-align:center;color:var(--muted);padding:40px 10px}
+.msg b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}
+footer{margin-top:18px;color:var(--muted);font-size:12.5px;text-align:center}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+@media print{body{background:#fff}header,footer,.live,.acts{display:none!important}#card{max-width:63mm}}
+</style>
+</head>
+<body>
+<a href="/" id="brand" style="text-decoration:none"><header><img src="/assets/bytgon-mark.svg?v=216" alt=""><span>Bytgon</span></header></a>
+<main>
+  <div id="card" aria-live="polite"><div class="msg">Abriendo la carta…</div></div>
+  <div class="live" id="live" hidden><span class="dot"></span><span id="liveText">Carta viva: se pone al día sola</span></div>
+  <div class="acts" id="acts" hidden><button type="button" id="dl">Descargar la carta</button></div>
+</main>
+<footer>Una carta de <b>Bytgon</b>: las habilidades salen del trabajo que el agente ha hecho de verdad.</footer>
+<noscript><div class="msg">La carta necesita JavaScript.</div></noscript>
+<script src="/assets/avatar/pose.js?v=220"></script>
+<script type="module">
+import { mountCard, cardPng, ensureCardCss } from '/assets/avatar/card.js?v=255';
+const box = document.getElementById('card'); const token = new URLSearchParams(location.search).get('c') || '';
+let view = null, last = '', card = null, timer = null;
+const msg = (title, text) => { view = null; box.innerHTML = '<div class="msg"><b></b><span></span></div>'; box.querySelector('b').textContent = title; box.querySelector('span').textContent = text; document.getElementById('live').hidden = true; document.getElementById('acts').hidden = true; };
+async function load(first) {
+  if (!/^[A-Za-z0-9_-]{32,64}$/.test(token)) { msg('Esta carta no existe', 'El enlace no es válido.'); return false; }
+  let r, j = null; try { r = await fetch('/api/carta?c=' + encodeURIComponent(token), { cache: 'no-store' }); j = await r.json(); } catch { if (first) msg('Sin conexión', 'No se ha podido leer la carta. Vuelve a intentarlo en un momento.'); return true; }
+  if (r.status === 404 || !j || !j.ok) { msg('Esta carta ya no se comparte', 'Su dueño ha dejado de compartirla, o el enlace ha cambiado.'); return false; }
+  const sig = JSON.stringify(j.card); if (sig === last) return true; last = sig; card = j.card;
+  ensureCardCss(); if (!view) { box.innerHTML = ''; view = mountCard(box, card, { live: true }); } else view.update(card);
+  document.title = (card.name ? card.name + ' · ' : '') + 'Carta viva · Bytgon';
+  document.getElementById('live').hidden = false; document.getElementById('acts').hidden = false;
+  if (card.updatedAt) { const d = new Date(card.updatedAt); if (!isNaN(d)) document.getElementById('liveText').textContent = 'Carta viva · datos del ' + d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); }
+  return true;
+}
+document.getElementById('dl').onclick = async () => { if (!card) return; const b = document.getElementById('dl'); b.disabled = true; try { const blob = await cardPng(card); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carta-' + (card.name || 'bytgon').toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi, '-').replace(/^-|-$/g, '') + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch (e) { alert(e.message || 'No se ha podido crear la imagen.'); } finally { b.disabled = false; } };
+/* en vivo: se vuelve a mirar cada minuto, solo con la pestaña a la vista */
+const tick = async () => { clearTimeout(timer); if (document.hidden) return; const keep = await load(false); if (keep) timer = setTimeout(tick, 60000); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+if (await load(true)) timer = setTimeout(tick, 60000);
+window.__carta = { get card() { return card; } };
+</script>
+</body>
+</html>

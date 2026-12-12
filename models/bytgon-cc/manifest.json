@@ -1,0 +1,72 @@
+{
+  "name": "bytgon-cc",
+  "display": "Bytgon Compact Cognition",
+  "version": "53.0",
+  "license": "Apache-2.0 (bases) + MIT (pila cognitiva Bytgon)",
+  "philosophy": "Pequeño en pesos, gigante en contexto: el conocimiento no vive dentro del modelo, vive en el repo, la memoria, el VPS e internet. Por eso pesa poco y crece cada día.",
+  "persona": "models/bytgon-cc/persona.md",
+  "variants": {
+    "nano": {
+      "params": "0.5B",
+      "approxMB": 400,
+      "webgpu": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+      "gguf": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "ollama_base": "qwen2.5:0.5b-instruct"
+    },
+    "core": {
+      "params": "1.5B",
+      "approxMB": 950,
+      "webgpu": "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+      "gguf": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "ollama_base": "qwen2.5:1.5b-instruct"
+    },
+    "max": {
+      "params": "3B",
+      "approxMB": 1900,
+      "webgpu": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+      "gguf": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf",
+      "ollama_base": "qwen2.5:3b-instruct"
+    },
+    "coder": {
+      "params": "1.5B",
+      "approxMB": 980,
+      "webgpu": "Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC",
+      "ollama_base": "qwen2.5-coder:1.5b-instruct"
+    }
+  },
+  "cognitive_stack": {
+    "L0_router": "Router cognitivo: dominio (code/math/plan/general) + dificultad → variante, runtime, presupuesto",
+    "L1_persona": "persona.md canónica + expertos modulares inyectados por dominio (experts/*.md)",
+    "L2_memoria": "RAG híbrido: vectorial local offline (hash 384d, IndexedDB) + memory_v2 del repo",
+    "L3_ttc": "Test-Time Compute: instant/think/deep → plan interno oculto + autocrítica adaptativos",
+    "L4_council": "Council paralelo off/auto/máx (hasta 3 miembros) con juez local que fusiona solo mejoras",
+    "L5_aprende": "Aprendizaje sin reentrenar: destilado de hechos → memoria vectorial local + episódica del repo",
+    "L6_tools": "Tool calling nativo: calc exacto, sandbox JS, recall, now (protocolo ⟦tool:…⟧ con stop-seq)",
+    "L7_verifica": "Verificador: ejecuta el código JS generado en sandbox y autocorrige antes de entregar"
+  },
+  "params_defaults": {
+    "temperature": 0.6,
+    "num_ctx": 8192,
+    "top_p": 0.9,
+    "repeat_penalty": 1.08
+  },
+  "growth": "Para mejorar el modelo: (1) edita persona.md, (2) alimenta memory_v2 usando Bytgon, (3) cambia la base de un tier en este manifest, (4) futuro: LoRA fine-tune con history/ como dataset (ver MODELCARD.md).",
+  "runtimes": [
+    "webgpu (WebLLM, quant adaptativa f16/f32)",
+    "wasm (wllama GGUF universal, móvil)",
+    "server (VPS Ollama/llama.cpp)",
+    "p2p (Bytgon Grid: cómputo compartido)"
+  ],
+  "modules": {
+    "experts": [
+      "experts/programming.md",
+      "experts/debugging.md",
+      "experts/math.md",
+      "experts/architecture.md",
+      "experts/planning.md",
+      "experts/security.md"
+    ],
+    "installable_offline": true
+  },
+  "device_profile": "tier auto (webgpu+ram+móvil) refinado con tok/s reales medidos; shader-f16 → cuantización óptima"
+}

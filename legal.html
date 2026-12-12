@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Avisos legales · Legal notices · Bytgon</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<style>
+/* v252 · Avisos legales: lo que la licencia pide enseñar (quién lo ha hecho, con qué licencia, sin garantía y dónde está el código).
+   Página estática y sin dependencias: se ve aunque no haya sesión ni conexión. En español o en inglés según el idioma de la casa. */
+:root{--bg:#f6f8fc;--card:#fff;--ink:#141a2b;--muted:#5b6682;--line:#dfe5f1;--blue:#2057d6}
+@media (prefers-color-scheme:dark){:root{--bg:#070c1a;--card:#0f1730;--ink:#e8eefc;--muted:#97a3c4;--line:#22305a;--blue:#8fb4ff}}
+:root[data-bytheme="day"]{--bg:#f6f8fc;--card:#fff;--ink:#141a2b;--muted:#5b6682;--line:#dfe5f1;--blue:#2057d6}
+:root[data-bytheme="night"]{--bg:#070c1a;--card:#0f1730;--ink:#e8eefc;--muted:#97a3c4;--line:#22305a;--blue:#8fb4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:8px}
+header img{width:28px;height:28px}
+header a{color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.lang{margin-left:auto;display:flex;gap:6px}
+.lang button{font:inherit;font-weight:700;min-height:44px;min-width:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+h1{font-size:24px;line-height:1.25;margin:0 0 6px}
+h2{font-size:17px;margin:20px 0 6px}
+p,li{color:var(--ink)} .muted{color:var(--muted)} a{color:var(--blue)}
+.atrib{font-weight:800;font-size:18px;border-left:4px solid var(--blue);padding:6px 12px;margin:12px 0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(127,127,127,.14);padding:1px 5px;border-radius:6px}
+html[data-idioma="en"] [lang="es"],html[data-idioma="es"] [lang="en"]{display:none}
+</style>
+<script>
+/* idioma: ?lang= · la cookie de la casa (by_lang) · el del navegador. Tema: el de la casa (by_theme). Sin guion se ven los dos idiomas. */
+(function(){try{var q=new URLSearchParams(location.search).get('lang')||'',c=(document.cookie.match(/(?:^|;\s*)by_lang=(es|en)/)||[])[1]||'',n=(navigator.language||'es').toLowerCase();
+var l=/^(es|en)$/.test(q)?q:(c||(n.indexOf('es')===0?'es':'en'));document.documentElement.setAttribute('data-idioma',l);document.documentElement.lang=l;
+var t=(document.cookie.match(/(?:^|;\s*)by_theme=(day|night)/)||[])[1];if(t)document.documentElement.setAttribute('data-bytheme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<main>
+<header>
+  <img src="/assets/bytgon-mark.svg?v=216" alt="">
+  <a href="/home.html">Bytgon</a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="es" aria-pressed="false">ES</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<section lang="es">
+  <h1>Avisos legales</h1>
+  <p class="muted">Lo que conviene saber sobre el programa que estás usando: quién lo ha hecho, con qué licencia y dónde está su código.</p>
+  <p class="atrib">Basado en Bytgon — <a href="https://bytgon.com" rel="noopener">https://bytgon.com</a></p>
+  <p>Copyright © 2025-2026 Bytgon.</p>
+<!-- licencia:es:inicio -->
+  <h2>Licencia</h2>
+  <p>Bytgon se distribuye con la <b>licencia Apache, versión 2.0</b>. Puedes usarlo, cambiarlo y redistribuirlo en las condiciones de esa licencia. El texto completo está en el archivo <code>LICENSE</code> de la carpeta de esta instalación y en <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">apache.org/licenses/LICENSE-2.0</a>; los avisos de atribución, en el archivo <code>NOTICE</code>.</p>
+  <h2>Sin garantía</h2>
+  <p>Bytgon se ofrece «tal cual», <b>sin garantías ni condiciones de ningún tipo</b>, expresas o implícitas, en la medida en que la ley lo permita (apartados 7 y 8 de la licencia).</p>
+<!-- licencia:es:fin -->
+  <h2>Lo que creas es tuyo</h2>
+  <p>La licencia cubre el código de Bytgon. No reclama nada sobre lo que creas con él: tus webs, imágenes, vídeos, música y textos, y las conversaciones, la memoria y los archivos de tu instalación son tuyos.</p>
+  <h2>El código</h2>
+  <p>El código fuente de Bytgon está en la carpeta de esta instalación y en <a href="https://github.com/Bytgon/bytgon" rel="noopener">github.com/Bytgon/bytgon</a>. Solo pedimos que, para proyectos grandes, si construyes un agente similar basado en la mayoría del código de Bytgon o copiando gran parte del código de Bytgon, incluyas Bytgon en la licencia —«basado en Bytgon»— y no presentes como propio un agente que es una variante copiada de Bytgon sin reconocerlo. Si tu proyecto es grande, esa mención nos ayuda todavía más.</p>
+  <h2>El nombre y el dragón</h2>
+  <p>El nombre «Bytgon», su logotipo y su dragón identifican al proyecto original; su uso se explica en el archivo <code>MARCA.md</code>.</p>
+  <h2>Piezas de terceros</h2>
+  <p>Bytgon incluye y usa componentes de otros autores, cada uno con su licencia: <a href="/THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>. Los nombres y logotipos de otros (proveedores de IA, redes sociales, herramientas) son de sus dueños y se usan solo para identificarlos.</p>
+  <p class="muted">Contacto: contact@bytgon.com</p>
+</section>
+
+<section lang="en">
+  <h1>Legal notices</h1>
+  <p class="muted">What you should know about the program you are using: who made it, under which license, and where its code is.</p>
+  <p class="atrib">Based on Bytgon — <a href="https://bytgon.com" rel="noopener">https://bytgon.com</a></p>
+  <p>Copyright © 2025-2026 Bytgon.</p>
+<!-- licencia:en:inicio -->
+  <h2>License</h2>
+  <p>Bytgon is distributed under the <b>Apache License, Version 2.0</b>. You may use it, change it and redistribute it under the terms of that license. The full text is in the <code>LICENSE</code> file in the folder of this installation and at <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">apache.org/licenses/LICENSE-2.0</a>; the attribution notices are in the <code>NOTICE</code> file.</p>
+  <h2>No warranty</h2>
+  <p>Bytgon is provided "as is", <b>without warranties or conditions of any kind</b>, either express or implied, to the extent permitted by law (sections 7 and 8 of the license).</p>
+<!-- licencia:en:fin -->
+  <h2>What you create is yours</h2>
+  <p>The license covers Bytgon's code. It makes no claim on what you create with it: your websites, images, videos, music and texts, and the conversations, memory and files of your installation are yours.</p>
+  <h2>The code</h2>
+  <p>Bytgon's source code is in the folder of this installation and at <a href="https://github.com/Bytgon/bytgon" rel="noopener">github.com/Bytgon/bytgon</a>. We only ask that, for large projects, if you build a similar agent based on most of Bytgon's code or by copying a large part of Bytgon's code, you include Bytgon in the license ("based on Bytgon") and don't present as your own an agent that is a copied variant of Bytgon without acknowledging it. If your project is big, that mention helps us even more.</p>
+  <h2>The name and the dragon</h2>
+  <p>The name "Bytgon", its logo and its dragon identify the original project; their use is explained in the <code>TRADEMARKS.md</code> file.</p>
+  <h2>Third-party components</h2>
+  <p>Bytgon includes and uses components by other authors, each under its own license: <a href="/THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>. The names and logos of others (AI providers, social networks, tools) belong to their owners and are used only to identify them.</p>
+  <p class="muted">Contact: contact@bytgon.com</p>
+</section>
+</main>
+<script>
+(function(){var h=document.documentElement,bs=document.querySelectorAll('.lang button');function pinta(){for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(bs[i].getAttribute('data-l')===h.getAttribute('data-idioma')));document.title=h.getAttribute('data-idioma')==='en'?'Legal notices · Bytgon':'Avisos legales · Bytgon';}
+for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){h.setAttribute('data-idioma',this.getAttribute('data-l'));h.lang=this.getAttribute('data-l');pinta();});pinta();})();
+</script>
+</body>
+</html>

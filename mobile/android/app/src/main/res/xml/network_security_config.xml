@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bytgon es auto-alojado: es habitual manejar el Core del PC por LAN
+     (http://192.168.x.x:puerto) o un VPS por IP antes de tener certificado.
+     Android no permite listar rangos privados en esta config, así que se
+     permite cleartext de forma global — usa HTTPS en tu dominio público
+     (el VPS de Bytgon ya lo provisiona solo con certbot). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,86 @@
+/* assets/image-studio.css — Bytgon Image Studio 2 · v197 · disposición del estudio sobre el kit (kit.css): barra superior,
+   caja de herramientas flotante, barra de opciones contextual, panel izquierdo (capas, recursos, IA, historial), lienzo
+   con reglas, inspector derecho, barra de estado y modo móvil (paneles en hojas, barra inferior). Sin bordes, día y noche. */
+html,body{height:100%;overflow:hidden;margin:0} /* v200: sin el margen de 8 px por defecto del body, la app se salía 8 px por la derecha y por abajo en el móvil */
+body{background:var(--bg)}
+.ims{display:grid;grid-template-rows:48px minmax(0,1fr) 24px;height:100vh;height:100dvh;width:100vw;overflow:hidden}
+.ims.panels-hidden .ims-left,.ims.panels-hidden .ims-right,.ims.panels-hidden .sk-split{display:none}
+/* ─── login ─── */
+.ims-login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.ims-login-card{background:var(--panel);border-radius:22px;padding:40px 36px;max-width:440px;text-align:center;box-shadow:var(--shadow-2)}
+.ims-login-logo{width:60px;height:60px;border-radius:18px;background:var(--accent);display:grid;place-items:center;margin:0 auto 14px;font-size:28px;color:#0c0d0d}
+.ims-login-card h1{margin:0 0 6px;font-size:24px}.ims-login-card p{color:var(--muted);margin:0 0 20px}.ims-login-err{color:var(--bad-ink);font-size:12px;margin-top:10px}
+/* ─── barra superior ─── */
+.ims-top{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);box-shadow:var(--shadow);z-index:20;min-width:0}
+.ims-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);padding:4px 8px 4px 4px;border-radius:9px;white-space:nowrap}.ims-brand .bgi{font-size:22px;color:var(--blue)}.ims-brand:hover{background:var(--soft);text-decoration:none}
+.ims-name{font-weight:700;font-size:13.5px;padding:5px 10px;border-radius:8px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.ims-name:hover{background:var(--soft)}
+.ims-save{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}.ims-save i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.ims-save.dirty i{background:var(--warn)}.ims-save.busy i{background:var(--blue);animation:imspulse 1s infinite}.ims-save.bad i{background:var(--bad)}.ims-save.warn i{background:var(--warn)}
+@keyframes imspulse{50%{opacity:.3}}
+.ims-cnt{position:absolute;right:1px;bottom:1px;font-size:9px;font-weight:800;background:var(--soft-2);color:var(--muted);border-radius:999px;padding:0 4px;line-height:12px;min-width:12px;text-align:center}
+.vsep{width:1px;height:22px;background:var(--grid);margin:0 4px;flex:none}
+/* ─── cuerpo ─── */
+.ims-body{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;min-height:0;min-width:0}
+.ims-left{width:280px;min-width:0;display:flex;flex-direction:column;background:var(--panel);min-height:0;container-type:inline-size}
+@container (max-width:330px){.ims-left .hide-md{display:none}}
+.ims-left .sk-tabs{flex:none;padding:4px 6px 0}.ims-left .sk-tabs button{flex:1;justify-content:center;padding:8px 4px}
+.ims-leftbody{flex:1;min-height:0;overflow:auto}
+.ims-right{width:300px;min-width:0;background:var(--panel);min-height:0;display:flex;flex-direction:column}
+.ims-inspector{flex:1;min-height:0;overflow:auto;padding-bottom:40px}
+.ims-center{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--work)}
+/* barra de opciones */
+.ims-options{display:flex;align-items:center;gap:6px;padding:4px 10px;min-height:38px;background:var(--panel);box-shadow:var(--shadow);overflow-x:auto;overflow-y:hidden;flex:none;z-index:6;scrollbar-width:none}.ims-options::-webkit-scrollbar{display:none}
+.ims-options .sk-field{flex:none}.ims-options .sk-num{width:64px}.ims-options select.sk-in{height:28px;width:auto}
+.ims-optlabel{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);font-weight:700;white-space:nowrap;margin-right:4px}
+.ims-hint{font-size:11.5px;color:var(--muted);white-space:nowrap;margin-left:6px}
+/* escenario con reglas */
+.ims-stagewrap{position:relative;flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:0 1fr;grid-template-rows:0 1fr}
+.ims-stagewrap.rulers{grid-template-columns:20px 1fr;grid-template-rows:20px 1fr}
+.ims-ruler{display:none;background:var(--panel);width:100%;height:100%;user-select:none}.ims-ruler.x{grid-column:2;grid-row:1;cursor:row-resize}.ims-ruler.y{grid-column:1;grid-row:2;cursor:col-resize}
+.ims-rulercorner{display:none;grid-column:1;grid-row:1;background:var(--panel);border:0;cursor:pointer}
+.ims-stagewrap.rulers .ims-ruler,.ims-stagewrap.rulers .ims-rulercorner{display:block}
+.ims-stage{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--work);touch-action:none}
+.ims-stage .canvas-container{position:absolute!important;inset:0}
+#imsCanvas{display:block}
+/* caja de herramientas flotante */
+.ims-toolbar{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:var(--panel);box-shadow:var(--shadow-2);z-index:8;max-height:calc(100% - 20px);overflow:auto;scrollbar-width:none}.ims-toolbar::-webkit-scrollbar{display:none}
+.ims-tool{position:relative;width:38px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:18px;color:var(--ink)}.ims-tool:hover{background:var(--soft)}.ims-tool.on{background:var(--accent);color:var(--accent-ink)}.ims-tool.ai{color:var(--blue)}
+.ims-tool .more{position:absolute;right:3px;bottom:3px;width:0;height:0;border-left:4px solid transparent;border-bottom:4px solid currentColor;opacity:.6}
+.ims-toolsep{height:1px;background:var(--grid);margin:3px 6px}
+.ims-zoomhud{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow-2);z-index:8}
+.ims-zoomval{font-weight:700;font-size:12px;padding:4px 8px;border-radius:7px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}.ims-zoomval:hover{background:var(--soft)}
+.ims-ctxhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--panel);box-shadow:var(--shadow-2);border-radius:999px;padding:5px 12px;font-size:12px;z-index:8;display:flex;align-items:center;gap:6px;white-space:nowrap;max-width:80%}.ims-ctxhint .bgi{color:var(--blue)}
+/* ─── inspector ─── */
+.ims-ins-head{display:flex;align-items:center;gap:8px;padding:10px 10px 6px}.ims-ins-head .ic{color:var(--blue);font-size:18px;display:inline-flex;flex:none}.ims-ins-head .nm{flex:1;min-width:0;background:transparent;border:0;font-weight:700;font-size:13.5px;padding:4px 6px;border-radius:7px;color:var(--ink)}.ims-ins-head .nm:hover{background:var(--soft)}.ims-ins-head .nm:focus{background:var(--soft);outline:none;box-shadow:0 0 0 2px var(--ring)}
+.ims-align{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:0 10px 6px}.ims-align .sk-ib{width:100%}
+.ims-grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;align-items:center}.ims-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center}.ims-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.ims-grid4 .sk-field{grid-column:span 2}.ims-grid4 .ims-lockratio,.ims-grid4 .row{grid-column:span 1;justify-self:start}
+.ims-grid4 .sk-field:nth-child(5){grid-column:span 2}
+.ims-fillrow{gap:6px}.ims-fillrow .sk-cbtn{flex:1;min-width:0}.ims-fxrow{gap:6px;padding:6px 0 2px}
+.ims-adj summary{cursor:pointer;padding:4px 0;list-style:none;display:flex;align-items:center;gap:6px}.ims-adj summary::before{content:"";display:inline-block;width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;opacity:.5;transition:transform .12s}.ims-adj[open] summary::before{transform:rotate(90deg)}
+.ims-anchor{display:grid;grid-template-columns:repeat(3,22px);gap:3px}.ims-anchor button{width:22px;height:22px;border-radius:5px;background:var(--soft)}.ims-anchor button.on{background:var(--blue)}
+.ims-fontbtn{font-size:13px}.ims-fontlist .it{padding:6px 8px}
+.sk-list-row{width:100%;text-align:left}
+/* ─── capas ─── */
+.ims-layers-head{padding:8px 10px 4px}.ims-crumb{padding:0 10px 4px;display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:12px}
+.ims-tree{padding:0 6px 20px}.ims-tree .nd.artboard{font-weight:700;margin-top:4px}.ims-tree .nd.artboard .ic{color:var(--blue)}.ims-tree .nd .sk-pill{margin-right:4px}
+/* ─── estado ─── */
+.ims-status{display:flex;align-items:center;gap:14px;padding:0 12px;font-size:11.5px;color:var(--muted);background:var(--panel);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;white-space:nowrap}
+/* ─── móvil ─── */
+.ims-mobilebar{display:none}
+.hide-md{display:inline}
+@media (max-width:1100px){.hide-md{display:none}}
+@media (max-width:759px){
+  .ims{grid-template-rows:48px minmax(0,1fr) 0 56px}
+  .ims-status{display:none}.hide-sm{display:none!important}
+  .ims-body{grid-template-columns:minmax(0,1fr)}
+  .ims-left,.ims-right,.sk-split{display:none}
+  .ims-left.in-sheet,.ims-right.in-sheet{display:flex;width:100%;max-height:70vh}
+  .ims-toolbar{left:8px;right:8px;top:auto;bottom:10px;transform:none;flex-direction:row;max-height:none;max-width:none;overflow-x:auto;padding:4px}.ims-toolbar .ims-tool{flex:none}.ims-toolsep{width:1px;height:auto;margin:6px 3px}
+  .ims-zoomhud{bottom:62px;right:8px}.ims-ctxhint{top:6px;font-size:11px}
+  .ims-mobilebar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);box-shadow:var(--shadow);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  .ims-mobilebar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:var(--muted);padding:4px 0;border-radius:9px}.ims-mobilebar button span:first-child{font-size:20px;line-height:1}.ims-mobilebar button:active{background:var(--soft)}
+  .ims-options{min-height:44px}.ims-options .sk-num{width:72px}.ims-name{max-width:140px}
+  .sk-toasts{bottom:130px}
+  .sk-dialog.sheet .ims-inspector,.sk-dialog.sheet .ims-leftbody{max-height:60vh}
+}
+@media (hover:none) and (pointer:coarse){.ims-tool{width:44px;height:42px}.sk-ib{min-width:36px;min-height:36px}}

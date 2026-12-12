@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1122" media="(prefers-color-scheme: dark)">
+<title>Bytgon · Diagnóstico</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Diagnóstico (v215) · tema de la casa (atributo data-bytheme; la cookie manda) */
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/studio-kit/kit.css?v=2011">
+<link rel="icon" href="/assets/bytgon-studio-icons.svg?v=2011#bsi-stethoscope" type="image/svg+xml">
+<style>
+body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.dg-top{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;max-width:760px;margin:0 auto}
+.dg-top h1{font-size:17px;margin:0;font-weight:800;flex:1;display:flex;align-items:center;gap:8px}.dg-top h1 .bgi{color:var(--blue);font-size:20px}
+.dg-wrap{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.dg-card{background:var(--panel);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.dg-card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}.dg-card h2 .bgi{color:var(--blue);font-size:19px}
+.dg-card h3{font-size:13.5px;margin:18px 0 4px}.dg-card p{margin:0 0 12px;font-size:14px;line-height:1.5}
+.dg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:12px}.dg-grid>div{display:flex;flex-direction:column;gap:1px;min-width:0}.dg-grid b{font-size:13.5px;overflow-wrap:anywhere}
+@media (max-width:420px){.dg-grid{grid-template-columns:1fr}}
+.dg-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft);margin-top:8px;font-size:13.5px;line-height:1.4}
+.dg-row .dg-ic{font-size:18px;color:var(--blue-ink);flex:none;line-height:1}.dg-row.ok .dg-ic{color:var(--ok-ink)}.dg-row.bad{background:rgba(208,59,59,.10)}.dg-row.bad .dg-ic{color:var(--bad-ink)}.dg-row.warn{background:rgba(250,178,25,.16)}.dg-row.warn .dg-ic{color:var(--warn-ink)}
+.dg-card .sk-btn{min-height:46px;padding:10px 16px;font-size:14px}
+.dg-stage{position:fixed;inset:0;z-index:700;background:var(--bg);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.dg-stage-hint{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top));text-align:center;color:var(--muted);font-weight:700;font-size:14px;pointer-events:none}
+.dg-stage-x{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:17px;color:var(--ink)}
+.dg-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px var(--soft-2);padding:0}
+html[data-bytheme="night"] .dg-dot{background:var(--accent)}
+.dg-pill{display:inline-flex;align-items:center;background:var(--soft-2);color:var(--blue-ink);font-weight:700;border-radius:999px;padding:12px 18px;font-size:14px;cursor:pointer;transition:.12s}
+.dg-pill.on{background:var(--accent);color:var(--accent-ink)}
+.dg-meter{height:12px;border-radius:999px;background:var(--soft-2);overflow:hidden;margin:12px 0 6px}.dg-meter>i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .06s linear}
+@keyframes dgbar{from{transform:translateX(-100%)}to{transform:none}}
+textarea#dgReport{font-size:11.5px;line-height:1.45;min-height:260px;white-space:pre}
+</style>
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<header class="dg-top"><h1><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-stethoscope"/></svg> Diagnóstico</h1>
+  <button class="sk-ib lg" type="button" onclick="byToggleTheme()" title="Día / noche" aria-label="Cambiar entre día y noche"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-sun"/></svg></button>
+  <a class="sk-btn" href="/admin.html" style="min-height:44px">Ir al panel</a></header>
+<main class="dg-wrap"><div id="dgView" aria-live="polite"><section class="dg-card"><p class="muted">Cargando…</p></section></div></main>
+<noscript><div style="padding:30px;text-align:center">El Diagnóstico necesita JavaScript.</div></noscript>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+/* la sesión solo hace falta para probar el motor de voz del servidor: si hay Firebase configurado en esta instalación, se usa */
+(function(){ try{ if (window.BYTGON_LOCAL_SESSION) return;   /* con el Pase de casa o la sesión local no hace falta nada más */
+  /* la del servidor manda; si no hay, la incrustada de siempre (la misma de las demás páginas: la semilla la sanea igual) */
+  var cfg = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  if (!cfg || !cfg.apiKey || (window.firebase && window.firebase.apps && window.firebase.apps.length)) return;
+  var load = function(src, next){ var s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = next; document.head.appendChild(s); };
+  load('/assets/firebase/firebase-app-compat.js', function(){ load('/assets/firebase/firebase-auth-compat.js', function(){ try{ if (window.firebase && !firebase.apps.length) firebase.initializeApp(cfg); }catch(e){} }); }); }catch(e){} })();
+</script>
+<script type="module" src="/assets/bytgon-diagnostico.js?v=255"></script>
+</body>
+</html>

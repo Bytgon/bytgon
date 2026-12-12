@@ -1,0 +1,2657 @@
+{
+ "_": {
+  "area": "video-studio",
+  "v": 255,
+  "nota": "Video Studio (video-studio.html, assets/video-studio/ y lo que enseñan api/video-*.js y lib/video-*.js). Cabezal = playhead, pista = track, imán = snapping, cuchilla = blade.",
+  "no": [
+   ".vs-mcard",
+   "option[style*=\"font-family\"]"
+  ],
+  "si": [
+   ".vs-mcard .acts"
+  ]
+ },
+ "t": {
+  "Bytgon Video Studio": "Bytgon Video Studio",
+  "Edición de vídeo a fotograma exacto en tu servidor: la línea de tiempo que compartes con el agente.": "Frame-accurate video editing on your own server: the timeline you share with your agent.",
+  "Entrar con Google": "Sign in with Google",
+  "Medios y recursos": "Media and assets",
+  "Paneles": "Panels",
+  "Reproducción": "Playback",
+  "Inspector": "Inspector",
+  "Arrastra para cambiar la altura de la línea de tiempo": "Drag to change the timeline height",
+  "Línea de tiempo": "Timeline",
+  "Herramientas de la línea de tiempo": "Timeline tools",
+  "Arrastra para cambiar el ancho (doble clic restablece)": "Drag to resize (double-click to reset)",
+  "Bytgon se ha actualizado pero el servidor aún no se ha reiniciado. Puedes editar y exportar con normalidad (modo compatible); al reiniciarlo se estrenan el guardado nuevo y las mejoras del servidor.": "Bytgon has been updated but the server hasn't restarted yet. You can edit and export as usual (compatibility mode); once it restarts, the new saving and the server improvements kick in.",
+  "No se pudo guardar el último cambio en el servidor (queda una copia local para recuperarlo)": "Couldn't save the last change on the server (a local copy is kept so you can recover it)",
+  "Borrador recuperado": "Draft recovered",
+  "reintentando…": "retrying…",
+  "Sin conexión: se guardará al volver (hay copia local)": "Offline: it'll save when you're back online (there's a local copy)",
+  "Fusionado con los cambios del agente": "Merged with the agent's changes",
+  "El agente ha actualizado el montaje": "The agent has updated the edit",
+  "Nuevo proyecto…": "New project…",
+  "Nuevo proyecto": "New project",
+  "Abrir proyecto…": "Open project…",
+  "Importar medios…": "Import media…",
+  "Versiones e historial…": "Versions and history…",
+  "Pegar en el cabezal": "Paste at playhead",
+  "Pegar atributos…": "Paste attributes…",
+  "Pegar atributos": "Paste attributes",
+  "Dividir en el cabezal": "Split at playhead",
+  "Dividir todas las pistas": "Split all tracks",
+  "Dividir todas": "Split all",
+  "Recortar inicio al cabezal (ripple)": "Trim start to playhead (ripple)",
+  "Recortar final al cabezal (ripple)": "Trim end to playhead (ripple)",
+  "Activar / desactivar": "Enable / disable",
+  "Clip compuesto": "Compound clip",
+  "Deshacer compuesto": "Break apart compound clip",
+  "Enlazar / desenlazar audio": "Link / unlink audio",
+  "Separar audio": "Detach audio",
+  "Congelar fotograma": "Freeze frame",
+  "Alinear corte con el cabezal (match cut)": "Align cut to playhead (match cut)",
+  "Panel de keyframes": "Keyframe panel",
+  "Marcar entrada": "Mark in",
+  "Marcar salida": "Mark out",
+  "Rango = clips seleccionados": "Range = selected clips",
+  "Quitar rango": "Clear range",
+  "Añadir marcador": "Add marker",
+  "Marcador": "Marker",
+  "Reproducir / pausa": "Play / pause",
+  "Fotograma anterior": "Previous frame",
+  "Fotograma siguiente": "Next frame",
+  "10 fotogramas atrás": "Back 10 frames",
+  "10 fotogramas adelante": "Forward 10 frames",
+  "Corte anterior": "Previous edit",
+  "Corte siguiente": "Next edit",
+  "Inicio": "Go to start",
+  "Final": "Go to end",
+  "Proyectos…": "Projects…",
+  "Velocidad…": "Speed…",
+  "Eliminar (en la pista principal magnética se cierra el hueco)": "Delete (closes the gap on the magnetic main track)",
+  "Eliminar al revés: dejar hueco en la principal / cerrarlo en las demás": "Reverse delete: leave a gap on the main track / close it on the others",
+  "Zonas seguras": "Safe zones",
+  "Tema día / noche": "Day / night theme",
+  "Guardar ahora": "Save now",
+  "Paleta de comandos": "Command palette",
+  "Copiar contexto para el agente": "Copy context for the agent",
+  "Agrupar": "Group",
+  "Desagrupar": "Ungroup",
+  "Deseleccionar": "Deselect",
+  "Cortar": "Cut",
+  "Atrás (J)": "Reverse (J)",
+  "Pausa (K)": "Pause (K)",
+  "Adelante (L)": "Forward (L)",
+  "Repetir el rango I/O": "Loop the I/O range",
+  "Imán (N)": "Snapping (N)",
+  "Imán activado": "Snapping on",
+  "Imán desactivado": "Snapping off",
+  "Pista principal magnética (P)": "Magnetic main track (P)",
+  "Pista principal magnética: sin huecos": "Magnetic main track: no gaps",
+  "Pista principal libre": "Free main track",
+  "Ajustar línea de tiempo": "Fit timeline",
+  "Acercar línea de tiempo": "Zoom in on timeline",
+  "Alejar línea de tiempo": "Zoom out of timeline",
+  "Mostrar / ocultar paneles": "Show / hide panels",
+  "Arrastrar borde = recortar · Alt = slip · Alt+Shift = roll · Ctrl ignora el imán": "Drag an edge = trim · Alt = slip · Alt+Shift = roll · Ctrl ignores snapping",
+  "Rueda = zoom · Shift+rueda = desplazar · Alt+rueda = pistas": "Wheel = zoom · Shift+wheel = scroll · Alt+wheel = tracks",
+  "Herramienta seleccionar": "Select tool",
+  "Herramienta cuchilla": "Blade tool",
+  "Herramienta mano": "Hand tool",
+  "Volumen del clip +": "Clip volume +",
+  "Volumen del clip −": "Clip volume −",
+  "· con Alt mueve la selección un fotograma": "· with Alt, nudges the selection by one frame",
+  "Clips": "Clips",
+  "Marcas": "Markers",
+  "Coloca el cabezal dentro de un clip": "Put the playhead inside a clip",
+  "Dividir": "Split",
+  "Recortar inicio": "Trim start",
+  "Recortar final": "Trim end",
+  "La pista está bloqueada": "The track is locked",
+  "Posición, escala, rotación, opacidad": "Position, scale, rotation, opacity",
+  "Máscara": "Mask",
+  "Fusión": "Blending",
+  "Estilo de texto": "Text style",
+  "Animación": "Animation",
+  "Volumen": "Volume",
+  "Desenlazar": "Unlink",
+  "Enlazar": "Link",
+  "Selecciona dos clips para enlazarlos": "Select two clips to link them",
+  "El cabezal debe estar dentro del clip": "The playhead must be inside the clip",
+  "Match cut": "Match cut",
+  "Rango de la selección": "Selection range",
+  "no se pudo congelar": "couldn't freeze the frame",
+  "Fotograma congelado (2 s)": "Frame frozen (2 s)",
+  "Contexto copiado: pégaselo al agente": "Context copied: paste it to the agent",
+  "Detectar": "Detect",
+  "Español": "Spanish",
+  "Inglés": "English",
+  "Portugués": "Portuguese",
+  "Francés": "French",
+  "Alemán": "German",
+  "Italiano": "Italian",
+  "Catalán": "Catalan",
+  "Japonés": "Japanese",
+  "Chino": "Chinese",
+  "Árabe": "Arabic",
+  "Ruso": "Russian",
+  "Subtítulos automáticos…": "Auto captions…",
+  "Editar frases y tiempos…": "Edit lines and timing…",
+  "Importar SRT / VTT…": "Import SRT / VTT…",
+  "Exportar SRT / VTT": "Export SRT / VTT",
+  "Resaltar palabras clave": "Highlight keywords",
+  "Estilos de subtítulo": "Caption styles",
+  "Primero genera o importa subtítulos": "Generate or import captions first",
+  "Transcripción local": "Local transcription",
+  "Instalar": "Install",
+  "Descarga el modelo (≈ 150 MB – 1,5 GB según tamaño). Puedes seguir editando mientras tanto.": "Downloads the model (≈ 150 MB – 1.5 GB depending on size). You can keep editing in the meantime.",
+  "Motor instalado: vuelve a abrir Subtítulos automáticos": "Engine installed: open Auto captions again",
+  "no se pudo instalar": "couldn't install it",
+  "Subtítulos automáticos": "Auto captions",
+  "Selecciona un clip de vídeo o audio": "Select a video or audio clip",
+  "Motor": "Engine",
+  "Estilo": "Style",
+  "Máx. caracteres por frase": "Max. characters per line",
+  "Tamaño (×)": "Size (×)",
+  "Transcribir": "Transcribe",
+  "Se procesa en el servidor; puedes cerrar esta ventana y seguir editando.": "It runs on the server; you can close this window and keep editing.",
+  "no se pudo iniciar": "couldn't start it",
+  "transcripción fallida": "transcription failed",
+  "Creando subtítulos…": "Creating captions…",
+  "no se pudieron aplicar": "couldn't apply them",
+  "subtítulos añadidos": "captions added",
+  "Subtítulos importados": "Captions imported",
+  "nada que exportar": "nothing to export",
+  "No hay subtítulos que traducir": "There are no captions to translate",
+  "Traducir subtítulos": "Translate captions",
+  "Idioma destino": "Target language",
+  "Sustituir el texto": "Replace the text",
+  "Nueva pista de subtítulos": "New caption track",
+  "Traducir": "Translate",
+  "Traducción lista": "Translation ready",
+  "No hay subtítulos": "There are no captions",
+  "Bytgon pedirá al Router (coste por uso) las palabras importantes de cada frase y las resaltará con el color activo.": "Bytgon will ask the Router (pay per use) for the key words in each line and highlight them with the active color.",
+  "Resaltar": "Highlight",
+  "No hay subtítulos: genera, importa o añade texto con palabras": "No captions: generate, import or add text with words",
+  "Unir con la siguiente": "Merge with the next one",
+  "Subtítulo": "Caption",
+  "Unir subtítulos": "Merge captions",
+  "Subtítulos": "Captions",
+  "Palabras y tiempos del actual…": "Words and timing of the current one…",
+  "Palabras y tiempos": "Words and timing",
+  "Tiempos en segundos relativos al inicio del clip": "Times in seconds, relative to the start of the clip",
+  "Repartir uniformemente": "Spread evenly",
+  "Palabras": "Words",
+  "Este navegador no permite grabar": "This browser can't record",
+  "WebGL2 no disponible": "WebGL2 not available",
+  "lectura fuera del archivo": "read past the end of the file",
+  "MP4 fragmentado": "fragmented MP4",
+  "sin mvhd": "no mvhd",
+  "pista con rotación": "rotated track",
+  "lista de ediciones múltiple": "multiple edit list",
+  "sin stbl": "no stbl",
+  "sin descripción de muestra": "no sample description",
+  "sin avcC": "no avcC",
+  "sin hvcC": "no hvcC",
+  "HEVC de más de 8 bits": "HEVC above 8 bits",
+  "sin vpcC": "no vpcC",
+  "VP9 de más de 8 bits": "VP9 above 8 bits",
+  "sin av1C": "no av1C",
+  "AV1 de más de 8 bits": "AV1 above 8 bits",
+  "sin muestras": "no samples",
+  "sin pista de vídeo": "no video track",
+  "WebCodecs no disponible": "WebCodecs not available",
+  "no es MP4/MOV": "not an MP4/MOV",
+  "caja inválida": "invalid box",
+  "sin moov": "no moov",
+  "fotograma no encontrado en el flujo": "frame not found in the stream",
+  "el decodificador no entrega el fotograma": "the decoder doesn't deliver the frame",
+  "error en la página de render": "error on the render page",
+  "Corazón": "Heart",
+  "Me gusta": "Like",
+  "Fuego": "Fire",
+  "Check": "Check",
+  "Cruz": "Cross",
+  "Destello": "Sparkle",
+  "Bocadillo": "Speech bubble",
+  "Suscríbete": "Subscribe",
+  "Risa": "Laugh",
+  "Título grande": "Big title",
+  "Rótulo inferior": "Lower third",
+  "Caption con caja": "Boxed caption",
+  "Máquina de escribir": "Typewriter",
+  "Rebote": "Bounce",
+  "Letra a letra": "Letter by letter",
+  "Elegante serif": "Elegant serif",
+  "Glitch": "Glitch",
+  "Poppins": "Poppins",
+  "MP4 · el que aceptan todas las redes": "MP4 · accepted by every social network",
+  "MOV · QuickTime / edición": "MOV · QuickTime / editing",
+  "WebM · web": "WebM · web",
+  "GIF animado": "Animated GIF",
+  "Solo audio · MP3": "Audio only · MP3",
+  "Solo audio · WAV sin pérdida": "Audio only · lossless WAV",
+  "Solo audio · M4A (AAC)": "Audio only · M4A (AAC)",
+  "Fotograma PNG (el del cabezal)": "PNG frame (the one at the playhead)",
+  "H.264 · compatible con todo": "H.264 · works everywhere",
+  "H.265 / HEVC · mismo aspecto, archivo más pequeño": "H.265 / HEVC · same look, smaller file",
+  "ProRes 422 HQ · máster de edición": "ProRes 422 HQ · editing master",
+  "Automático (recomendado)": "Automatic (recommended)",
+  "Bytgon elige el mejor motor para este proyecto. Hoy es ffmpeg: lee tus archivos originales, es el más rápido y da exactamente la misma calidad que los otros (todos terminan en el mismo codificador).": "Bytgon picks the best engine for this project. Today that's ffmpeg: it reads your original files, it's the fastest and gives exactly the same quality as the others (they all end in the same encoder).",
+  "Compone con los filtros nativos de ffmpeg a partir de los originales. El más rápido. Cada versión se mide contra el visor fotograma a fotograma.": "Composites with ffmpeg's native filters from the originals. The fastest. Every version is checked against the viewer frame by frame.",
+  "Navegador · el compositor del editor": "Browser · the editor's compositor",
+  "El mismo motor que dibuja el visor, fotograma a fotograma, en un Chromium del servidor. Idéntico al visor por construcción; algo más lento.": "The same engine that draws the viewer, frame by frame, in a Chromium on the server. Identical to the viewer by design; a bit slower.",
+  "Remotion dirige el render y el compositor del editor dibuja cada fotograma. Idéntico al visor; es el más lento.": "Remotion drives the render and the editor's compositor draws each frame. Identical to the viewer; it's the slowest.",
+  "Automático": "Automatic",
+  "Navegador": "Browser",
+  "El motor Remotion no está instalado en este servidor": "The Remotion engine isn't installed on this server",
+  "No hay Chromium en el servidor": "There's no Chromium on the server",
+  "PCM 16 bit": "PCM 16-bit",
+  "ProRes 422 HQ": "ProRes 422 HQ",
+  "Exportaciones": "Exports",
+  "Nombre del archivo": "File name",
+  "Códec": "Codec",
+  "Resolución": "Resolution",
+  "Fotogramas/s": "Frames/s",
+  "(máxima)": "(maximum)",
+  "Normalizar a −14 LUFS (volumen estándar de las redes)": "Normalize to −14 LUFS (the social networks' standard loudness)",
+  "Sonoridad": "Loudness",
+  "Todo el vídeo (marca un rango con I y O para exportar solo un trozo)": "The whole video (mark a range with I and O to export only part of it)",
+  "Rango": "Range",
+  "— no disponible": "— not available",
+  "Tamaño de salida": "Output size",
+  "Como el proyecto": "Same as the project",
+  "El proyecto está vacío: añade algún clip antes de exportar.": "The project is empty: add a clip before exporting.",
+  "Estás en los valores por defecto: máxima calidad y el mejor motor.": "You're on the defaults: maximum quality and the best engine.",
+  "Tus ajustes se recuerdan para las próximas exportaciones.": "Your settings are remembered for future exports.",
+  "Exportación restablecida: máxima calidad y motor automático": "Export reset: maximum quality and automatic engine",
+  "Todavía no has exportado nada de este proyecto.": "You haven't exported anything from this project yet.",
+  "En cola": "Queued",
+  "Completado": "Completed",
+  "Cancelado": "Canceled",
+  "Reproducir aquí": "Play here",
+  "Reintentar con el motor automático": "Retry with the automatic engine",
+  "no se pudo reintentar": "couldn't retry",
+  "Ver el registro": "View the log",
+  "Registro de la exportación": "Export log",
+  "Eliminar exportación": "Delete export",
+  "No se pudo guardar el proyecto, así que la exportación saldría con una versión anterior. Revisa la conexión y vuelve a intentarlo.": "Couldn't save the project, so the export would come out from an older version. Check your connection and try again.",
+  "No se pudo iniciar la exportación": "Couldn't start the export",
+  "En cola: empezará cuando acabe la exportación en curso": "Queued: it'll start when the current export finishes",
+  "Exportando… puedes seguir editando": "Exporting… you can keep editing",
+  "Espejo": "Mirror",
+  "Looks": "Looks",
+  "Quitar look": "Remove look",
+  "Intensidad (vibrance)": "Vibrance",
+  "Matiz (tint)": "Tint",
+  "Restablecer color": "Reset color",
+  "Copiar a los demás seleccionados": "Copy to the other selected clips",
+  "Copiar color": "Copy color",
+  "HSL por color": "HSL by color",
+  "Luminancia": "Luminance",
+  "Restablecer HSL": "Reset HSL",
+  "Maestra": "Master",
+  "Preset de curvas…": "Curve preset…",
+  "Preset de curvas": "Curve preset",
+  "Restablecer canal": "Reset channel",
+  "Restablecer todas": "Reset all",
+  "Sin LUT": "No LUT",
+  "Importar .cube…": "Import .cube…",
+  "Grano": "Grain",
+  "Espejo horizontal": "Mirror horizontally",
+  "Espejo vertical": "Mirror vertically",
+  "Restablecer efectos": "Reset effects",
+  "El desenfoque es animable (rombo). El grano y el pixelado se calculan igual en el visor y en la exportación.": "Blur can be animated (diamond). Grain and pixelation are computed the same way in the viewer and in the export.",
+  "Elige una forma: podrás moverla, escalarla, rotarla y suavizar el borde directamente sobre el vídeo.": "Pick a shape: you'll be able to move, scale and rotate it and feather its edge right on the video.",
+  "Editar en el visor": "Edit in the viewer",
+  "Centro X": "Center X",
+  "Centro Y": "Center Y",
+  "Anchura": "Width",
+  "Rotación": "Rotation",
+  "Invertir máscara": "Invert mask",
+  "Añadir punto": "Add point",
+  "Punto": "Point",
+  "Quitar último": "Remove last",
+  "Quitar máscara": "Remove mask",
+  "Croma (fondo verde)": "Chroma key (green screen)",
+  "Croma": "Chroma key",
+  "Color clave": "Key color",
+  "Color de croma": "Chroma key color",
+  "Tomar color del visor": "Pick color from the viewer",
+  "Haz clic sobre el color a eliminar en el visor": "Click the color to remove in the viewer",
+  "Similitud": "Similarity",
+  "Suavidad": "Smoothness",
+  "Quitar reflejo": "Spill suppression",
+  "Quitar croma": "Remove chroma key",
+  "Misma distancia de color (YUV) en el visor y en ffmpeg: lo que ves es lo que se exporta.": "Same color distance (YUV) in the viewer and in ffmpeg: what you see is what gets exported.",
+  "Seno (suave)": "Sine (smooth)",
+  "Medio seno": "Half sine",
+  "Exponencial seno": "Exponential sine",
+  "Logarítmico": "Logarithmic",
+  "Exponencial": "Exponential",
+  "Cúbico": "Cubic",
+  "Raíz": "Square root",
+  "Raíz cúbica": "Cube root",
+  "Parabólico": "Parabolic",
+  "Parabólico inverso": "Inverse parabolic",
+  "Cuadrático": "Quadratic",
+  "Velocidad": "Speed",
+  "Constante": "Constant",
+  "Curva": "Curve",
+  "Velocidad constante": "Constant speed",
+  "Curva de velocidad": "Speed curve",
+  "Mantener la duración del clip": "Keep the clip's duration",
+  "Arrastra los puntos (doble clic añade, clic derecho quita). La exportación usa exactamente los mismos tramos que el visor.": "Drag the points (double-click adds, right-click removes). The export uses exactly the same segments as the viewer.",
+  "Duración:": "Duration:",
+  "Reproducir al revés": "Play in reverse",
+  "Quitar inverso": "Remove reverse",
+  "Generando la copia invertida en segundo plano (mientras tanto el visor la simula)": "Generating the reversed copy in the background (meanwhile the viewer simulates it)",
+  "Copia invertida": "Reversed copy",
+  "Interpolación": "Interpolation",
+  "Ninguna (duplicar fotogramas)": "None (duplicate frames)",
+  "Mezcla de fotogramas": "Frame blending",
+  "Flujo óptico (lento, más suave)": "Optical flow (slow, smoother)",
+  "Mantener el tono del audio": "Keep the audio pitch",
+  "Congelar fotograma aquí": "Freeze frame here",
+  "La interpolación por flujo óptico se calcula solo al exportar (minterpolate); el visor muestra fotogramas duplicados.": "Optical flow interpolation is only computed on export (minterpolate); the viewer shows duplicated frames.",
+  "Silenciar clip": "Mute clip",
+  "Silenciar": "Mute",
+  "Sonido": "Sound",
+  "Ganancia": "Gain",
+  "Balance": "Balance",
+  "Fundidos": "Fades",
+  "Entrada": "In",
+  "Salida": "Out",
+  "Curva de fundido": "Fade curve",
+  "Ecualizador y limpieza": "EQ and cleanup",
+  "Graves": "Low",
+  "Mid": "Mid",
+  "Agudos": "High",
+  "Reducir ruido": "Noise reduction",
+  "Normalizar": "Normalize",
+  "Atenuar bajo la voz (ducking)": "Duck under voice (ducking)",
+  "Ducking": "Ducking",
+  "Baja este clip cuando suena una voz en otra pista": "Lowers this clip while a voice plays on another track",
+  "Atenuación": "Reduction",
+  "Ataque": "Attack",
+  "Liberación": "Release",
+  "Cortar silencios…": "Cut silences…",
+  "Medir sonoridad": "Measure loudness",
+  "no se pudo medir": "couldn't measure it",
+  "Restablecer audio": "Reset audio",
+  "Mín. silencio": "Min. silence",
+  "Margen": "Padding",
+  "Pulsa «Detectar» para ver cuántos silencios hay.": "Press “Detect” to see how many silences there are.",
+  "Cortar silencios": "Cut silences",
+  "Divide el clip y elimina las pausas largas (ripple)": "Splits the clip and removes long pauses (ripple)",
+  "no se pudo cortar": "couldn't cut them",
+  "Sin medio": "No media",
+  "Proporción:": "Aspect ratio:",
+  "Izq %": "Left %",
+  "Arriba %": "Top %",
+  "Dcha %": "Right %",
+  "Abajo %": "Bottom %",
+  "Quitar recorte": "Remove crop",
+  "Ninguna": "None",
+  "Karaoke (color)": "Karaoke (color)",
+  "Karaoke (caja)": "Karaoke (box)",
+  "Crecer": "Grow",
+  "Subrayar": "Underline",
+  "Aparecer": "Appear",
+  "Anton": "Anton",
+  "Oswald": "Oswald",
+  "Roboto": "Roboto",
+  "Lato": "Lato",
+  "Contenido": "Content",
+  "Escribe aquí…": "Type here…",
+  "Título": "Title",
+  "Familia": "Family",
+  "Pack Bytgon (web, 70 familias)": "Bytgon pack (web, 70 families)",
+  "Incluidas": "Built in",
+  "Subidas": "Uploaded",
+  "Del sistema (solo export)": "System (export only)",
+  "Color del texto": "Text color",
+  "Ancho máx.": "Max. width",
+  "Como se escribió": "As typed",
+  "MAYÚSCULAS": "UPPERCASE",
+  "minúsculas": "lowercase",
+  "Primera Letra": "Title Case",
+  "Curvatura": "Curvature",
+  "Vertical": "Vertical",
+  "Opacidad texto": "Text opacity",
+  "Relleno degradado": "Gradient fill",
+  "Tipo": "Type",
+  "Sólido": "Solid",
+  "Color 1": "Color 1",
+  "Color 2": "Color 2",
+  "Fondo (caja)": "Background (box)",
+  "Caja de fondo": "Background box",
+  "Palabras (karaoke)": "Words (karaoke)",
+  "Animación de palabras": "Word animation",
+  "Color activo": "Active color",
+  "Caja activa": "Active box",
+  "Escala activa": "Active scale",
+  "Opacidad resto": "Inactive opacity",
+  "Editar palabras y tiempos…": "Edit words and timing…",
+  "Restablecer estilo": "Reset style",
+  "Forma": "Shape",
+  "Borde": "Border",
+  "Color borde": "Border color",
+  "Degradado 2": "Gradient 2",
+  "Sticker": "Sticker",
+  "Bucle": "Loop",
+  "Motion graphic": "Motion graphic",
+  "Motion": "Motion",
+  "Transición": "Transition",
+  "Capa de ajuste": "Adjustment layer",
+  "Ajuste": "Adjustment",
+  "Keyframe": "Keyframe",
+  "Keyframe anterior": "Previous keyframe",
+  "Keyframe siguiente": "Next keyframe",
+  "Suavizado del keyframe aquí": "Keyframe easing here",
+  "Acelerar": "Ease in",
+  "Frenar": "Ease out",
+  "Suave (entrada y salida)": "Smooth (ease in and out)",
+  "Mantener (sin interpolar)": "Hold (no interpolation)",
+  "Quitar este keyframe": "Remove this keyframe",
+  "Quitar keyframe": "Remove keyframe",
+  "Quitar todos los keyframes de la propiedad": "Remove all keyframes from the property",
+  "Quitar keyframes": "Remove keyframes",
+  "Arrastra para cambiar · doble clic en el deslizador restablece": "Drag to change · double-click the slider to reset",
+  "Quitar el keyframe de aquí (clic derecho: opciones)": "Remove the keyframe here (right-click: options)",
+  "Propiedad animada · añadir keyframe aquí": "Animated property · add a keyframe here",
+  "Animar: crea un keyframe en el cabezal": "Animate: creates a keyframe at the playhead",
+  "Centrar": "Center",
+  "Voltear H": "Flip H",
+  "Voltear": "Flip",
+  "Voltear V": "Flip V",
+  "Encaje y recorte": "Fit and crop",
+  "Encaje": "Fit",
+  "Rellenar": "Fill",
+  "Contener": "Contain",
+  "Estirar": "Stretch",
+  "Fusión y estilo": "Blend and style",
+  "Color del borde": "Border color",
+  "Estabilización": "Stabilization",
+  "Nivel": "Level",
+  "Sin estabilizar": "Not stabilized",
+  "Suave": "Smooth",
+  "Fuerte": "Strong",
+  "Estabilizar": "Stabilize",
+  "Estabilizando en segundo plano (se usará al exportar)": "Stabilizing in the background (it'll be used when exporting)",
+  "La estabilización se calcula en el servidor (vidstab, 2 pasadas) y se aplica al exportar.": "Stabilization is computed on the server (vidstab, 2 passes) and applied when exporting.",
+  "Las transiciones van entre dos clips contiguos de la misma pista: este clip no tiene otro justo antes.": "Transitions go between two adjacent clips on the same track: this clip has no clip right before it.",
+  "Transición actual": "Current transition",
+  "entre el clip anterior y este.": "between the previous clip and this one.",
+  "Duración": "Duration",
+  "Fundido de audio cruzado": "Audio crossfade",
+  "Audio de transición": "Transition audio",
+  "Quitar transición": "Remove transition",
+  "Aplicar a toda la pista": "Apply to the whole track",
+  "Transición en toda la pista": "Transition on the whole track",
+  "Cambiar transición": "Change transition",
+  "Elegir transición": "Choose transition",
+  "Animación del texto": "Text animation",
+  "Fundido": "Fade",
+  "Fundido subiendo": "Fade up",
+  "Fundido bajando": "Fade down",
+  "Pop": "Pop",
+  "Deslizar desde la derecha": "Slide from the right",
+  "Deslizar desde la izquierda": "Slide from the left",
+  "Palabra a palabra": "Word by word",
+  "Volteo": "Flip",
+  "Giro": "Spin",
+  "Barrido": "Wipe",
+  "Reducir": "Shrink",
+  "Hundir": "Sink",
+  "Pulso": "Pulse",
+  "Bamboleo": "Wobble",
+  "Flotar": "Float",
+  "Temblor": "Shake",
+  "Parpadeo": "Blink",
+  "Balanceo": "Sway",
+  "Respirar": "Breathe",
+  "Arcoíris": "Rainbow",
+  "Animación de entrada": "In animation",
+  "Duración entrada": "In duration",
+  "Animación de salida": "Out animation",
+  "Duración salida": "Out duration",
+  "Animación en bucle": "Loop animation",
+  "Velocidad bucle": "Loop speed",
+  "Animación del clip (keyframes)": "Clip animation (keyframes)",
+  "Presets que crean keyframes de posición, escala, rotación u opacidad. Luego puedes afinarlos.": "Presets that create position, scale, rotation or opacity keyframes. You can fine-tune them afterwards.",
+  "Como ENTRADA": "As IN",
+  "Como SALIDA": "As OUT",
+  "Entrada y salida": "In and out",
+  "Quitar todas las animaciones": "Remove all animations",
+  "Keyframes": "Keyframes",
+  "Sin keyframes. Pulsa el rombo ◆ junto a cualquier propiedad para animarla en el cabezal.": "No keyframes. Press the ◆ diamond next to any property to animate it at the playhead.",
+  "Cambiar la proporción y la resolución de todo el proyecto": "Change the aspect ratio and resolution of the whole project",
+  "Color de fondo": "Background color",
+  "Automática": "Automatic",
+  "Fija": "Fixed",
+  "Segundos": "Seconds",
+  "Resumen": "Summary",
+  "Pistas": "Tracks",
+  "Marcadores": "Markers",
+  "Revisión": "Revision",
+  "Acciones": "Actions",
+  "Guardar una copia…": "Save a copy…",
+  "Guardar versión…": "Save version…",
+  "Selecciona un clip en la línea de tiempo para editar sus propiedades. Con": "Select a clip on the timeline to edit its properties. With",
+  "abres la paleta de comandos.": "you open the command palette.",
+  "Ir al inicio del clip": "Go to the start of the clip",
+  "Nombre del clip": "Clip name",
+  "Renombrar clip": "Rename clip",
+  "Pestaña en construcción.": "Tab under construction.",
+  "Proyecto: renombrar, guardar, duplicar, versiones…": "Project: rename, save, duplicate, versions…",
+  "Sin proyecto": "No project",
+  "Historial de cambios": "Change history",
+  "Sin cambios todavía": "No changes yet",
+  "Herramienta": "Tool",
+  "Seleccionar (A)": "Select (A)",
+  "Cuchilla (B)": "Blade (B)",
+  "Mano (H)": "Hand (H)",
+  "Formato del vídeo…": "Video format…",
+  "Nada que deshacer": "Nothing to undo",
+  "Nada que rehacer": "Nothing to redo",
+  "Sin guardar": "Not saved",
+  "Solo lectura": "Read-only",
+  "Iniciando…": "Starting…",
+  "Abriendo el compositor del editor en Chromium…": "Opening the editor's compositor in Chromium…",
+  "Compilando grafo ffmpeg…": "Building the ffmpeg graph…",
+  "Mezclando el audio…": "Mixing the audio…",
+  "Midiendo sonoridad (EBU R128)…": "Measuring loudness (EBU R128)…",
+  "Pasada 1 de 2…": "Pass 1 of 2…",
+  "Pasada 2 de 2…": "Pass 2 of 2…",
+  "Preparando…": "Preparing…",
+  "Remotion no produjo el vídeo": "Remotion didn't produce the video",
+  "Exportando": "Exporting",
+  "Calidad de previsualización": "Preview quality",
+  "Proxy automático (recomendado)": "Automatic proxy (recommended)",
+  "Siempre proxy 540p": "Always 540p proxy",
+  "Siempre original": "Always original",
+  "Dibujo: automático": "Preview: auto",
+  "Dibujo: completo": "Preview: full",
+  "Dibujo: ½": "Preview: ½",
+  "Dibujo: ¼": "Preview: ¼",
+  "Subexposición lineal": "Linear burn",
+  "Sobreexposición lineal": "Linear dodge",
+  "Luz intensa": "Vivid light",
+  "Luz lineal": "Linear light",
+  "Mezcla definida": "Hard mix",
+  "Negación": "Negation",
+  "Tendencia": "Trending",
+  "Básicas": "Basics",
+  "Barridos": "Wipes",
+  "Cámara": "Camera",
+  "Glitch y cortes": "Glitch and cuts",
+  "Barrido izquierda": "Wipe left",
+  "Barrido derecha": "Wipe right",
+  "Barrido arriba": "Wipe up",
+  "Barrido abajo": "Wipe down",
+  "Deslizar izquierda": "Slide left",
+  "Deslizar derecha": "Slide right",
+  "Deslizar arriba": "Slide up",
+  "Deslizar abajo": "Slide down",
+  "Círculo recorte": "Circle crop",
+  "Rectángulo recorte": "Rectangle crop",
+  "Distancia": "Distance",
+  "Fundido a negro": "Fade to black",
+  "Fundido a blanco": "Fade to white",
+  "Suave izquierda": "Smooth left",
+  "Suave derecha": "Smooth right",
+  "Suave arriba": "Smooth up",
+  "Suave abajo": "Smooth down",
+  "Círculo abrir": "Circle open",
+  "Círculo cerrar": "Circle close",
+  "Vertical abrir": "Vertical open",
+  "Vertical cerrar": "Vertical close",
+  "Horizontal abrir": "Horizontal open",
+  "Horizontal cerrar": "Horizontal close",
+  "Disolver": "Dissolve",
+  "Láminas izquierda": "Slices left",
+  "Láminas derecha": "Slices right",
+  "Láminas arriba": "Slices up",
+  "Láminas abajo": "Slices down",
+  "Desenfoque horizontal": "Horizontal blur",
+  "Fundido a gris": "Fade to gray",
+  "Aplastar horizontal": "Squeeze horizontal",
+  "Aplastar vertical": "Squeeze vertical",
+  "Fundido rápido": "Quick fade",
+  "Fundido lento": "Slow fade",
+  "Viento izquierda": "Wind left",
+  "Viento derecha": "Wind right",
+  "Viento arriba": "Wind up",
+  "Viento abajo": "Wind down",
+  "Cubrir izquierda": "Cover left",
+  "Cubrir derecha": "Cover right",
+  "Cubrir arriba": "Cover up",
+  "Cubrir abajo": "Cover down",
+  "Revelar izquierda": "Reveal left",
+  "Revelar derecha": "Reveal right",
+  "Revelar arriba": "Reveal up",
+  "Revelar abajo": "Reveal down",
+  "Montaje": "Montage",
+  "Héroe": "Hero",
+  "Bala": "Bullet",
+  "Corte": "Cut",
+  "Flash entrada": "Flash in",
+  "Flash salida": "Flash out",
+  "Rojos": "Reds",
+  "Amarillos": "Yellows",
+  "Verdes": "Greens",
+  "Cianes": "Cyans",
+  "Azules": "Blues",
+  "Magentas": "Magentas",
+  "Cine": "Cinema",
+  "Cálido": "Warm",
+  "Frío": "Cool",
+  "Vívido": "Vivid",
+  "Sepia": "Sepia",
+  "Dramático": "Dramatic",
+  "Retro": "Retro",
+  "TikTok / Reels / Shorts": "TikTok / Reels / Shorts",
+  "YouTube 1080p": "YouTube 1080p",
+  "YouTube 4K": "YouTube 4K",
+  "Cuadrado 1:1": "Square 1:1",
+  "Instagram 4:5": "Instagram 4:5",
+  "X / Twitter": "X / Twitter",
+  "Cine 21:9": "Cinema 21:9",
+  "TikTok · Reels · Shorts": "TikTok · Reels · Shorts",
+  "Horizontal": "Landscape",
+  "YouTube · TV · web": "YouTube · TV · web",
+  "Feed de Instagram": "Instagram feed",
+  "Retrato": "Portrait",
+  "Instagram · Facebook": "Instagram · Facebook",
+  "Vertical 3:4": "Portrait 3:4",
+  "Fotos · Pinterest": "Photos · Pinterest",
+  "Clásico": "Classic",
+  "Presentaciones · TV antigua": "Presentations · old TV",
+  "Póster": "Poster",
+  "Panorámico": "Widescreen",
+  "HD 720p": "HD 720p",
+  "Full HD 1080p": "Full HD 1080p",
+  "Máxima": "Maximum",
+  "Visualmente sin pérdida: el máster para guardar y para subir a cualquier red.": "Visually lossless: the master to keep and to upload anywhere.",
+  "Alta": "High",
+  "Muy buena calidad con archivos más ligeros.": "Very good quality with lighter files.",
+  "Media": "Medium",
+  "Para compartir rápido; se nota algo en escenas con mucho movimiento.": "For quick sharing; it shows a little in scenes with lots of motion.",
+  "Baja": "Low",
+  "Archivo pequeño; la compresión se nota.": "Small file; the compression shows.",
+  "LUT 1D no soportada (usa curvas)": "1D LUT not supported (use curves)",
+  "Títulos": "Titles",
+  "Vídeo 1": "Video 1",
+  "Audio 1": "Audio 1",
+  "Proyecto sin título": "Untitled project",
+  "el asset está en uso por algún clip": "the asset is used by a clip",
+  "ese vídeo no tiene audio": "that video has no audio",
+  "el audio va en una pista de audio": "audio goes on an audio track",
+  "el texto no va en pistas de audio/ajuste": "text can't go on audio/adjustment tracks",
+  "las formas van en pistas de vídeo o capas": "shapes go on video or layer tracks",
+  "los stickers van en pistas de vídeo o capas": "stickers go on video or layer tracks",
+  "las capas de ajuste van en pistas de ajuste o capas": "adjustment layers go on adjustment or layer tracks",
+  "los motions van en pistas de vídeo o capas": "motions go on video or layer tracks",
+  "props debe ser un objeto": "props must be an object",
+  "rango vacío": "empty range",
+  "no se puede mover antes del inicio": "it can't move before the start",
+  "el recorte dejaría el clip sin duración": "the trim would leave the clip with no duration",
+  "no hay más material antes del inicio del clip": "there's no more footage before the start of the clip",
+  "duración resultante inválida": "invalid resulting duration",
+  "el clip no tiene un vecino pegado a su derecha": "the clip has no neighbor right next to it",
+  "el corte debe quedar dentro de ambos clips": "the cut must stay inside both clips",
+  "el primer clip no tiene más material": "the first clip has no more footage",
+  "el segundo clip no tiene material antes": "the second clip has no footage before it",
+  "slip solo aplica a clips de medios": "slip only applies to media clips",
+  "el clip siguiente se quedaría sin duración": "the next clip would be left with no duration",
+  "el clip anterior se quedaría sin duración": "the previous clip would be left with no duration",
+  "el clip siguiente no tiene material antes": "the next clip has no footage before it",
+  "speed solo aplica a clips de medios": "speed only applies to media clips",
+  "invertir solo aplica a clips de vídeo o audio": "reverse only applies to video or audio clips",
+  "set_text solo aplica a clips de texto": "set_text only applies to text clips",
+  "set_words solo aplica a clips de texto": "set_words only applies to text clips",
+  "la transición necesita un clip pegado a la izquierda": "the transition needs a clip right before it",
+  "detach_audio necesita un clip de vídeo con asset": "detach_audio needs a video clip with an asset",
+  "ese vídeo no tiene pista de audio": "that video has no audio track",
+  "agrupar necesita al menos 2 clips": "grouping needs at least 2 clips",
+  "sin keyframes": "no keyframes",
+  "keyframe no encontrado": "keyframe not found",
+  "no es un clip compuesto": "it isn't a compound clip",
+  "composición no encontrada": "composition not found",
+  "clip del hueco no existe": "the slot's clip doesn't exist",
+  "assetId no adjunto al proyecto": "assetId isn't attached to the project",
+  "ops debe ser un array": "ops must be an array",
+  "máximo 400 ops por llamada": "400 ops per call at most",
+  "Medios": "Media",
+  "Stickers": "Stickers",
+  "Transic.": "Transitions",
+  "Efectos": "Effects",
+  "Subtít.": "Captions",
+  "Plantillas": "Templates",
+  "Rectángulo": "Rectangle",
+  "Círculo": "Circle",
+  "Triángulo": "Triangle",
+  "Estrella": "Star",
+  "Flecha": "Arrow",
+  "Línea": "Line",
+  "Pentágono": "Pentagon",
+  "Hexágono": "Hexagon",
+  "Añadir en el cabezal": "Add at the playhead",
+  "Nada coincide con el filtro.": "Nothing matches the filter.",
+  "Aún no hay medios. Arrastra archivos aquí o pulsa Importar.": "No media yet. Drag files here or press Import.",
+  "· proxy listo": "· proxy ready",
+  "Abre un proyecto primero": "Open a project first",
+  "Quitar de favoritos": "Remove from favorites",
+  "Favorito": "Favorite",
+  "(sin carpeta)": "(no folder)",
+  "Nueva carpeta…": "New folder…",
+  "Nueva carpeta": "New folder",
+  "Etiquetas": "Tags",
+  "Separadas por comas": "Comma-separated",
+  "Generar copia invertida": "Generate reversed copy",
+  "Ya estaba generada": "It was already generated",
+  "Regenerar proxy y miniaturas": "Regenerate proxy and thumbnails",
+  "Regenerando en segundo plano": "Regenerating in the background",
+  "Descargar original": "Download original",
+  "El medio se usa en proyectos": "This media item is used in projects",
+  "Enviar a la papelera": "Move to trash",
+  "no se pudo": "couldn't do it",
+  "Enviado a la papelera (se puede restaurar)": "Moved to the trash (you can restore it)",
+  "error al subir": "upload error",
+  "Añadir al cabezal": "Add at the playhead",
+  "Archivos del ordenador…": "Files from your computer…",
+  "Desde una URL…": "From a URL…",
+  "Importar desde URL": "Import from URL",
+  "Dirección http(s) del vídeo, imagen o audio": "http(s) URL of the video, image or audio",
+  "Carpeta del servidor…": "Server folder…",
+  "Importar del servidor": "Import from the server",
+  "Ruta del archivo en el VPS (carpetas permitidas)": "File path on the VPS (allowed folders)",
+  "no permitido": "not allowed",
+  "Vídeos y fotos de stock…": "Stock videos and photos…",
+  "Grabar voz (micrófono)…": "Record voice (microphone)…",
+  "Grabar pantalla…": "Record screen…",
+  "Grabar cámara…": "Record camera…",
+  "Texto a voz…": "Text to speech…",
+  "Buscar en Pexels / Pixabay…": "Search Pexels / Pixabay…",
+  "Foto": "Photo",
+  "Las búsquedas usan las claves PEXELS_API_KEY / PIXABAY_API_KEY del servidor; los medios son de uso libre (licencia Pexels/Pixabay).": "Searches use the server's PEXELS_API_KEY / PIXABAY_API_KEY keys; the media are free to use (Pexels/Pixabay license).",
+  "Sin resultados (¿hay clave de API configurada?).": "No results (is an API key set up?).",
+  "Stock": "Stock",
+  "Importado a la mediateca": "Imported into the media library",
+  "Stock gratuito": "Free stock",
+  "Grabar": "Record",
+  "Micrófono": "Microphone",
+  "Pantalla (con audio del sistema si el navegador lo permite)": "Screen (with system audio if the browser allows it)",
+  "Cámara + micrófono": "Camera + microphone",
+  "Añadir a la línea de tiempo": "Add to the timeline",
+  "Texto a voz": "Text to speech",
+  "Piper (voz neuronal local, gratis) no está instalado en el servidor. ¿Instalarlo ahora? (~60 MB por voz)": "Piper (local neural voice, free) isn't installed on the server. Install it now? (~60 MB per voice)",
+  "Instalación de Piper": "Installing Piper",
+  "Texto a voz (Piper, local)": "Text to speech (Piper, local)",
+  "Voz": "Voice",
+  "Voz generada": "Voice generated",
+  "Buscar medios…": "Search media…",
+  "Recientes primero": "Recent first",
+  "Suelta aquí vídeos, imágenes o audio para importarlos": "Drop videos, images or audio here to import them",
+  "Suelta para importar": "Drop to import",
+  "Añadir texto": "Add text",
+  "Arrastra un estilo a la línea de tiempo o pulsa para añadirlo en el cabezal.": "Drag a style onto the timeline, or tap it to add it at the playhead.",
+  "Tu texto": "Your text",
+  "Stickers y formas": "Stickers and shapes",
+  "De la mediateca (GIF/PNG)": "From the media library (GIF/PNG)",
+  "Transiciones": "Transitions",
+  "Arrastra sobre un corte o pulsa para aplicar al clip seleccionado": "Drag onto a cut, or tap to apply it to the selected clip",
+  "Selecciona el clip que RECIBE la transición (o arrástrala sobre el corte)": "Select the clip that RECEIVES the transition (or drag it onto the cut)",
+  "Transiciones en toda la pista": "Transitions on the whole track",
+  "Con clips seleccionados, el efecto se aplica a ellos; si no, se crea una capa de ajuste en el cabezal (afecta a todo lo que hay debajo).": "With clips selected, the effect applies to them; otherwise an adjustment layer is created at the playhead (it affects everything below it).",
+  "Looks de color": "Color looks",
+  "Efectos rápidos": "Quick effects",
+  "Capa de ajuste vacía": "Empty adjustment layer",
+  "Importar audio": "Import audio",
+  "Grabar voz": "Record voice",
+  "Separar voz / música": "Separate voice / music",
+  "Detectar beats": "Detect beats",
+  "Montaje al ritmo": "Beat-synced edit",
+  "Selecciona un clip con audio": "Select a clip with audio",
+  "Audio de la mediateca": "Audio from the media library",
+  "Importa música o efectos (MP3, WAV, M4A…).": "Import music or sound effects (MP3, WAV, M4A…).",
+  "Motion graphics": "Motion graphics",
+  "El motor de los motions no está instalado en el servidor: se verán como póster y no se exportarán hasta instalarlo.": "The motions engine isn't installed on the server: they'll show as a poster and won't export until it's installed.",
+  "Proyectos listos con huecos (texto, medios, colores) que rellenas o le pides al agente.": "Ready-made projects with slots (text, media, colors) that you fill in or ask the agent to fill.",
+  "Nuevo proyecto desde plantilla": "New project from a template",
+  "Separar voz y música": "Separate voice and music",
+  "Demucs (IA de separación de pistas) no está instalado. Instala PyTorch (~2 GB) en el servidor. ¿Instalar?": "Demucs (AI stem separation) isn't installed. It installs PyTorch (~2 GB) on the server. Install it?",
+  "Instalación de Demucs": "Installing Demucs",
+  "Separando en segundo plano…": "Separating in the background…",
+  "Pistas separadas: están en la mediateca (voz / música)": "Stems separated: they're in the media library (voice / music)",
+  "Añade música o un vídeo con sonido para detectar los beats": "Add music or a video with sound to detect the beats",
+  "No se pudieron detectar los beats": "Couldn't detect the beats",
+  "No se detectaron beats claros": "No clear beats were detected",
+  "Beats": "Beats",
+  "Selecciona el clip de vídeo que quieres cortar al ritmo": "Select the video clip you want to cut to the beat",
+  "Divide el clip en cada N beats": "Splits the clip every N beats",
+  "Cada N beats": "Every N beats",
+  "Buscar proyecto": "Search projects",
+  "Buscar proyecto…": "Search projects…",
+  "No se pudo duplicar": "Couldn't duplicate it",
+  "Eliminar proyecto": "Delete project",
+  "Renombrar, duplicar, eliminar…": "Rename, duplicate, delete…",
+  "Abierto": "Open",
+  "No hay proyectos todavía. Crea el primero con «Nuevo».": "No projects yet. Create the first one with “New”.",
+  "Ningún proyecto coincide con la búsqueda.": "No project matches your search.",
+  "La papelera está vacía.": "The trash is empty.",
+  "Proyecto restaurado": "Project restored",
+  "Papelera de proyectos": "Project trash",
+  "Fotogramas por segundo": "Frames per second",
+  "El proyecto toma el tamaño y la proporción del primer vídeo o imagen que añadas": "The project takes the size and aspect ratio of the first video or image you add",
+  "el del vídeo": "the video's",
+  "El lienzo tomará el tamaño del primer vídeo o imagen que añadas. Lo puedes cambiar cuando quieras con el botón de formato.": "The canvas will take the size of the first video or image you add. You can change it any time with the format button.",
+  "Nombre de la versión (p. ej. «antes de cambiar la música»)": "Version name (e.g. “before changing the music”)",
+  "Guardar versión": "Save version",
+  "Versiones guardadas": "Saved versions",
+  "Historial automático (revisiones)": "Automatic history (revisions)",
+  "Restaurar versión": "Restore version",
+  "Versión restaurada": "Version restored",
+  "Aún no hay versiones con nombre.": "No named versions yet.",
+  "no disponible": "not available",
+  "Versión guardada": "Version saved",
+  "Versiones e historial": "Versions and history",
+  "Nombre": "Name",
+  "Formato no válido": "Invalid format",
+  "Rellenar el lienzo": "Fill the canvas",
+  "Ajustar al lienzo": "Fit to the canvas",
+  "Formato del vídeo": "Video format",
+  "Proporción": "Aspect ratio",
+  "A medida": "Custom",
+  "Ancho en píxeles": "Width in pixels",
+  "Alto en píxeles": "Height in pixels",
+  "El formato se puede cambiar cuando quieras: los vídeos se vuelven a encajar y los textos conservan su sitio.": "You can change the format any time: videos are refitted and texts keep their place.",
+  "Los vídeos y las imágenes": "Videos and images",
+  "Llenan el lienzo; se recorta lo que sobra": "Fill the canvas; whatever spills over is cropped",
+  "Se ven enteros; el hueco se rellena con el fondo": "Shown whole; the gap is filled with the background",
+  "Ajustar": "Fit",
+  "Más opciones (tamaño a medida, fondo, fotogramas por segundo)…": "More options (custom size, background, frames per second)…",
+  "Fondo": "Background",
+  "Desenfocado": "Blurred",
+  "(se ve cuando el vídeo no llena el lienzo)": "(shows when the video doesn't fill the canvas)",
+  "El tamaño debe estar entre 16 y 7680 píxeles": "The size must be between 16 and 7680 pixels",
+  "Escribe un nombre": "Enter a name",
+  "Guardar una copia": "Save a copy",
+  "Crea otro proyecto igual a este. El original no cambia.": "Creates another project just like this one. The original doesn't change.",
+  "Nombre de la copia": "Name of the copy",
+  "Abrir la copia ahora": "Open the copy now",
+  "Crear copia": "Create copy",
+  "No se pudo guardar antes de duplicar: revisa la conexión": "Couldn't save before duplicating: check your connection",
+  "Nombre (para volver a este punto cuando quieras)": "Name (to come back to this point whenever you want)",
+  "p. ej. antes de cambiar la música": "e.g. before changing the music",
+  "Ver versiones": "View versions",
+  "No se pudo guardar la versión": "Couldn't save the version",
+  "Abrir otro proyecto…": "Open another project…",
+  "Formato del vídeo: proporción y resolución de todo el proyecto": "Video format: aspect ratio and resolution of the whole project",
+  "Formato del vídeo (proporción y resolución)…": "Video format (aspect ratio and resolution)…",
+  "Guardar una copia del proyecto (duplicar)…": "Save a copy of the project (duplicate)…",
+  "Renombrar proyecto…": "Rename project…",
+  "Renombrar proyecto": "Rename project",
+  "Todos los vídeos: rellenar el lienzo": "All videos: fill the canvas",
+  "Todos los vídeos: ajustar al lienzo (enteros)": "All videos: fit to the canvas (whole)",
+  "Formato": "Format",
+  "Arrastra aquí tus vídeos, imágenes, audio o texto desde el panel de la izquierda": "Drag your videos, images, audio or text here from the panel on the left",
+  "Mostrar pista": "Show track",
+  "Ocultar pista": "Hide track",
+  "Activar sonido": "Unmute",
+  "Silenciar pista": "Mute track",
+  "Sonido de pista": "Track sound",
+  "Solo": "Solo",
+  "Bloquear pista": "Lock track",
+  "Desbloquear pista": "Unlock track",
+  "Opciones de pista": "Track options",
+  "Nombre de la pista": "Track name",
+  "Renombrar pista": "Rename track",
+  "Pista": "Track",
+  "Altura": "Height",
+  "Pequeña": "Small",
+  "Grande": "Large",
+  "Altura de pista": "Track height",
+  "Por tipo": "By type",
+  "Azul": "Blue",
+  "Violeta": "Purple",
+  "Verde": "Green",
+  "Ámbar": "Amber",
+  "Rosa": "Pink",
+  "Turquesa": "Teal",
+  "Gris": "Gray",
+  "Color de pista": "Track color",
+  "Mover pista": "Move track",
+  "Subir": "Move up",
+  "Bajar": "Move down",
+  "Duplicar pista": "Duplicate track",
+  "Hacer pista principal": "Make main track",
+  "Pista principal": "Main track",
+  "Cerrar huecos": "Close gaps",
+  "Vaciar pista": "Empty track",
+  "Se eliminarán todos los clips de la pista.": "All the clips on the track will be deleted.",
+  "Vaciar": "Empty",
+  "Eliminar pista": "Delete track",
+  "Superposición (vídeo / imagen / texto)": "Overlay (video / image / text)",
+  "Añadir pista": "Add track",
+  "Eliminar selección (Supr)": "Delete selection (Del)",
+  "Imán a cortes, cabezal y marcadores (N)": "Snap to cuts, playhead and markers (N)",
+  "Pista principal magnética: sin huecos (P)": "Magnetic main track: no gaps (P)",
+  "Zoom de la línea de tiempo": "Timeline zoom",
+  "Ajustar todo (Shift+Z)": "Fit all (Shift+Z)",
+  "Añadir marcador en el cabezal": "Add marker at the playhead",
+  "Marcador con nombre…": "Named marker…",
+  "Siguiente marcador": "Next marker",
+  "Marcador anterior": "Previous marker",
+  "Quitar todos": "Remove all",
+  "Quitar marcadores": "Remove markers",
+  "Beats: detectar en el audio seleccionado": "Beats: detect in the selected audio",
+  "Plegar / desplegar la línea de tiempo": "Collapse / expand the timeline",
+  "Mover marcador": "Move marker",
+  "Mover keyframe": "Move keyframe",
+  "Slip": "Slip",
+  "Roll": "Roll",
+  "Mover clip": "Move clip",
+  "Quitar marcador": "Remove marker",
+  "Añadir marcador aquí": "Add marker here",
+  "Marcar entrada aquí": "Mark in here",
+  "Marcar salida aquí": "Mark out here",
+  "Quitar rango I/O": "Clear I/O range",
+  "Dividir aquí": "Split here",
+  "Invertir (reproducir al revés)": "Reverse (play backwards)",
+  "Desenlazar audio": "Unlink audio",
+  "Enlazar (seleccionar 2)": "Link (select 2)",
+  "Transición…": "Transition…",
+  "Copiar atributos": "Copy attributes",
+  "Pegar aquí": "Paste here",
+  "Añadir texto aquí": "Add text here",
+  "Capa de ajuste aquí": "Adjustment layer here",
+  "Cerrar huecos de la pista": "Close gaps on the track",
+  "Superposición": "Overlay",
+  "No encuentro la ficha del medio: actualiza la mediateca": "I can't find the media's details: refresh the media library",
+  "Añadir clip": "Add clip",
+  "Cambiar": "Change",
+  "No se pudo añadir el clip": "Couldn't add the clip",
+  "Añadir forma": "Add shape",
+  "Añadir sticker": "Add sticker",
+  "Suelta la transición sobre el inicio de un clip": "Drop the transition on the start of a clip",
+  "Las transiciones van entre dos clips contiguos: suéltala sobre el corte": "Transitions go between two adjacent clips: drop it on the cut",
+  "Básica (acción 90 % · título 80 %)": "Basic (action 90% · title 80%)",
+  "Instagram Reels": "Instagram Reels",
+  "YouTube Shorts": "YouTube Shorts",
+  "Encajar: rellenar": "Fit: fill",
+  "Encajar: contener": "Fit: contain",
+  "Restablecer transformación": "Reset transform",
+  "Máscara…": "Mask…",
+  "Animación (keyframes)…": "Animation (keyframes)…",
+  "Capturar fotograma (PNG)": "Capture frame (PNG)",
+  "Ajustar al visor": "Fit to the viewer",
+  "Suelta para añadirlo en el cabezal": "Drop to add it at the playhead",
+  "Las transiciones se sueltan sobre un corte de la línea de tiempo": "Transitions are dropped onto a cut on the timeline",
+  "Zoom del visor": "Viewer zoom",
+  "Fotograma guardado": "Frame saved",
+  "Previsualización": "Preview",
+  "Cerrar (Esc)": "Close (Esc)",
+  "Reproducir / pausa (Espacio)": "Play / pause (Space)",
+  "Código de tiempo · clic para escribir": "Timecode · click to type",
+  "Velocidad de reproducción (J/K/L)": "Playback speed (J/K/L)",
+  "Repetir el rango I/O (Ctrl+L)": "Loop the I/O range (Ctrl+L)",
+  "Volumen de previsualización": "Preview volume",
+  "Silenciar previsualización": "Mute preview",
+  "Nivel de salida": "Output level",
+  "Inicio (Inicio)": "Start (Home)",
+  "Corte anterior (↑)": "Previous edit (↑)",
+  "Fotograma anterior (←)": "Previous frame (←)",
+  "Fotograma siguiente (→)": "Next frame (→)",
+  "Corte siguiente (↓)": "Next edit (↓)",
+  "Final (Fin)": "End (End)",
+  "Barra móvil": "Mobile bar",
+  "no encontrado": "not found",
+  "no encontrada": "not found",
+  "Hay cambios sin guardar de la última sesión": "There are unsaved changes from your last session",
+  "Recuperar": "Recover",
+  "no se pudo crear": "couldn't create it",
+  "Proyecto de solo lectura": "Read-only project",
+  "operación fallida": "operation failed",
+  "edición": "edit",
+  "no se pudo guardar": "couldn't save",
+  "Vista": "View",
+  "Edición": "Edit",
+  "no se pudo importar": "couldn't import it",
+  "no se pudo subir": "couldn't upload it",
+  "Resultado": "Result",
+  "Eliminar subtítulo": "Delete caption",
+  "Neón": "Neon",
+  "Degradado": "Gradient",
+  "Arco": "Arc",
+  "Calidad": "Quality",
+  "Eliminar el archivo del servidor": "Delete the file from the server",
+  "Lineal": "Linear",
+  "Libre": "Free",
+  "Intensidad": "Vibrance",
+  "Exposición": "Exposure",
+  "Brillo": "Brightness",
+  "Contraste": "Contrast",
+  "Saturación": "Saturation",
+  "Temperatura": "Temperature",
+  "Luces": "Highlights",
+  "Sombras": "Shadows",
+  "Tono": "Hue",
+  "Nitidez": "Sharpness",
+  "Viñeta": "Vignette",
+  "Curvas": "Curves",
+  "Desenfoque": "Blur",
+  "Pixelar": "Pixelate",
+  "Ancho": "Width",
+  "Alto": "Height",
+  "Suavizado": "Smoothing",
+  "Esquinas": "Corners",
+  "Invertir": "Invert",
+  "Modo": "Mode",
+  "Umbral": "Threshold",
+  "Herramientas": "Tools",
+  "Original": "Original",
+  "Recortar": "Crop",
+  "Inter": "Inter",
+  "Bebas Neue": "Bebas Neue",
+  "Montserrat": "Montserrat",
+  "Playfair Display": "Playfair Display",
+  "Pacifico": "Pacifico",
+  "Fuente": "Font",
+  "Tamaño": "Size",
+  "Alineación": "Alignment",
+  "Color": "Color",
+  "Espaciado": "Letter spacing",
+  "Interlineado": "Line height",
+  "Mayúsculas": "Letter case",
+  "Radial": "Radial",
+  "Relleno": "Fill",
+  "Padding": "Padding",
+  "Ángulo": "Angle",
+  "Contorno": "Outline",
+  "Grosor": "Weight",
+  "Sombra": "Shadow",
+  "Básico": "Basic",
+  "Posición y tamaño": "Position and size",
+  "Escala": "Scale",
+  "Opacidad": "Opacity",
+  "Modo de fusión": "Blend mode",
+  "Zoom": "Zoom",
+  "Elevar": "Lift",
+  "Nombre del proyecto": "Project name",
+  "Proyecto": "Project",
+  "Copiar el contexto del proyecto para pegárselo al agente": "Copy the project context to paste it to the agent",
+  "Error al guardar": "Error while saving",
+  "Normal": "Normal",
+  "Multiplicar": "Multiply",
+  "Trama": "Screen",
+  "Superponer": "Overlay",
+  "Luz suave": "Soft light",
+  "Subexponer color": "Color burn",
+  "Sobreexponer color": "Color dodge",
+  "Diferencia": "Difference",
+  "Oscurecer": "Darken",
+  "Aclarar": "Lighten",
+  "Exclusión": "Exclusion",
+  "Luz fuerte": "Hard light",
+  "Restar": "Subtract",
+  "Formas": "Shapes",
+  "Vintage": "Vintage",
+  "Blanco y negro": "Black and white",
+  "Pastel": "Pastel",
+  "Cuadrado": "Square",
+  "Pinterest": "Pinterest",
+  "Ligera": "Low",
+  "Capas": "Layers",
+  "Pistas (arriba→abajo = delante→detrás):": "Tracks (top→bottom = front→back):",
+  "Clips compuestos:": "Compound clips:",
+  "Eliminar (papelera)": "Delete (to the trash)",
+  "Eliminar (a la papelera)": "Delete (to the trash)",
+  "Importado": "Imported",
+  "Generar": "Generate",
+  "Ordenar": "Sort",
+  "Todo": "All",
+  "Eliminar carpeta": "Delete folder",
+  "Proyectos": "Projects",
+  "Crear": "Create",
+  "Restaurar": "Restore",
+  "Eliminar versión": "Delete version",
+  "Revisión restaurada": "Revision restored",
+  "Desbloquear": "Unlock",
+  "Bloquear": "Lock",
+  "Eliminar marcador": "Delete marker",
+  "Eliminar dejando el hueco": "Delete and leave the gap",
+  "Eliminar y cerrar el hueco": "Delete and close the gap",
+  "Insertar hueco (1 s)": "Insert gap (1 s)",
+  "Insertar hueco": "Insert gap",
+  ": arrastra el borde derecho del clip para usar más vídeo": ": drag the clip's right edge to use more video",
+  "Escalar": "Scale",
+  "Rotar": "Rotate",
+  "Voltear horizontal": "Flip horizontal",
+  "Voltear vertical": "Flip vertical",
+  "Alejar": "Zoom out",
+  "Acercar": "Zoom in",
+  "Texto": "Text",
+  "Imagen": "Image",
+  "Ajustes": "Properties",
+  "Historial": "History",
+  "Papelera": "Trash",
+  "Insertar": "Insert",
+  "Sin conexión: se guardará al volver": "Offline: it'll save when you're back online",
+  "Cambios sin guardar": "Unsaved changes",
+  "Eliminar clip": "Delete clip",
+  "Unauthorized: inicia sesión": "Unauthorized: sign in",
+  "Unauthorized: inicia sesión (o cabecera x-video-token)": "Unauthorized: sign in (or send the x-video-token header)",
+  "Unauthorized: inicia sesión (o token)": "Unauthorized: sign in (or use a token)",
+  "Unauthorized: token requerido": "Unauthorized: token required",
+  "archivo no encontrado": "file not found",
+  "archivo vacío": "empty file",
+  "url inválida": "invalid URL",
+  "URL privada bloqueada": "Private URL blocked",
+  "la descarga tardó demasiado": "the download took too long",
+  "el archivo no existe en el servidor": "the file doesn't exist on the server",
+  "ffmpeg no está instalado": "ffmpeg isn't installed",
+  "El motor Remotion no está instalado": "The Remotion engine isn't installed",
+  "proyecto no encontrado": "project not found",
+  "Proyecto creado": "Project created",
+  "id y project requeridos": "id and project required",
+  "conflicto de revisión": "revision conflict",
+  "no está en la papelera": "it isn't in the trash",
+  "versión no encontrada": "version not found",
+  "asset no encontrado": "asset not found",
+  "base64 vacío o > 64 MB (usa la subida binaria)": "base64 empty or > 64 MB (use the binary upload)",
+  "vídeo no encontrado": "video not found",
+  "Analizando movimiento…": "Analyzing motion…",
+  "trabajo no encontrado": "job not found",
+  "Archivo Black": "Archivo Black",
+  "Titan One": "Titan One",
+  "Permanent Marker": "Permanent Marker",
+  "PT Serif": "PT Serif",
+  "Space Mono": "Space Mono",
+  "clipId debe ser un clip con asset": "clipId must be a clip with an asset",
+  "no se detectaron silencios con esos parámetros": "no silences were detected with those settings",
+  "clip no encontrado": "clip not found",
+  "asset sin audio": "asset without audio",
+  "clipId debe ser un clip de vídeo": "clipId must be a video clip",
+  "render no encontrado": "render not found",
+  "La instalación descarga software en el servidor: confirma con confirm:true": "The installation downloads software onto the server: confirm with confirm:true",
+  "clip sin audio": "clip without audio",
+  "assetId o (id+clipId) requerido": "assetId or (id+clipId) required",
+  "faltan words/cues (o jobId terminado)": "words/cues missing (or a finished jobId)",
+  "ningún cue cae dentro del clip indicado": "no cue falls inside the given clip",
+  "no encontré frases en el archivo": "I didn't find any lines in the file",
+  "no hay pista de subtítulos con frases": "there's no caption track with lines",
+  "Sin Bytgon API Router conectado: falta su key (BYTGON_ROUTER_API_KEY). Conéctalo en Ajustes → Proveedores.": "No Bytgon API Router connected: its key is missing (BYTGON_ROUTER_API_KEY). Connect it in Settings → Providers.",
+  "no hay subtítulos que traducir": "there are no captions to translate",
+  "La traducción usa el Bytgon API Router (coste por uso): confirma con confirm:true": "Translation uses the Bytgon API Router (pay per use): confirm with confirm:true",
+  "respuesta del router no válida": "invalid response from the router",
+  "no hay subtítulos": "there are no captions",
+  "Usa el Bytgon API Router (coste por uso): confirma con confirm:true": "It uses the Bytgon API Router (pay per use): confirm with confirm:true",
+  "Demucs instala PyTorch (~2 GB): confirma con confirm:true": "Demucs installs PyTorch (~2 GB): confirm with confirm:true",
+  "clipId sin asset": "clipId without an asset",
+  "ese medio no tiene audio": "that media has no audio",
+  "nombre inválido": "invalid name",
+  "motion no encontrado": "motion not found",
+  "solo el dueño puede guardar motions (código que se ejecuta en el render)": "only the owner can save motions (code that runs during the render)",
+  "El .tsx se compila y ejecuta en el servidor al exportar: confirma con confirm:true": "The .tsx is compiled and run on the server when exporting: confirm with confirm:true",
+  "código inválido (export default, ≤ 300 KB)": "invalid code (export default, ≤ 300 KB)",
+  "Pexels License (uso libre, sin atribución obligatoria)": "Pexels License (free to use, no attribution required)",
+  "Pexels License": "Pexels License",
+  "Pixabay Content License": "Pixabay Content License",
+  "Añade PEXELS_API_KEY o PIXABAY_API_KEY en .env (gratis) para buscar stock libre": "Add PEXELS_API_KEY or PIXABAY_API_KEY to .env (free) to search free stock",
+  "sin resultados": "no results",
+  "Piper (local, gratis)": "Piper (local, free)",
+  "instalado, sin voces": "installed, no voices",
+  "no instalado (GPL, proceso aparte)": "not installed (GPL, separate process)",
+  "Bytgon API Router (coste por uso)": "Bytgon API Router (pay per use)",
+  "Instala piper-tts (pip, GPL-3, ~60 MB por voz): confirma con confirm:true": "Installs piper-tts (pip, GPL-3, ~60 MB per voice): confirm with confirm:true",
+  "Piper o la voz no están instalados (tts_install)": "Piper or the voice isn't installed (tts_install)",
+  "TTS del router tiene coste por uso: confirma con confirm:true": "The router's TTS is pay per use: confirm with confirm:true",
+  "Sin Bytgon API Router configurado": "No Bytgon API Router set up",
+  "sin póster": "no poster",
+  "render sin salida (aún)": "render with no output (yet)",
+  "sin miniatura": "no thumbnail",
+  "método no permitido": "method not allowed",
+  "método no soportado": "method not supported",
+  "JSON inválido": "Invalid JSON",
+  "acción GET desconocida": "unknown GET action",
+  "sin trabajo": "no job",
+  "asset no encontrado (pasa assetId, o projectId+clipId)": "asset not found (pass assetId, or projectId+clipId)",
+  "nombre inválido: usa letras/números/guiones y empieza por letra (p.ej. MiIntro)": "invalid name: use letters/numbers/hyphens and start with a letter (e.g. MyIntro)",
+  "code requerido (contenido del .tsx)": "code required (the contents of the .tsx)",
+  "máximo 300KB": "300 KB at most",
+  "el componente debe tener \"export default\" (React.FC que recibe las props del clip)": "the component must have “export default” (a React.FC that receives the clip's props)",
+  "el clip no tiene asset de audio": "the clip has no audio asset",
+  "assetId o (projectId+clipId) requerido": "assetId or (projectId+clipId) required",
+  "subtítulos": "captions",
+  "ffmpeg no disponible": "ffmpeg not available",
+  "loudnorm sin salida": "loudnorm gave no output",
+  "sin python": "no python",
+  "no instalado (pip)": "not installed (pip)",
+  "Quitar voz al instante (cancelación de fase)": "Remove vocals instantly (phase cancellation)",
+  "ffmpeg · funciona mejor con voz centrada en estéreo": "ffmpeg · works best with vocals centered in stereo",
+  "Separación IA voz/música (Demucs)": "AI voice/music separation (Demucs)",
+  "no encuentro Python (python3 / python / py): instálalo y reintenta": "I can't find Python (python3 / python / py): install it and try again",
+  "pip install demucs (torch tarda un poco)…": "pip install demucs (torch takes a while)…",
+  "pip no estaba: ensurepip…": "pip wasn't there: ensurepip…",
+  "entorno gestionado: reintento con --break-system-packages…": "managed environment: retrying with --break-system-packages…",
+  "Demucs listo ✓ (el modelo htdemucs se descarga solo en la primera separación)": "Demucs ready ✓ (the htdemucs model downloads itself on the first separation)",
+  "no encuentro vocals/no_vocals en la salida de demucs": "I can't find vocals/no_vocals in demucs's output",
+  "Cancelando la voz (ffmpeg)…": "Removing the vocals (ffmpeg)…",
+  "Importando a la mediateca…": "Importing into the media library…",
+  "Separando con IA (demucs)…": "Separating with AI (demucs)…",
+  "Importando pistas a la mediateca…": "Importing stems into the media library…",
+  "✓ Separación completa": "✓ Separation complete",
+  "No encuentro Chromium (BYTGON_CHROME=/ruta/chrome)": "I can't find Chromium (BYTGON_CHROME=/path/chrome)",
+  "Chromium cerrado": "Chromium closed",
+  "sin detalle": "no details",
+  "ffprobe no disponible": "ffprobe not available",
+  "ffprobe: JSON inválido": "ffprobe: invalid JSON",
+  "original no encontrado": "original not found",
+  "Picos de audio…": "Audio peaks…",
+  "Póster…": "Poster…",
+  "Tira de miniaturas…": "Thumbnail strip…",
+  "Sprite de fotogramas…": "Frame sprite…",
+  "Proxy 540p…": "540p proxy…",
+  "estabilizar necesita un vídeo": "stabilizing needs a video",
+  "no es PNG": "not a PNG",
+  "PNG no soportado (solo 8 bits sin entrelazado)": "Unsupported PNG (8-bit non-interlaced only)",
+  "En cola…": "Queued…",
+  "El proceso de render terminó sin resultado (ver log)": "The render process ended with no result (see the log)",
+  "Cancelado por el usuario": "Canceled by the user",
+  "Reencolado tras reinicio": "Requeued after a restart",
+  "sin plantilla": "no template",
+  "Preparando Remotion…": "Preparing Remotion…",
+  "Remotion listo": "Remotion ready",
+  "Remotion empaquetado": "Remotion bundled",
+  "Restaurado de la papelera": "Restored from the trash",
+  "Whisper local (whisper.cpp)": "Local Whisper (whisper.cpp)",
+  "binario OK · falta modelo (instálalo abajo)": "binary OK · model missing (install it below)",
+  "no instalado": "not installed",
+  "Groq · Whisper": "Groq · Whisper",
+  "añade tu GROQ_API_KEY (gratis en console.groq.com)": "add your GROQ_API_KEY (free at console.groq.com)",
+  "OpenAI · Whisper": "OpenAI · Whisper",
+  "añade tu OPENAI_API_KEY": "add your OPENAI_API_KEY",
+  "Python (faster-whisper)": "Python (faster-whisper)",
+  "whisper.cpp sin binario o modelo": "whisper.cpp with no binary or model",
+  "Transcribiendo con whisper.cpp…": "Transcribing with whisper.cpp…",
+  "whisper.cpp: JSON de salida inválido": "whisper.cpp: invalid output JSON",
+  "python whisper no disponible": "python whisper not available",
+  "el asset es una imagen (sin audio)": "the asset is an image (no audio)",
+  "el asset no tiene pista de audio": "the asset has no audio track",
+  "Recuperado de caché": "Recovered from the cache",
+  "No hay motor voz→texto listo. Instala whisper.cpp / faster-whisper desde la pestaña Subs, o añade GROQ_API_KEY / OPENAI_API_KEY.": "No speech-to-text engine is ready. Install whisper.cpp / faster-whisper from the Captions tab, or add GROQ_API_KEY / OPENAI_API_KEY.",
+  "Extrayendo audio…": "Extracting audio…",
+  "Instalado ✓": "Installed ✓",
+  "No encuentro Python. Instala Python 3.9+ (python.org) y reintenta.": "I can't find Python. Install Python 3.9+ (python.org) and try again.",
+  "pip no estaba: instalándolo (ensurepip)…": "pip wasn't there: installing it (ensurepip)…",
+  "Reintentando con --break-system-packages…": "Retrying with --break-system-packages…",
+  "Verificando importación…": "Checking the import…",
+  "Binario ya instalado ✓": "Binary already installed ✓",
+  "Buscando binario oficial (GitHub releases)…": "Looking for the official binary (GitHub releases)…",
+  "no encontré whisper-cli.exe dentro del zip": "I didn't find whisper-cli.exe inside the zip",
+  "Instalando herramientas de compilación (apt-get)…": "Installing build tools (apt-get)…",
+  "Clonando whisper.cpp…": "Cloning whisper.cpp…",
+  "Configurando (cmake)…": "Configuring (cmake)…",
+  "Compilando (esto tarda 1-3 min)…": "Compiling (this takes 1-3 min)…",
+  "compiló pero no encuentro el binario": "it compiled but I can't find the binary",
+  "Rótulo (lower third)": "Lower third",
+  "Nombre y cargo entrando con estilo.": "Name and title sliding in with style.",
+  "Tu Nombre": "Your Name",
+  "Tu cargo o canal": "Your title or channel",
+  "Counter": "Counter",
+  "Contador animado": "Animated counter",
+  "Un número que sube con muelle.": "A number that counts up with a spring.",
+  "Llamada a la acción": "Call to action",
+  "Suscríbete / like / follow / comparte.": "Subscribe / like / follow / share.",
+  "Barra de progreso": "Progress bar",
+  "Progreso animado con etiqueta.": "Animated progress with a label.",
+  "Progreso": "Progress",
+  "Logo reveal": "Logo reveal",
+  "Tu logo apareciendo con estilo (logoUrl = URL o assets/ID/original.png).": "Your logo appearing with style (logoUrl = URL or assets/ID/original.png).",
+  "TU MARCA": "YOUR BRAND",
+  "Texto animado": "Animated text",
+  "Frases con entrada espectacular: máquina, rebote, palabra a palabra, glitch…": "Lines with a spectacular entrance: typewriter, bounce, word by word, glitch…",
+  "TU MENSAJE AQUÍ": "YOUR MESSAGE HERE",
+  "Prueba social": "Social proof",
+  "Testimonio con estrellas, valoración o estadísticas.": "A testimonial with stars, a rating or stats.",
+  "¡Este producto cambió mi vida!": "This product changed my life!",
+  "Ana García": "Ana García",
+  "Clienta feliz": "Happy customer",
+  "Comparison": "Comparison",
+  "Antes / Después": "Before / After",
+  "Comparación deslizante o a doble panel (URLs de imagen o assets/…).": "Slider or side-by-side comparison (image URLs or assets/…).",
+  "ANTES": "BEFORE",
+  "DESPUÉS": "AFTER",
+  "Gráfica animada": "Animated chart",
+  "Barras, líneas, tarta o donut que crecen solos.": "Bars, lines, pie or donut that grow by themselves.",
+  "Resultados": "Results",
+  "Marco de pantalla": "Device frame",
+  "Tu captura dentro de un navegador, móvil o tablet.": "Your screenshot inside a browser, phone or tablet.",
+  "Mi web increíble": "My amazing website",
+  "Ken Burns (zoom/pan)": "Ken Burns (zoom/pan)",
+  "Movimiento cinematográfico sobre una imagen fija.": "Cinematic movement over a still image.",
+  "UNA palabra por pantalla, enorme y con golpe. El estilo \"one word\" que domina los reels.": "ONE word per screen, huge and punchy. The “one word” style that rules reels.",
+  "Inverso": "Inverse",
+  "El clásico TikTok: trazo negro grueso y la palabra activa en caja blanca con texto negro.": "The TikTok classic: thick black outline and the active word in a white box with black text.",
+  "Blanco incandescente que ARDE en naranja al pronunciar cada palabra, con brillo cálido.": "Incandescent white that BURNS orange as each word is spoken, with a warm glow.",
+  "Dorado Lujo": "Gold Luxe",
+  "Serif dorada elegante con destello champán en la palabra activa. Marcas premium.": "Elegant gold serif with a champagne sparkle on the active word. Premium brands.",
+  "Solo el trazo, letras huecas… y cada palabra se RELLENA de blanco al ser dicha. Hipnótico.": "Outline only, hollow letters… and each word FILLS with white as it's spoken. Hypnotic.",
+  "Cómic": "Comic",
+  "Letras de tebeo con borde gordo que ENTRAN A GOLPES palabra a palabra, en amarillo héroe.": "Comic-book letters with a fat outline that PUNCH IN word by word, in hero yellow.",
+  "Suave Pastel": "Soft Pastel",
+  "Estética aesthetic: rosa pastel con halo, las palabras florecen con delicadeza al hablar.": "Aesthetic look: pastel pink with a halo; words bloom gently as they're spoken.",
+  "Noticiero": "Newscast",
+  "Banda roja de última hora entrando de lado, texto blanco rotundo. Breaking news total.": "A red breaking-news band sliding in from the side, bold white text. Pure breaking news.",
+  "Beast Box": "Beast Box",
+  "Neón Karaoke": "Neon Karaoke",
+  "Las palabras esperan en penumbra y se encienden en cian brillante al ser dichas.": "Words wait in the dark and light up bright cyan as they're spoken.",
+  "Saltarín": "Bouncy",
+  "Cada palabra entra con un rebote juguetón al ritmo de la voz y se queda en pantalla.": "Each word pops in with a playful bounce to the rhythm of the voice and stays on screen.",
+  "Limpio Pro": "Clean Pro",
+  "El subtítulo profesional de toda la vida: caja oscura suave, legibilidad perfecta.": "The good old professional caption: soft dark box, perfect legibility.",
+  "Condensado": "Condensed",
+  "Bebas Neue altísima con la palabra activa en rojo creciendo. Editorial y potente.": "Very tall Bebas Neue with the active word growing in red. Editorial and powerful.",
+  "Rotulador desenfadado con subrayado rosa persiguiendo la palabra hablada.": "A casual marker with a pink underline chasing the spoken word.",
+  "Máquina": "Typewriter",
+  "Monoespaciada tecleándose en pantalla, con cursor de terminal. Documental tech.": "Monospaced text typing itself on screen, with a terminal cursor. Tech documentary.",
+  "Cine Serif": "Cinema Serif",
+  "Serif elegante con fundidos lentos, para piezas cinematográficas y voz en off.": "Elegant serif with slow fades, for cinematic pieces and voice-overs.",
+  "Gradiente Pop": "Gradient Pop",
+  "Caja degradada violeta→rosa con tipografía redonda apareciendo palabra a palabra.": "A purple→pink gradient box with rounded type appearing word by word.",
+  "Reel · intro con gancho": "Reel · hook intro",
+  "Vídeo a pantalla completa, gancho enorme arriba, subtítulo abajo y marca.": "Full-screen video, a huge hook on top, a subtitle below and your brand.",
+  "Reel intro": "Reel intro",
+  "Vídeo principal": "Main video",
+  "TU GANCHO AQUÍ": "YOUR HOOK HERE",
+  "Subtítulo o segunda idea": "Subtitle or second idea",
+  "Gancho": "Hook",
+  "Segunda idea": "Second idea",
+  "Marca": "Brand",
+  "YouTube · intro de canal": "YouTube · channel intro",
+  "Logo o vídeo de fondo, título grande con degradado y rótulo.": "A logo or background video, a big gradient title and a lower third.",
+  "Intro YouTube": "YouTube intro",
+  "NOMBRE DEL CANAL": "CHANNEL NAME",
+  "Lo que hacemos, en una frase": "What we do, in one sentence",
+  "Vídeo o imagen de fondo": "Background video or image",
+  "Frase": "Line",
+  "Promo · producto": "Promo · product",
+  "Tres planos con transiciones, precio y llamada a la acción.": "Three shots with transitions, a price and a call to action.",
+  "Promo": "Promo",
+  "Plano 1": "Shot 1",
+  "Plano 2": "Shot 2",
+  "Plano 3": "Shot 3",
+  "Nombre del producto": "Product name",
+  "29,90 € · Solo esta semana": "€29.90 · This week only",
+  "Claim": "Tagline",
+  "Producto": "Product",
+  "Precio / CTA": "Price / CTA",
+  "Tutorial · rótulo y pasos": "Tutorial · lower third and steps",
+  "Vídeo largo con rótulo inferior permanente y tres pasos numerados.": "A long video with a permanent lower third and three numbered steps.",
+  "Tutorial": "Tutorial",
+  "Grabación": "Recording",
+  "Tu nombre · Canal": "Your name · Channel",
+  "Rótulo": "Lower third",
+  "Cita · fondo desenfocado": "Quote · blurred background",
+  "Imagen de fondo desenfocada con cita serif y autor.": "A blurred background image with a serif quote and author.",
+  "Cita": "Quote",
+  "“Una frase que merezca ser recordada”": "“A line worth remembering”",
+  "Autor": "Author",
+  "Cuenta atrás 5…1": "Countdown 5…1",
+  "Números enormes con rebote y fondo de color.": "Huge bouncing numbers on a colored background.",
+  "Cuenta atrás": "Countdown",
+  "¡VAMOS!": "LET'S GO!",
+  "Texto final": "Final text",
+  "Testimonio": "Testimonial",
+  "Vídeo del cliente con cita en caja y nombre.": "Customer video with a boxed quote and name.",
+  "Vídeo del cliente": "Customer video",
+  "“Esto cambió mi forma de trabajar”": "“This changed the way I work”",
+  "Ana García · Clienta": "Ana García · Customer",
+  "Pase de fotos con música": "Photo slideshow with music",
+  "Cinco fotos con Ken Burns suave y transiciones; título al inicio.": "Five photos with a gentle Ken Burns and transitions; a title at the start.",
+  "Pase de fotos": "Photo slideshow",
+  "Nuestro verano": "Our summer",
+  "Actualizar": "Refresh",
+  "WAV · PCM 16 bit · 48 kHz": "WAV · PCM 16-bit · 48 kHz",
+  "px": "px",
+  "entrada / salida": "in / out",
+  "Desde la izquierda": "From the left",
+  "Desde la derecha": "From the right",
+  "Desde arriba": "From the top",
+  "Desde abajo": "From the bottom",
+  "Aa": "Aa",
+  "LUT (.cube)": "LUT (.cube)",
+  "Desplaz. X": "Offset X",
+  "Desplaz. Y": "Offset Y",
+  "ninguno": "none",
+  "Contraste+": "Contrast+",
+  "lo deshace.": "undoes it.",
+  "· ui": "· ui",
+  "· agente": "· agent",
+  "Fotograma anterior · con Alt mueve la selección un fotograma": "Previous frame · with Alt, nudges the selection by one frame",
+  "Fotograma siguiente · con Alt mueve la selección un fotograma": "Next frame · with Alt, nudges the selection by one frame",
+  "moverse": "move",
+  "ejecutar": "run",
+  "Desactivar (V)": "Disable (V)",
+  "Negrita": "Bold",
+  "Cursiva": "Italic",
+  "Subrayado": "Underline",
+  "left": "left",
+  "center": "center",
+  "right": "right",
+  "ffmpeg · compilador nativo": "ffmpeg · native compiler",
+  "color negative": "color negative",
+  "cross process": "cross process",
+  "darker": "darker",
+  "increase contrast": "increase contrast",
+  "lighter": "lighter",
+  "linear contrast": "linear contrast",
+  "medium contrast": "medium contrast",
+  "negative": "negative",
+  "strong contrast": "strong contrast",
+  "vintage": "vintage",
+  "Versiones…": "Versions…",
+  "Mi vídeo": "My video",
+  "Uniendo el audio…": "Adding the audio…",
+  "Cerrando el archivo…": "Finalizing the file…",
+  "el archivo de salida está vacío": "the output file is empty",
+  "ffmpeg no disponible en el servidor": "ffmpeg isn't available on the server",
+  "módulo de Remotion no disponible": "Remotion module not available",
+  "El módulo de Remotion no está disponible en este servidor": "The Remotion module isn't available on this server",
+  "No encuentro Chromium en el servidor para el motor «navegador»": "I can't find Chromium on the server for the “browser” engine",
+  "el compositor lleva 3 minutos sin entregar un fotograma": "the compositor hasn't delivered a frame in 3 minutes",
+  "Hay clips «motion» pero el motor Remotion no está instalado: se omiten": "There are “motion” clips but the Remotion engine isn't installed: they're skipped",
+  "No se pudo medir la sonoridad: se normaliza en una pasada": "Couldn't measure the loudness: normalizing in a single pass",
+  "Chromium no disponible: textos con libass (sin degradados ni animaciones de bucle)": "Chromium not available: text is rendered with libass (no gradients or loop animations)",
+  "Remotion (opcional)": "Remotion (optional)",
+  "No está instalado en este servidor": "It isn't installed on this server",
+  "Gráficos animados con props editables en el inspector. El visor muestra un póster; la animación completa se renderiza al exportar.": "Animated graphics with props you can edit in the inspector. The viewer shows a poster; the full animation is rendered on export.",
+  "El viral por excelencia: 2-3 palabras enormes, borde negro y la palabra activa en amarillo latiendo.": "The viral one: 2-3 huge words, black outline and the active word pulsing in yellow.",
+  "Caja Saltarina": "Jumping Box",
+  "Caja amarilla saltando de palabra en palabra sobre texto blanco rotundo.": "A yellow box jumping from word to word over bold white text."
+ },
+ "p": [
+  [
+   "No se pudo guardar: reintentando…",
+   "Couldn't save: retrying…"
+  ],
+  [
+   "No se pudo guardar: (.+)",
+   "Couldn't save: $t1"
+  ],
+  [
+   "Fusionado con los cambios del agente \\(1 de tus cambios no encajaban\\)",
+   "Merged with the agent's changes (1 of your changes didn't fit)"
+  ],
+  [
+   "Fusionado con los cambios del agente \\((\\d+) de tus cambios no encajaban\\)",
+   "Merged with the agent's changes ($1 of your changes didn't fit)"
+  ],
+  [
+   "Error de dibujo: (.+)",
+   "Preview error: $t1"
+  ],
+  [
+   "Dividir (\\d+) clips",
+   "Split $1 clips"
+  ],
+  [
+   "Qué copiar de «(.+)» a 1 clip:",
+   "What to copy from “$t1” to 1 clip:"
+  ],
+  [
+   "Qué copiar de «(.+)» a (\\d+) clips:",
+   "What to copy from “$t1” to $2 clips:"
+  ],
+  [
+   "Exportación lista: (.+)",
+   "Export ready: $1"
+  ],
+  [
+   "Exportación fallida: (.+)",
+   "Export failed: $t1"
+  ],
+  [
+   "No hay ningún motor de transcripción instalado en el servidor\\. Bytgon puede instalar (.+) \\(gratis, local, sin enviar tu audio a nadie\\)\\. ¿Instalarlo ahora\\?",
+   "No transcription engine is installed on the server. Bytgon can install $1 (free, local, without sending your audio to anyone). Install it now?"
+  ],
+  [
+   "Instalación de ([^:]+)",
+   "Installing $1"
+  ],
+  [
+   "(\\d+) subtítulos añadidos",
+   "$1 captions added"
+  ],
+  [
+   "1 subtítulos añadidos",
+   "1 caption added"
+  ],
+  [
+   "(\\d+) frases · usa el Bytgon API Router \\(coste por uso\\)",
+   "$1 lines · uses the Bytgon API Router (pay per use)"
+  ],
+  [
+   "Palabras clave resaltadas: (\\d*)",
+   "Keywords highlighted: $1"
+  ],
+  [
+   "(\\d+) frases · Enter pasa a la siguiente · el cabezal sigue la frase que editas",
+   "$1 lines · Enter moves to the next one · the playhead follows the line you're editing"
+  ],
+  [
+   "códec (.+)",
+   "codec $1"
+  ],
+  [
+   "el navegador no decodifica (.+)",
+   "the browser can't decode $1"
+  ],
+  [
+   "Chromium no puede decodificar (.+) en este servidor",
+   "Chromium can't decode $1 on this server"
+  ],
+  [
+   "el motor Remotion necesita leer el vídeo fotograma a fotograma y no puede con (.+)",
+   "the Remotion engine needs to read the video frame by frame and can't with $1"
+  ],
+  [
+   "el worker rechazó el fotograma (\\d+) \\(HTTP (\\d+)\\)",
+   "the worker rejected frame $1 (HTTP $2)"
+  ],
+  [
+   "clip no encontrado: (.+)",
+   "clip not found: $1"
+  ],
+  [
+   "no pude cargar el proyecto: (.+)",
+   "I couldn't load the project: $t1"
+  ],
+  [
+   "Imagen PNG · (\\d+)×(\\d+)",
+   "PNG image · $1×$2"
+  ],
+  [
+   "GIF · (\\d+)×(\\d+) · (\\d+ fps) · (\\d+) colores",
+   "GIF · $1×$2 · $3 · $4 colors"
+  ],
+  [
+   "Exportaciones \\((\\d+)\\) · (\\d+) en curso",
+   "Exports ($1) · $2 in progress"
+  ],
+  [
+   "Exportaciones \\((\\d+)\\)",
+   "Exports ($1)"
+  ],
+  [
+   "Exportaciones · (\\d+) en curso",
+   "Exports · $1 in progress"
+  ],
+  [
+   "Los del proyecto \\((\\d+(?:\\.\\d+)?)\\)",
+   "Same as the project ($1)"
+  ],
+  [
+   "Solo el rango marcado \\((.+) → (.+)\\)",
+   "Only the marked range ($1 → $2)"
+  ],
+  [
+   "(\\d+)×(\\d+) · máx\\. (\\d+ s)",
+   "$1×$2 · max. $3"
+  ],
+  [
+   "Duración (.+?) · tamaño aproximado (.+?) · motor (.+)",
+   "Duration $1 · approx. size $2 · engine $t3"
+  ],
+  [
+   "Duración (.+?) · tamaño aproximado (.+)",
+   "Duration $1 · approx. size $2"
+  ],
+  [
+   "Duración (.+?) · motor (.+)",
+   "Duration $1 · engine $t2"
+  ],
+  [
+   "Duración (.+)",
+   "Duration $1"
+  ],
+  [
+   "La duración \\((.+)\\) supera el máximo de (.+) \\((.+)\\)\\.",
+   "The duration ($1) is over the maximum for $t2 ($3)."
+  ],
+  [
+   "El proyecto es (\\d+)×(\\d+): se encaja con bandas en (\\d+)×(\\d+)\\. Para llenarlo, cambia antes el formato del proyecto \\(botón Formato\\)\\.",
+   "The project is $1×$2: it's letterboxed into $3×$4. To fill it, change the project format first (Format button)."
+  ],
+  [
+   "El archivo puede superar el máximo de (.+) \\((.+)\\): baja la calidad a «Alta»\\.",
+   "The file may go over the maximum for $t1 ($2): lower the quality to “High”."
+  ],
+  [
+   "Queda poco espacio en el disco del servidor \\((.+) GB libres\\)\\.",
+   "The server's disk is running low on space ($1 GB free)."
+  ],
+  [
+   "Cola del servidor: (\\d+) en curso · (\\d+) en espera\\.",
+   "Server queue: $1 in progress · $2 waiting."
+  ],
+  [
+   "En cola \\(puesto (\\d+)\\)",
+   "Queued (position $1)"
+  ],
+  [
+   "Se borra «(.+)» del servidor\\. No afecta al proyecto\\.",
+   "“$t1” will be deleted from the server. It doesn't affect the project."
+  ],
+  [
+   "Look (.+)",
+   "Look: $t1"
+  ],
+  [
+   "Máscara (.+)",
+   "Mask: $t1"
+  ],
+  [
+   "Curva (.+)",
+   "Curve: $t1"
+  ],
+  [
+   "· material de origen usado: (.+) · media (.+)×",
+   "· source footage used: $1 · average $2×"
+  ],
+  [
+   "Sonoridad integrada (\\S+ LUFS) · pico (\\S+ dBTP)",
+   "Integrated loudness $1 · peak $2"
+  ],
+  [
+   "silencios · (.+) en total",
+   "silences · $1 in total"
+  ],
+  [
+   "Silencios eliminados: (\\d+)",
+   "Silences removed: $1"
+  ],
+  [
+   "Motion «(.+)»: ficha no encontrada \\(motion personalizado\\)\\. Props:",
+   "Motion “$t1”: card not found (custom motion). Props:"
+  ],
+  [
+   "Keyframes de «(.+)»: (\\d+)",
+   "Keyframes on “$t1”: $2"
+  ],
+  [
+   "Recorte: izq (\\d+) % · arriba (\\d+) % · dcha (\\d+) % · abajo (\\d+) %",
+   "Crop: left $1% · top $2% · right $3% · bottom $4%"
+  ],
+  [
+   "Quitar keyframes de (.+)",
+   "Remove keyframes from $t1"
+  ],
+  [
+   "Error al construir la pestaña: (.+)",
+   "Error building the tab: $1"
+  ],
+  [
+   "Proyectos \\((.+)\\)",
+   "Projects ($1)"
+  ],
+  [
+   "Estado de guardado · clic para guardar ahora \\((.+)\\)",
+   "Save status · click to save now ($1)"
+  ],
+  [
+   "Volver a: (.+)",
+   "Go back to: $t1"
+  ],
+  [
+   "Atajos \\((.+)\\)",
+   "Shortcuts ($1)"
+  ],
+  [
+   "Paleta de comandos \\((.+)\\)",
+   "Command palette ($1)"
+  ],
+  [
+   "Exportar \\((.+)\\)",
+   "Export ($1)"
+  ],
+  [
+   "(\\d+) en cola · En cola",
+   "$1 queued · Queued"
+  ],
+  [
+   "Codificando (\\d+) % · quedan ~(\\d+ (?:min|s))",
+   "Encoding $1% · ~$2 left"
+  ],
+  [
+   "Codificando (\\d+) %",
+   "Encoding $1%"
+  ],
+  [
+   "Fotograma (\\d+)/(\\d+) · ([\\d.]+) fps · quedan ~(\\d+ (?:min|s))",
+   "Frame $1/$2 · $3 fps · ~$4 left"
+  ],
+  [
+   "Fotograma (\\d+)/(\\d+) · ([\\d.]+) fps",
+   "Frame $1/$2 · $3 fps"
+  ],
+  [
+   "Fotograma (\\d+)/(\\d+)",
+   "Frame $1/$2"
+  ],
+  [
+   "Capas (\\d+) %",
+   "Layers $1%"
+  ],
+  [
+   "(ffmpeg|Navegador|Remotion) falló: reintentando con (ffmpeg|Navegador|Remotion)…",
+   "$t1 failed: retrying with $t2…"
+  ],
+  [
+   "Motion «(.+)» con Remotion…",
+   "Motion “$t1” with Remotion…"
+  ],
+  [
+   "Renderizando (\\d+) capas de texto/stickers con el motor del editor…",
+   "Rendering $1 text/sticker layers with the editor's engine…"
+  ],
+  [
+   "(\\d+) en cola · (.+) (\\d+) %",
+   "$1 queued · $T2 $3%"
+  ],
+  [
+   "(.+) (\\d+) %",
+   "$T1 $2%"
+  ],
+  [
+   "Video Studio v(\\S+) · servidor v(\\S+) \\(falta reiniciar\\)",
+   "Video Studio v$1 · server v$2 (needs a restart)"
+  ],
+  [
+   "Imán (ON|off)",
+   "Snapping $1"
+  ],
+  [
+   "Magnética (ON|off)",
+   "Magnetic $1"
+  ],
+  [
+   "Proxy (\\S+) · dibujo (\\S+)",
+   "Proxy $1 · preview $2"
+  ],
+  [
+   "1 seleccionado",
+   "1 selected"
+  ],
+  [
+   "(\\d+) seleccionados",
+   "$1 selected"
+  ],
+  [
+   "No se pudo iniciar el estudio: (.+)",
+   "Couldn't start the studio: $t1"
+  ],
+  [
+   "Vídeo (\\d+)",
+   "Video $1"
+  ],
+  [
+   "Audio (\\d+)",
+   "Audio $1"
+  ],
+  [
+   "Títulos (\\d+)",
+   "Titles $1"
+  ],
+  [
+   "Ajuste (\\d+)",
+   "Adjustment $1"
+  ],
+  [
+   "pista no encontrada: (.+)",
+   "track not found: $1"
+  ],
+  [
+   "la pista «(.+)» está bloqueada",
+   "the “$t1” track is locked"
+  ],
+  [
+   "propiedad de keyframe no soportada: (.+)",
+   "unsupported keyframe property: $1"
+  ],
+  [
+   "proporción no válida: (.+)",
+   "invalid aspect ratio: $1"
+  ],
+  [
+   "kind inválido: (.+)",
+   "invalid kind: $1"
+  ],
+  [
+   "asset no está en el proyecto: (.+) \\(usa attach_asset o el endpoint de assets\\)",
+   "asset isn't in the project: $1 (use attach_asset or the assets endpoint)"
+  ],
+  [
+   "no se pueden poner medios en una pista de (.+)",
+   "media can't go on a $1 track"
+  ],
+  [
+   "el clip \\((.+)\\) no encaja en una pista (.+)",
+   "the clip ($1) doesn't fit on a track of type $2"
+  ],
+  [
+   "el corte \\((.+)s\\) debe caer dentro del clip \\((.+)–(.+)s\\) dejando al menos un fotograma",
+   "the cut ($1 s) must fall inside the clip ($2–$3 s), leaving at least one frame"
+  ],
+  [
+   "fit inválido: (.+)",
+   "invalid fit: $1"
+  ],
+  [
+   "transición inválida: (.+)",
+   "invalid transition: $1"
+  ],
+  [
+   "marcador no encontrado: (.+)",
+   "marker not found: $1"
+  ],
+  [
+   "Error en el panel: (.+)",
+   "Error in the panel: $1"
+  ],
+  [
+   "(.+): listo",
+   "$T1: done"
+  ],
+  [
+   "Se usa en (\\d+) proyecto\\(s\\)\\. ¿Enviar a la papelera igualmente\\? Los clips mostrarán «medio ausente»\\.",
+   "It's used in $1 project(s). Move it to the trash anyway? The clips will show “missing media”."
+  ],
+  [
+   "No se pudo subir (.+): (.+)",
+   "Couldn't upload $1: $t2"
+  ],
+  [
+   "1 medio en la mediateca",
+   "1 item in the media library"
+  ],
+  [
+   "(\\d+) medios en la mediateca",
+   "$1 items in the media library"
+  ],
+  [
+   "No se pudo grabar: (.+)",
+   "Couldn't record: $1"
+  ],
+  [
+   "Aplicar «(.+)» a todos los cortes de la pista principal",
+   "Apply “$t1” to every cut on the main track"
+  ],
+  [
+   "Motion (.+)",
+   "Motion: $t1"
+  ],
+  [
+   "Proyecto «(.+)» creado: rellena los huecos en el inspector o pídeselo al agente",
+   "Project “$t1” created: fill in the slots in the inspector or ask the agent to"
+  ],
+  [
+   "Separación fallida: (.*)",
+   "Separation failed: $t1"
+  ],
+  [
+   "(\\d+ beats) · (\\d+ BPM) \\(se ven en la regla y el imán los usa\\)",
+   "$1 · $2 (they show on the ruler and snapping uses them)"
+  ],
+  [
+   "Cortes al ritmo: (\\d*)",
+   "Beat cuts: $1"
+  ],
+  [
+   "Copia creada: «(.+)»",
+   "Copy created: “$t1”"
+  ],
+  [
+   "«(.+)» irá a la papelera \\(se puede recuperar\\)\\.",
+   "“$t1” will go to the trash (you can get it back)."
+  ],
+  [
+   "Abrir «(.+)»",
+   "Open “$t1”"
+  ],
+  [
+   "Opciones de «(.+)»",
+   "Options for “$t1”"
+  ],
+  [
+   "Lienzo de (\\d+)×(\\d+) px\\. Lo puedes cambiar cuando quieras con el botón de formato\\.",
+   "$1×$2 px canvas. You can change it any time with the format button."
+  ],
+  [
+   "Versión (\\d+)",
+   "Version $1"
+  ],
+  [
+   "Se restaurará «(.+)»\\. El estado actual queda en el historial\\.",
+   "“$t1” will be restored. The current state stays in the history."
+  ],
+  [
+   "Volver a la revisión (\\d+)",
+   "Go back to revision $1"
+  ],
+  [
+   "Formato (\\S+) · (.+) \\((.+)\\)",
+   "Format $1 · $t2 ($t3)"
+  ],
+  [
+   "Formato: (\\S+) · (\\d+)×(\\d+)…",
+   "Format: $1 · $2×$3…"
+  ],
+  [
+   "Formato (\\S+)",
+   "Format $t1"
+  ],
+  [
+   "Como el vídeo: (\\d+)×(\\d+) \\((.+)\\)",
+   "Same as the video: $1×$2 ($3)"
+  ],
+  [
+   "Estás en la copia «(.+)»",
+   "You're in the copy “$t1”"
+  ],
+  [
+   "Formato del vídeo: (\\d+)×(\\d+) · (\\S+ fps)\\. Clic para cambiarlo",
+   "Video format: $1×$2 · $3. Click to change it"
+  ],
+  [
+   "(.+) · doble clic para renombrar",
+   "$t1 · double-click to rename"
+  ],
+  [
+   "La pista tiene 1 clips\\.",
+   "The track has 1 clip."
+  ],
+  [
+   "La pista tiene (\\d+) clips\\.",
+   "The track has $1 clips."
+  ],
+  [
+   "Dividir en el cabezal \\((.+)\\)",
+   "Split at playhead ($1)"
+  ],
+  [
+   "Duplicar \\((.+)\\)",
+   "Duplicate ($1)"
+  ],
+  [
+   "Alejar \\((.+)\\)",
+   "Zoom out ($1)"
+  ],
+  [
+   "Acercar \\((.+)\\)",
+   "Zoom in ($1)"
+  ],
+  [
+   "Origen (.+)",
+   "Source $1"
+  ],
+  [
+   "Mover (\\d+) clips",
+   "Move $1 clips"
+  ],
+  [
+   "Hueco «(.+)» rellenado \\((.+)\\): arrastra el borde derecho del clip para usar más vídeo",
+   "Slot “$t1” filled ($2): drag the clip's right edge to use more video"
+  ],
+  [
+   "Hueco rellenado \\((.+)\\): arrastra el borde derecho del clip para usar más vídeo",
+   "Slot filled ($1): drag the clip's right edge to use more video"
+  ],
+  [
+   "Hueco «(.+)» rellenado \\((.+)\\)",
+   "Slot “$t1” filled ($2)"
+  ],
+  [
+   "Hueco rellenado \\((.+)\\)",
+   "Slot filled ($1)"
+  ],
+  [
+   "El proyecto adopta el formato del vídeo: (\\S+) · (\\d+)×(\\d+)",
+   "The project takes the video's format: $1 · $2×$3"
+  ],
+  [
+   "El vídeo es (\\S+) y el proyecto (\\S+)",
+   "The video is $1 and the project is $2"
+  ],
+  [
+   "Usar (\\d+:\\d+|\\S+)",
+   "Use $1"
+  ],
+  [
+   "Guardado · revisión (\\d+)",
+   "Saved · revision $1"
+  ],
+  [
+   "Guardado · (.+)",
+   "Saved · $t1"
+  ],
+  [
+   "No se pudo abrir el proyecto: (.+)",
+   "Couldn't open the project: $t1"
+  ],
+  [
+   "Estilo de subtítulos (.+)",
+   "Caption style: $t1"
+  ],
+  [
+   "Estilo (.+)",
+   "Style: $t1"
+  ],
+  [
+   "Eliminar (\\d+) clips",
+   "Delete $1 clips"
+  ],
+  [
+   "(\\d+) clips eliminados",
+   "$1 clips deleted"
+  ],
+  [
+   "«(.+)» eliminado",
+   "“$t1” deleted"
+  ],
+  [
+   "Fondo (.+)",
+   "Background: $t1"
+  ],
+  [
+   "Deshacer: (.+) \\(([^()]+)\\)",
+   "Undo: $t1 ($2)"
+  ],
+  [
+   "Rehacer: (.+) \\(([^()]+)\\)",
+   "Redo: $t1 ($2)"
+  ],
+  [
+   "Nada que deshacer \\(([^()]+)\\)",
+   "Nothing to undo ($1)"
+  ],
+  [
+   "Nada que rehacer \\(([^()]+)\\)",
+   "Nothing to redo ($1)"
+  ],
+  [
+   "Deshacer: (.+)",
+   "Undo: $t1"
+  ],
+  [
+   "Rehacer: (.+)",
+   "Redo: $t1"
+  ],
+  [
+   "formato no admitido: (.+)",
+   "unsupported format: $1"
+  ],
+  [
+   "archivo supera el límite \\((\\d+ MB)\\)",
+   "the file is over the limit ($1)"
+  ],
+  [
+   "descarga falló \\[(\\d+)\\]",
+   "download failed [$1]"
+  ],
+  [
+   "descarga falló: (.+)",
+   "download failed: $1"
+  ],
+  [
+   "ruta fuera de las carpetas permitidas \\((.+)\\)",
+   "path outside the allowed folders ($1)"
+  ],
+  [
+   "Duplicado de (.+)",
+   "Duplicate of $1"
+  ],
+  [
+   "no hay snapshot de la revisión (\\d+)",
+   "there's no snapshot of revision $1"
+  ],
+  [
+   "Vuelta a la revisión (\\d+)",
+   "Back to revision $1"
+  ],
+  [
+   "Versión «(.+)»",
+   "Version “$t1”"
+  ],
+  [
+   "asset no encontrado: (.+)",
+   "asset not found: $1"
+  ],
+  [
+   "Huecos rellenados: (\\d+)",
+   "Slots filled: $1"
+  ],
+  [
+   "el asset se usa en (\\d+) proyecto\\(s\\)",
+   "the asset is used in $1 project(s)"
+  ],
+  [
+   "Escenas: (\\d+) cortes",
+   "Scenes: $1 cuts"
+  ],
+  [
+   "no pude insertar el fotograma: (.+)",
+   "I couldn't insert the frame: $t1"
+  ],
+  [
+   "Fotograma congelado (\\S+s) en (\\S+s)",
+   "Frame frozen $1 at $2"
+  ],
+  [
+   "la transcripción está «(.+)»",
+   "the transcription is “$t1”"
+  ],
+  [
+   "la transcripción está \"(.+)\"",
+   "the transcription is “$t1”"
+  ],
+  [
+   "Subtítulos «(.+)»: (\\d+) frases",
+   "Captions “$t1”: $2 lines"
+  ],
+  [
+   "Subtítulos \"(.+)\": (\\d+) cues",
+   "Captions “$t1”: $2 cues"
+  ],
+  [
+   "la traducción devolvió (\\S+) líneas para (\\d+)",
+   "the translation returned $1 lines for $2"
+  ],
+  [
+   "Subtítulos traducidos a (.+)",
+   "Captions translated to $1"
+  ],
+  [
+   "Subtítulos (\\S+)",
+   "Captions $1"
+  ],
+  [
+   "pip falló: (.+)",
+   "pip failed: $1"
+  ],
+  [
+   "Descargando voz (.+)…",
+   "Downloading voice $1…"
+  ],
+  [
+   "voz no disponible: (.+)",
+   "voice not available: $1"
+  ],
+  [
+   "piper falló: (.+)",
+   "piper failed: $1"
+  ],
+  [
+   "JSON inválido: (.+)",
+   "Invalid JSON: $1"
+  ],
+  [
+   "acción desconocida: (.+)",
+   "unknown action: $1"
+  ],
+  [
+   "acción GET desconocida: (.+)",
+   "unknown GET action: $1"
+  ],
+  [
+   "acción POST desconocida: (.+)",
+   "unknown POST action: $1"
+  ],
+  [
+   "\"(.+)\" es un motion integrado: elige otro nombre",
+   "“$t1” is a built-in motion: pick another name"
+  ],
+  [
+   "demucs no importa tras instalar: (.+)",
+   "demucs doesn't import after installing: $1"
+  ],
+  [
+   "karaoke falló: (.+)",
+   "karaoke failed: $1"
+  ],
+  [
+   "demucs no está instalado \\((.+)\\): usa el botón Instalar",
+   "demucs isn't installed ($1): use the Install button"
+  ],
+  [
+   "demucs falló: (.+)",
+   "demucs failed: $1"
+  ],
+  [
+   "🎼 música \\(sin voz\\) — (.+)",
+   "🎼 music (no vocals) — $1"
+  ],
+  [
+   "🎼 música — (.+)",
+   "🎼 music — $1"
+  ],
+  [
+   "🎤 voz — (.+)",
+   "🎤 vocals — $1"
+  ],
+  [
+   "Chromium terminó \\((.+)\\)",
+   "Chromium exited ($1)"
+  ],
+  [
+   "timeout cargando (.+)",
+   "timed out loading $1"
+  ],
+  [
+   "la página de render no arrancó: (.+)",
+   "the render page didn't start: $t1"
+  ],
+  [
+   "ffprobe falló: (.+)",
+   "ffprobe failed: $1"
+  ],
+  [
+   "no pude extraer el fotograma: (.+)",
+   "I couldn't extract the frame: $1"
+  ],
+  [
+   "invertir falló: (.+)",
+   "reversing failed: $1"
+  ],
+  [
+   "vidstabdetect falló: (.+)",
+   "vidstabdetect failed: $1"
+  ],
+  [
+   "vidstabtransform falló: (.+)",
+   "vidstabtransform failed: $1"
+  ],
+  [
+   "tamaños distintos (\\d+)×(\\d+) vs (\\d+)×(\\d+)",
+   "different sizes $1×$2 vs $3×$4"
+  ],
+  [
+   "Al motor Remotion le falta el paquete (.+)",
+   "The Remotion engine is missing the $1 package"
+  ],
+  [
+   "no pude actualizar (.+): (.+)",
+   "I couldn't update $1: $2"
+  ],
+  [
+   "Remotion · fotograma (\\d+)/(\\d+) · codificados (\\d+)",
+   "Remotion · frame $1/$2 · encoded $3"
+  ],
+  [
+   "Remotion · fotograma (\\d+)/(\\d+)",
+   "Remotion · frame $1/$2"
+  ],
+  [
+   "clave (\\S+) · (.+)",
+   "key $1 · $2"
+  ],
+  [
+   "extracción de audio falló: (.+)",
+   "audio extraction failed: $1"
+  ],
+  [
+   "whisper.cpp falló: (.+)",
+   "whisper.cpp failed: $1"
+  ],
+  [
+   "Transcribiendo con (.+)-whisper…",
+   "Transcribing with $1-whisper…"
+  ],
+  [
+   "python whisper falló: (.+)",
+   "python whisper failed: $1"
+  ],
+  [
+   "Listo · (\\d+) palabras",
+   "Done · $1 words"
+  ],
+  [
+   "instalado pero no importa: (.+)",
+   "installed but it doesn't import: $1"
+  ],
+  [
+   "extracción falló \\(tar y PowerShell\\): (.+)",
+   "extraction failed (tar and PowerShell): $1"
+  ],
+  [
+   "git clone falló: (.+)",
+   "git clone failed: $1"
+  ],
+  [
+   "cmake config falló: (.+)",
+   "cmake config failed: $1"
+  ],
+  [
+   "compilación falló: (.+)",
+   "build failed: $1"
+  ],
+  [
+   "Descargando modelo ggml-(.+) \\(Hugging Face\\)…",
+   "Downloading the ggml-$1 model (Hugging Face)…"
+  ],
+  [
+   "Modelo (\\d+) % \\((.+) MB\\)",
+   "Model $1% ($2 MB)"
+  ],
+  [
+   "Binario instalado ✓ pero el modelo falló \\((.+)\\)\\.",
+   "Binary installed ✓ but the model failed ($1)."
+  ],
+  [
+   "hueco de medio no encontrado: (.+)",
+   "media slot not found: $1"
+  ],
+  [
+   "Paso (\\d+): describe aquí",
+   "Step $1: describe it here"
+  ],
+  [
+   "Paso (\\d+)",
+   "Step $1"
+  ],
+  [
+   "Número (\\d+)",
+   "Number $1"
+  ],
+  [
+   "Foto (\\d+)",
+   "Photo $1"
+  ],
+  [
+   "Video Studio v(\\S+)",
+   "Video Studio v$1"
+  ],
+  [
+   "Proxy (ON|off)",
+   "Proxy $1"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps)",
+   "$1×$2 · $3"
+  ],
+  [
+   "(.+) \\(copia\\)",
+   "$t1 (copy)"
+  ],
+  [
+   "(\\d+) colores",
+   "$1 colors"
+  ],
+  [
+   "([A-Z0-9]+) · (\\d+) kb/s · 48 kHz",
+   "$1 · $2 kb/s · 48 kHz"
+  ],
+  [
+   "(\\d+) kb/s \\(máxima\\)",
+   "$1 kb/s (maximum)"
+  ],
+  [
+   "(\\d+) kb/s",
+   "$1 kb/s"
+  ],
+  [
+   "(.+) importado",
+   "$1 imported"
+  ],
+  [
+   "([−-]?\\d+(?:,\\d+)? dB)",
+   "$1"
+  ],
+  [
+   "1 clip copiado",
+   "1 clip copied"
+  ],
+  [
+   "(\\d+) clips copiados",
+   "$1 clips copied"
+  ],
+  [
+   "(\\d+ min)",
+   "$1"
+  ],
+  [
+   "1 clips · 1 pistas",
+   "1 clip · 1 track"
+  ],
+  [
+   "1 clips · (\\d+) pistas",
+   "1 clip · $1 tracks"
+  ],
+  [
+   "(\\d+) clips · 1 pistas",
+   "$1 clips · 1 track"
+  ],
+  [
+   "(\\d+) clips · (\\d+) pistas",
+   "$1 clips · $2 tracks"
+  ],
+  [
+   "· 1 huecos",
+   "· 1 slot"
+  ],
+  [
+   "· (\\d+) huecos",
+   "· $1 slots"
+  ],
+  [
+   "(.+) · 1 huecos",
+   "$t1 · 1 slot"
+  ],
+  [
+   "(.+) · (\\d+) huecos",
+   "$t1 · $2 slots"
+  ],
+  [
+   "(#[0-9a-fA-F]{3,8})",
+   "$1"
+  ],
+  [
+   "(Remotion|Navegador|ffmpeg|Automático): (.+)",
+   "$t1: $t2"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps) · ([A-Z0-9.]+) · calidad máxima \\(CRF (\\d+)\\) · audio (\\d+) kb/s",
+   "$1×$2 · $3 · $4 · maximum quality (CRF $5) · audio $6 kb/s"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps) · ([A-Z0-9.]+) · calidad alta \\(CRF (\\d+)\\) · audio (\\d+) kb/s",
+   "$1×$2 · $3 · $4 · high quality (CRF $5) · audio $6 kb/s"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps) · ([A-Z0-9.]+) · calidad media \\(CRF (\\d+)\\) · audio (\\d+) kb/s",
+   "$1×$2 · $3 · $4 · medium quality (CRF $5) · audio $6 kb/s"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps) · ([A-Z0-9.]+) · calidad ligera \\(CRF (\\d+)\\) · audio (\\d+) kb/s",
+   "$1×$2 · $3 · $4 · low quality (CRF $5) · audio $6 kb/s"
+  ],
+  [
+   "(\\d+)×(\\d+) · ([\\d.,]+ fps) · ProRes 422 HQ · audio (\\d+) kb/s",
+   "$1×$2 · $3 · ProRes 422 HQ · audio $4 kb/s"
+  ],
+  [
+   "· (\\S+@\\S+)",
+   "· $1"
+  ],
+  [
+   "rev (\\d+) · (.+)",
+   "rev $1 · $t2"
+  ],
+  [
+   "(\\d+ %) · (\\d+)×(\\d+) \\(completa\\)",
+   "$1 · $2×$3 (full)"
+  ],
+  [
+   "(\\d+(?:\\.\\d+)? %) · (\\d+)×(\\d+)",
+   "$1 · $2×$3"
+  ],
+  [
+   "([\\d.,]+ fps)",
+   "$1"
+  ],
+  [
+   "(\\d+) clips seleccionados",
+   "$1 clips selected"
+  ],
+  [
+   "(\\d+) clips",
+   "$1 clips"
+  ],
+  [
+   "Eliminar (.+)",
+   "Delete $t1"
+  ],
+  [
+   "Fuente: (.+)",
+   "Source: $1"
+  ],
+  [
+   "([A-Z0-9]+) · (\\d+)×(\\d+) · motor (.+?) \\(pedido: (.+)\\) · (.+)",
+   "$1 · $2×$3 · engine $t4 (requested: $t5) · $t6"
+  ],
+  [
+   "([A-Z0-9]+) · (\\d+)×(\\d+) · motor (.+?) · (.+)",
+   "$1 · $2×$3 · engine $t4 · $t5"
+  ],
+  [
+   "([A-Z0-9]+) · motor (.+?) · (.+)",
+   "$1 · engine $t2 · $t3"
+  ],
+  [
+   "([A-Z0-9]+) · (\\d+)×(\\d+) · (.+)",
+   "$1 · $2×$3 · $t4"
+  ],
+  [
+   "valor (.+) · (\\S+)",
+   "value $1 · $2"
+  ],
+  [
+   "1 capas · 1 pasadas · (.*)",
+   "1 layer · 1 pass · $1"
+  ],
+  [
+   "1 capas · (\\d+) pasadas · (.*)",
+   "1 layer · $1 passes · $2"
+  ],
+  [
+   "(\\d+) capas · 1 pasadas · (.*)",
+   "$1 layers · 1 pass · $2"
+  ],
+  [
+   "(\\d+) capas · (\\d+) pasadas · (.*)",
+   "$1 layers · $2 passes · $3"
+  ],
+  [
+   "trozo (\\d+)",
+   "chunk $1"
+  ],
+  [
+   "perfil H\\.264 (\\S+)",
+   "H.264 profile $1"
+  ],
+  [
+   "1 silencios fuera \\(−([\\d.,]+)s\\)",
+   "1 silence removed (−$1 s)"
+  ],
+  [
+   "(\\d+) silencios fuera \\(−([\\d.,]+)s\\)",
+   "$1 silences removed (−$2 s)"
+  ],
+  [
+   "Version (\\d{1,2}/\\d{1,2}/\\d{4}, .+)",
+   "Version $1"
+  ],
+  [
+   "Versión (\\d{1,2}/\\d{1,2}/\\d{4}, .+)",
+   "Version $1"
+  ],
+  [
+   "No hay espacio suficiente en el disco del servidor: quedan (\\d+ MB) y esta exportación necesita unos (\\d+ MB)\\. Libera espacio \\(exportaciones antiguas, papelera\\) y vuelve a intentarlo\\.",
+   "There isn't enough space on the server's disk: $1 left, and this export needs about $2. Free up some space (old exports, the trash) and try again."
+  ],
+  [
+   "Queda poco espacio en el disco del servidor \\(([\\d.,]+ GB)\\)",
+   "The server's disk is running low on space ($1)"
+  ],
+  [
+   "pasada ([12]) falló: (.+)",
+   "pass $1 failed: $2"
+  ],
+  [
+   "ffmpeg falló \\(código (\\S+)\\): (.+)",
+   "ffmpeg failed (code $1): $2"
+  ],
+  [
+   "ffmpeg \\(navegador\\) falló \\(código (\\S+)\\): (.+)",
+   "ffmpeg (browser) failed (code $1): $2"
+  ],
+  [
+   "ffmpeg terminó antes de tiempo \\(código (\\S+)\\): (.+)",
+   "ffmpeg ended early (code $1): $2"
+  ],
+  [
+   "ffmpeg se cerró: (.+)",
+   "ffmpeg closed: $1"
+  ],
+  [
+   "el fotograma (\\S+) llegó con (\\d+) bytes y debían ser (\\d+)",
+   "frame $1 arrived with $2 bytes instead of $3"
+  ],
+  [
+   "motor navegador: solo llegaron (\\d+) de (\\d+) fotogramas",
+   "browser engine: only $1 of $2 frames arrived"
+  ],
+  [
+   "motor navegador: (.+)",
+   "browser engine: $t1"
+  ],
+  [
+   "El motor Remotion instalado no tiene la composición del editor(.*)",
+   "The installed Remotion engine doesn't have the editor's composition$1"
+  ],
+  [
+   "no pude unir el audio al vídeo de Remotion: (.+)",
+   "I couldn't add the audio to the Remotion video: $1"
+  ],
+  [
+   "El motor (ffmpeg|Navegador|Remotion) falló \\((.+)\\); exportado con (ffmpeg|Navegador|Remotion)",
+   "The $t1 engine failed ($t2); exported with $t3"
+  ],
+  [
+   "El motion «(.+)» no se pudo pre-renderizar",
+   "The “$1” motion couldn't be pre-rendered"
+  ],
+  [
+   "1 fotograma\\(s\\) se dibujaron sin esperar a su fuente de vídeo \\(medio lento\\)",
+   "1 frame was drawn without waiting for its video source (slow media)"
+  ],
+  [
+   "(\\d+) fotograma\\(s\\) se dibujaron sin esperar a su fuente de vídeo \\(medio lento\\)",
+   "$1 frames were drawn without waiting for their video source (slow media)"
+  ],
+  [
+   "El proyecto tiene clips «motion»: se exporta con ffmpeg, que los compone con su animación \\(pedido: (.+)\\)",
+   "The project has “motion” clips: it's exported with ffmpeg, which composites them with their animation (requested: $t1)"
+  ],
+  [
+   "La salida \\((\\d+)×(\\d+)\\) tiene otra proporción que el proyecto \\((\\d+)×(\\d+)\\): se exporta con ffmpeg, que encaja las bandas \\(pedido: (.+)\\)",
+   "The output ($1×$2) has a different aspect ratio from the project ($3×$4): it's exported with ffmpeg, which adds the bars (requested: $t5)"
+  ],
+  [
+   "((?:Ctrl|Alt|Shift|Cmd|Meta)(?:\\+(?:Ctrl|Alt|Shift))*\\+[^\\sA-Za-z0-9])",
+   "$1"
+  ]
+ ]
+}

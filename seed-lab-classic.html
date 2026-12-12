@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Semilla Lab (versión clásica) · Bytgon</title>
+<script src="/assets/api-base.js?v=185"></script>
+<script>
+/* ☀️🌙 AUTOSUFICIENTE (canon v100/v106) */
+document.documentElement.setAttribute('data-byself','sd164');
+document.documentElement.setAttribute('data-bythemebar','1');
+try{ localStorage.setItem('__byq','1'); localStorage.removeItem('__byq'); }
+catch(e){ try{ var __ks=[]; for(var __i=0;__i<localStorage.length;__i++){ var __k=localStorage.key(__i);
+  if(/^brain_layout:|^fl_desk|^dl_mac|^ig_mac|^vs_mac|^ms_mac|^t3d_mac|^bb_mac|^sd_mac|^bt_custom/.test(__k)) __ks.push(__k); }
+  __ks.forEach(function(k){ try{ localStorage.removeItem(k); }catch(_){}});
+  console.warn('[bytgon] localStorage LLENO → purgados '+__ks.length); }catch(_){}}
+try{ var __m=null;
+  var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  if(__m==='night') document.documentElement.setAttribute('data-bytheme','night'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.removeItem('by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/')); }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },80);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },400);
+}catch(e){}};
+(function(){ try{
+  var PK='by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/');
+  try{ localStorage.removeItem(PK); }catch(e){}
+  function truth(){ try{
+    var m=document.cookie.match(/(?:^|;\s*)by_theme=(night|day)/); if(m) return m[1];
+    var l=null; try{ l=localStorage.getItem('by_theme_global'); }catch(e){}
+    return (l==='night'||l==='day')?l:'day';
+  }catch(e){ return 'day'; } }
+  function beat(){ try{
+    var t=truth(), el=document.documentElement;
+    if(el.getAttribute('data-bytheme')!==t) el.setAttribute('data-bytheme',t);
+    if(!/(?:^|;\s*)by_theme=/.test(document.cookie)){ try{ document.cookie='by_theme='+t+';path=/;max-age=31536000'; }catch(e){} }
+  }catch(e){} }
+  beat(); setInterval(beat,1200);
+}catch(e){} })();
+</script>
+<style>
+/* ============================================================
+   🥚 BYTGON SEMILLA LAB v164 «REPRODUCE TU BYTGON»
+   Clona, regala y publica tu agente: semillas limpias sin tus
+   cosas personales, verificadas y con ensayo de arranque real.
+   ============================================================ */
+:root{
+  --bg:#0A0E16; --panel:#101725; --panel2:#0D1320; --panel3:#131C2E;
+  --line:#1E2A3E; --line2:#2A3A52; --ink:#E9EFF8; --dim:#8B98AD; --faint:#5A6A84;
+  --cyan:#27D3F5; --cyan-d:#27d3f533; --blue:#5B8DEF; --violet:#A78BFA;
+  --ok:#2FBE8F; --ok-d:#2fbe8f22; --warn:#F6B84B; --warn-d:#f6b84b22; --danger:#F76A6A; --danger-d:#f76a6a22;
+  --brote:#7BD65C;
+  --mono:ui-monospace,'Cascadia Code','JetBrains Mono',Consolas,monospace;
+  --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px}
+::selection{background:var(--cyan-d)}
+input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+button{background:var(--panel3);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer;color:var(--ink);transition:.12s}
+button:hover{border-color:var(--line2);background:#182338}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,#1fbede,#149cc0);border-color:#1fbede;color:#04202a;font-weight:700}
+button.ok{background:linear-gradient(180deg,#34d39e,#1f9f77);border-color:#34d39e;color:#052015;font-weight:700}
+button.violet{background:linear-gradient(180deg,#a78bfa,#7c5cf0);border-color:#a78bfa;color:#160b33;font-weight:700}
+button.brote{background:linear-gradient(180deg,#8ee06f,#4faf35);border-color:#8ee06f;color:#0c2405;font-weight:800}
+button.danger{border-color:#5a2830;color:var(--danger)}
+button.ghost{background:transparent}
+button.sm{padding:3px 8px;font-size:11px}
+input[type=text],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+.mono{font-family:var(--mono)} .dim{color:var(--dim)} .faint{color:var(--faint)}
+.hidden{display:none!important}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+.pill.bad{border-color:var(--danger);color:var(--danger)}
+.pill.warnp{border-color:var(--warn);color:var(--warn)}
+.pill.brotep{border-color:var(--brote);color:var(--brote)}
+#login{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#12203a,#0A0E16);z-index:50}
+#login .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 30px;text-align:center;max-width:400px;box-shadow:0 24px 70px #0008}
+#login h1{font-size:19px;margin-bottom:6px}
+#login p{color:var(--dim);font-size:12px;margin-bottom:18px;line-height:1.55}
+#loginErr{color:var(--danger);font-size:12px;margin-top:10px;min-height:16px}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(180deg,#121A2B,#0E1522);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+#brand .g{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#c8f0b2,#4faf35 70%);color:#0c2405;font-size:15px}
+#main{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .hint{color:var(--dim);font-size:11.5px;margin-bottom:10px;line-height:1.55}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);cursor:pointer}
+label.chk input{width:auto}
+.preset{flex:1;min-width:210px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px;cursor:pointer;transition:.14s}
+.preset:hover{border-color:var(--line2);transform:translateY(-1px)}
+.preset.on{border-color:var(--brote);box-shadow:0 0 0 1px var(--brote) inset}
+.preset .tt{font-weight:800;font-size:13.5px;margin-bottom:4px}
+.preset .ds{color:var(--dim);font-size:11.5px;line-height:1.5}
+.grow{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:6px}
+.grow .lbl{flex:1;min-width:160px}
+.grow .lbl b{font-size:12.5px}
+.grow .lbl .ds{color:var(--faint);font-size:10.5px;line-height:1.4}
+.grow .meta{color:var(--faint);font-size:11px;font-family:var(--mono);white-space:nowrap}
+.bar{height:9px;border-radius:999px;background:var(--panel3);overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8ee06f,#27d3f5)}
+.catrow{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12px}
+.catrow .cn{width:150px;flex:none}
+.catrow .cb{flex:1}
+.catrow .cm{width:150px;text-align:right;color:var(--faint);font-family:var(--mono);font-size:11px;flex:none}
+.logbox{font-family:var(--mono);font-size:11.5px;white-space:pre-wrap;background:#060A11;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:44vh;overflow:auto;line-height:1.55}
+.seedrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2);flex-wrap:wrap}
+.seedrow .nm{font-family:var(--mono);font-size:12px;flex:1;min-width:220px;word-break:break-all}
+.otros{font-family:var(--mono);font-size:11px;background:#060A11;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:180px;overflow:auto;line-height:1.6}
+.bignote{border:1px solid var(--warn);background:var(--warn-d);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px}
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);background:#0d1626;border:1px solid var(--line2);padding:10px 16px;border-radius:10px;font-size:12.5px;box-shadow:0 10px 30px #000a;display:none;z-index:200;max-width:600px}
+#busy{position:fixed;inset:0;background:#050810cc;display:none;place-items:center;z-index:250}
+#busy.on{display:grid}
+.spin{width:34px;height:34px;border:3px solid var(--line2);border-top-color:var(--brote);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.guia{font-size:12.5px;line-height:1.7;color:var(--dim)}
+.guia b{color:var(--ink)}
+.guia code{background:var(--panel3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px}
+/* v170 🚀 update + 📡 instalaciones */
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+.tbl th{color:var(--dim);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.mono{font-size:11px}
+.upfiles{font-family:var(--mono);font-size:10.5px;max-height:220px;overflow:auto;background:#060A11;border:1px solid var(--line);border-radius:8px;padding:8px;line-height:1.6;margin-top:6px}
+#app .upfiles{background:#0F2B52;color:#DCEBFF;border-color:#24518F}
+details.updet summary{cursor:pointer;color:var(--dim);font-size:11.5px;user-select:none}
+#updCard label.chk input[type=password]{flex:1;min-width:140px;width:auto}
+</style>
+<style id="sd3300">
+/* ✦ SEMILLA LAB AURORA v164 — piel de la casa (canon v86/v87), acento brote 🌱 */
+:root{--fl-ease:cubic-bezier(.22,.72,.24,1);--fl-grad:linear-gradient(135deg,#5BC93F,#19B6DC 55%,#2F7BDB)}
+html:not([data-bytheme="night"]){color-scheme:light;
+  --bg:#F3F7FD; --panel:#FFFFFF; --panel2:#F6F9FE; --panel3:#E9F0FA;
+  --line:#DAE5F2; --line2:#BACDE6; --ink:#0F2136; --dim:#4E677F; --faint:#8296AC;
+  --cyan:#0E9CC4; --cyan-d:#0e9cc41f; --blue:#2F63C9; --violet:#6D4DE0;
+  --ok:#0F8A63; --ok-d:#0f8a631a; --warn:#B97E12; --warn-d:#b97e121a;
+  --danger:#CE4B4A; --danger-d:#ce4b4a1a; --brote:#3F8F27}
+html:not([data-bytheme="night"]) body{background:
+  radial-gradient(1100px 520px at 12% -12%,#e2f5d8 0%,transparent 55%),
+  radial-gradient(900px 460px at 88% -14%,#dcedfb 0%,transparent 52%),
+  linear-gradient(180deg,#F7FAFF,#EEF4FC) fixed !important;color:var(--ink)}
+html:not([data-bytheme="night"]) #app #top{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(244,249,255,.8)) !important;
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid rgba(30,60,110,.12) !important;box-shadow:0 1px 0 #ffffffcc inset,0 10px 30px rgba(30,60,110,.07)}
+html:not([data-bytheme="night"]) #app .card{background:rgba(255,255,255,.8) !important;
+  backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+  border:1px solid rgba(30,60,110,.11) !important;box-shadow:0 1px 2px rgba(15,33,54,.05),0 8px 26px rgba(30,60,110,.09)}
+html:not([data-bytheme="night"]) #app .preset,
+html:not([data-bytheme="night"]) #app .grow,
+html:not([data-bytheme="night"]) #app .seedrow{background:rgba(250,252,255,.85) !important;border-color:rgba(30,60,110,.11) !important}
+html:not([data-bytheme="night"]) #app .preset.on{border-color:var(--brote) !important}
+#app .logbox,#app .otros{background:#0F2B52 !important;color:#DCEBFF !important;border-color:#24518F !important}
+html[lang]:not([data-bytheme="night"]) body #toast{background:rgba(255,255,255,.94) !important;color:#0F2136;border-color:#BACDE6 !important;box-shadow:0 12px 30px rgba(30,60,110,.18) !important}
+html[lang]:not([data-bytheme="night"]) body #busy{background:rgba(236,243,251,.72) !important;backdrop-filter:blur(8px)}
+html[lang]:not([data-bytheme="night"]) body #login{background:radial-gradient(1000px 520px at 18% -10%,#E0F4D6,transparent 60%),radial-gradient(820px 480px at 84% -8%,#D8EBFB,transparent 55%),linear-gradient(180deg,#F7FAFF,#EDF3FC) !important}
+html[lang]:not([data-bytheme="night"]) body #login .box{background:rgba(255,255,255,.9) !important;border-color:rgba(30,60,110,.12) !important}
+html:not([data-bytheme="night"]) ::-webkit-scrollbar-thumb{background:#C4D4E8 !important}
+html[data-bytheme="night"] #app #top{background:linear-gradient(180deg,rgba(16,26,48,.9),rgba(10,18,36,.86)) !important;backdrop-filter:blur(12px)}
+html[data-bytheme="night"] body{background:radial-gradient(1100px 600px at 62% -12%,#11301A,#081020) fixed !important}
+@media (min-width:1120px){
+  #main{max-width:1560px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #main .card{margin-bottom:0}
+  #main #srvNote,#main #crearCard,#main #plantarCard,#main #updCard{grid-column:1/-1}
+}
+#app #brand{font-weight:850;letter-spacing:-.015em;background:var(--fl-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#app #brand .g{-webkit-text-fill-color:initial;border-radius:10px;box-shadow:0 0 0 1px #ffffff55 inset,0 4px 14px #4faf354d}
+button{border-radius:10px;transition:transform .13s var(--fl-ease),box-shadow .13s var(--fl-ease),border-color .12s,background .12s}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#22B8DD,#1180C9);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #1180c952}
+button.ok{background:linear-gradient(135deg,#27C495,#0E8F66);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #0e8f6647}
+button.violet{background:linear-gradient(135deg,#8E6DF5,#6544DE);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #6544de4d}
+button.brote{background:var(--fl-grad);border-color:transparent;color:#fff;font-weight:800;box-shadow:0 6px 18px #4faf3552}
+.pill{border-radius:999px;backdrop-filter:blur(6px)}
+#app .card{border-radius:18px;transition:box-shadow .2s var(--fl-ease)}
+#app .card:hover{box-shadow:0 2px 6px rgba(15,33,54,.06),0 18px 48px rgba(30,60,110,.14)}
+#app .card h2::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--fl-grad);flex:none;box-shadow:0 2px 8px #4faf3559}
+#toast{border-radius:14px}
+#app #top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1.5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#5BC93F,#19B6DC,#6D4DE0,transparent);
+  background-size:220% 100%;animation:sdvein 14s linear infinite;opacity:.7}
+#app #top{position:sticky}
+@keyframes sdvein{to{background-position:-220% 0}}
+@keyframes sdflash{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px var(--brote)}}
+.sdflash{animation:sdflash 1s var(--fl-ease) 2}
+/* ════ VENTANAS MAC canon (el mismo motor horneado de la casa) ════ */
+.mwBar{display:flex;align-items:center;gap:8px;margin:-16px -16px 10px;padding:7px 12px;cursor:grab;user-select:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(244,249,255,.5));
+  border-bottom:1px solid rgba(30,60,110,.12);border-radius:18px 18px 0 0;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html[data-bytheme="night"] .mwBar{background:linear-gradient(180deg,rgba(18,30,56,.8),rgba(10,18,38,.55));border-bottom-color:rgba(90,140,220,.16)}
+.mwBar .tl{width:16px;height:16px;border-radius:50%;flex:none;cursor:pointer;display:grid;place-items:center;
+  font-size:11px;font-weight:900;line-height:1;color:transparent;border:1px solid #00000022;transition:transform .12s var(--fl-ease),color .12s;padding:0}
+.mwBar .tl:hover{transform:scale(1.18)}
+.mwBar:hover .tl.c,.mwBar .tl.c:hover{color:#7A1310}
+.mwBar:hover .tl.m,.mwBar .tl.m:hover{color:#8A5A00}
+.mwBar:hover .tl.z,.mwBar .tl.z:hover{color:#0B5A1E}
+.mwBar .tl.c{background:linear-gradient(180deg,#FF6A5E,#F5493D)}
+.mwBar .tl.m{background:linear-gradient(180deg,#FFC33E,#F5A623)}
+.mwBar .tl.z{background:linear-gradient(180deg,#33D158,#23A63F)}
+.mwBar .tl.t{background:linear-gradient(135deg,#FFD75E 48%,#2F63C9 52%)}
+.mwBar:hover .tl.t,.mwBar .tl.t:hover{color:#0F2136}
+.mwBar .mwHint{margin-left:auto;font-size:9.5px;color:var(--faint);font-weight:600;white-space:nowrap}
+#app .card.mwFloat{position:fixed !important;z-index:8700;margin:0 !important;resize:both;overflow:auto;
+  min-width:360px;min-height:220px;max-width:96vw;max-height:90vh;box-shadow:0 12px 28px rgba(15,33,54,.2),0 42px 110px rgba(30,60,110,.35) !important}
+#app .card.mwFloat .mwBar{position:sticky;top:-16px;z-index:6}
+#app .card.mwFocus{border-color:rgba(63,143,39,.5) !important}
+#app .card.mwDrag{transition:none;cursor:grabbing;user-select:none}
+#app .card.mwMin,#app .card.mwClosed{display:none !important}
+#mwBarra{position:sticky;z-index:19;display:flex;gap:6px;align-items:center;padding:7px 14px;flex-wrap:wrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(244,249,255,.6));
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(30,60,110,.1)}
+html[data-bytheme="night"] #mwBarra{background:linear-gradient(180deg,rgba(14,24,48,.85),rgba(9,17,34,.6));border-bottom-color:rgba(90,140,220,.14)}
+#mwBarra button{border-radius:999px;padding:5px 13px;font-weight:600;border:1px solid transparent}
+#mwBarra button.wopen{box-shadow:inset 0 -2.5px 0 var(--brote)}
+#mwBarra button.wclosed{opacity:.55}
+#mwDock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8600;
+  display:flex;gap:10px;align-items:end;padding:9px 13px;border-radius:20px;max-width:92%;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(122,150,190,.28);box-shadow:0 18px 48px rgba(30,60,110,.25)}
+html[data-bytheme="night"] #mwDock{background:rgba(13,23,46,.66);border-color:rgba(90,140,220,.22)}
+#mwDock:empty{display:none}
+#mwDock .dk{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:27px;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(238,245,252,.7));
+  border:1px solid rgba(122,150,190,.25);box-shadow:0 4px 12px rgba(30,60,110,.14);
+  transition:transform .16s var(--fl-ease),box-shadow .16s;animation:mwdkIn .3s var(--fl-ease)}
+html[data-bytheme="night"] #mwDock .dk{background:linear-gradient(180deg,rgba(26,40,72,.9),rgba(14,24,48,.8));border-color:rgba(90,140,220,.25)}
+#mwDock .dk:hover{transform:translateY(-10px) scale(1.22);box-shadow:0 14px 30px rgba(30,60,110,.3)}
+#mwDock .dk::after{content:attr(data-lbl);position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);
+  font-size:9px;font-weight:700;color:var(--dim);white-space:nowrap;opacity:0;transition:.15s}
+#mwDock .dk:hover::after{opacity:1}
+@keyframes mwdkIn{from{transform:translateY(26px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:860px){ .mwBar,#mwBarra,#mwDock{display:none !important} #app .card.mwFloat{position:static !important;resize:none} #app .card.mwMin,#app .card.mwClosed{display:block !important} }
+@media (prefers-reduced-motion:reduce){ #app #top::after,.sdflash,#mwDock .dk{animation:none} button,#app .card{transition:none} }
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <div style="font-size:36px;margin-bottom:6px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg></div>
+    <h1>Bytgon · Semilla Lab</h1>
+    <p>Reproduce tu Bytgon: crea una <b>semilla</b> — un zip con el sistema completo y tus mejoras, SIN tus cosas personales (chats, memoria, avatar, claves) — para regalárselo a un amigo o publicar la versión limpia oficial. Cada semilla se verifica y hace un <b>ensayo de arranque real</b> antes de salir del nido.</p>
+    <button class="primary" id="loginBtn" style="width:100%;padding:11px">Entrar con Google</button>
+    <div id="loginErr"></div>
+    <p class="dim" style="margin-top:12px;font-size:11px">¿Sin Google? Usa tu <a href="/pase.html" style="color:var(--cyan)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> Pase de Casa</a>.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="top">
+    <div id="brand"><div class="g"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg></div> Semilla&nbsp;Lab</div>
+    <span class="pill" id="envPill">…</span>
+    <span class="pill brotep" id="invPill" title="Archivos del sistema en el inventario"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> …</span>
+    <div style="margin-left:auto" class="flex">
+      <a href="/files-lab.html" style="text-decoration:none"><button class="ghost sm"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folders"/></svg> Files Lab</button></a>
+      <a href="/base-lab.html" style="text-decoration:none"><button class="ghost sm"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-heart"/></svg> Base Lab</button></a>
+      <a href="/admin.html" style="text-decoration:none"><button class="ghost sm"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Panel</button></a>
+      <button class="ghost sm" id="btnReload" title="Recargar inventario"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg></button>
+      <span class="pill" id="whoPill">…</span>
+    </div>
+  </div>
+
+  <div id="main">
+    <div class="bignote" id="clasicaNote" style="display:block">Esta es la <b>versión clásica</b> del Semilla Lab. La nueva está en <a href="/seed-lab.html" style="color:inherit;text-decoration:underline;font-weight:700">/seed-lab.html</a> — hace lo mismo y además enseña qué cambia antes de publicar.</div>
+    <div id="srvNote" class="bignote hidden"></div>
+    <div id="frescoNote" class="bignote hidden" role="alert"></div><!-- v223: «reinicia antes de construir» -->
+
+    <!-- ============ 🥚 CREAR SEMILLA ============ -->
+    <div class="card" id="crearCard">
+      <h2 data-mw="crear"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Crear una semilla — elige el nido</h2>
+      <div class="hint">Una semilla = tu Bytgon reproducible. El <b>sistema</b> (etiqueta <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg>) va SIEMPRE; tus datos personales y secretos
+        NO van jamás (salvo el respaldo, que lleva tus datos pero nunca <span class="mono">.env</span> ni tokens). Antes de empaquetar,
+        cada semilla pasa <b>node --check</b> de todo su código, la lista de imprescindibles y un <b><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flask-conical"/></svg> ensayo de arranque real</b>.</div>
+      <div class="flex" style="align-items:stretch;margin-bottom:12px">
+        <div class="preset on" data-preset="clean">
+          <div class="tt"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg> Oficial limpia</div>
+          <div class="ds">La versión open source para el mundo: sistema + docs + changelogs + companion, saneada (sin tus correos ni tu Firebase), con README de bienvenida, <span class="mono">.env.example</span> y portada genérica.</div>
+        </div>
+        <div class="preset" data-preset="friend">
+          <div class="tt"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-gift"/></svg> Para un amigo</div>
+          <div class="ds">Igual de limpia, pensada para regalar: tu amigo la planta con <span class="mono">bash scripts/instalar-bytgon.sh</span> y en minutos tiene SU Bytgon con todas tus mejoras.</div>
+        </div>
+        <div class="preset" data-preset="backup">
+          <div class="ds" style="position:absolute"></div>
+          <div class="tt"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-save"/></svg> Respaldo completo</div>
+          <div class="ds">TU copia de seguridad: sistema + todo lo opcional + tus datos vivos (chats, memoria, media). Sin sanear. Los secretos (<span class="mono">.env</span>, tokens) NUNCA viajan en zips: cópialos aparte a mano.</div>
+        </div>
+      </div>
+      <div id="groupsBox" style="margin-bottom:10px"><span class="dim">Cargando grupos…</span></div>
+      <div class="flex" style="margin-bottom:10px">
+        <label class="chk" title="Retira tus datos personales incrustados en el código (correos, dominio, config Firebase propia) con reemplazos quirúrgicos, y lo cuenta en SANEADO.md"><input type="checkbox" id="optSan" checked> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-eraser"/></svg> sanear datos personales del código</label>
+        <label class="chk" title="Materializa la semilla en una carpeta temporal, arranca su server.js de verdad y comprueba /api/ping y /setup.html"><input type="checkbox" id="optEnsayo" checked> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flask-conical"/></svg> ensayo de arranque real</label>
+        <span style="flex:1"></span>
+        <label class="chk">licencia <select id="optLic" style="width:auto"><option value="none" selected>sin licencia (por ahora)</option><option value="mit">MIT</option><option value="apache2">Apache 2.0</option></select></label>
+        <label class="chk">créditos <input type="text" id="optCredit" value="Bytgon" style="width:150px"></label>
+      </div>
+      <div class="flex" style="margin-bottom:10px">
+        <button class="brote" id="btnCrear" style="padding:10px 22px;font-size:14px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> Crear mi semilla</button>
+        <span class="dim" id="planInfo" style="font-size:11.5px"></span>
+      </div>
+      <div class="bar hidden" id="jobBar" style="margin-bottom:8px"><i id="jobBarI" style="width:8%"></i></div>
+      <div class="logbox hidden" id="jobLog"></div>
+      <div id="jobResult" style="margin-top:10px"></div>
+    </div>
+
+    <!-- ============ 🌱 PLANTAR (v166) ============ -->
+    <div class="card" id="plantarCard">
+      <h2 data-mw="plantar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> Plantar — que nazca en un VPS nuevo (sin saber de terminales)</h2>
+      <div class="hint">Elige una semilla guardada y el camino. Los tres acaban igual: el VPS nuevo ejecuta
+        <span class="mono">scripts/instalar-bytgon.sh</span> (Node 22 + npm, servicio siempre encendido, nginx en el puerto 80, firewall)
+        y queda vivo en <b>http://SU-IP/</b>. Al terminar, el instalador enseña <b>un enlace con el pase de instalación</b>
+        (<code>http://SU-IP/setup.html?token=…</code>): tu amigo lo abre, escribe su correo y ya está dentro. La IA se conecta después, desde el panel.</div>
+      <div class="flex" style="margin-bottom:10px">
+        <label class="chk">semilla <select id="plSeed" style="width:auto;min-width:250px"><option value="">— crea una semilla arriba —</option></select></label>
+        <label class="chk" title="Días de validez del enlace">válido <select id="plDias" style="width:auto"><option>1</option><option selected>7</option><option>30</option></select> días</label>
+        <label class="chk" title="Cuántas veces se puede bajar la semilla con ese enlace">usos <select id="plUsos" style="width:auto"><option>1</option><option selected>3</option><option>10</option></select></label>
+        <label class="chk">dominio (opcional) <input type="text" id="plDominio" placeholder="mibytgon.com" style="width:160px"></label>
+        <span class="pill" id="plSshPill" title="ssh/scp en la central"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> …</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px">
+        <div class="grow" style="display:block">
+          <b>A · Una sola línea</b>
+          <div class="ds" style="margin:4px 0 8px">Para quien tiene la consola web del proveedor (Hetzner, DigitalOcean, Contabo, OVH…) o un SSH abierto:
+            pegar, Enter, esperar 2-4 min. Al final el propio VPS escribe su URL.</div>
+          <button class="brote sm" id="plTicket"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> Crear enlace de siembra</button>
+          <div class="otros hidden" id="plCmd" style="margin-top:8px;max-height:none;user-select:all"></div>
+          <div class="flex" style="margin-top:6px"><button class="sm hidden" id="plCopyCmd"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-clipboard-list"/></svg> Copiar comando</button><span class="faint" id="plCmdInfo"></span></div>
+        </div>
+        <div class="grow" style="display:block">
+          <b>B · Sin terminal: cloud-init</b>
+          <div class="ds" style="margin:4px 0 8px">Al CREAR el VPS, pega este texto en el campo «user data / cloud-init» del proveedor (Hetzner, DigitalOcean, Vultr,
+            Linode, OVH, Oracle…). Cuando el VPS encienda, Bytgon ya vive. Necesita el enlace de siembra (botón A).</div>
+          <textarea id="plCloud" rows="7" class="mono" style="font-size:11px" readonly placeholder="crea primero el enlace de siembra (A)"></textarea>
+          <div class="flex" style="margin-top:6px"><button class="sm" id="plCopyCloud"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-clipboard-list"/></svg> Copiar cloud-init</button></div>
+        </div>
+        <div class="grow" style="display:block">
+          <b>C · Yo lo planto por ti (SSH desde aquí)</b>
+          <div class="ds" style="margin:4px 0 8px">Escribe la IP, el usuario y la contraseña (o la clave privada) del VPS nuevo: la central sube la semilla
+            y ejecuta el instalador allí con el registro en vivo. La contraseña no se guarda.</div>
+          <div class="flex" style="margin-bottom:6px">
+            <input type="text" id="plHost" placeholder="IP o host del VPS" style="width:170px">
+            <input type="text" id="plPort" value="22" style="width:58px" title="puerto SSH">
+            <input type="text" id="plUser" value="root" style="width:90px" title="usuario">
+          </div>
+          <input type="password" id="plPass" placeholder="contraseña de ese usuario" autocomplete="new-password" style="margin-bottom:6px">
+          <textarea id="plKey" rows="2" placeholder="…o pega la clave privada SSH (opcional, sin passphrase)" class="mono" style="font-size:10.5px;margin-bottom:6px"></textarea>
+          <div class="flex">
+            <input type="text" id="plDir" value="/opt/bytgon" style="width:140px" title="carpeta de destino">
+            <button class="sm" id="plCheck"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> Probar conexión</button>
+            <button class="brote sm" id="plSow"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> Plantar ahora</button>
+          </div>
+          <div class="faint" id="plCheckMsg" style="margin-top:4px"></div>
+        </div>
+      </div>
+      <div class="bar hidden" id="plBar" style="margin:10px 0 6px"><i id="plBarI" style="width:6%"></i></div>
+      <div class="logbox hidden" id="plLog"></div>
+      <div id="plResult" style="margin-top:8px"></div>
+      <div style="margin-top:12px"><b style="font-size:12px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg> Enlaces de siembra creados</b>
+        <div class="faint" style="font-size:10.5px;margin:2px 0 6px">Cada enlace: semilla, caducidad, usos… y los <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> brotes que avisaron al nacer.</div>
+        <div id="plTickets"><span class="dim">…</span></div>
+      </div>
+    </div>
+
+    <!-- ============ 🚀 LANZAR UPDATE (v170) ============ -->
+    <div class="card" id="updCard">
+      <h2 data-mw="update"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Lanzar update — a todas las semillas plantadas</h2>
+      <div class="hint">Construye una <b>actualización</b> con el sistema <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> (saneado: sin tus correos, dominio ni Firebase) más los grupos que marques,
+        la verifica (<span class="mono">node --check</span> de todo el código + sha256 por archivo) y la publica en el <b>Bytgon Cloud</b>.
+        Cada Bytgon nacido de una semilla verá «Nueva versión disponible» en su panel, pondrá la contraseña si la pides, y se actualizará SOLO:
+        descarga verificada → copia de seguridad → aplicar → reiniciar → comprobar → y vuelta atrás si algo falla.
+        Nunca viajan credenciales ni conversaciones; nunca se pisan <span class="mono">.env</span>, memoria, historial, datos ni skills del usuario.</div>
+      <div class="flex" style="margin-bottom:8px">
+        <span class="pill" id="upCloudPill"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cloud"/></svg> …</span>
+        <span class="pill" id="upVerPill"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> versión actual …</span>
+        <span class="faint" id="upTokenNote" style="font-size:11px;flex:1;min-width:200px"></span>
+      </div>
+      <div class="flex" style="margin-bottom:8px">
+        <label class="chk">versión <input type="text" id="upVersion" style="width:90px" placeholder="170" title="por defecto: la siguiente al mayor CHANGELOG_vNNN"></label>
+        <label class="chk" style="flex:1;min-width:240px">contraseña (opcional) <input type="password" id="upPass" placeholder="si la pones, cada semilla la pedirá para actualizarse" autocomplete="new-password"></label>
+      </div>
+      <textarea id="upNotes" rows="3" placeholder="Notas de la versión (lo que verá cada semilla en su aviso): qué mejora, qué arregla…" style="margin-bottom:8px"></textarea>
+      <div id="upGroups" style="margin-bottom:8px"><span class="dim">Cargando grupos…</span></div>
+      <div class="flex" style="margin-bottom:8px">
+        <button class="primary" id="upBuild"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-microscope"/></svg> Construir y verificar</button>
+        <button class="brote" id="upPublish" disabled title="primero construye y verifica"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Publicar a todas las semillas</button>
+        <span class="dim" id="upInfo" style="font-size:11.5px"></span>
+      </div>
+      <div class="bar hidden" id="upBar" style="margin-bottom:8px"><i id="upBarI" style="width:6%"></i></div>
+      <div class="logbox hidden" id="upLog"></div>
+      <div id="upResult" style="margin-top:8px"></div>
+      <div style="margin-top:12px"><b style="font-size:12px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-package"/></svg> Releases construidos</b>
+        <div class="faint" style="font-size:10.5px;margin:2px 0 6px">Viven en <span class="mono">.bytgon-sync/releases/</span> (fuera de GitHub y de la web). <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> = publicado en el cloud.</div>
+        <div id="upReleases"><span class="dim">…</span></div>
+      </div>
+    </div>
+
+    <!-- ============ 📡 INSTALACIONES (v170) ============ -->
+    <div class="card" id="instCard">
+      <h2 data-mw="inst"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-radio-tower"/></svg> Instalaciones — quién reclama tus actualizaciones</h2>
+      <div class="hint">Cada Bytgon plantado se registra en el cloud con un identificador anónimo y avisa cuando reclama una versión:
+        dominio o IP, versión, última reclamación y latido. Sin credenciales ni datos personales.</div>
+      <div class="flex" style="margin-bottom:8px"><button class="sm" id="instReload"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Actualizar lista</button><span class="faint" id="instInfo" style="font-size:11px"></span></div>
+      <div id="instTable"><span class="dim">…</span></div>
+    </div>
+
+    <!-- ============ 📦 GUARDADO APARTE (v223) ============ -->
+    <div class="card" id="aparteCard">
+      <h2 data-mw="aparte"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-archive"/></svg> Guardado aparte — lo que ya no es parte de Bytgon</h2>
+      <div class="hint">Cuando una herramienta antigua se sustituye por otra mejor, la antigua <b>no se borra</b>: deja de viajar en las semillas
+        y en las actualizaciones, y cada instalación la mueve a <span class="mono">.archivo/</span> (una carpeta que ni se sirve ni viaja), con un índice
+        para devolverla a su sitio. Solo se aparta lo que está <b>exactamente como se repartió</b>: lo que tú hayas cambiado, se queda donde está.</div>
+      <div id="aparteBox"><span class="dim">…</span></div>
+    </div>
+
+    <!-- ============ 📦 INVENTARIO ============ -->
+    <div class="card" id="invCard">
+      <h2 data-mw="inv"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-package"/></svg> Inventario — qué es cada cosa</h2>
+      <div class="hint">Todo tu árbol, clasificado por el manifiesto canónico (<span class="mono">assets/bytgon-manifest.js</span> — el mismo
+        que pinta las etiquetas <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> en los árboles de la casa). Los «sin clasificar» no viajan en las semillas: revísalos.</div>
+      <div id="catsBox"><span class="dim">Cargando…</span></div>
+      <div style="margin-top:10px">
+        <b style="font-size:12px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-help"/></svg> Sin clasificar (<span id="otrosN">…</span>)</b>
+        <div class="otros" id="otrosBox" style="margin-top:6px">…</div>
+      </div>
+    </div>
+
+    <!-- ============ 🗂 SEMILLAS GUARDADAS ============ -->
+    <div class="card" id="seedsCard">
+      <h2 data-mw="seeds"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folders"/></svg> Semillas guardadas</h2>
+      <div class="hint">Viven en la central (<span class="mono">.bytgon-sync/semillas/</span> — fuera de GitHub y de la web). Descárgalas
+        por aquí y compártelas como quieras.</div>
+      <div id="seedsList"><span class="dim">…</span></div>
+    </div>
+
+    <!-- ============ 📖 GUÍA ============ -->
+    <div class="card" id="guiaCard">
+      <h2 data-mw="guia"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-book-open"/></svg> Guía — cómo se planta una semilla</h2>
+      <div class="guia">
+        <p><b>Para tu amigo (o para el mundo) — nace en UN paso (v166):</b></p>
+        <p style="margin:8px 0"><b>Sin terminal:</b> usa <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> Plantar de arriba — enlace de una línea para la consola web del proveedor,
+        cloud-init al crear el VPS, o siembra por SSH desde aquí mismo.<br>
+        <b>Con el zip a mano:</b> 1 · <code>unzip semilla-bytgon-*.zip -d /opt/bytgon && cd /opt/bytgon</code> ·
+        2 · <code>sudo bash scripts/instalar-bytgon.sh</code> (instala Node 22 + npm si faltan, dependencias, servicio, nginx :80 y firewall) ·
+        3 · abre el enlace que te enseña al terminar (<code>http://SU-IP/setup.html?token=…</code>: lleva tu pase de instalación) → escribe tu correo → «Crear mi acceso y entrar». La IA se conecta después, desde el panel. ¿Perdiste el enlace? <code>sudo bash scripts/instalar-bytgon.sh --enlace</code></p>
+        <p style="margin:8px 0">¿IP, dominio, SSL? <b>Con la IP basta</b>: nginx en el puerto 80 lo deja en <code>http://SU-IP/</code>; para micrófono/cámara
+        <code>https://SU-IP/</code> (autofirmado, acepta el aviso una vez); y si un día le apunta un dominio, Bytgon crea el HTTPS real solo.
+        La semilla lleva dentro <b>README_BYTGON.md</b> con todo esto, <b>.env.example</b> y <b>SANEADO.md</b>. En Windows/Mac: <code>npm install</code> + <code>node server.js</code>.</p>
+        <p style="margin:8px 0"><b>El ciclo de la vida:</b> tu amigo crece su Bytgon, entrena su dragón, mejora su código… y un día abre SU
+        <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> Semilla Lab y planta otra. <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-heart"/></svg></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="busy"><div style="text-align:center"><div class="spin"></div><div id="busyMsg" class="dim" style="margin-top:10px">…</div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) -->
+<script src="/assets/semilla-aparte.js?v=223"></script><!-- v223: guardado aparte + escáner -->
+<script>
+'use strict';
+const FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey:"TU_FIREBASE_API_KEY", authDomain:"TU-PROYECTO.firebaseapp.com", projectId:"TU-PROYECTO-FIREBASE" };
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtMB = b => ((Number(b)||0)/1048576).toFixed(1)+' MB';
+const fmtDate = t => { try{ return new Date(t).toLocaleString(); }catch(e){ return ''; } };
+function toast(m,ms=3600){ const t=$('#toast'); BytgonEmoji.setText(t,m); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',ms); }
+function busy(on,msg){ $('#busy').classList.toggle('on',!!on); if(msg)BytgonEmoji.setText($('#busyMsg'),msg); }
+
+$('#loginBtn').onclick = async () => { try{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }catch(e){ BytgonEmoji.setText($('#loginErr'),e.message); } };
+auth.onAuthStateChanged(u => {
+  if (u){ $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); BytgonEmoji.setText($('#whoPill'),u.email||''); boot(); }
+  else { $('#login').classList.remove('hidden'); $('#app').classList.add('hidden'); }
+});
+async function idToken(){ const u=auth.currentUser; if(!u) throw new Error('Sin sesión'); return u.getIdToken(); }
+async function api(action, body, params){
+  const tok = await idToken();
+  const r = body!==undefined
+    ? await fetch('/api/replica?action='+encodeURIComponent(action), { method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok}, body:JSON.stringify(body) })
+    : await fetch('/api/replica?'+new URLSearchParams({ action, ...(params||{}) }), { headers:{ Authorization:'Bearer '+tok } });
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok && d.ok!==true) throw Object.assign(new Error(d.error||('HTTP '+r.status)),{data:d});
+  return d;
+}
+
+/* ================= estado ================= */
+let INV=null, PRESET='clean', pollTimer=null;
+const CAT_META = {
+  system:  ['🐲','Sistema Bytgon','va SIEMPRE en toda semilla'],
+  optional:['📦','Grupos opcionales','tú eliges abajo'],
+  docs:    ['📚','Docs',''],
+  runtime: ['💾','Tus datos vivos','solo en el respaldo'],
+  secret:  ['🔑','Secretos','JAMÁS viajan'],
+  heavy:   ['🗿','Peso muerto','nunca hace falta'],
+  otros:   ['❔','Sin clasificar','no viajan (revísalos)'],
+};
+
+async function boot(){
+  try{
+    await loadInventory();
+    BytgonEmoji.setText($('#envPill'),'🖥 central'); $('#envPill').className='pill good';
+    await loadSeeds();
+    loadTickets();          // v166 🌱
+    loadReleaseInfo();      // v170 🚀 (sin bloquear)
+    loadInstalaciones();    // v170 📡 (sin bloquear)
+    if(window.SeedAparte) SeedAparte.boot();   // v223 📦 (sin bloquear)
+    refreshPlanInfo();
+  }catch(e){
+    if(e.data && e.data.not_local){
+      BytgonEmoji.setText($('#envPill'),'☁ serverless'); $('#envPill').className='pill warnp';
+      $('#srvNote').classList.remove('hidden');
+      $('#srvNote').innerHTML='<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg> <b>Las semillas nacen en tu CENTRAL</b> (VPS/Desktop). Estás en un despliegue serverless — abre este lab desde el dominio de tu VPS.';
+    } else toast('❌ '+e.message);
+  }
+}
+$('#btnReload').onclick=()=>{ boot(); };
+
+/* ================= 📦 INVENTARIO ================= */
+async function loadInventory(){
+  busy(true,'Inventariando el árbol… (la primera vez puede tardar un poco)');
+  try{
+    INV = await api('inventory');
+    BytgonEmoji.setText($('#invPill'), '🐲 '+((INV.cats.system&&INV.cats.system.files)||0)+' archivos de sistema');
+    const maxB = Math.max(...Object.values(INV.cats).map(c=>c.bytes||0), 1);
+    $('#catsBox').innerHTML = BytgonEmoji.html(Object.entries(CAT_META).filter(([k])=>INV.cats[k]).map(([k,[em,lbl,note]])=>{
+      const c=INV.cats[k];
+      return `<div class="catrow"><span class="cn">${em} <b>${lbl}</b></span>
+        <span class="cb"><span class="bar"><i style="width:${Math.max(2,Math.round(c.bytes/maxB*100))}%"></i></span></span>
+        <span class="cm">${c.files} arch · ${fmtMB(c.bytes)}</span></div>`
+        + (note?`<div class="faint" style="margin:-3px 0 7px 160px;font-size:10.5px">${note}</div>`:'');
+    }).join(''));
+    BytgonEmoji.setText($('#otrosN'), (INV.cats.otros&&INV.cats.otros.files)||0);
+    BytgonEmoji.setText($('#otrosBox'), (INV.otros||[]).map(o=>'/'+o.path).join('\n') || '— nada: todo clasificado —');
+    paintGroups();
+  } finally { busy(false); }
+}
+function paintGroups(){
+  const gm = INV.groupsMeta||{};
+  $('#groupsBox').innerHTML = BytgonEmoji.html(Object.entries(gm).map(([id,g])=>{
+    const st = INV.groups[id]||{files:0,bytes:0};
+    const on = !!(g.def && g.def[PRESET]);
+    return `<div class="grow">
+      <input type="checkbox" data-g="${id}" ${on?'checked':''} ${st.files?'':'disabled title="No hay archivos de este grupo en tu árbol"'}>
+      <div class="lbl"><b>${g.emoji} ${esc(g.label)}</b><div class="ds">${esc(g.desc)}</div></div>
+      <span class="meta">${st.files} arch · ${fmtMB(st.bytes)}</span>
+    </div>`;
+  }).join(''));
+  $$('#groupsBox [data-g]').forEach(cb=>{ cb.onchange=refreshPlanInfo; });
+}
+function currentGroups(){
+  const out={}; $$('#groupsBox [data-g]').forEach(cb=>{ out[cb.dataset.g]=cb.checked; });
+  return out;
+}
+$$('#crearCard .preset').forEach(p=>{ p.onclick=()=>{
+  PRESET=p.dataset.preset;
+  $$('#crearCard .preset').forEach(x=>x.classList.toggle('on',x===p));
+  $('#optSan').checked = PRESET!=='backup';
+  paintGroups(); refreshPlanInfo();
+};});
+async function refreshPlanInfo(){
+  if(!INV) return;
+  try{
+    const d = await api('plan',{ preset:PRESET, groups:currentGroups(), sanitize:$('#optSan').checked, licencia:$('#optLic').value, credit:$('#optCredit').value });
+    BytgonEmoji.setText($('#planInfo'), `saldrán ${d.files} archivos (${fmtMB(d.bytes)}) + ${d.generated.length} generados (${d.generated.join(', ')})`);
+  }catch(e){ $('#planInfo').textContent=''; }
+}
+$('#optSan').onchange=refreshPlanInfo; $('#optLic').onchange=refreshPlanInfo; $('#optCredit').onchange=refreshPlanInfo;
+
+/* ================= 🌱 CREAR ================= */
+$('#btnCrear').onclick = async ()=>{
+  if(window.SeedAparte && !(await SeedAparte.guard())) return;   /* v223: no se construye con un servidor anterior a lo instalado */
+  try{
+    $('#btnCrear').disabled=true;
+    $('#jobBar').classList.remove('hidden'); $('#jobLog').classList.remove('hidden');
+    $('#jobLog').textContent='arrancando…'; $('#jobResult').innerHTML='';
+    const d = await api('start',{ preset:PRESET, groups:currentGroups(), sanitize:$('#optSan').checked,
+      licencia:$('#optLic').value, credit:$('#optCredit').value, ensayo:$('#optEnsayo').checked });
+    pollJob(d.id);
+  }catch(e){ toast('❌ '+e.message); $('#btnCrear').disabled=false; }
+};
+function pollJob(id){
+  clearInterval(pollTimer);
+  let ticks=0;
+  pollTimer=setInterval(async ()=>{
+    ticks++;
+    try{
+      const d = await api('status', undefined, { id });
+      const j=d.job;
+      BytgonEmoji.setText($('#jobLog'), j.log.join('\n'));
+      $('#jobLog').scrollTop = $('#jobLog').scrollHeight;
+      $('#jobBarI').style.width = Math.min(94, 8+ticks*3)+'%';
+      if(j.state==='running') return;
+      clearInterval(pollTimer);
+      $('#btnCrear').disabled=false;
+      $('#jobBarI').style.width='100%';
+      if(j.state==='done'){
+        const r=j.result;
+        const ens = r.ensayo ? ` · 🧪 nace viva en ${r.ensayo.seconds}s` : '';
+        $('#jobResult').innerHTML = BytgonEmoji.html(`<div class="seedrow" style="border-color:var(--brote)">
+          <div style="font-size:22px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg></div>
+          <div class="nm"><b>${esc(r.pack.name)}</b><br><span class="faint">${r.pack.files} archivos · ${fmtMB(r.pack.bytes)} · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-microscope"/></svg> ${r.verify.checked} js verificados${ens}${r.pack.sanFiles?` · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-eraser"/></svg> ${r.pack.sanFiles} archivos saneados`:''}</span></div>
+          <button class="brote sm" data-dl="${esc(r.pack.name)}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg> Descargar</button></div>`);
+        $('#jobResult [data-dl]').onclick = ()=>downloadSeed(r.pack.name);
+        toast('🌱 Semilla creada y verificada');
+        loadSeeds();
+      } else {
+        $('#jobResult').innerHTML = BytgonEmoji.html(`<div class="bignote"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> ${esc(j.error||'falló')}</div>`);
+        if(window.SeedAparte && j.result && j.result.scan) SeedAparte.renderScan($('#jobResult'), j.result.scan, ()=>$('#btnCrear').click());   /* v223 */
+        toast('❌ '+(j.error||'el trabajo falló'),6000);
+      }
+    }catch(e){ /* si el server reinicia, el sondeo muere solo */ clearInterval(pollTimer); $('#btnCrear').disabled=false; toast('❌ '+e.message); }
+  }, 1200);
+}
+
+/* ================= 🗂 SEMILLAS ================= */
+async function downloadSeed(name){
+  try{
+    const tok = await idToken();
+    const a=document.createElement('a');
+    a.href='/api/replica?action=download&name='+encodeURIComponent(name)+'&t='+encodeURIComponent(tok);
+    a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  }catch(e){ toast('❌ '+e.message); }
+}
+async function loadSeeds(){
+  try{
+    const d = await api('semillas');
+    fillSeedSelect(d.semillas);   // v166 🌱 (selector de Plantar)
+    if(!d.semillas.length){ $('#seedsList').innerHTML='<span class="dim">Aún no hay semillas. Crea la primera arriba — tu Bytgon está deseando reproducirse. <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg></span>'; return; }
+    $('#seedsList').innerHTML = BytgonEmoji.html(d.semillas.map(s=>`<div class="seedrow">
+      <div style="font-size:20px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-egg"/></svg></div>
+      <div class="nm">${esc(s.name)}<br><span class="faint">${fmtMB(s.size)} · ${fmtDate(s.mtime)}</span></div>
+      <button class="brote sm" data-dl="${esc(s.name)}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg> Descargar</button>
+      <button class="danger sm" data-del="${esc(s.name)}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg></button>
+    </div>`).join(''));
+    $$('#seedsList [data-dl]').forEach(b=>{ b.onclick=()=>downloadSeed(b.dataset.dl); });
+    $$('#seedsList [data-del]').forEach(b=>{ b.onclick=async ()=>{
+      if(!confirm('¿Borrar esta semilla? (el zip se elimina de la central)')) return;
+      try{ await api('semilla-delete',{ name:b.dataset.del }); loadSeeds(); toast('🗑 Semilla borrada'); }catch(e){ toast('❌ '+e.message); }
+    };});
+  }catch(e){ $('#seedsList').innerHTML='<span class="dim">—</span>'; }
+}
+
+/* ================= 🌱 PLANTAR (v166) ================= */
+let plTimer=null;
+function plSeedName(){ return $('#plSeed').value; }
+function fillSeedSelect(list){
+  const sel=$('#plSeed'); const cur=sel.value;
+  sel.innerHTML = BytgonEmoji.html((list&&list.length) ? list.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} (${fmtMB(s.size)})</option>`).join('')
+                                      : '<option value="">— crea una semilla arriba —</option>');
+  if(cur && list.some(s=>s.name===cur)) sel.value=cur;
+}
+function copiar(txt){
+  try{ navigator.clipboard.writeText(txt).then(()=>toast('📋 copiado'), ()=>toast('no pude copiar: selecciona el texto y copia a mano')); }
+  catch(e){ toast('no pude copiar: selecciona el texto y copia a mano'); }
+}
+async function loadTickets(){
+  try{
+    const d=await api('tickets');
+    const sshOk = !!(d.ssh && d.ssh.ssh && d.ssh.scp);
+    BytgonEmoji.setText($('#plSshPill'), sshOk ? '🔌 ssh listo en la central' : '🔌 la central no tiene ssh/scp');
+    $('#plSshPill').className = 'pill '+(sshOk?'good':'warnp');
+    if(!d.tickets.length){ $('#plTickets').innerHTML='<span class="dim">Aún no hay enlaces. Crea uno con <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg>.</span>'; return; }
+    $('#plTickets').innerHTML = BytgonEmoji.html(d.tickets.map(t=>{
+      const st = t.status==='activo' ? '<span class="pill good">activo</span>' : '<span class="pill bad">'+esc(t.status)+'</span>';
+      const brotes = (t.sprouts||[]).map(s=>`<div><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg> <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--cyan)">${esc(s.url)}</a> <span class="faint">${fmtDate(s.at)}${s.node?' · Node '+esc(s.node):''}</span></div>`).join('');
+      return `<div class="seedrow"><div style="font-size:18px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ticket"/></svg></div>
+        <div class="nm">${esc(t.label||t.seed)} ${st}<br><span class="faint">${esc(t.seed)} · ${t.downloads}/${t.maxUses} usos · caduca ${fmtDate(t.expiresAt)}</span>
+          ${t.links?`<div class="otros" style="margin-top:6px;max-height:none;user-select:all">${esc(t.links.comando)}</div>`:''}
+          ${brotes?`<div style="margin-top:6px">${brotes}</div>`:''}</div>
+        ${t.links?`<button class="sm" data-tcopy="${esc(t.links.comando)}" title="copiar el comando"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-clipboard-list"/></svg></button>`:''}
+        <button class="danger sm" data-tdel="${esc(t.id)}" title="borrar el enlace"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg></button></div>`;
+    }).join(''));
+    $$('#plTickets [data-tcopy]').forEach(b=>{ b.onclick=()=>copiar(b.dataset.tcopy); });
+    $$('#plTickets [data-tdel]').forEach(b=>{ b.onclick=async()=>{
+      if(!confirm('¿Borrar este enlace de siembra? Dejará de funcionar.')) return;
+      try{ await api('ticket-delete',{ id:b.dataset.tdel }); loadTickets(); toast('🗑 enlace borrado'); }catch(e){ toast('❌ '+e.message); }
+    };});
+  }catch(e){ $('#plTickets').innerHTML='<span class="dim">—</span>'; }
+}
+$('#plTicket').onclick = async ()=>{
+  const seed=plSeedName(); if(!seed) return toast('Crea (o elige) una semilla primero');
+  try{
+    $('#plTicket').disabled=true;
+    const d=await api('ticket',{ seed, dias:$('#plDias').value, usos:$('#plUsos').value, origin:location.origin,
+      dominio:$('#plDominio').value.trim(), label:'enlace · '+seed.replace(/^semilla-bytgon-/,'').replace(/\.zip$/,'') });
+    BytgonEmoji.setText($('#plCmd'),d.ticket.links.comando); $('#plCmd').classList.remove('hidden'); $('#plCopyCmd').classList.remove('hidden');
+    BytgonEmoji.setText($('#plCmdInfo'),`válido ${$('#plDias').value} días · ${$('#plUsos').value} usos · central: ${d.ticket.base}`);
+    $('#plCloud').value=d.cloud_init;
+    toast('🎟 Enlace de siembra creado — cópialo y pégalo en la consola del VPS'); loadTickets();
+  }catch(e){ toast('❌ '+e.message); }
+  $('#plTicket').disabled=false;
+};
+$('#plCopyCmd').onclick = ()=>copiar($('#plCmd').textContent);
+$('#plCopyCloud').onclick = ()=>{ if(!$('#plCloud').value) return toast('crea primero el enlace de siembra (A)'); copiar($('#plCloud').value); };
+function plDestino(){
+  return { host:$('#plHost').value.trim(), port:$('#plPort').value.trim()||'22', user:$('#plUser').value.trim()||'root',
+           dir:$('#plDir').value.trim()||'/opt/bytgon', dominio:$('#plDominio').value.trim() };
+}
+$('#plCheck').onclick = async ()=>{
+  const dst=plDestino(); if(!dst.host) return toast('Escribe la IP del VPS');
+  $('#plCheckMsg').textContent='probando…';
+  try{
+    const d=await api('plantar-check',dst);
+    $('#plCheckMsg').innerHTML = BytgonEmoji.html((d.tcp.ok ? `<span style="color:var(--ok)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> ${esc(dst.host)}:${esc(dst.port)} responde (${d.tcp.ms} ms)</span>`
+                                           : `<span style="color:var(--danger)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> ${esc(dst.host)}:${esc(dst.port)} no responde (${esc(d.tcp.error||'')}) — ¿IP correcta? ¿SSH abierto?</span>`)
+      + ((d.ssh && d.ssh.ssh && d.ssh.scp) ? '' : ' · <span style="color:var(--danger)">la central no tiene ssh/scp (apt install openssh-client)</span>'));
+  }catch(e){ $('#plCheckMsg').innerHTML=BytgonEmoji.html('<span style="color:var(--danger)">'+esc(e.message)+'</span>'); }
+};
+$('#plSow').onclick = async ()=>{
+  const seed=plSeedName(); if(!seed) return toast('Crea (o elige) una semilla primero');
+  const dst=plDestino(); if(!dst.host) return toast('Escribe la IP del VPS');
+  const password=$('#plPass').value, privateKey=$('#plKey').value.trim();
+  if(!password && !privateKey) return toast('Hace falta la contraseña o la clave privada del VPS');
+  if(!confirm(`¿Plantar «${seed}» en ${dst.user}@${dst.host}:${dst.dir}?\nEn ese servidor se instalarán Node, el servicio, nginx y el firewall.`)) return;
+  try{
+    $('#plSow').disabled=true; $('#plBar').classList.remove('hidden'); $('#plLog').classList.remove('hidden');
+    $('#plLog').textContent='arrancando…'; $('#plResult').innerHTML='';
+    const d=await api('plantar-ssh',{ ...dst, seed, password, privateKey, origin:location.origin });
+    $('#plPass').value='';
+    plPoll(d.id);
+  }catch(e){ toast('❌ '+e.message,6000); $('#plSow').disabled=false; }
+};
+function plPoll(id){
+  clearInterval(plTimer); let ticks=0;
+  plTimer=setInterval(async ()=>{
+    ticks++;
+    try{
+      const d=await api('status',undefined,{ id }); const j=d.job;
+      BytgonEmoji.setText($('#plLog'),j.log.join('\n')); $('#plLog').scrollTop=$('#plLog').scrollHeight;
+      $('#plBarI').style.width=Math.min(94, 6+ticks*1.2)+'%';
+      if(j.state==='running') return;
+      clearInterval(plTimer); $('#plSow').disabled=false; $('#plBarI').style.width='100%';
+      if(j.state==='done'){
+        const r=j.result;
+        $('#plResult').innerHTML=BytgonEmoji.html(`<div class="seedrow" style="border-color:var(--brote)"><div style="font-size:22px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sprout"/></svg></div>
+          <div class="nm"><b>Bytgon vive en <a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--cyan)">${esc(r.url)}</a></b><br>
+          <span class="faint">${r.setupUrl?'Dale a tu amigo ESTE enlace: lleva su pase de instalación, y solo con él se crea el acceso de dueño. Lo abre, escribe su correo y entra.':'Tu amigo abre esa URL, escribe su correo y entra.'}${r.httpsUrl?` Con micrófono: ${esc(r.httpsUrl)} (acepta el aviso una vez).`:''}</span>
+          ${r.setupUrl?`<div class="otros" style="max-height:none;user-select:all;margin-top:4px">${esc(r.setupUrl)}</div>`:''}</div></div>`);
+        toast('🌱 ¡Plantado! Bytgon ya vive en '+r.url, 7000); loadTickets();
+      } else {
+        $('#plResult').innerHTML=BytgonEmoji.html(`<div class="bignote"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> ${esc(j.error||'falló')}</div>`); toast('❌ '+(j.error||'la siembra falló'),7000);
+      }
+    }catch(e){ clearInterval(plTimer); $('#plSow').disabled=false; toast('❌ '+e.message); }
+  },1500);
+}
+
+/* ================= 🚀 LANZAR UPDATE (v170) ================= */
+let upTimer=null, UPINFO=null, UPBUILT=null;
+const shortSha = s => s ? String(s).slice(0,12)+'…' : '—';
+async function loadReleaseInfo(){
+  try{
+    const d=await api('release-info'); UPINFO=d;
+    BytgonEmoji.setText($('#upCloudPill'),'☁ '+String(d.cloud_url||'').split('://').pop());
+    $('#upCloudPill').className='pill '+(d.publish_token_set?'good':'warnp');
+    $('#upCloudPill').title=BytgonEmoji.text(d.publish_token_set?'clave de publicación configurada en el .env de la central':'sin clave de publicación'); window.__cloudBase=String(d.cloud_url||'https://api.bytgon.com/api/cloud').replace(/\/api\/cloud$/,'');
+    BytgonEmoji.setText($('#upVerPill'),'Esta central v'+d.current_version+(d.last_published?' · última publicada v'+d.last_published:'')+' · próxima v'+d.next_version);
+    BytgonEmoji.setText($('#upTokenNote'), d.publish_token_set
+      ? 'clave de publicación configurada · las semillas verán lo que publiques aquí'
+      : 'para publicar: añade BYTGON_CLOUD_PUBLISH_TOKEN=… (la misma clave que tiene el Bytgon Cloud) al .env de la central y reinicia el servicio');
+    if(!$('#upVersion').value) $('#upVersion').value=d.next_version;
+    paintUpGroups(d.groupsMeta||{});
+    paintReleases(d.releases||[]);
+  }catch(e){ BytgonEmoji.setText($('#upTokenNote'),'⚠ '+e.message); $('#upReleases').innerHTML='<span class="dim">—</span>'; }
+}
+function paintUpGroups(gm){
+  const st = (INV&&INV.groups)||{};
+  $('#upGroups').innerHTML = BytgonEmoji.html('<div class="faint" style="font-size:11px;margin-bottom:4px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> El sistema va SIEMPRE. Grupos opcionales que viajan en esta actualización:</div>'
+    + Object.entries(gm).map(([id,g])=>{
+      const n=(st[id]&&st[id].files)||0;
+      const on = !!(g.def && g.def.clean);
+      const warn = id==='web' ? ' <span style="color:var(--warn)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> tu marca personal: pisaría la portada de cada semilla</span>' : '';
+      return `<label class="chk" style="margin:0 12px 6px 0" title="${esc(g.desc||'')}"><input type="checkbox" data-ug="${id}" ${on?'checked':''} ${n?'':'disabled'}> ${g.emoji} ${esc(g.label)} <span class="faint">(${n})</span>${warn}</label>`;
+    }).join(''));
+}
+function upGroups(){ const o={}; $$('#upGroups [data-ug]').forEach(cb=>{ o[cb.dataset.ug]=cb.checked; }); return o; }
+function upVersion(){ const v=$('#upVersion').value.trim(); if(!/^\d{1,6}(\.\d{1,6}){0,3}$/.test(v)){ toast('Versión no válida: usa un número como 170 o 170.1'); return null; } return v; }
+function upShowJob(on){ $('#upBar').classList.toggle('hidden',!on); $('#upLog').classList.toggle('hidden',!on); if(on){ $('#upLog').textContent='arrancando…'; $('#upBarI').style.width='6%'; } }
+function upPoll(id, onDone){
+  clearInterval(upTimer); let ticks=0;
+  upTimer=setInterval(async ()=>{
+    ticks++;
+    try{
+      const d=await api('status',undefined,{ id }); const j=d.job;
+      BytgonEmoji.setText($('#upLog'),j.log.join('\n')); $('#upLog').scrollTop=$('#upLog').scrollHeight;
+      $('#upBarI').style.width=Math.min(94, 6+ticks*2)+'%';
+      if(j.state==='running') return;
+      clearInterval(upTimer); $('#upBarI').style.width='100%';
+      onDone(j);
+    }catch(e){ clearInterval(upTimer); onDone({ state:'error', error:e.message }); }
+  },1200);
+}
+$('#upBuild').onclick = async ()=>{
+  const version=upVersion(); if(!version) return;
+  if(window.SeedAparte && !(await SeedAparte.guard())) return;   /* v223 */
+  try{
+    $('#upBuild').disabled=true; $('#upPublish').disabled=true; UPBUILT=null; $('#upResult').innerHTML=''; upShowJob(true);
+    const d=await api('release-build',{ version, notes:$('#upNotes').value, groups:upGroups() });
+    upPoll(d.id, j=>{
+      $('#upBuild').disabled=false;
+      if(j.state==='done'){
+        const r=j.result; UPBUILT=r;
+        const files=(r.filesList||[]).map(f=>`${f.path}  ${(f.size/1024).toFixed(1)} KB  ${String(f.sha256).slice(0,10)}`).join('\n');
+        $('#upResult').innerHTML=BytgonEmoji.html(`<div class="seedrow" style="border-color:var(--brote);display:block">
+          <div class="flex"><div style="font-size:22px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg></div><div class="nm"><b>${esc(r.name)}</b> — v${esc(r.version)} lista y verificada<br>
+            <span class="faint">${r.files} archivos · ${fmtMB(r.size)} · sha256 <span class="mono">${esc(shortSha(r.sha256))}</span> · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-microscope"/></svg> node --check ✓ ${r.verify.checked} js${r.sanFiles?` · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-eraser"/></svg> ${r.sanFiles} saneados`:''}${r.changelog?` · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> ${esc(r.changelog)}`:''}</span></div></div>
+          <details class="updet" style="margin-top:6px"><summary>ver los ${r.files} archivos</summary><div class="upfiles">${esc(files)}</div></details></div>`);
+        $('#upPublish').disabled=false; $('#upPublish').title=BytgonEmoji.text('publicar v'+r.version+' en el Bytgon Cloud');
+        toast('🔬 Release v'+r.version+' construido y verificado'); loadReleaseInfo();
+      } else {
+        $('#upResult').innerHTML=BytgonEmoji.html(`<div class="bignote"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> ${esc(j.error||'falló')}</div>`); if(window.SeedAparte && j.result && j.result.scan) SeedAparte.renderScan($('#upResult'), j.result.scan, ()=>$('#upBuild').click()); /* v223 */ toast('❌ '+(j.error||'el release falló'),7000);
+      }
+    });
+  }catch(e){ toast('❌ '+e.message,6000); $('#upBuild').disabled=false; }
+};
+async function publishVersion(version){
+  if(window.SeedAparte && !(await SeedAparte.guard())) return;   /* v223 */
+  if(UPINFO && !UPINFO.publish_token_set){ toast('Falta BYTGON_CLOUD_PUBLISH_TOKEN en el .env de la central (y reiniciar el servicio)',7000); return; }
+  const pass=$('#upPass').value;
+  if(!confirm(`¿Publicar v${version} para TODAS las semillas?${pass?'\nCon contraseña: cada semilla la pedirá al actualizarse.':'\nSin contraseña: cualquier semilla podrá actualizarse al pulsar.'}`)) return;
+  try{
+    $('#upPublish').disabled=true; $('#upBuild').disabled=true; upShowJob(true);
+    const d=await api('release-publish',{ version, password:pass, notes:$('#upNotes').value||undefined });
+    upPoll(d.id, j=>{
+      $('#upBuild').disabled=false; $('#upPublish').disabled=!UPBUILT;
+      if(j.state==='done'){
+        const r=j.result; $('#upPass').value='';
+        $('#upResult').innerHTML=BytgonEmoji.html(`<div class="seedrow" style="border-color:var(--brote)"><div style="font-size:22px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg></div>
+          <div class="nm"><b>v${esc(r.version)} publicada para todas las semillas</b>${r.requires_password?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock"/></svg> con contraseña':''}<br>
+          <span class="faint">${fmtMB(r.size)} en ${r.parts} partes · sha256 <span class="mono">${esc(shortSha(r.sha256))}</span></span>${r.notified?`<br><span class="faint">Aviso enviado al momento (solo el aviso: cada dueño decide si actualiza y cuándo): ${r.notified.done.filter(x=>x.ok).length} de ${r.notified.targets} instalaciones${r.notified.pending?` (${r.notified.pending} sin responder aún)`:''} — ${r.notified.done.map(x=>esc(x.domain||x.seed_id)+' '+(x.ok?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg> '+esc(x.code||'aviso recibido'):'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> '+esc(x.code||''))).join(' · ')}. Las que no reciban el aviso lo verán al abrir su panel, con el enlace de un clic o como mucho en 6 h.</span>`:'<br><span class="faint">Cada instalación recibe solo el AVISO al momento (actualizar es decisión de cada dueño); si no está en línea, lo verá al abrir su panel o como mucho en 6 h.</span>'}</div></div>`);
+        toast('🚀 v'+r.version+' publicada',6000); loadReleaseInfo(); loadInstalaciones();
+      } else { $('#upResult').innerHTML=BytgonEmoji.html(`<div class="bignote"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg> ${esc(j.error||'falló')}</div>`); toast('❌ '+(j.error||'no se pudo publicar'),8000); }
+    });
+  }catch(e){ toast('❌ '+e.message,7000); $('#upPublish').disabled=false; $('#upBuild').disabled=false; }
+}
+$('#upPublish').onclick = ()=>{ const v=(UPBUILT&&UPBUILT.version)||upVersion(); if(v) publishVersion(v); };
+function paintReleases(list){
+  if(!list.length){ $('#upReleases').innerHTML='<span class="dim">Aún no hay releases. Construye el primero con <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-microscope"/></svg>.</span>'; return; }
+  $('#upReleases').innerHTML=BytgonEmoji.html(list.map(r=>`<div class="seedrow">
+    <div style="font-size:18px">${r.published?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg>':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-package"/></svg>'}</div>
+    <div class="nm"><b>v${esc(r.version)}</b> · ${esc(r.name)}<br><span class="faint">${fmtMB(r.size)} · ${r.files||'?'} archivos · ${fmtDate(r.built_at||r.mtime)} · sha256 ${esc(shortSha(r.sha256))}${r.published?` · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg> publicado ${fmtDate(r.published.at)}${r.published.requires_password?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-lock"/></svg>':''}`:' · sin publicar'}</span>
+      ${r.notes?`<div class="faint" style="white-space:pre-wrap;margin-top:3px">${esc(String(r.notes).slice(0,300))}</div>`:''}${r.published?`<div class="faint" style="margin-top:4px">Enlace para compartir (página pública con notas y descarga manual): <a class="mono" href="${esc((window.__cloudBase||'https://api.bytgon.com')+'/cloud/update/'+r.version)}" target="_blank" rel="noopener">${esc((window.__cloudBase||'https://api.bytgon.com')+'/cloud/update/'+r.version)}</a> <button class="sm" data-rlink="${esc(r.version)}">Copiar</button></div>`:''}</div>
+    <button class="brote sm" data-rpub="${esc(r.version)}" title="publicar en el cloud"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Publicar</button>
+    <button class="sm" data-rdl="${esc(r.version)}" title="descargar el zip"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg></button>
+    <button class="danger sm" data-rdel="${esc(r.version)}" title="borrar el release local"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg></button></div>`).join(''));
+  $$('#upReleases [data-rpub]').forEach(b=>{ b.onclick=()=>publishVersion(b.dataset.rpub); });
+  $$('#upReleases [data-rlink]').forEach(b=>{ b.onclick=()=>{ const u=(window.__cloudBase||'https://api.bytgon.com')+'/cloud/update/'+b.dataset.rlink; navigator.clipboard.writeText(u).then(()=>{ b.textContent='¡Copiado!'; setTimeout(()=>{ b.textContent='Copiar'; },1500); }); }; });
+  $$('#upReleases [data-rdl]').forEach(b=>{ b.onclick=async()=>{ try{ const tok=await idToken(); const a=document.createElement('a'); a.href='/api/replica?action=release-download&version='+encodeURIComponent(b.dataset.rdl)+'&t='+encodeURIComponent(tok); a.download='bytgon-update-'+b.dataset.rdl+'.zip'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('❌ '+e.message); } }; });
+  $$('#upReleases [data-rdel]').forEach(b=>{ b.onclick=async()=>{ if(!confirm('¿Borrar el release v'+b.dataset.rdel+' de la central? (lo ya publicado en el cloud sigue)')) return; try{ await api('release-delete',{ version:b.dataset.rdel }); loadReleaseInfo(); toast('🗑 release borrado'); }catch(e){ toast('❌ '+e.message); } }; });
+}
+
+/* ================= 📡 INSTALACIONES (v170) ================= */
+const shortId = s => s ? String(s).slice(0,8) : '—';
+const ago = t => { if(!t) return '—'; const ms=Date.now()-new Date(t).getTime(); if(!(ms>=0)) return fmtDate(t); const m=Math.round(ms/60000); if(m<1) return 'ahora'; if(m<60) return 'hace '+m+' min'; const h=Math.round(m/60); if(h<48) return 'hace '+h+' h'; return 'hace '+Math.round(h/24)+' d'; };
+async function loadInstalaciones(){
+  $('#instInfo').textContent='consultando el cloud…';
+  try{
+    const d=await api('release-claims');
+    if(!d.ok && d.code==='no-token'){ $('#instInfo').textContent='sin clave de publicación: el cloud no puede contestar'; $('#instTable').innerHTML='<span class="dim">Configura BYTGON_CLOUD_PUBLISH_TOKEN en el .env de la central para ver tus instalaciones.</span>'; return; }
+    const seeds=d.seeds||[], claims=d.claims||[];
+    const bySeed=new Map();
+    for(const s of seeds){ const id=s.seed_id||s.id; if(id) bySeed.set(id,{ ...s, seed_id:id, claims:[] }); }
+    for(const c of claims){ const id=c.seed_id||c.id; if(!id) continue; if(!bySeed.has(id)) bySeed.set(id,{ seed_id:id, domain:c.domain, ip:c.ip, version:c.version_from, claims:[] }); bySeed.get(id).claims.push(c); }
+    const rows=[...bySeed.values()].map(s=>{
+      s.claims.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+      const last=s.claims[0];
+      return { id:s.seed_id, me: !!(d.self_seed_id&&s.seed_id===d.self_seed_id), domain:s.domain||'—', ip:s.ip||(last&&last.ip)||'—', version:s.version||s.current||(last&&last.version_from)||'—',
+        lastClaim: last ? `v${esc(last.version||'?')} · ${ago(last.at)}` : '—', lastClaimT: last?last.at:'', notify: s.notify||null, beat: s.last_seen||s.updated_at||s.seen_at||s.registered_at||s.created_at||'' };
+    }).sort((a,b)=>String(b.lastClaimT||b.beat).localeCompare(String(a.lastClaimT||a.beat)));
+    BytgonEmoji.setText($('#instInfo'),`${rows.length} instalaciones · ${claims.length} reclamaciones${d.errors&&d.errors.length?' · ⚠ '+d.errors.join(' · '):''}`);
+    if(!rows.length){ $('#instTable').innerHTML='<span class="dim">Todavía ninguna instalación se ha registrado en el cloud. Cuando una semilla abra su panel, aparecerá aquí.</span>'; return; }
+    $('#instTable').innerHTML=BytgonEmoji.html(`<div class="tblwrap"><table class="tbl"><thead><tr><th>Semilla</th><th>Dominio</th><th>IP</th><th>Versión</th><th>Última reclamación</th><th>Último aviso</th><th>Latido</th></tr></thead><tbody>`
+      + rows.map(r=>`<tr><td class="mono" title="${esc(r.id)}">${esc(shortId(r.id))}</td><td>${esc(r.domain)}${r.me?' <span class="pill" title="esta misma central: se registra en el cloud como cualquier instalación, pero nunca se autoactualiza">esta central</span>':''}</td><td class="mono">${esc(r.ip)}</td><td><span class="pill">v${esc(r.version)}</span></td><td>${r.lastClaim}</td><td>${r.notify?`v${esc(r.notify.version)} ${r.notify.ok?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-check"/></svg>':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg>'} <span class="dim">${esc(ago(r.notify.at))}${r.notify.ok?'':' · '+esc(r.notify.code||'')}</span>`:'—'}</td><td title="${esc(r.beat)}">${esc(ago(r.beat))}</td></tr>`).join('')
+      + '</tbody></table></div>'
+      + ((d.attempts||[]).length?`<details style="margin-top:8px"><summary>Intentos fallidos y descargas manuales (${(d.attempts||[]).length})</summary><div class="tblwrap"><table class="tbl"><thead><tr><th>Cuándo</th><th>IP</th><th>Semilla</th><th>Versión</th><th>Qué pasó</th></tr></thead><tbody>${(d.attempts||[]).slice(0,60).map(a=>`<tr><td title="${esc(a.at||'')}">${esc(ago(a.at))}</td><td class="mono">${esc(a.ip||'—')}</td><td class="mono">${esc(a.seed_id?shortId(a.seed_id):'—')}</td><td>${esc(a.version||'—')}</td><td>${esc(a.reason||'')}</td></tr>`).join('')}</tbody></table></div></details>`:'<p class="dim" style="margin-top:8px">Solo aparecen las instalaciones que hablan con Bytgon Cloud (nacidas de una semilla v170 o posterior y con salida a internet). Las semillas antiguas o sin red no se registran.</p>'));
+  }catch(e){ BytgonEmoji.setText($('#instInfo'),'⚠ '+e.message); $('#instTable').innerHTML='<span class="dim">—</span>'; }
+}
+$('#instReload').onclick=()=>loadInstalaciones();
+</script>
+
+<script id="sd164mac">
+/* 🖥 VENTANAS MAC canon (files-lab ✦80 → v87, horneadas a medida — cada casa
+   su motor). Estado en localStorage sd_mac164. try/catch total. */
+(function(){ 'use strict';
+try{
+  var topEl=document.getElementById('top'), main=document.getElementById('main');
+  if(!topEl||!main) return;
+  var META={ '🥚':{id:'crear',ic:'🥚',tx:'Crear semilla'}, '🌱':{id:'plantar',ic:'🌱',tx:'Plantar'}, '📦':{id:'inv',ic:'📦',tx:'Inventario'},
+             '🚀':{id:'update',ic:'🚀',tx:'Lanzar update'}, '📡':{id:'inst',ic:'📡',tx:'Instalaciones'},
+             '🗂':{id:'seeds',ic:'🗂',tx:'Semillas'}, '📖':{id:'guia',ic:'📖',tx:'Guía'} };
+  var K='sd_mac164', st; try{ st=JSON.parse(localStorage.getItem(K)||'null')||{}; }catch(e){ st={}; }
+  var zTop=8700, saveT=null;
+  function save(){ clearTimeout(saveT); saveT=setTimeout(function(){ try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} },250); }
+  var W=[]; Array.prototype.forEach.call(main.querySelectorAll(':scope > .card'),function(card){
+    var h=card.querySelector('h2'); if(!h) return;
+    var mwId=h.getAttribute('data-mw'); for(var em in META){ if((mwId&&META[em].id===mwId)||h.textContent.indexOf(em)>=0){ W.push({el:card,meta:META[em]}); st[META[em].id]=st[META[em].id]||{mode:'tile'}; return; } }
+  });
+  if(!W.length) return;
+  var barra=document.createElement('div'); barra.id='mwBarra';
+  W.forEach(function(w){ var b=document.createElement('button'); b.type='button';
+    BytgonEmoji.setText(b,w.meta.ic+' '+w.meta.tx); b.dataset.mw=w.meta.id;
+    b.title=BytgonEmoji.text(w.meta.tx+' — clic: abrir / traer al frente');
+    b.addEventListener('click',function(){ openWin(w); });
+    barra.appendChild(b); w.chip=b; });
+  var hint=document.createElement('span'); hint.className='dim'; hint.style.cssText='margin-left:auto;font-size:10.5px';
+  BytgonEmoji.setText(hint,'ventanas Mac: arrastra su barra ●●● · 🟡 dock · 🟢/2·click encajar');
+  barra.appendChild(hint);
+  main.parentNode.insertBefore(barra, main);
+  function topOff(){ try{ barra.style.top=(topEl.offsetHeight||46)+'px'; }catch(e){} }
+  topOff(); try{ new ResizeObserver(topOff).observe(topEl); }catch(e){}
+  var dock=document.createElement('div'); dock.id='mwDock'; document.body.appendChild(dock);
+  function dockPaint(){ dock.innerHTML='';
+    W.forEach(function(w){ if(st[w.meta.id].mode!=='min') return;
+      var d=document.createElement('div'); d.className='dk'; BytgonEmoji.setText(d,w.meta.ic); d.setAttribute('data-lbl',w.meta.tx);
+      d.title=BytgonEmoji.text(w.meta.tx); d.setAttribute('role','button'); d.tabIndex=0;
+      function open(){ st[w.meta.id].mode=st[w.meta.id].back||'tile'; applyW(w); focusW(w); dockPaint(); save(); }
+      d.addEventListener('click',open);
+      d.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); open(); } });
+      dock.appendChild(d); }); }
+  function applyW(w){ var s=st[w.meta.id], el=w.el;
+    el.classList.remove('mwMin','mwClosed','mwFloat');
+    el.style.left=el.style.top=el.style.width=el.style.height='';
+    if(s.mode==='closed'){ el.classList.add('mwClosed'); }
+    else if(s.mode==='min'){ el.classList.add('mwMin'); }
+    else if(s.mode==='float'){ el.classList.add('mwFloat');
+      var mw=Math.min(window.innerWidth-40, Math.max(360, s.w||Math.min(680,window.innerWidth-120)));
+      var mh=Math.min(window.innerHeight-60, Math.max(220, s.h||Math.min(560,window.innerHeight-160)));
+      el.style.left=Math.max(4,Math.min(s.x||60, window.innerWidth-80))+'px';
+      el.style.top=Math.max(4,Math.min(s.y||90, window.innerHeight-60))+'px';
+      el.style.width=mw+'px'; el.style.height=mh+'px';
+      el.style.zIndex=s.z||++zTop; }
+    w.chip.classList.toggle('wclosed',s.mode==='closed');
+    w.chip.classList.toggle('wopen',s.mode==='tile'||s.mode==='float'); }
+  function focusW(w){ var s=st[w.meta.id]; s.z=++zTop;
+    W.forEach(function(x){ x.el.classList.toggle('mwFocus',x===w); });
+    if(s.mode==='float') w.el.style.zIndex=s.z;
+    save(); }
+  function openWin(w){ var s=st[w.meta.id];
+    if(s.mode==='closed'||s.mode==='min'){ s.mode=s.back||'tile'; applyW(w); dockPaint(); }
+    focusW(w); save();
+    try{ w.el.scrollIntoView({behavior:'smooth',block:'center'}); w.el.classList.remove('sdflash'); void w.el.offsetWidth; w.el.classList.add('sdflash'); }catch(e){} }
+  W.forEach(function(w){
+    var bar=document.createElement('div'); bar.className='mwBar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','Ventana '+w.meta.tx);
+    function dot(cls,sym,title,fn){ var b=document.createElement('button'); b.type='button'; b.className='tl '+cls; var IC={c:'x',x:'x',m:'minus',z:'maximize-2',t:'sun-moon'}; if(window.BytgonEmoji&&IC[cls]) b.innerHTML=BytgonEmoji.html(BytgonEmoji.svg(IC[cls])); else BytgonEmoji.setText(b,sym); /* v182: icono de línea */
+      b.title=BytgonEmoji.text(title); b.setAttribute('aria-label',title);
+      b.addEventListener('click',function(e){ e.stopPropagation(); fn(); }); return b; }
+    bar.appendChild(dot('c','✕','Cerrar (reabre en el lanzador)',function(){ var s=st[w.meta.id]; s.back=(s.mode==='min')?(s.back||'tile'):s.mode; s.mode='closed'; applyW(w); dockPaint(); save(); }));
+    bar.appendChild(dot('m','–','Minimizar al dock',function(){ var s=st[w.meta.id]; if(s.mode!=='min'){ s.back=s.mode; s.mode='min'; applyW(w); dockPaint(); save(); } }));
+    bar.appendChild(dot('z','+','Flotante ⇄ encajada',function(){ toggleFloat(w); }));
+    bar.appendChild(dot('t','◐','Día / Noche de toda la casa',function(){ try{ window.byToggleTheme(); }catch(e){} }));
+    var hintw=document.createElement('span'); hintw.className='mwHint'; hintw.textContent='arrastra · 2·click encaja';
+    bar.appendChild(hintw);
+    bar.addEventListener('dblclick',function(){ toggleFloat(w); });
+    bar.addEventListener('pointerdown',function(e){
+      if(e.button!==0 || e.target.classList.contains('tl')) return;
+      e.preventDefault(); focusW(w);
+      var s=st[w.meta.id], el=w.el, r=el.getBoundingClientRect();
+      var sx=e.clientX, sy=e.clientY, ox=r.left, oy=r.top, torn=(s.mode==='float'), moved=false;
+      function mv(ev){
+        var dx=ev.clientX-sx, dy=ev.clientY-sy;
+        if(!torn){ if(Math.abs(dx)+Math.abs(dy)<7) return;
+          s.mode='float'; s.w=Math.min(r.width, window.innerWidth-60); s.h=Math.min(r.height, window.innerHeight-80);
+          applyW(w); el.classList.add('mwDrag'); torn=true; }
+        moved=true;
+        s.x=Math.max(2,Math.min(ox+dx, window.innerWidth-70));
+        s.y=Math.max(2,Math.min(oy+dy, window.innerHeight-40));
+        el.style.left=s.x+'px'; el.style.top=s.y+'px';
+      }
+      function up(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up);
+        w.el.classList.remove('mwDrag'); if(moved) save(); }
+      document.addEventListener('pointermove',mv);
+      document.addEventListener('pointerup',up);
+    });
+    w.el.insertBefore(bar, w.el.firstChild);
+    w.el.addEventListener('pointerdown',function(){ focusW(w); });
+    try{ new ResizeObserver(function(){ var s=st[w.meta.id];
+      if(s.mode==='float'){ var r=w.el.getBoundingClientRect(); s.w=Math.round(r.width); s.h=Math.round(r.height); save(); } }).observe(w.el); }catch(e){}
+  });
+  function toggleFloat(w){ var s=st[w.meta.id];
+    s.mode = (s.mode==='float') ? 'tile' : 'float';
+    applyW(w); focusW(w); dockPaint(); save(); }
+  W.forEach(applyW); dockPaint();
+  window.addEventListener('resize',function(){ W.forEach(function(w){ if(st[w.meta.id].mode==='float') applyW(w); }); });
+}catch(e){ console.warn('[sd164mac]',e); }
+})();
+</script>
+</body>
+</html>

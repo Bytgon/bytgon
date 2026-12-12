@@ -1,0 +1,61 @@
+/* assets/llamada/llamada.css — v235 «LLAMADA»: el botón del compositor y la barra de llamada (colores de la casa, día y noche) */
+/* en el teléfono la fila es [+] [texto] [micro] [llamar] [enviar]: llamar se queda A LA VISTA (la interfaz de móvil manda al menú «+» todo
+   botón del compositor que no sea el micrófono o enviar; aquí se le lleva la contraria solo a este) */
+@media (max-width:700px){
+  .chat-composer .cc-row .cc-btn.lm-open{order:3!important}
+  .chat-composer .cc-row .cc-btn.lm-open[data-byui-hidden]{display:inline-flex!important}
+}
+/* en los teléfonos más estrechos (360 px), con un botón más, el texto de ayuda del cuadro («Escribe o habla…») no cabía en una línea:
+   se le da el sitio justo apretando la fila y el relleno del cuadro */
+@media (max-width:380px){
+  body .chat-composer .cc-row{gap:2px!important}
+  .chat-composer .cc-row #aiText.cc-textarea{padding-left:10px!important;padding-right:8px!important}
+}
+.cc-btn.lm-open.on{color:#0b7a41;background:rgba(11,122,65,.12)}
+html[data-bytheme="night"] .cc-btn.lm-open.on{color:#5fe0a0;background:rgba(95,224,160,.14)}
+
+/* por encima de la mascota (9999) y por debajo de los menús de la casa (11990…) */
+.lm-bar{position:fixed;z-index:10050;left:50%;bottom:120px;width:min(560px,calc(100vw - 16px));box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 8px 8px 14px;border-radius:18px;background:var(--panel,#fff);color:var(--ink,#0c0d0d);box-shadow:0 12px 34px rgba(20,40,80,.20),0 0 0 1px var(--soft-2,rgba(12,54,173,.11));font:inherit;outline:none}
+.lm-bar[hidden]{display:none}
+/* nada de la barra es texto seleccionable: en Android, tocar texto seleccionable abre «Tocar para buscar» */
+.lm-bar,.lm-bar *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lm-mid.tap:focus-visible{outline:2px solid var(--ring,rgba(12,54,173,.18));outline-offset:3px;border-radius:8px}
+.lm-bar:focus-visible{box-shadow:0 12px 34px rgba(20,40,80,.20),0 0 0 2px var(--ring,rgba(12,54,173,.18))}
+html[data-bytheme="night"] .lm-bar{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(120,165,255,.22)}
+.lm-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#8a94a6}
+.lm-dot[data-st="listening"]{background:#12a150;animation:lm-pulse 1.8s ease-in-out infinite}
+.lm-dot[data-st="hearing"]{background:#1f6fe0}
+.lm-dot[data-st="transcribing"],.lm-dot[data-st="thinking"],.lm-dot[data-st="working"],.lm-dot[data-st="starting"]{background:#e39a00;animation:lm-pulse 1s ease-in-out infinite}
+.lm-dot[data-st="speaking"]{background:#7a4df0}
+.lm-dot[data-st="muted"]{background:#8a94a6}
+.lm-dot[data-st="error"]{background:#d23232}
+@keyframes lm-pulse{0%,100%{box-shadow:0 0 0 0 rgba(18,161,80,.0);opacity:1}50%{box-shadow:0 0 0 6px rgba(18,161,80,.14);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.lm-dot{animation:none!important}}
+.lm-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lm-st{font-size:13.5px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.lm-sub{font-size:12px;line-height:1.35;color:var(--muted,#5a6170);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lm-sub:empty{display:none}
+.lm-lvl{flex:none;width:34px;height:6px;border-radius:999px;background:var(--soft-2,rgba(12,54,173,.11));overflow:hidden}
+.lm-lvl>i{display:block;height:100%;width:0;border-radius:999px;background:#12a150;transition:width .08s linear}
+.lm-time{flex:none;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted,#5a6170);min-width:30px;text-align:right}
+.lm-btn{flex:none;appearance:none;border:0;width:40px;height:40px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;background:var(--soft,rgba(12,54,173,.06));color:var(--ink,#0c0d0d);transition:background .15s;-webkit-tap-highlight-color:transparent}
+.lm-btn:hover{background:var(--soft-2,rgba(12,54,173,.11))}
+.lm-btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--ring,rgba(12,54,173,.18))}
+.lm-btn[aria-pressed="true"]{background:#fde8e8;color:#b3261e}
+html[data-bytheme="night"] .lm-btn[aria-pressed="true"]{background:rgba(255,120,120,.18);color:#ff9f9f}
+.lm-btn.lm-end{background:#d23232;color:#fff}
+.lm-btn.lm-end:hover{background:#b82828}
+@media (max-width:700px){
+  .lm-bar{gap:8px;padding:8px 8px 8px 12px;border-radius:16px}
+  .lm-btn{width:46px;height:46px;border-radius:14px;font-size:21px}
+  .lm-lvl{display:none}
+  .lm-st{font-size:14.5px}.lm-sub{font-size:12.5px}
+}
+.lm-mid.tap{cursor:pointer}
+/* con la llamada abierta, lo último del chat no queda debajo de la barra */
+body.lm-on #chatStream{padding-bottom:92px}
+
+
+/* v239 · el botón de la voz: encendido = voz natural (de pago, por el Router) */
+.lm-bar .lm-btn.lm-voice[aria-pressed="true"]{background:color-mix(in srgb,var(--accent,#FFDA40) 62%,transparent);color:var(--ink,#111)}
+@media (max-width:420px){.lm-bar .lm-lvl{display:none}}

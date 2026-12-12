@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ob_title"
+            android:textColor="@color/ink"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/ob_sub"
+            android:textColor="@color/dim"
+            android:textSize="13sp" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/accent" />
+
+        <ViewFlipper
+            android:id="@+id/flipper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp">
+
+            <!-- Paso 1: URL -->
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/ob_step1" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="@string/ob_url_hint">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/inUrl"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textUri" android:text="https://" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView android:id="@+id/outTest" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:textColor="@color/dim" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:gravity="end">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTest" style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/ob_test" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNext1" android:enabled="false"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/next" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Paso 2: emparejar -->
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/ob_step2" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/ob_step2_help" android:textColor="@color/dim" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenPairPage" style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:text="@string/ob_open_pair" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:hint="@string/ob_code_hint">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/inCode"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView android:id="@+id/outPair" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:textColor="@color/dim" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:gravity="end">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBack2" style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/back" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPair"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/ob_pair" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPairNext" android:visibility="gone"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/next" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Paso 3: principal -->
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/ob_step3" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/ob_step3_help" android:textColor="@color/dim" android:textSize="13sp" />
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" app:singleSelection="true">
+                    <com.google.android.material.chip.Chip android:id="@+id/pAuto"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/primary_auto" />
+                    <com.google.android.material.chip.Chip android:id="@+id/pMobile"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/primary_this_phone" />
+                    <com.google.android.material.chip.Chip android:id="@+id/pVps"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="☁️ VPS" />
+                    <com.google.android.material.chip.Chip android:id="@+id/pDesktop"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🖥️ Desktop" />
+                    <com.google.android.material.chip.Chip android:id="@+id/pGithub"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🐙 GitHub" />
+                </com.google.android.material.chip.ChipGroup>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:gravity="end">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBack3" style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/back" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFinish"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/ob_finish" />
+                </LinearLayout>
+            </LinearLayout>
+        </ViewFlipper>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

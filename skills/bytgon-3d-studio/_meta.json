@@ -1,0 +1,22 @@
+{
+  "name": "bytgon-3d-studio",
+  "description": "Estudio 3D colaborativo operable por el agente: escenas con primitivas, 118 generadores procedurales con seed (32 clásicos + 33 animales cuquis + 53 props), creación por lenguaje natural ES/EN (add_from_prompt: colores, cantidades, tamaños, materiales, acciones), luces, materiales PBR y texturas (apply_texture), personajes riggeados con 27 animaciones (walk/dance/zombie/slash…) y 10 clips de props, auto-rig 2D de 8 puntos (auto_rig por op también), timeline de keyframes, IA texto/imagen→3D (Meshy/Tripo/Hyper3D/Stability/Replicate + proveedores personalizados 🧩 auto-configurables, Neural4D beta, con fallback local sin key), búsqueda de modelos (curado/GitHub/Sketchfab/Poly Haven), import ZIP con texturas y export GLB/OBJ/STL. El humano ve los cambios en vivo en /3d-studio.html. v53 «nivel dios»: retarget UNIVERSAL de animaciones (Mixamo/UE5-Quaternius/Rokoko/BVH → clips de datos file:/data: y wizard para ZIPs enteros), 🎥 mocap por webcam/vídeo con export BVH, Auto-Rig 2.0 por silueta con modo guiado y pesos con máscara de lados, 🖌️ arcilla para modelar (kind clay + op clay_edit: Bytgon modela por iteraciones y se hornea a GLB riggeable), ▶ modo jugar en tercera persona + export juego web/PWA (APK vía PWABuilder) + puente Unity (import de proyectos .unity y export Assets, beta), motor de proveedores custom con escalera de endpoints/auth + providers_discover, import blindado (lotes modelo+textura, guardado raw), y UI con paneles redimensionables/colapsables persistentes. v54: RIG LAB por pasos sobre una FOTO 2D real del modelo (puntos solo ⬌⬍ con profundidad fija, auto-detección por silueta, prueba en vivo con deshacer), bake de pose visible al riggear (adiós brazos rotos), detección de esqueletos nativos con retarget universal (modelos con huesos propios reproducen todo sin auto-rig), mocap que se aplica y reproduce al instante, y puente Unity completo: import de proyectos .unity + 🛠 Build Kit APK (bat/sh + BytgonBuilder.cs con ARCore por código que invoca el build de 1 clic del propio proyecto) + compilación desde Bytgon Desktop con el Unity del usuario. v55 «Game Engine + Forge»: motor de juego con COMPONENTES por objeto (rotator, mover, follow_player/enemigos, collectible/monedas, damage_zone/peligros, goal/meta y script JS con onStart/onUpdate/onCollide y ctx score/lives/msg/win/lose/destroy), reglas de vidas y caída, HUD con marcador y corazones, sonidos WebAudio y pantallas de victoria/derrota — todo jugable en ▶ y en el juego exportado; y ⚒ FORGE: compila una APK Android NATIVA desde el propio estudio SIN Unity ni Android Studio, empaquetando el juego en una plantilla WebView y firmándola con esquema v2 en el backend (plantilla que el repo compila una sola vez con GitHub Actions).",
+  "version": "3.2.0",
+  "tags": [
+    "3d",
+    "blender",
+    "mixamo",
+    "hyper3d",
+    "anything-world",
+    "gltf",
+    "animacion",
+    "rigging",
+    "procedural",
+    "bytgon",
+    "sketchfab",
+    "polyhaven",
+    "zip",
+    "lenguaje-natural",
+    "v52"
+  ]
+}

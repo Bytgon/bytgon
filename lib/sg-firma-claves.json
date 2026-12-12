@@ -1,0 +1,10 @@
+{
+  "claves": [
+    {
+      "pub": "CpEVwj+Vc5Fr4Y1/g4kQ65RtFJPeiyjsB/Srb4w/nv0=",
+      "nota": "principal",
+      "alta": "2026-12-09"
+    }
+  ],
+  "leeme": "Claves PÚBLICAS con las que esta instalación comprueba la firma de cada actualización (lib/sg-firma.js). Viaja con Bytgon. La privada vive solo en la central que publica."
+}

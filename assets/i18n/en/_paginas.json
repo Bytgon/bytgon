@@ -1,0 +1,179 @@
+{
+ "/home.html": [
+  "comun",
+  "servidor",
+  "inicio"
+ ],
+ "/admin.html": [
+  "comun",
+  "servidor",
+  "inicio",
+  "panel",
+  "pedidos"
+ ],
+ "/setup.html": [
+  "comun",
+  "servidor",
+  "entrada"
+ ],
+ "/pase.html": [
+  "comun",
+  "servidor",
+  "entrada"
+ ],
+ "/mobile-pair.html": [
+  "comun",
+  "servidor",
+  "entrada"
+ ],
+ "/3d-studio.html": [
+  "comun",
+  "servidor",
+  "3d-studio"
+ ],
+ "/analytics.html": [
+  "comun",
+  "servidor",
+  "analytics"
+ ],
+ "/avatar-lab-classic.html": [
+  "comun",
+  "servidor",
+  "avatar-lab-classic"
+ ],
+ "/avatar-lab.html": [
+  "comun",
+  "servidor",
+  "avatar-lab"
+ ],
+ "/base-lab-classic.html": [
+  "comun",
+  "servidor",
+  "base-lab-classic"
+ ],
+ "/base-lab.html": [
+  "comun",
+  "servidor",
+  "base-lab"
+ ],
+ "/blog.html": [
+  "comun",
+  "servidor",
+  "blog"
+ ],
+ "/brain-classic.html": [
+  "comun",
+  "servidor",
+  "brain-classic"
+ ],
+ "/brain.html": [
+  "comun",
+  "servidor",
+  "brain"
+ ],
+ "/browser-lab.html": [
+  "comun",
+  "servidor",
+  "browser-lab"
+ ],
+ "/carta.html": [
+  "comun",
+  "servidor",
+  "carta"
+ ],
+ "/deploy-lab-classic.html": [
+  "comun",
+  "servidor",
+  "deploy-lab-classic"
+ ],
+ "/deploy-lab.html": [
+  "comun",
+  "servidor",
+  "deploy-lab"
+ ],
+ "/diagnostico.html": [
+  "comun",
+  "servidor",
+  "diagnostico"
+ ],
+ "/files-lab-classic.html": [
+  "comun",
+  "servidor",
+  "files-lab-classic"
+ ],
+ "/files-lab.html": [
+  "comun",
+  "servidor",
+  "files-lab"
+ ],
+ "/gestoria-firma.html": [
+  "comun",
+  "servidor",
+  "gestoria-firma"
+ ],
+ "/gestoria.html": [
+  "comun",
+  "servidor",
+  "gestoria"
+ ],
+ "/image-studio.html": [
+  "comun",
+  "servidor",
+  "image-studio"
+ ],
+ "/motor.html": [
+  "comun",
+  "servidor",
+  "motor"
+ ],
+ "/music-studio.html": [
+  "comun",
+  "servidor",
+  "music-studio"
+ ],
+ "/nexus.html": [
+  "comun",
+  "servidor",
+  "nexus"
+ ],
+ "/pixel-lab.html": [
+  "comun",
+  "servidor",
+  "pixel-lab"
+ ],
+ "/plataformas.html": [
+  "comun",
+  "servidor",
+  "plataformas"
+ ],
+ "/seed-lab-classic.html": [
+  "comun",
+  "servidor",
+  "seed-lab-classic"
+ ],
+ "/seed-lab.html": [
+  "comun",
+  "servidor",
+  "seed-lab"
+ ],
+ "/shield.html": [
+  "comun",
+  "servidor",
+  "shield"
+ ],
+ "/task-lab.html": [
+  "comun",
+  "servidor",
+  "task-lab"
+ ],
+ "/terminal.html": [
+  "comun",
+  "servidor",
+  "terminal"
+ ],
+ "/video-studio.html": [
+  "comun",
+  "servidor",
+  "video-studio"
+ ]
+}

@@ -1,0 +1,248 @@
+/* Bytgon Pixel Companion — floating pet overlay on any page (v1.3) */
+#bytgon-root {
+  position: fixed;
+  z-index: 2147483646;
+  width: 110px;
+  height: 110px;
+  right: 24px;
+  bottom: 24px;
+  cursor: grab;
+  user-select: none;
+  /* No drop-shadow / radial gradient — the pixel dragon paints itself
+     fully via box-shadow, identical to the admin's BytgonPet. */
+  transition: transform 0.18s ease;
+}
+#bytgon-root.dragging { cursor: grabbing; transform: scale(1.05); }
+#bytgon-root .byt-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+#bytgon-root .byt-stage .dragon-sprite {
+  /* All positioning lives in JS to match the admin pixel math exactly. */
+}
+#bytgon-root .byt-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff4081;
+  color: #fff;
+  font: 700 10px/1 system-ui, sans-serif;
+  padding: 3px 6px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.18s ease;
+}
+#bytgon-root .byt-badge.show { opacity: 1; transform: scale(1); }
+
+/* Radial action menu */
+#bytgon-menu {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(15, 18, 32, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px;
+  min-width: 200px;
+  color: #fff;
+  font: 500 13px/1.3 system-ui, sans-serif;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+#bytgon-menu.open { display: flex; }
+#bytgon-menu button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #e8eaff;
+  transition: background 0.12s;
+}
+#bytgon-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+#bytgon-menu button .ic {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  background: linear-gradient(135deg, #03a9f4, #7c4dff);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+/* Chat panel */
+#bytgon-panel {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 24px;
+  right: 24px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  height: 620px;
+  max-height: calc(100vh - 48px);
+  display: none;
+  flex-direction: column;
+  background: #0e1120;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  font: 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+#bytgon-panel.open { display: flex; }
+#bytgon-panel header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #1a1f3a, #0e1120);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+#bytgon-panel header > div:first-child { flex: 1; min-width: 0; }
+#bytgon-panel header .title { font-weight: 700; }
+#bytgon-panel header .sub { font-size: 11px; color: #8a93b8; }
+#bytgon-panel header button {
+  all: unset;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #b5bdde;
+}
+#bytgon-panel header button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+#bytgon-msgs {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+#bytgon-msgs .m {
+  max-width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#bytgon-msgs .m.user { align-self: flex-end; max-width: 92%; background: #3949ff; color: #fff; }
+#bytgon-msgs .m.assistant { align-self: flex-start; max-width: 96%; background: rgba(255, 255, 255, 0.06); color: #e8eaff; }
+#bytgon-msgs .m.system { align-self: center; font-size: 12px; color: #8a93b8; background: transparent; }
+#bytgon-msgs .m.tool { align-self: flex-start; max-width: 96%; background: rgba(124, 77, 255, 0.15); color: #d6c6ff; font-family: ui-monospace, monospace; font-size: 12px; }
+#bytgon-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0d1a;
+}
+#bytgon-input textarea {
+  flex: 1;
+  resize: none;
+  background: #15192e;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  min-height: 40px;
+  max-height: 120px;
+}
+#bytgon-input button {
+  all: unset;
+  background: linear-gradient(135deg, #03a9f4, #7c4dff);
+  color: #fff;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+#bytgon-input button:disabled { opacity: 0.4; cursor: wait; }
+
+#bytgon-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0d1a;
+  flex-wrap: wrap;
+}
+#bytgon-actions button {
+  all: unset;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  color: #c8ceea;
+}
+#bytgon-actions button:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Highlight automated elements */
+.bytgon-highlight {
+  outline: 3px solid #ff4081 !important;
+  outline-offset: 2px !important;
+  transition: outline 0.2s !important;
+}
+
+/* ===== v2.0 (Bytgon 46.6) — HUD de tarea en vivo + brillo de trabajo ===== */
+#bytgon-root.working .byt-stage {
+  filter: drop-shadow(0 0 10px rgba(3, 169, 244, 0.9)) drop-shadow(0 0 22px rgba(124, 77, 255, 0.55));
+  animation: bytgon-pulse 1.4s ease-in-out infinite;
+}
+@keyframes bytgon-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+#bytgon-hud {
+  position: fixed;
+  z-index: 2147483647;
+  right: 24px;
+  bottom: 140px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 18, 32, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(3, 169, 244, 0.45);
+  border-radius: 999px;
+  padding: 7px 8px 7px 14px;
+  color: #cfe6ff;
+  font: 600 12px/1.3 system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(3, 169, 244, 0.25);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: all 0.18s ease;
+}
+#bytgon-hud.show { opacity: 1; transform: none; pointer-events: auto; }
+#bytgon-hud .txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#bytgon-hud .stop {
+  all: unset;
+  cursor: pointer;
+  background: rgba(255, 64, 129, 0.18);
+  color: #ff8ab0;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+#bytgon-hud .stop:hover { background: rgba(255, 64, 129, 0.35); color: #fff; }
+#byt-stop { color: #ff8ab0 !important; }

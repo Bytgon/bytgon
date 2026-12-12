@@ -1,0 +1,230 @@
+{
+  "version": 2,
+  "nota": "Los cuatro huevos de fábrica de Bytgon. Cada carpeta (agua, fuego, tierra, viento) lleva huevo.webp, base.webp, thinking.webp y sleeping.webp: cuadradas (768 px), con fondo transparente. «titulo» y «lema» son lo que se lee bajo cada huevo; «ficha» describe al dragón TAL COMO ESTÁ DIBUJADO: es lo que se escribe en la ficha del avatar al eclosionar (solo si estaba vacía) y lo que recibirá el pintor si un día lo haces evolucionar. «marcador: true» = las imágenes de esa carpeta son provisionales. «en» = los mismos textos en inglés (nombre, titulo, lema, elemento, resumen y ficha): es lo que se enseña y lo que se escribe en la ficha cuando la interfaz está en inglés; lo que falte ahí sale en español.",
+  "huevos": {
+    "agua": {
+      "nombre": "Dragón de agua",
+      "titulo": "Agua",
+      "lema": "el azul de Bytgon",
+      "elemento": "agua y hielo",
+      "resumen": "El azul de Bytgon: sereno y curioso, de escamas azul cobalto con motas de oro, el vientre amarillo dorado y los cuernos y las púas dorados.",
+      "ficha": {
+        "kind": "dragón",
+        "description": "Una cría de dragón de escamas azul cobalto salpicadas de motas de oro, con el vientre de placas amarillo dorado desde la garganta hasta la cola. Cuernos, púas del lomo y garras dorados; alas azules de membrana lisa, rematadas en puntas doradas. Ojos grandes de color ámbar dorado, de mirada tranquila. Es un dragón de agua y hielo: su aliento es una bruma helada que deja escarcha. Carácter sereno, curioso y paciente.",
+        "style": "",
+        "palette": [
+          "azul cobalto",
+          "oro",
+          "amarillo dorado",
+          "ámbar"
+        ],
+        "traits": [
+          "escamas azul cobalto con motas de oro",
+          "cuernos, púas y garras dorados",
+          "vientre de placas amarillo dorado",
+          "ojos grandes ámbar dorado",
+          "aliento de bruma helada"
+        ]
+      },
+      "en": {
+        "nombre": "Water dragon",
+        "titulo": "Water",
+        "lema": "Bytgon blue",
+        "elemento": "water and ice",
+        "resumen": "Bytgon blue: calm and curious, with cobalt-blue scales flecked with gold, a golden-yellow belly and golden horns and spines.",
+        "ficha": {
+          "kind": "dragon",
+          "description": "A baby dragon with cobalt-blue scales flecked with gold, and a belly of golden-yellow plates from its throat to its tail. Golden horns, back spines and claws; blue wings with smooth membranes, ending in golden tips. Big amber-gold eyes with a calm gaze. It is a water-and-ice dragon: its breath is an icy mist that leaves frost behind. Personality: calm, curious and patient.",
+          "style": "",
+          "palette": [
+            "cobalt blue",
+            "gold",
+            "golden yellow",
+            "amber"
+          ],
+          "traits": [
+            "cobalt-blue scales flecked with gold",
+            "golden horns, spines and claws",
+            "belly of golden-yellow plates",
+            "big amber-gold eyes",
+            "icy-mist breath"
+          ]
+        }
+      },
+      "colores": {
+        "principal": "#1f47c4",
+        "secundario": "#e9b93a",
+        "fondo": "#eaf1ff"
+      },
+      "marcador": false
+    },
+    "fuego": {
+      "nombre": "Dragón de fuego",
+      "titulo": "Fuego",
+      "lema": "con una llama en la cola",
+      "elemento": "fuego",
+      "resumen": "Bueno y alegre: un dragón naranja y bonachón, sin cuernos, con una llamita en la cabeza y otra en la punta de la cola.",
+      "ficha": {
+        "kind": "dragón",
+        "description": "Una cría de dragón de color naranja mandarina, de escamas redondeadas con sombras de naranja tostado y brillos melocotón, y el vientre y la garganta de placas blanco marfil. No tiene cuernos: en lo alto de la cabeza le arde una llamita de fuego, amarilla por dentro y naranja por fuera, y en la punta de la cola lleva una llama viva que nunca se apaga. Cabeza redonda de mofletes blanditos, hocico corto y redondeado, ojos grandes, cálidos y de color ámbar, y una sonrisa bonachona con dos dientecitos blancos y redondeados que asoman, como un dinosaurio entrañable. Cuerpo compacto y rechoncho, patas robustas con garras color marfil y dos alas pequeñas y redondeadas de membrana albaricoque. Carácter bueno, alegre y cariñoso.",
+        "style": "",
+        "palette": [
+          "naranja mandarina",
+          "naranja tostado",
+          "blanco marfil",
+          "amarillo llama"
+        ],
+        "traits": [
+          "sin cuernos",
+          "una llamita de fuego en lo alto de la cabeza",
+          "una llama viva en la punta de la cola",
+          "cara redonda y bonachona con dos dientecitos blancos",
+          "vientre y garganta blanco marfil",
+          "alas pequeñas y redondeadas de color albaricoque"
+        ]
+      },
+      "en": {
+        "nombre": "Fire dragon",
+        "titulo": "Fire",
+        "lema": "with a flame on its tail",
+        "elemento": "fire",
+        "resumen": "Kind and cheerful: a good-natured orange dragon with no horns, a little flame on its head and another at the tip of its tail.",
+        "ficha": {
+          "kind": "dragon",
+          "description": "A baby dragon in tangerine orange, with rounded scales shaded in burnt orange with peach highlights, and a belly and throat of ivory-white plates. It has no horns: a little flame of fire burns on top of its head, yellow inside and orange outside, and at the tip of its tail it carries a living flame that never goes out. A round head with soft, chubby cheeks, a short, rounded snout, big, warm amber eyes, and a good-natured smile with two little rounded white teeth peeking out, like an endearing dinosaur. A compact, chubby body, sturdy legs with ivory claws and two small, rounded wings with apricot membranes. Personality: kind, cheerful and affectionate.",
+          "style": "",
+          "palette": [
+            "tangerine orange",
+            "burnt orange",
+            "ivory white",
+            "flame yellow"
+          ],
+          "traits": [
+            "no horns",
+            "a little flame of fire on top of its head",
+            "a living flame at the tip of its tail",
+            "round, good-natured face with two little white teeth",
+            "ivory-white belly and throat",
+            "small, rounded apricot wings"
+          ]
+        }
+      },
+      "colores": {
+        "principal": "#f76908",
+        "secundario": "#fdcf13",
+        "fondo": "#fff0e6"
+      },
+      "marcador": false
+    },
+    "tierra": {
+      "nombre": "Dragón de tierra",
+      "titulo": "Tierra",
+      "lema": "bosque y naturaleza",
+      "elemento": "tierra y naturaleza",
+      "resumen": "Tranquilo y protector: verde musgo, con cuernos de madera, hojas y brotes en el lomo y alas como hojas.",
+      "ficha": {
+        "kind": "dragón",
+        "description": "Una cría de dragón de escamas verde musgo y verde bosque, con crestas de color corteza y el vientre verde hoja. Le crecen hojas, musgo y pequeños brotes a lo largo del lomo y de la cola; sus cuernos son de madera, ramificados como una cornamenta, y las membranas de sus alas parecen hojas verdes con sus nervios. Ojos avellana verdosos, cálidos. En la punta de la cola lleva una ramita de tres hojas. Carácter tranquilo, protector y constante.",
+        "style": "",
+        "palette": [
+          "verde musgo",
+          "verde bosque",
+          "marrón corteza",
+          "verde hoja"
+        ],
+        "traits": [
+          "cuernos de madera ramificados",
+          "hojas, musgo y brotes en el lomo y la cola",
+          "alas como hojas con nervios",
+          "ramita de tres hojas en la punta de la cola",
+          "ojos avellana"
+        ]
+      },
+      "en": {
+        "nombre": "Earth dragon",
+        "titulo": "Earth",
+        "lema": "forest and nature",
+        "elemento": "earth and nature",
+        "resumen": "Calm and protective: moss green, with wooden horns, leaves and sprouts along its back and leaf-like wings.",
+        "ficha": {
+          "kind": "dragon",
+          "description": "A baby dragon with moss-green and forest-green scales, bark-colored crests and a leaf-green belly. Leaves, moss and little sprouts grow along its back and tail; its horns are made of wood, branching like antlers, and the membranes of its wings look like green leaves with their veins. Warm, greenish-hazel eyes. At the tip of its tail it carries a sprig of three leaves. Personality: calm, protective and steadfast.",
+          "style": "",
+          "palette": [
+            "moss green",
+            "forest green",
+            "bark brown",
+            "leaf green"
+          ],
+          "traits": [
+            "branching wooden horns",
+            "leaves, moss and sprouts on its back and tail",
+            "leaf-like wings with veins",
+            "a sprig of three leaves at the tip of its tail",
+            "hazel eyes"
+          ]
+        }
+      },
+      "colores": {
+        "principal": "#3f7a2c",
+        "secundario": "#9bcf4a",
+        "fondo": "#eef7e8"
+      },
+      "marcador": false
+    },
+    "viento": {
+      "nombre": "Dragón de viento",
+      "titulo": "Viento",
+      "lema": "huracán de cristal",
+      "elemento": "viento",
+      "resumen": "Libre e ingenioso: un huracán de cristal, casi transparente, con corrientes de viento girando en su interior.",
+      "ficha": {
+        "kind": "dragón",
+        "description": "Una cría de dragón de cristal translúcido, blanco hielo y aguamarina, pulido como el vidrio, por cuyo interior se ven girar corrientes de viento y nubes en espiral. Cuernos, púas y alas de cristal tallado en facetas, con reflejos de plata. Ojos de un cian claro y luminoso. En la punta de la cola gira un pequeño remolino. Es un dragón de viento: un huracán de cristal. Carácter libre, ingenioso y veloz.",
+        "style": "",
+        "palette": [
+          "blanco hielo",
+          "aguamarina",
+          "cian claro",
+          "plata"
+        ],
+        "traits": [
+          "cuerpo de cristal translúcido con corrientes de viento dentro",
+          "cuernos y alas de cristal tallado",
+          "pequeño remolino en la punta de la cola",
+          "ojos cian luminosos"
+        ]
+      },
+      "en": {
+        "nombre": "Wind dragon",
+        "titulo": "Wind",
+        "lema": "a crystal hurricane",
+        "elemento": "wind",
+        "resumen": "Free and clever: a crystal hurricane, almost transparent, with currents of wind swirling inside it.",
+        "ficha": {
+          "kind": "dragon",
+          "description": "A baby dragon of translucent crystal, ice white and aquamarine, polished like glass, with currents of wind and spiraling clouds visibly swirling inside it. Horns, spines and wings of faceted, cut crystal with silver glints. Eyes of a clear, luminous cyan. A small whirlwind spins at the tip of its tail. It is a wind dragon: a crystal hurricane. Personality: free, clever and swift.",
+          "style": "",
+          "palette": [
+            "ice white",
+            "aquamarine",
+            "light cyan",
+            "silver"
+          ],
+          "traits": [
+            "translucent crystal body with currents of wind inside",
+            "horns and wings of cut crystal",
+            "a small whirlwind at the tip of its tail",
+            "luminous cyan eyes"
+          ]
+        }
+      },
+      "colores": {
+        "principal": "#3fb8c9",
+        "secundario": "#bfeef5",
+        "fondo": "#ecfafc"
+      },
+      "marcador": false
+    }
+  }
+}

@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Launch Lab (versión clásica) · Bytgon</title>
+<script src="/assets/api-base.js?v=185"></script>
+<script>
+/* v100 ☀️🌙 AUTOSUFICIENTE (atributo data-bytheme; funciona sin theme.js) */
+document.documentElement.setAttribute('data-byself','dl86');
+document.documentElement.setAttribute('data-bythemebar','1');
+/* v102 🚑 rescate de cuota + cookie + atributo-manda + re-afirmación */
+try{ localStorage.setItem('__byq','1'); localStorage.removeItem('__byq'); }
+catch(e){ try{ var __ks=[]; for(var __i=0;__i<localStorage.length;__i++){ var __k=localStorage.key(__i);
+  if(/^brain_layout:|^fl_desk|^dl_mac|^ig_mac|^vs_mac|^ms_mac|^t3d_mac|^bt_custom/.test(__k)) __ks.push(__k); }
+  __ks.forEach(function(k){ try{ localStorage.removeItem(k); }catch(_){}});
+  console.warn('[bytgon] localStorage LLENO → purgados '+__ks.length+' layouts/cachés'); }catch(_){}}
+try{ var __m=null; /* v103: cookie PRIMERO (ls puede leer un 'day' fósil con cuota rota) */
+  var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  if(__m==='night') document.documentElement.setAttribute('data-bytheme','night'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.removeItem('by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/')); }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  el.setAttribute('data-bytheme',next);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },80);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },400);
+  try{ console.log('[bytgon] tema →',next);
+    var b=document.createElement('div'); BytgonEmoji.setText(b,(next==='night'?'🌙 Noche activada':'☀️ Día activado'));
+    b.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:8px 18px;border-radius:999px;font:700 13px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.3);background:'+(next==='night'?'#0D1830':'#ffffff')+';color:'+(next==='night'?'#EAF2FF':'#0F2136')+';border:1px solid '+(next==='night'?'#2B4570':'#BACDE6');
+    document.body.appendChild(b); setTimeout(function(){ try{ b.remove(); }catch(_){} },1600);
+  }catch(e){}
+}catch(e){}};
+</script>
+<!-- ═══ v106 · EL LATIDO DEL TEMA (bytgon-theme.js RETIRADO: autosuficiente
+     desde v100; el viejo cacheado re-aplicaba fósiles e inyectaba piel =
+     «cachos»). Reafirma cada 1.2s la verdad (cookie PRIMERO) y barre restos;
+     las pestañas convergen solas ≤1.2s. ═══ -->
+<script>
+(function(){ try{
+  var PK='by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/');
+  try{ localStorage.removeItem(PK); }catch(e){}
+  function truth(){ try{
+    var m=document.cookie.match(/(?:^|;\s*)by_theme=(night|day)/); if(m) return m[1];
+    var l=null; try{ l=localStorage.getItem('by_theme_global'); }catch(e){}
+    return (l==='night'||l==='day')?l:'day';
+  }catch(e){ return 'day'; } }
+  function beat(){ try{
+    var t=truth(), el=document.documentElement;
+    if(el.getAttribute('data-bytheme')!==t) el.setAttribute('data-bytheme',t);
+    if(!/(?:^|;\s*)by_theme=/.test(document.cookie)){ try{ document.cookie='by_theme='+t+';path=/;max-age=31536000'; }catch(e){} }
+    var z=document.getElementById('by-theme-css'); if(z&&z.textContent) z.textContent='';
+    var f=document.getElementById('byThemeFab'); if(f) f.remove();
+    var mn=document.getElementById('byThemeMenu'); if(mn) mn.remove();
+  }catch(e){} }
+  beat(); setInterval(beat,1200);
+}catch(e){} })();
+</script>
+<script src="/assets/bytgon-windows.js?v=89"></script><!-- retirado (no-op v87): las ventanas Mac son las buenas -->
+<style>
+/* ============================================================
+   BYTGON LAUNCH LAB v66 «EL VERCEL DE TU VPS»
+   Deploys ilimitados en tu propia máquina: GitHub / carpeta de la
+   central / ZIP → build → release → dominio+HTTPS → rollback en 1
+   clic. Y el centro de mando 🔌 CONEXIONES: aquí decides si GitHub
+   y Vercel existen para Bytgon, y cuándo.
+   ============================================================ */
+:root{
+  --bg:#0A0E16; --panel:#101725; --panel2:#0D1320; --panel3:#131C2E;
+  --line:#1E2A3E; --line2:#2A3A52; --ink:#E9EFF8; --dim:#8B98AD; --faint:#5A6A84;
+  --cyan:#27D3F5; --cyan-d:#27d3f533; --blue:#5B8DEF; --violet:#A78BFA;
+  --ok:#2FBE8F; --ok-d:#2fbe8f22; --warn:#F6B84B; --warn-d:#f6b84b22; --danger:#F76A6A; --danger-d:#f76a6a22;
+  --mono:ui-monospace,'Cascadia Code','JetBrains Mono',Consolas,monospace;
+  --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px}
+::selection{background:var(--cyan-d)}
+input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}
+button{background:var(--panel3);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer;color:var(--ink);transition:.12s}
+button:hover{border-color:var(--line2);background:#182338}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,#1fbede,#149cc0);border-color:#1fbede;color:#04202a;font-weight:700}
+button.ok{background:linear-gradient(180deg,#34d39e,#1f9f77);border-color:#34d39e;color:#052015;font-weight:700}
+button.warn{background:linear-gradient(180deg,#f6b84b,#dd9a26);border-color:#f6b84b;color:#2a1c02;font-weight:700}
+button.violet{background:linear-gradient(180deg,#a78bfa,#7c5cf0);border-color:#a78bfa;color:#160b33;font-weight:700}
+button.danger{border-color:#5a2830;color:var(--danger)}
+button.ghost{background:transparent}
+button.sm{padding:3px 8px;font-size:11px}
+input[type=text],input[type=search],input[type=number],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+.mono{font-family:var(--mono)} .dim{color:var(--dim)} .faint{color:var(--faint)}
+.hidden{display:none!important}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.pill.hot{border-color:var(--cyan);color:var(--cyan);cursor:pointer}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+.pill.bad{border-color:var(--danger);color:var(--danger)}
+.pill.warnp{border-color:var(--warn);color:var(--warn)}
+#login{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#12203a,#0A0E16);z-index:50}
+#login .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 30px;text-align:center;max-width:380px;box-shadow:0 24px 70px #0008}
+#login h1{font-size:19px;margin-bottom:6px}
+#login p{color:var(--dim);font-size:12px;margin-bottom:18px}
+#loginErr{color:var(--danger);font-size:12px;margin-top:10px;min-height:16px}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(180deg,#121A2B,#0E1522);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+#brand .g{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#c4b5fd,#7c5cf0 70%);color:#160b33;font-size:15px}
+#main{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .hint{color:var(--dim);font-size:11.5px;margin-bottom:10px;line-height:1.55}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+label.fld{display:block;margin-bottom:8px}
+label.fld>span{display:block;font-size:11px;color:var(--dim);margin-bottom:3px}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);cursor:pointer}
+label.chk input{width:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:5px 11px;font-size:12px}
+.seg button.on{background:var(--cyan);color:#04202a;font-weight:700}
+.switch{position:relative;width:42px;height:22px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0}
+.switch .tr{position:absolute;inset:0;border-radius:999px;background:#1a2333;border:1px solid var(--line2);transition:.15s}
+.switch .tr:before{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#5a6a84;transition:.15s}
+.switch input:checked+.tr{background:#0d3b33;border-color:var(--ok)}
+.switch input:checked+.tr:before{transform:translateX(20px);background:var(--ok)}
+.connrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--panel2);flex-wrap:wrap}
+.connrow .ic{font-size:22px;width:30px;text-align:center;flex:none}
+.connrow .tt{font-weight:700;font-size:13px}
+.connrow .desc{color:var(--dim);font-size:11.5px;line-height:1.5;flex:1;min-width:220px}
+.appcard{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:13px;margin-bottom:10px}
+.appcard .l1{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.appcard .nm{font-weight:800;font-size:14px}
+.appcard .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.appcard .dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.appcard .dot.off{background:var(--danger)}
+.appcard .url a{color:var(--cyan);text-decoration:none;font-family:var(--mono);font-size:12px}
+.appcard .meta{color:var(--faint);font-size:11px;font-family:var(--mono);margin-top:5px;display:flex;gap:12px;flex-wrap:wrap}
+.appcard .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.logbox{font-family:var(--mono);font-size:11.5px;white-space:pre-wrap;background:#060A11;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:56vh;overflow:auto;line-height:1.5}
+.relrow{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #0e1626;font-size:12px;flex-wrap:wrap}
+.relrow .id{font-family:var(--mono);flex:1;min-width:170px}
+.tag{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:700;white-space:nowrap}
+.tag.okt{background:var(--ok-d);color:var(--ok)} .tag.badt{background:var(--danger-d);color:var(--danger)}
+.tag.cur{background:var(--cyan-d);color:var(--cyan)}
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);background:#0d1626;border:1px solid var(--line2);padding:10px 16px;border-radius:10px;font-size:12.5px;box-shadow:0 10px 30px #000a;display:none;z-index:200;max-width:600px}
+#modal{position:fixed;inset:0;background:#04070ccc;display:none;place-items:center;z-index:150;padding:20px}
+#modal.on{display:grid}
+#modalBox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;max-width:820px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 90px #000c}
+#busy{position:fixed;inset:0;background:#050810cc;display:none;place-items:center;z-index:250}
+#busy.on{display:grid}
+.spin{width:34px;height:34px;border:3px solid var(--line2);border-top-color:var(--violet);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.autolog{font-family:var(--mono);font-size:11px;background:#060A11;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:150px;overflow:auto;line-height:1.55}
+/* v68: ⌨ terminal compacta */
+#dtOut{font-family:var(--mono);font-size:12px;background:#04070d;border:1px solid var(--line);border-radius:10px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;line-height:1.5}
+#dtOut .cmd{color:var(--cyan);font-weight:700} #dtOut .err{color:#f38ba8} #dtOut .okc{color:#57d9a3} #dtOut .meta{color:var(--faint);font-size:10.5px}
+.termchip{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--panel3);border:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.termchip:hover{border-color:var(--cyan);color:var(--cyan)}
+.bignote{border:1px solid var(--warn);background:var(--warn-d);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px}
+</style>
+<style id="dl3300">
+/* ════════════════════════════════════════════════════════════════════════
+   ✦ LAUNCH LAB AURORA v86 — piel horneada + GRID dashboard + ⌘K
+   ☀️ Día porcelana-cristal total (es un panel de mando, no una cabina):
+   topbar de vidrio pegajoso, cards de cristal, consolas en papel claro.
+   🌙 Noche nativa. GRID: en pantallas anchas el dashboard fluye en DOS
+   columnas (Conexiones y Apps a lo ancho). Las VENTANAS por card
+   (FlexDock —/↗/⛶) siguen funcionando encima de todo esto.
+   ════════════════════════════════════════════════════════════════════════ */
+:root{--fl-ease:cubic-bezier(.22,.72,.24,1);--fl-grad:linear-gradient(135deg,#19B6DC,#2F7BDB 52%,#6D4DE0)}
+html:not([data-bytheme="night"]){color-scheme:light;
+  --bg:#F3F7FD; --panel:#FFFFFF; --panel2:#F6F9FE; --panel3:#E9F0FA;
+  --line:#DAE5F2; --line2:#BACDE6; --ink:#0F2136; --dim:#4E677F; --faint:#8296AC;
+  --cyan:#0E9CC4; --cyan-d:#0e9cc41f; --blue:#2F63C9; --violet:#6D4DE0;
+  --ok:#0F8A63; --ok-d:#0f8a631a; --warn:#B97E12; --warn-d:#b97e121a;
+  --danger:#CE4B4A; --danger-d:#ce4b4a1a}
+html:not([data-bytheme="night"]) body{background:
+  radial-gradient(1100px 520px at 12% -12%,#dcedfb 0%,transparent 55%),
+  radial-gradient(900px 460px at 88% -14%,#e7e2fb 0%,transparent 52%),
+  linear-gradient(180deg,#F7FAFF,#EEF4FC) fixed !important;color:var(--ink)}
+html:not([data-bytheme="night"]) #app #top{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(244,249,255,.8)) !important;
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid rgba(30,60,110,.12) !important;box-shadow:0 1px 0 #ffffffcc inset,0 10px 30px rgba(30,60,110,.07)}
+html:not([data-bytheme="night"]) #app .card{background:rgba(255,255,255,.8) !important;
+  backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+  border:1px solid rgba(30,60,110,.11) !important;box-shadow:0 1px 2px rgba(15,33,54,.05),0 8px 26px rgba(30,60,110,.09)}
+html:not([data-bytheme="night"]) #app .connrow,
+html:not([data-bytheme="night"]) #app .appcard{background:rgba(250,252,255,.85) !important;border-color:rgba(30,60,110,.11) !important}
+/* ═══ v88 · AZUL SUBLIME UNIVERSAL (consolas/logs, Día Y Noche) ═══
+   v105: la terminal (bt-*) ya no se pinta aquí — viste la CONSOLA OFICIAL
+   fija del widget (bytgon-terminal.js v105), idéntica en toda la casa. */
+#app .logbox,#app .autolog,#app #dtOut{
+  background:#0F2B52 !important;color:#DCEBFF !important;border-color:#24518F !important}
+#app #dtOut .cmd{color:#53D8FF}
+#app #dtOut .err{color:#FF93A8}
+#app #dtOut .okc{color:#5CE6A8}
+#app #dtOut .meta{color:#86A8D4}
+html:not([data-bytheme="night"]) #app .termchip{background:#F1F6FC !important;border-color:#DAE5F2 !important;color:#0F2136 !important}
+html:not([data-bytheme="night"]) #app .switch .tr{background:#E2EAF5;border-color:#BACDE6}
+html:not([data-bytheme="night"]) #app .switch .tr:before{background:#8FA3BC}
+html:not([data-bytheme="night"]) #app .switch input:checked+.tr{background:#DCF2E9;border-color:var(--ok)}
+html:not([data-bytheme="night"]) #app .relrow{border-bottom-color:rgba(30,60,110,.08) !important}
+html[lang]:not([data-bytheme="night"]) body #toast{background:rgba(255,255,255,.94) !important;color:#0F2136;border-color:#BACDE6 !important;box-shadow:0 12px 30px rgba(30,60,110,.18) !important}
+html[lang]:not([data-bytheme="night"]) body #modal{background:rgba(31,52,84,.38) !important;backdrop-filter:blur(6px)}
+html[lang]:not([data-bytheme="night"]) body #modalBox{background:rgba(255,255,255,.95) !important;border-color:rgba(30,60,110,.14) !important;box-shadow:0 12px 28px rgba(15,33,54,.16),0 42px 110px rgba(30,60,110,.26) !important}
+html[lang]:not([data-bytheme="night"]) body #busy{background:rgba(236,243,251,.72) !important;backdrop-filter:blur(8px)}
+html[lang]:not([data-bytheme="night"]) body #login{background:radial-gradient(1000px 520px at 18% -10%,#D8EBFB,transparent 60%),radial-gradient(820px 480px at 84% -8%,#E4DEFB,transparent 55%),linear-gradient(180deg,#F7FAFF,#EDF3FC) !important}
+html[lang]:not([data-bytheme="night"]) body #login .box{background:rgba(255,255,255,.9) !important;border-color:rgba(30,60,110,.12) !important}
+html:not([data-bytheme="night"]) ::-webkit-scrollbar-thumb{background:#C4D4E8 !important}
+html[data-bytheme="night"] #app #top{background:linear-gradient(180deg,rgba(16,26,48,.9),rgba(10,18,36,.86)) !important;backdrop-filter:blur(12px)}
+html[data-bytheme="night"] body{background:radial-gradient(1100px 600px at 62% -12%,#0E1B36,#081020) fixed !important}
+/* ── GRID dashboard (2 columnas en ancho; Conexiones y Apps a lo ancho) ── */
+@media (min-width:1120px){
+  #main{max-width:1560px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #main .card{margin-bottom:0}
+  #main #connCard,#main #srvNote{grid-column:1/-1}
+  #main .card:has(#appsList){grid-column:1/-1}
+}
+/* ── forma + movimiento ── */
+#app #brand{font-weight:850;letter-spacing:-.015em;background:var(--fl-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#app #brand .g{-webkit-text-fill-color:initial;border-radius:10px;box-shadow:0 0 0 1px #ffffff55 inset,0 4px 14px #7c5cf04d}
+button{border-radius:10px;transition:transform .13s var(--fl-ease),box-shadow .13s var(--fl-ease),border-color .12s,background .12s}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#22B8DD,#1180C9);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #1180c952}
+button.ok{background:linear-gradient(135deg,#27C495,#0E8F66);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #0e8f6647}
+button.violet{background:linear-gradient(135deg,#8E6DF5,#6544DE);border-color:transparent;color:#fff;font-weight:750;box-shadow:0 6px 18px #6544de4d}
+button.warn{background:linear-gradient(135deg,#F4B84E,#DA8F1B);border-color:transparent;color:#3A2503;font-weight:750}
+.seg button,.by-ctl button,#ctxMenu button{transform:none !important}
+.seg{border-radius:999px;padding:2px;gap:2px;background:var(--panel3);border-color:transparent}
+.seg button{border-radius:999px !important;padding:4px 11px}
+.seg button.on{background:var(--fl-grad);color:#fff;font-weight:750;box-shadow:0 3px 10px #2f7bdb4a}
+.pill{border-radius:999px;backdrop-filter:blur(6px)}
+#app .card{border-radius:18px;transition:box-shadow .2s var(--fl-ease)}
+#app .card:hover{box-shadow:0 2px 6px rgba(15,33,54,.06),0 18px 48px rgba(30,60,110,.14)}
+#app .card h2::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--fl-grad);flex:none;box-shadow:0 2px 8px #2f7bdb59}
+#app .appcard{border-radius:14px;transition:.14s var(--fl-ease)}
+#app .appcard:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(30,60,110,.14)}
+#modal.on #modalBox{animation:dlrise .22s var(--fl-ease)}
+@keyframes dlrise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#modalBox{border-radius:18px}
+#toast{border-radius:14px}
+#app #top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1.5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#19B6DC,#6D4DE0,#27C495,transparent);
+  background-size:220% 100%;animation:dlvein 14s linear infinite;opacity:.7}
+#app #top{position:sticky}
+@keyframes dlvein{to{background-position:-220% 0}}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{border-radius:99px;border:2.5px solid transparent;background-clip:padding-box}
+/* ── ⌘K paleta (tesoro del music-studio, estrenada en un lab) ── */
+#dlPal{position:fixed;inset:0;background:rgba(20,36,62,.45);z-index:400;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(5px)}
+#dlPal.on{display:flex}
+#dlPalBox{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 42px 110px rgba(10,20,40,.5)}
+#dlPalInp{width:100%;padding:13px 16px;background:var(--panel2);border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;outline:none}
+#dlPalList{max-height:46vh;overflow:auto}
+#dlPalList .pi{padding:9px 14px;font-size:12.5px;cursor:pointer;display:flex;gap:9px;align-items:center}
+#dlPalList .pi.on,#dlPalList .pi:hover{background:var(--panel3)}
+#dlPalList .pi .kb{margin-left:auto;color:var(--faint);font-size:10px}
+@keyframes dlflash{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px var(--cyan)}}
+.dlflash{animation:dlflash 1s var(--fl-ease) 2}
+#appsSearch{width:170px;flex:none;border-radius:999px;padding:5px 12px}
+#appsAuto.on{background:var(--fl-grad);color:#fff;border-color:transparent}
+/* ════ v87 · VENTANAS MAC canon (files-lab ✦80) — cards = ventanas ════
+   Barra fina con semáforos ●●● 16px sobre cada card (el h2 de la card
+   sigue siendo el título: CERO controles duplicados). Encajada = su
+   hueco del grid; arrastrar la barra = arrancar a flotante; 🟡 = dock
+   de iconos grandes; 🔴 = cerrar (reabre en el lanzador); 🟢/2·click =
+   encajar. El lanzador vive bajo el topbar. */
+.mwBar{display:flex;align-items:center;gap:8px;margin:-16px -16px 10px;padding:7px 12px;cursor:grab;user-select:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(244,249,255,.5));
+  border-bottom:1px solid rgba(30,60,110,.12);border-radius:18px 18px 0 0;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html[data-bytheme="night"] .mwBar{background:linear-gradient(180deg,rgba(18,30,56,.8),rgba(10,18,38,.55));border-bottom-color:rgba(90,140,220,.16)}
+.mwBar .tl{width:16px;height:16px;border-radius:50%;flex:none;cursor:pointer;display:grid;place-items:center;
+  font-size:11px;font-weight:900;line-height:1;color:transparent;border:1px solid #00000022;transition:transform .12s var(--fl-ease),color .12s}
+.mwBar .tl:hover{transform:scale(1.18)}
+.mwBar:hover .tl.c,.mwBar .tl.c:hover{color:#7A1310}
+.mwBar:hover .tl.m,.mwBar .tl.m:hover{color:#8A5A00}
+.mwBar:hover .tl.z,.mwBar .tl.z:hover{color:#0B5A1E}
+.mwBar .tl.c{background:linear-gradient(180deg,#FF6A5E,#F5493D)}
+.mwBar .tl.m{background:linear-gradient(180deg,#FFC33E,#F5A623)}
+.mwBar .tl.z{background:linear-gradient(180deg,#33D158,#23A63F)}
+.mwBar .tl.t{background:linear-gradient(135deg,#FFD75E 48%,#2F63C9 52%)} /* v98 ◐ */
+.mwBar:hover .tl.t,.mwBar .tl.t:hover{color:#0F2136}
+.mwBar .mwHint{margin-left:auto;font-size:9.5px;color:var(--faint);font-weight:600;white-space:nowrap}
+#app .card.mwFloat{position:fixed !important;z-index:8700;margin:0 !important;resize:both;overflow:auto;
+  min-width:360px;min-height:220px;max-width:96vw;max-height:90vh;box-shadow:0 12px 28px rgba(15,33,54,.2),0 42px 110px rgba(30,60,110,.35) !important}
+#app .card.mwFloat .mwBar{position:sticky;top:-16px;z-index:6}
+#app .card.mwFocus{border-color:rgba(14,156,196,.45) !important}
+#app .card.mwDrag{transition:none;cursor:grabbing;user-select:none}
+#app .card.mwMin,#app .card.mwClosed{display:none !important}
+/* lanzador de herramientas (bajo el topbar) */
+#mwBarra{position:sticky;z-index:19;display:flex;gap:6px;align-items:center;padding:7px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(244,249,255,.6));
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(30,60,110,.1)}
+html[data-bytheme="night"] #mwBarra{background:linear-gradient(180deg,rgba(14,24,48,.85),rgba(9,17,34,.6));border-bottom-color:rgba(90,140,220,.14)}
+#mwBarra button{border-radius:999px;padding:5px 13px;font-weight:600;border:1px solid transparent}
+#mwBarra button.wopen{box-shadow:inset 0 -2.5px 0 var(--cyan)}
+#mwBarra button.wclosed{opacity:.55}
+/* dock de minimizadas (iconos GRANDES, canon files-lab) */
+#mwDock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8600;
+  display:flex;gap:10px;align-items:end;padding:9px 13px;border-radius:20px;max-width:92%;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(122,150,190,.28);box-shadow:0 18px 48px rgba(30,60,110,.25)}
+html[data-bytheme="night"] #mwDock{background:rgba(13,23,46,.66);border-color:rgba(90,140,220,.22)}
+#mwDock:empty{display:none}
+#mwDock .dk{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:27px;cursor:pointer;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(238,245,252,.7));
+  border:1px solid rgba(122,150,190,.25);box-shadow:0 4px 12px rgba(30,60,110,.14);
+  transition:transform .16s var(--fl-ease),box-shadow .16s;animation:mwdkIn .3s var(--fl-ease)}
+html[data-bytheme="night"] #mwDock .dk{background:linear-gradient(180deg,rgba(26,40,72,.9),rgba(14,24,48,.8));border-color:rgba(90,140,220,.25)}
+#mwDock .dk:hover{transform:translateY(-10px) scale(1.22);box-shadow:0 14px 30px rgba(30,60,110,.3)}
+#mwDock .dk::after{content:attr(data-lbl);position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);
+  font-size:9px;font-weight:700;color:var(--dim);white-space:nowrap;opacity:0;transition:.15s}
+#mwDock .dk:hover::after{opacity:1}
+@keyframes mwdkIn{from{transform:translateY(26px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:860px){ .mwBar,#mwBarra,#mwDock{display:none !important} #app .card.mwFloat{position:static !important;resize:none} #app .card.mwMin,#app .card.mwClosed{display:block !important} }
+@media (prefers-reduced-motion:reduce){ #app #top::after,#modal.on #modalBox,.dlflash,#mwDock .dk{animation:none} button,#app .appcard,#app .card{transition:none} }
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div id="clasicaNote" style="margin:10px;padding:10px 14px;border-radius:12px;background:rgba(80,140,255,.14);border:1px solid rgba(80,140,255,.35);font:14px/1.45 system-ui,sans-serif">Esta es la <b>versión clásica</b> del Launch Lab. La nueva está en <a href="/deploy-lab.html" style="color:inherit;font-weight:700">/deploy-lab.html</a> — hace lo mismo, con el diseño nuevo, y se usa bien en el teléfono.</div>
+
+<div id="login">
+  <div class="box">
+    <div style="font-size:36px;margin-bottom:6px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg></div>
+    <h1>Bytgon · Launch Lab</h1>
+    <p>El «Vercel» de TU VPS: deploys ilimitados desde GitHub, la central o un ZIP — con dominios, HTTPS, releases y rollback. Y el mando <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> de Conexiones.</p>
+    <button class="primary" id="loginBtn" style="width:100%;padding:11px">Entrar con Google</button>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="top">
+    <div id="brand"><div class="g"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg></div> Launch&nbsp;Lab</div>
+    <span class="pill" id="envPill">…</span>
+    <span class="pill hot" id="centralPill" title="El Bytgon principal (la central)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> …</span>
+    <span class="pill hot" id="connPill" title="Estado de las conexiones — clic para ir a la sección"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> …</span>
+    <div style="margin-left:auto" class="flex">
+      <a href="/files-lab.html" style="text-decoration:none"><button class="ghost sm"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folders"/></svg> Files Lab</button></a>
+      <a href="/admin.html" style="text-decoration:none"><button class="ghost sm"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Panel</button></a>
+      <button class="ghost sm" id="btnReload"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg></button>
+      <span class="pill" id="whoPill">…</span>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="srvNote" class="bignote hidden"></div>
+
+    <!-- ============ 🔌 CONEXIONES ============ -->
+    <div class="card" id="connCard">
+      <h2 data-mw="conn" data-mw-em="🔌"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plug"/></svg> Conexiones — tú decides qué usa Bytgon</h2>
+      <div class="hint">Tu Bytgon vive en <b>tu central</b>. GitHub y Vercel son <b>opcionales</b>: espejos y aceleradores que solo
+        trabajan cuando tú quieres. Nada deja de funcionar al apagarlos — chats, memoria, scheduler, estudios y archivos siguen
+        al 100% en la central (Modo Autónomo).</div>
+
+      <div class="connrow">
+        <div class="ic"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cloud"/></svg></div>
+        <div style="flex:2;min-width:250px">
+          <div class="tt">GitHub <span class="pill" id="ghConfPill">…</span></div>
+          <div class="desc" id="ghDesc">…</div>
+          <div class="flex" style="margin-top:8px">
+            <span class="dim" style="font-size:11px">Modo:</span>
+            <div class="seg" id="ghModeSeg">
+              <button data-m="central" title="GitHub 'en caliente' SOLO si la central es GitHub. Con central=VPS, los guardados viven en el VPS y GitHub es espejo manual/programado."><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Según la central</button>
+              <button data-m="manual" title="GitHub solo cuando tú pulses ⬆/⬇ (o lo programes abajo)."><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-hand"/></svg> Solo manual</button>
+              <button data-m="auto" title="Como el Bytgon clásico: cada guardado también commitea a GitHub al instante."><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-zap"/></svg> Siempre auto</button>
+            </div>
+          </div>
+          <!-- v120 · 🔎 buscadores del chat del admin (comparte by_search_scope) -->
+          <div class="flex" style="margin-top:8px">
+            <span class="dim" style="font-size:11px" title="Dónde busca el botón del chat del admin. Con central=VPS lo natural es Solo VPS."><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg> Buscador del chat:</span>
+            <div class="seg" id="bySearchSeg">
+              <button data-s="vps" title="Buscar SOLO en tu VPS (recomendado con central=VPS y GitHub manual)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg> Solo VPS</button>
+              <button data-s="both" title="Buscar en tu VPS y también en GitHub (dos secciones)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg>+<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-fish"/></svg> VPS + GitHub</button>
+              <button data-s="ask" title="Preguntar en cada búsqueda dónde buscar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-help"/></svg> Elegir cada vez</button>
+            </div>
+          </div>
+          <div class="flex" style="margin-top:8px">
+            <span class="dim" style="font-size:11px">Programar:</span>
+            <label class="chk"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-up"/></svg> subir cada <select id="ghPushH" style="width:auto"><option value="0">nunca</option><option value="1">1h</option><option value="3">3h</option><option value="6">6h</option><option value="12">12h</option><option value="24">24h</option><option value="168">semana</option></select></label>
+            <label class="chk"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg> bajar cada <select id="ghPullH" style="width:auto"><option value="0">nunca</option><option value="1">1h</option><option value="3">3h</option><option value="6">6h</option><option value="12">12h</option><option value="24">24h</option><option value="168">semana</option></select></label>
+          </div>
+          <div class="flex" style="margin-top:8px">
+            <button class="ok sm" id="ghPushNow"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-up"/></svg> Subir a GitHub ahora</button>
+            <button class="sm" id="ghPullNow"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg> Bajar de GitHub ahora</button>
+            <button class="violet sm" id="ghSyncNow"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-repeat"/></svg> Sync completo</button>
+          </div>
+          <div id="ghAutoLog" class="autolog hidden" style="margin-top:8px"></div>
+        </div>
+        <label class="switch" title="Interruptor maestro de GitHub"><input type="checkbox" id="ghSwitch"><span class="tr"></span></label>
+      </div>
+
+      <div class="connrow">
+        <div class="ic"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-up"/></svg></div>
+        <div style="flex:2;min-width:250px">
+          <div class="tt">Vercel <span class="pill" id="vcConfPill">…</span></div>
+          <div class="desc" id="vcDesc">…</div>
+          <div class="flex" style="margin-top:8px">
+            <label class="chk" title="Con esto en OFF, Vercel NO construye con cada commit a GitHub (git.deploymentEnabled=false en vercel.json). Adiós builds y facturas sorpresa.">
+              <input type="checkbox" id="vcGitDeploy"> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-zap"/></svg> auto-builds de Vercel en cada commit
+            </label>
+          </div>
+          <div class="desc" style="margin-top:6px" id="vcCostNote"></div>
+        </div>
+        <label class="switch" title="Interruptor maestro de Vercel"><input type="checkbox" id="vcSwitch"><span class="tr"></span></label>
+      </div>
+      <div class="dim" style="font-size:11px" id="connSavedNote"></div>
+    </div>
+
+    <!-- ============ ➕ NUEVA APP ============ -->
+    <div class="card">
+      <h2 data-mw="new" data-mw-em="➕"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg> Desplegar una app en TU VPS</h2>
+      <div class="hint">En tu propia máquina y sin límites: elige la fuente, Bytgon clona/copia, hace el build
+        (npm/pnpm/bun), detecta si es un sitio estático o una app Node, la levanta, le pone dominio con HTTPS si quieres,
+        y guarda cada versión como <b>release</b> con rollback instantáneo.</div>
+      <div class="grid2">
+        <label class="fld"><span>Nombre de la app (minúsculas y guiones)</span><input type="text" id="nName" placeholder="mi-web"></label>
+        <label class="fld"><span>Dominio(s) — opcional, separados por coma (apunta su DNS a este VPS)</span><input type="text" id="nDomains" placeholder="miweb.com, www.miweb.com"></label>
+      </div>
+      <div class="flex" style="margin-bottom:8px">
+        <span class="dim" style="font-size:12px">Fuente:</span>
+        <div class="seg" id="nSrcSeg">
+          <button data-k="github" class="on"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-cloud"/></svg> GitHub</button>
+          <button data-k="local"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg> Carpeta de la central</button>
+          <button data-k="zip"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-file-archive"/></svg> ZIP</button>
+        </div>
+      </div>
+      <div id="nSrcGithub" class="grid2">
+        <label class="fld"><span>Repo (owner/repo o URL) — privados OK con tu GITHUB_TOKEN</span><input type="text" id="nRepo" placeholder="miusuario/mi-web"></label>
+        <label class="fld"><span>Rama</span><input type="text" id="nBranch" value="main"></label>
+      </div>
+      <div id="nSrcLocal" class="hidden">
+        <label class="fld"><span>Carpeta dentro del árbol de la central (p. ej. <span class="mono">assets/webs/miweb</span>)</span><input type="text" id="nPath" placeholder="assets/webs/miweb"></label>
+      </div>
+      <div id="nSrcZip" class="hidden">
+        <label class="fld"><span>Archivo .zip del proyecto</span><input type="file" id="nZip" accept=".zip"></label>
+      </div>
+      <details style="margin:6px 0 10px">
+        <summary class="dim" style="cursor:pointer;font-size:12px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-settings"/></svg> Avanzado (tipo, build, salida, auto-deploy)</summary>
+        <div class="grid2" style="margin-top:8px">
+          <label class="fld"><span>Tipo</span><select id="nType"><option value="auto">detectar solo</option><option value="static">sitio estático</option><option value="node">app Node</option></select></label>
+          <label class="fld"><span>Carpeta de salida (estáticos; vacío = detectar dist/build/out/public)</span><input type="text" id="nOut" placeholder="dist"></label>
+        </div>
+        <label class="fld"><span>Comando de build extra (opcional, tras npm install/build)</span><input type="text" id="nBuildCmd" placeholder="npm run generate"></label>
+        <div class="flex">
+          <label class="chk"><input type="checkbox" id="nKeep" checked> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-heart"/></svg> mantener viva (el supervisor la revive si se cae)</label>
+          <label class="chk"><input type="checkbox" id="nAuto"> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> auto-deploy: vigilar GitHub cada <select id="nAutoMin" style="width:auto"><option>5</option><option>15</option><option>30</option><option>60</option></select> min</label>
+        </div>
+      </details>
+      <div class="flex">
+        <button class="violet" id="nCreate"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Crear y desplegar</button>
+        <button class="ghost" id="nOnlyCreate">Solo registrar (deploy después)</button>
+        <span class="dim" style="font-size:11px" id="nInfo"></span>
+      </div>
+    </div>
+
+    <!-- ============ 🚀 APPS ============ -->
+    <div class="card">
+      <h2 data-mw="apps" data-mw-em="🚀"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Tus apps <span class="pill" id="appsCount"></span>
+        <button class="ghost sm" id="appsReload" style="margin-left:auto"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Actualizar</button></h2>
+      <div class="hint">Cada app corre en tu VPS con su release activa. <b>Deploy</b> crea una release nueva sin tocar la anterior;
+        <b><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rewind"/></svg> Releases</b> permite volver a cualquier versión al instante; los <b>logs</b> de build y de ejecución están a un clic.</div>
+      <div id="appsList"><div class="dim">Cargando…</div></div>
+    </div>
+
+    <!-- ============ v68→v70: ⌨ TERMINAL NIVEL DIOS (widget compartido) ============ -->
+    <div class="card">
+      <h2 data-mw="term" data-mw-em="⌨"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square-terminal"/></svg> Terminal de tu VPS <span class="pill">nivel dios v70</span></h2>
+      <div class="hint">La MISMA terminal con paleta de comandos de files-lab y del panel admin: un clic = ejecutar,
+        Shift+clic = pegar para editar, <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg> guarda los tuyos. Reinicia bytgon tras un deploy y mira cómo se reconecta sola.</div>
+      <div id="dlTermMount"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="modal"><div id="modalBox"></div></div>
+<div id="busy"><div><div class="spin"></div><div id="busyMsg" class="dim" style="margin-top:10px;text-align:center">…</div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) --><!-- v147: el vigía -->
+<script src="/assets/bytgon-terminal.js?v=185"></script><!-- v70 · v105: CONSOLA OFICIAL fija (día=noche) -->
+<script>
+'use strict';
+const FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey:"TU_FIREBASE_API_KEY", authDomain:"TU-PROYECTO.firebaseapp.com", projectId:"TU-PROYECTO-FIREBASE" };
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = d => { try{return new Date(d).toLocaleString();}catch{return d||'';} };
+function toast(m,ms=3200){ const t=$('#toast'); BytgonEmoji.setText(t,m); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',ms); }
+function busy(on,msg){ $('#busy').classList.toggle('on',!!on); if(msg)BytgonEmoji.setText($('#busyMsg'),msg); }
+function openModal(html){ $('#modalBox').innerHTML=BytgonEmoji.html(html); $('#modal').classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+window.closeModal = closeModal;
+
+$('#loginBtn').onclick = async () => { try{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }catch(e){ BytgonEmoji.setText($('#loginErr'),e.message); } };
+auth.onAuthStateChanged(u => {
+  if (u){ $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); BytgonEmoji.setText($('#whoPill'),u.email||''); boot(); }
+  else { $('#login').classList.remove('hidden'); $('#app').classList.add('hidden'); }
+});
+async function idToken(){ const u=auth.currentUser; if(!u) throw new Error('Sin sesión'); return u.getIdToken(); }
+async function api(endpoint, action, body, params){
+  const tok = await idToken();
+  const r = body!==undefined
+    ? await fetch('/api/'+endpoint, { method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok}, body:JSON.stringify({ action, ...body }) })
+    : await fetch('/api/'+endpoint+'?'+new URLSearchParams({ action, ...(params||{}) }), { headers:{ Authorization:'Bearer '+tok } });
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok && d.ok!==true) throw Object.assign(new Error(d.error||('HTTP '+r.status)),{data:d});
+  return d;
+}
+const dl = (a,b,p)=>api('deploy-lab',a,b,p);
+const cx = (a,b,p)=>api('connections',a,b,p);
+
+/* ================= estado ================= */
+let CONN=null, LAB=null, APPS=[];
+
+async function boot(){
+  await refreshConn();
+  await refreshLab();
+  await loadApps();
+  setInterval(()=>{ loadApps(true); }, 20000);
+}
+$('#btnReload').onclick = ()=>{ refreshConn(); refreshLab(); loadApps(); };
+$('#connPill').onclick = ()=>$('#connCard').scrollIntoView({behavior:'smooth'});
+
+/* ================= 🔌 CONEXIONES ================= */
+async function refreshConn(){
+  try{
+    CONN = await cx('status');
+    const e = CONN.effective||{}, g=e.github||{}, v=e.vercel||{};
+    BytgonEmoji.setText($('#envPill'), ({vps:'🖥 VPS',vercel:'☁ Vercel',local:'💻 Local',serverless:'☁ Serverless'})[e.env]||e.env||'—');
+    const CM={vps:'🖥 VPS',github:'☁ GitHub·Vercel',desktop:'💻 Desktop',mobile:'📱 Móvil'};
+    BytgonEmoji.setText($('#centralPill'), '⭐ Central: '+(CM[e.central]||e.central||'?'));
+    BytgonEmoji.setText($('#connPill'), `🔌 GitHub: ${!g.configured?'—':(!g.enabled?'OFF':(g.hot?'⚡caliente':'espejo'))} · Vercel: ${!v.configured?'—':(v.enabled?'ON':'OFF')}`);
+    $('#connPill').className = 'pill hot';
+    // GitHub row
+    BytgonEmoji.setText($('#ghConfPill'), g.configured?'conectado':'no configurado');
+    $('#ghConfPill').className = 'pill '+(g.configured?'good':'');
+    $('#ghSwitch').checked = !!g.enabled;
+    $$('#ghModeSeg button').forEach(b=>b.classList.toggle('on', b.dataset.m===g.mode));
+    $('#ghPushH').value = String(g.auto_push_every_h||0);
+    $('#ghPullH').value = String(g.auto_pull_every_h||0);
+    $('#ghDesc').innerHTML = BytgonEmoji.html(!g.configured
+      ? 'Sin GITHUB_TOKEN/GITHUB_REPO. Bytgon funciona 100% en la central (Modo Autónomo).'
+      : (!g.enabled
+        ? '<svg class="bgi bgi-fill bgi-red bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle"/></svg> <b>APAGADO</b>: nada toca GitHub. Todo vive en la central. Enciéndelo para volver a usarlo como espejo.'
+        : (g.hot
+          ? '<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-zap"/></svg> <b>EN CALIENTE</b>: cada guardado (chats, memoria, estudios…) también commitea a GitHub al instante.'+(e.central!=='github'?' <span style="color:var(--warn)">Tu central es el VPS: te recomiendo «<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Según la central» para ahorrar commits y builds.</span>':'')
+          : '<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square"/></svg> <b>ESPEJO</b> (Modo Autónomo '+(e.autonomous?'ACTIVO':'en la central')+'): los guardados rutinarios viven en tu central; GitHub solo se sincroniza cuando tú pulsas ⬆/⬇ o según el horario.')));
+    // auto log
+    const log = (CONN.auto&&CONN.auto.log)||[];
+    $('#ghAutoLog').classList.toggle('hidden', !log.length);
+    $('#ghAutoLog').innerHTML = BytgonEmoji.html(log.slice().reverse().map(l=>`<div>${esc(fmtDate(l.at))} · ${l.kind==='push'?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-up"/></svg>':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg>'} ${l.ok?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-check"/></svg>':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg>'} ${esc(l.note||'')}</div>`).join(''));
+    // Vercel row
+    BytgonEmoji.setText($('#vcConfPill'), v.configured?'conectado':'no configurado');
+    $('#vcConfPill').className = 'pill '+(v.configured?'good':'');
+    $('#vcSwitch').checked = !!v.enabled;
+    $('#vcGitDeploy').checked = CONN.vercel_git_deploy!==false;
+    $('#vcDesc').innerHTML = BytgonEmoji.html(!v.configured
+      ? 'Sin credenciales de Vercel. No hace falta: el Launch Lab hace su trabajo aquí.'
+      : (v.enabled
+        ? 'Vercel disponible como espejo/CDN opcional. <b>La central manda</b>: Vercel jamás es el orquestador salvo que sea tu única opción.'
+        : '<svg class="bgi bgi-fill bgi-red bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle"/></svg> <b>APAGADO</b>: Bytgon no usa Vercel para nada. Puedes cancelar la cuenta cuando quieras — todo sigue perfecto en tu central.'));
+    $('#vcCostNote').innerHTML = BytgonEmoji.html((CONN.vercel_git_deploy!==false && g.hot)
+      ? '<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-banknote"/></svg> <b>Ojo:</b> con GitHub en caliente + auto-builds ON, cada mensaje/acción puede disparar un build en Vercel (eso infla la factura). Recomendado: modo «<svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Según la central» y auto-builds OFF.'
+      : (CONN.vercel_git_deploy===false ? '<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-fire-extinguisher"/></svg> Auto-builds bloqueados: ni los push manuales disparan builds en Vercel.' : ''));
+    if(CONN.note_serverless){ BytgonEmoji.setText($('#srvNote'), '☁ '+CONN.note_serverless); $('#srvNote').classList.remove('hidden'); }
+  }catch(e){ BytgonEmoji.setText($('#connPill'),'🔌 error'); toast('⚠ Conexiones: '+e.message,4500); }
+}
+async function saveConn(patch, msg){
+  busy(true, msg||'Guardando conexiones…');
+  try{ const r = await cx('set', patch); toast('✅ '+(r.note||'Guardado')); await refreshConn(); }
+  catch(e){ toast('⚠ '+e.message,5000); }
+  finally{ busy(false); }
+}
+$('#ghSwitch').onchange = ()=>{
+  const on = $('#ghSwitch').checked;
+  if(!on && !confirm('¿Apagar GitHub del todo?\n\nNada se pierde: chats, memoria y archivos siguen en tu central. Solo dejarán de existir los espejos hasta que lo reenciendas.')){ $('#ghSwitch').checked=true; return; }
+  saveConn({ github:{ enabled:on } }, on?'Encendiendo GitHub…':'Apagando GitHub…');
+};
+$$('#ghModeSeg button').forEach(b=>b.onclick=()=>saveConn({ github:{ mode:b.dataset.m } },'Cambiando modo…'));
+$('#ghPushH').onchange = ()=>saveConn({ github:{ auto_push_every_h:+$('#ghPushH').value } });
+$('#ghPullH').onchange = ()=>saveConn({ github:{ auto_pull_every_h:+$('#ghPullH').value } });
+$('#vcSwitch').onchange = async ()=>{
+  const on = $('#vcSwitch').checked;
+  if(!on){
+    if(!confirm('¿Apagar Vercel?\n\nBytgon dejará de usarlo para todo (deploys, orquestación, imports de env). Tu central asume el 100%. Además te ofreceré bloquear sus auto-builds por commit.')){ $('#vcSwitch').checked=true; return; }
+    await saveConn({ vercel:{ enabled:false } }, 'Apagando Vercel…');
+    if($('#vcGitDeploy').checked && confirm('¿Bloqueo también los auto-builds de Vercel por commit (git.deploymentEnabled=false)?\nAsí, aunque subas código a GitHub, Vercel no construye ni factura.')){
+      $('#vcGitDeploy').checked=false; await setVercelGit(false);
+    }
+  } else await saveConn({ vercel:{ enabled:true } }, 'Encendiendo Vercel…');
+};
+$('#vcGitDeploy').onchange = ()=>setVercelGit($('#vcGitDeploy').checked);
+async function setVercelGit(enabled){
+  busy(true, enabled?'Activando auto-builds…':'Bloqueando auto-builds de Vercel…');
+  try{ const r = await cx('vercel_git',{ enabled }); toast((r.ok?'✅ ':'⚠ ')+(r.note||r.error||'hecho'),5000); await refreshConn(); }
+  catch(e){ toast('⚠ '+e.message,5000); $('#vcGitDeploy').checked=!enabled; }
+  finally{ busy(false); }
+}
+/* v67 — sync en SEGUNDO PLANO con progreso en vivo (adiós al 502 con vídeos
+   y árboles pesados: la petición vuelve al instante y aquí seguimos el job). */
+let _cjRunning=false;
+async function runConnJob(op, message){
+  if(_cjRunning) return toast('Ya hay una sincronización en marcha — mira el progreso.');
+  try{
+    const start = await cx('sync_now',{ op, message });
+    if(!start.ok || !start.job_id) return toast('⚠ '+(start.error||'no pude lanzar el trabajo'),5000);
+    _cjRunning=true;
+    const host = $('#ghAutoLog');
+    host.classList.remove('hidden');
+    const box=document.createElement('div');
+    box.style.cssText='border-bottom:1px solid #14203a;padding-bottom:4px;margin-bottom:4px';
+    host.prepend(box);
+    const tick = async ()=>{
+      let r; try{ r = await cx('sync_job', undefined, { id:start.job_id }); }
+      catch(e){ _cjRunning=false; box.innerHTML=BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+esc(e.message)); return; }
+      const j=r.job||{}, p=j.progress||{};
+      const pct = p.total_files ? Math.min(100,Math.floor(((p.done_files||0)*100)/Math.max(1,p.total_files))) : (j.done?100:6);
+      box.innerHTML = BytgonEmoji.html(`<b>${op==='push'?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-up"/></svg> Subiendo':op==='pull'?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg> Bajando':'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-repeat"/></svg> Sync'}</b> · ${esc(p.phase||'…')} · ${p.done_files||0}/${p.total_files??'?'} archivos · ${pct}%${p.batches?` · lote ${p.batch||1}/${p.batches}`:''}${p.commits?` · ${p.commits} commit(s)`:''}${p.current?`<br><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-right"/></svg> ${esc(String(p.current))}`:''}`);
+      if(!j.done) return setTimeout(tick, 1200);
+      _cjRunning=false;
+      const res=j.result||{};
+      const okTxt = op==='push'
+        ? `✅ Subido: ${res.pushed||0} archivo(s) en ${res.batches||1} lote(s) · ${(res.commits||[]).length||((res.commit&&1)||0)} commit(s)${res.skipped_big_count?` · 📦 ${res.skipped_big_count} grandes viven solo en tu central (GitHub no acepta gigantes)`:''}${res.noop?' · nada nuevo':''}`
+        : op==='pull' ? `✅ Bajado: ${res.applied||0} aplicado(s) · ${res.held||0} retenidos para tu aprobación`
+        : '✅ Sync completo hecho';
+      box.innerHTML = BytgonEmoji.html(j.ok ? okTxt : '<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> '+esc(j.error||res.error||'falló'));
+      toast(j.ok?okTxt:'⚠ '+(j.error||res.error||'falló'),7000);
+      refreshConn();
+    };
+    tick();
+  }catch(e){ _cjRunning=false; toast('⚠ '+e.message,5000); }
+}
+$('#ghPushNow').onclick = ()=>{ const m=prompt('Mensaje del volcado a GitHub:','bytgon: volcado desde la central'); if(m===null)return; runConnJob('push',m); };
+$('#ghPullNow').onclick = ()=>runConnJob('pull');
+$('#ghSyncNow').onclick = ()=>runConnJob('sync');
+
+/* ================= LAUNCH LAB ================= */
+async function refreshLab(){
+  try{
+    LAB = await dl('status');
+    if(!LAB.is_vps && LAB.note){ $('#srvNote').innerHTML = BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> '+esc(LAB.note)); $('#srvNote').classList.remove('hidden'); }
+  }catch(e){}
+}
+let NSRC='github';
+$$('#nSrcSeg button').forEach(b=>b.onclick=()=>{ NSRC=b.dataset.k;
+  $$('#nSrcSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#nSrcGithub').classList.toggle('hidden',NSRC!=='github');
+  $('#nSrcLocal').classList.toggle('hidden',NSRC!=='local');
+  $('#nSrcZip').classList.toggle('hidden',NSRC!=='zip');
+});
+function readSpec(){
+  const name = $('#nName').value.trim();
+  if(!name) throw new Error('Ponle nombre a la app');
+  const spec = { name,
+    domains: $('#nDomains').value.trim(),
+    type: $('#nType').value, output_dir: $('#nOut').value.trim(), build_cmd: $('#nBuildCmd').value.trim(),
+    keep_alive: $('#nKeep').checked,
+    auto_deploy: { enabled: $('#nAuto').checked, every_min:+$('#nAutoMin').value },
+    source: NSRC==='github' ? { kind:'github', repo:$('#nRepo').value.trim(), branch:$('#nBranch').value.trim()||'main' }
+          : NSRC==='local' ? { kind:'local', path:$('#nPath').value.trim() }
+          : { kind:'zip' } };
+  if(NSRC==='github' && !spec.source.repo) throw new Error('Indica el repo (owner/repo)');
+  if(NSRC==='local' && !spec.source.path) throw new Error('Indica la carpeta de la central');
+  return spec;
+}
+function fileB64(input){ return new Promise((res,rej)=>{ const f=input.files&&input.files[0]; if(!f) return rej(new Error('Elige el .zip'));
+  const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=rej; r.readAsDataURL(f); }); }
+$('#nCreate').onclick = async ()=>{
+  try{
+    const spec = readSpec();
+    const zip = NSRC==='zip' ? await fileB64($('#nZip')) : null;
+    busy(true,'🚀 Registrando '+spec.name+'…');
+    await dl('create', spec);
+    const r = await dl('deploy', { name:spec.name, zip_base64: zip||undefined });
+    busy(false);
+    if(r.started){ toast('🚀 Deploy en marcha — build log en vivo'); followDeploy(spec.name); }
+    else if(r.ok){ toast('✅ Desplegada: '+(r.url||spec.name),6000); showLogsModal(spec.name,'build',r.release); }
+    else { toast('⚠ '+(r.error||'falló el deploy'),6000); showLogText('Build de '+spec.name, r.build_log||r.error||''); }
+    loadApps();
+  }catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+};
+$('#nOnlyCreate').onclick = async ()=>{
+  try{ const spec=readSpec(); busy(true,'Registrando…'); await dl('create',spec); busy(false); toast('✅ App registrada'); loadApps(); }
+  catch(e){ busy(false); toast('⚠ '+e.message,4500); }
+};
+
+/* ---------- lista de apps ---------- */
+$('#appsReload').onclick = ()=>loadApps();
+async function loadApps(silent){
+  try{
+    const d = await dl('apps');
+    APPS = d.apps||[];
+    BytgonEmoji.setText($('#appsCount'), APPS.length+' app(s) · '+APPS.filter(a=>a.running).length+' corriendo');
+    $('#appsList').innerHTML = BytgonEmoji.html(APPS.length ? APPS.map(renderApp).join('') :
+      '<div class="dim">Aún no hay apps. Crea la primera arriba — en 2 minutos tienes tu web corriendo en TU VPS. <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div>');
+    bindAppCards();
+  }catch(e){ if(!silent) $('#appsList').innerHTML = BytgonEmoji.html(`<div class="dim">${esc(e.message)}</div>`); }
+}
+function renderApp(a){
+  const src = a.source||{};
+  const srcTxt = src.kind==='github' ? '☁ '+(src.repo||'')+'@'+(src.branch||'main') : src.kind==='local' ? '🖥 /'+(src.path||'') : '🗜 zip';
+  return `<div class="appcard" data-name="${esc(a.name)}">
+    <div class="l1">
+      <span class="dot ${a.running?'on':'off'}" title="${a.running?'corriendo':'parada'}"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="tag ${a.kind_detected==='node'?'okt':'cur'}">${esc(a.kind_detected||a.type||'auto')}</span>
+      <span class="url">${a.url?`<a href="${esc(a.url)}" target="_blank">${esc(a.url)}</a>`:'<span class="faint">sin URL aún</span>'}</span>
+      ${a.deploying?'<span class="pill warnp"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> desplegando…</span>':''}
+      ${(a.auto_deploy&&a.auto_deploy.enabled)?'<span class="pill" title="auto-deploy vigilando GitHub"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> auto</span>':''}
+    </div>
+    <div class="meta"><span>${esc(srcTxt)}</span><span>release: ${esc(a.current||'—')}</span><span>puerto: ${esc(String(a.port||'—'))}</span><span>${(a.releases||[]).length} release(s)</span></div>
+    <div class="acts">
+      <button class="violet sm" data-a="deploy"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Deploy</button>
+      <button class="sm" data-a="releases"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rewind"/></svg> Releases</button>
+      <button class="sm" data-a="blog"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> Build log</button>
+      <button class="sm" data-a="rlog"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-terminal"/></svg> Run log</button>
+      <button class="sm" data-a="${a.running?'stop':'start'}">${a.running?'⏸ Parar':'▶ Arrancar'}</button>
+      <button class="sm" data-a="settings"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-settings"/></svg></button>
+      <button class="danger ghost sm" data-a="delete"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg></button>
+    </div>
+  </div>`;
+}
+function bindAppCards(){
+  $$('#appsList .appcard').forEach(card=>{
+    const name = card.dataset.name;
+    card.querySelectorAll('button').forEach(btn=>btn.onclick=()=>appAction(name, btn.dataset.a));
+  });
+}
+async function appAction(name, a){
+  const app = APPS.find(x=>x.name===name);
+  try{
+    if(a==='deploy'){
+      if(app?.source?.kind==='zip'){ return zipRedeploy(name); }
+      /* v67 — deploy ASÍNCRONO con build log en vivo (clone+build pueden tardar
+         minutos: nada de esperar la petición → nada de 502) */
+      const r = await dl('deploy',{ name });
+      if(r.started){ toast('🚀 Deploy de '+name+' en marcha — build log en vivo'); followDeploy(name); }
+      else toast('⚠ '+(r.error||'no pude lanzar el deploy'),6000);
+      loadApps();
+    }
+    else if(a==='stop'){ busy(true,'Parando…'); await dl('stop',{ name }); busy(false); toast('⏸ Parada (keep-alive off)'); loadApps(); }
+    else if(a==='start'){ busy(true,'Arrancando…'); const r=await dl('start',{ name }); busy(false); toast(r.ok?'▶ Corriendo en '+(r.app?.url||''):'⚠'); loadApps(); }
+    else if(a==='delete'){
+      if(!confirm('¿Borrar la app '+name+'?\nSe para el proceso, se quita el vhost de nginx y se eliminan sus archivos del VPS.')) return;
+      busy(true,'Borrando…'); await dl('delete',{ name }); busy(false); toast('🗑 Borrada'); loadApps();
+    }
+    else if(a==='blog') showLogsModal(name,'build');
+    else if(a==='rlog') showLogsModal(name,'run');
+    else if(a==='releases') showReleases(name);
+    else if(a==='settings') showSettings(name);
+  }catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+}
+async function zipRedeploy(name){
+  openModal(`<h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-file-archive"/></svg> Redeploy de ${esc(name)} con un ZIP nuevo</h3>
+    <p class="dim" style="font-size:12px;margin:8px 0">Elige el .zip actualizado del proyecto — se crea una release nueva (la anterior queda para rollback).</p>
+    <input type="file" id="zrFile" accept=".zip" style="margin-bottom:12px">
+    <div class="flex"><button class="violet" id="zrGo"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rocket"/></svg> Desplegar</button><button class="ghost" onclick="closeModal()">Cancelar</button></div>`);
+  $('#zrGo').onclick = async ()=>{
+    try{ const b64 = await fileB64($('#zrFile')); closeModal(); busy(true,'Enviando ZIP…');
+      const r = await dl('deploy',{ name, zip_base64:b64 }); busy(false);
+      if(r.started){ toast('🚀 Deploy ZIP en marcha'); followDeploy(name); }
+      else toast(r.ok?'✅ Desplegada':'⚠ '+(r.error||''),6000);
+      loadApps();
+    }catch(e){ busy(false); toast('⚠ '+e.message,4500); }
+  };
+}
+
+/* v67 — seguir un deploy en vivo: modal de build log auto-refrescado hasta terminar */
+async function followDeploy(name){
+  await showLogsModal(name,'build');
+  const step = async ()=>{
+    let ap=null; try{ ap=(await dl('app',undefined,{ name })).app; }catch{}
+    try{ const r=await dl('logs',undefined,{ name, kind:'build' }); const e=$('#lgBox'); if(e){ BytgonEmoji.setText(e,r.log||'…'); e.scrollTop=e.scrollHeight; } }catch{}
+    if(ap && ap.deploying) return setTimeout(step, 1500);
+    const last=(ap?.releases||[]).slice(-1)[0];
+    toast(last ? (last.ok!==false ? ('✅ '+name+' desplegada'+(ap.url?' → '+ap.url:'')) : ('⚠ El deploy falló: '+(last.error||'mira el build log'))) : 'ℹ Deploy terminado', 8000);
+    loadApps();
+  };
+  setTimeout(step, 1200);
+}
+async function showLogsModal(name, kind, release){
+  openModal(`<h3>${kind==='build'?'📜 Build log':'📟 Run log'} · ${esc(name)}</h3>
+    <div class="flex" style="margin:8px 0"><button class="sm" id="lgReload"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Actualizar</button>
+    ${kind==='run'?'<span class="dim" style="font-size:11px">se actualiza solo cada 4s</span>':''}</div>
+    <div class="logbox" id="lgBox">cargando…</div>
+    <div class="flex" style="margin-top:10px"><button class="ghost" onclick="closeModal()">Cerrar</button></div>`);
+  const load = async ()=>{ try{ const r = await dl('logs',undefined,{ name, kind, ...(release?{release}:{}) });
+    const el=$('#lgBox'); if(el){ BytgonEmoji.setText(el, r.log||'(vacío)'); el.scrollTop = el.scrollHeight; } }catch(e){} };
+  $('#lgReload').onclick = load;
+  await load();
+  if(kind==='run'){ const t=setInterval(()=>{ if(!$('#lgBox')) return clearInterval(t); load(); },4000); }
+}
+function showLogText(title, text){
+  openModal(`<h3>${esc(title)}</h3><div class="logbox" style="margin-top:8px">${esc(text||'(vacío)')}</div>
+    <div class="flex" style="margin-top:10px"><button class="ghost" onclick="closeModal()">Cerrar</button></div>`);
+}
+async function showReleases(name){
+  const d = await dl('app',undefined,{ name });
+  const a = d.app||{}; const rels = (a.releases||[]).slice().reverse();
+  openModal(`<h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rewind"/></svg> Releases de ${esc(name)}</h3>
+    <p class="dim" style="font-size:12px;margin:8px 0">Rollback instantáneo: el symlink <span class="mono">current</span> vuelve a la release elegida y el proceso se relanza desde ahí. Solo se conservan en disco las últimas 5 buenas.</p>
+    ${rels.map(r=>`<div class="relrow">
+      <span class="tag ${r.ok===false?'badt':'okt'}">${r.ok===false?'FALLÓ':'OK'}</span>
+      ${a.current===r.id?'<span class="tag cur">ACTIVA</span>':''}
+      <span class="id">${esc(r.id)}${r.sha?' · '+esc(String(r.sha).slice(0,7)):''}</span>
+      <span class="faint mono" style="font-size:11px">${esc(fmtDate(r.at))}</span>
+      <button class="sm" data-lg="${esc(r.id)}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg></button>
+      ${a.current!==r.id && r.ok!==false?`<button class="warn sm" data-rb="${esc(r.id)}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rewind"/></svg> Rollback</button>`:''}
+    </div>`).join('')||'<span class="dim">Sin releases aún.</span>'}
+    <div class="flex" style="margin-top:12px"><button class="ghost" onclick="closeModal()">Cerrar</button></div>`);
+  $$('#modalBox [data-rb]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('¿Volver a la release '+b.dataset.rb+'?')) return;
+    closeModal(); busy(true,'⏪ Rollback…');
+    try{ const r = await dl('rollback',{ name, release:b.dataset.rb }); busy(false); toast(r.ok?'✅ '+(r.note||'hecho'):'⚠ '+(r.error||''),5000); loadApps(); }
+    catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+  });
+  $$('#modalBox [data-lg]').forEach(b=>b.onclick=()=>showLogsModal(name,'build',b.dataset.lg));
+}
+/* ================= v68→v70: ⌨ terminal → widget compartido ================= */
+try{
+  BytgonTerminal.mount($('#dlTermMount'), {
+    getToken: idToken,
+    onReconnect: ()=>{ refreshConn(); refreshLab(); loadApps(); },
+  });
+}catch(e){ console.warn('terminal widget:', e); }
+
+async function showSettings(name){
+  const d = await dl('app',undefined,{ name });
+  const a = d.app||{}; const src=a.source||{};
+  openModal(`<h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-settings"/></svg> ${esc(name)}</h3>
+    <div class="grid2" style="margin-top:10px">
+      <label class="fld"><span>Dominio(s) (coma)</span><input type="text" id="sDomains" value="${esc((a.domains||[]).join(', '))}"></label>
+      <label class="fld"><span>Tipo</span><select id="sType">
+        <option value="auto" ${a.type==='auto'?'selected':''}>detectar</option>
+        <option value="static" ${a.type==='static'?'selected':''}>estático</option>
+        <option value="node" ${a.type==='node'?'selected':''}>node</option></select></label>
+      <label class="fld"><span>Carpeta de salida</span><input type="text" id="sOut" value="${esc(a.output_dir||'')}"></label>
+      <label class="fld"><span>Build extra</span><input type="text" id="sBuild" value="${esc(a.build_cmd||'')}"></label>
+      ${src.kind==='github'?`<label class="fld"><span>Repo</span><input type="text" id="sRepo" value="${esc(src.repo||'')}"></label>
+      <label class="fld"><span>Rama</span><input type="text" id="sBranch" value="${esc(src.branch||'main')}"></label>`:''}
+    </div>
+    <div class="flex" style="margin:6px 0 12px">
+      <label class="chk"><input type="checkbox" id="sKeep" ${a.keep_alive?'checked':''}> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-heart"/></svg> mantener viva</label>
+      ${src.kind==='github'?`<label class="chk"><input type="checkbox" id="sAuto" ${a.auto_deploy?.enabled?'checked':''}> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> auto-deploy cada
+        <select id="sAutoMin" style="width:auto">${[5,15,30,60].map(m=>`<option ${a.auto_deploy?.every_min===m?'selected':''}>${m}</option>`).join('')}</select> min</label>`:''}
+    </div>
+    <label class="fld"><span><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-key-round"/></svg> Variables de entorno — parche: <span class="mono">KEY=valor</span> añade/cambia · <span class="mono">KEY=</span> (vacío) borra · las no listadas quedan igual.${Object.keys(a.env||{}).length?` Actuales: <b>${esc(Object.keys(a.env).join(', '))}</b>`:' (ninguna aún)'}</span>
+      <textarea id="sEnv" rows="3" style="font-family:var(--mono)" placeholder="API_KEY=abc123&#10;DATABASE_URL=postgres://…"></textarea></label>
+    <div class="flex"><button class="primary" id="sSave"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-save"/></svg> Guardar</button><button class="ghost" onclick="closeModal()">Cancelar</button></div>`);
+  $('#sSave').onclick = async ()=>{
+    const spec = { name, domains:$('#sDomains').value, type:$('#sType').value, output_dir:$('#sOut').value.trim(), build_cmd:$('#sBuild').value.trim(), keep_alive:$('#sKeep').checked };
+    /* v69 — parche de env: solo lo que escribas cambia */
+    const envLines = $('#sEnv').value.split('\n').map(s=>s.trim()).filter(s=>s&&s.includes('='));
+    if(envLines.length){ spec.env_patch={}; for(const ln of envLines){ const i=ln.indexOf('='); spec.env_patch[ln.slice(0,i).trim()]=ln.slice(i+1).trim(); } }
+    if(src.kind==='github'){ spec.source={ kind:'github', repo:$('#sRepo').value.trim(), branch:$('#sBranch').value.trim()||'main' };
+      spec.auto_deploy={ enabled:$('#sAuto')?.checked||false, every_min:+($('#sAutoMin')?.value||5) }; }
+    closeModal(); busy(true,'Guardando…');
+    try{ await dl('set',spec); busy(false); toast('✅ Guardado'+(spec.env_patch?' (🔑 env aplicará en el próximo deploy/arranque)':' — haz Deploy para aplicar cambios de fuente/dominio')); loadApps(); }
+    catch(e){ busy(false); toast('⚠ '+e.message,5000); }
+  };
+}
+</script>
+<script id="dl86">
+/* ═══════════════════════════════════════════════════════════════════════
+   ✦ v86 — CONTROLES PRO del Launch Lab (aditivo puro, try/catch total)
+   · 🔍 filtro en vivo de apps + ⏱ auto-actualizar cada 15s + resumen
+     ▲activas/■paradas en la píldora (envuelve loadApps sin tocarla).
+   · ⌘K / Ctrl+K: PALETA de comandos (tesoro del music-studio) — salta a
+     cualquier app o acción escribiendo.
+   · Sello ✦86. Las ventanas por card (FlexDock) y el grid 2-col ya
+     vienen del CSS: aquí solo controles.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){ 'use strict';
+try{
+  var topEl=document.getElementById('top');
+
+  /* ---- 🔍 filtro + ⏱ auto + resumen ---- */
+  var appsH2=null; document.querySelectorAll('#main .card h2').forEach(function(h){ if(h.querySelector('#appsCount')) appsH2=h; });
+  var inp=null, autoBtn=null, AK='dl_auto86', autoT=null;
+  function applyFilter(){
+    try{ var q=(inp&&inp.value||'').trim().toLowerCase();
+      document.querySelectorAll('#appsList .appcard').forEach(function(c){
+        c.style.display = (!q || c.textContent.toLowerCase().indexOf(q)>=0) ? '' : 'none'; }); }catch(e){}
+  }
+  function counts(){
+    try{ var on=document.querySelectorAll('#appsList .appcard .dot.on').length,
+             off=document.querySelectorAll('#appsList .appcard .dot.off').length,
+             pc=document.getElementById('appsCount');
+      if(pc&&(on+off)>0) pc.innerHTML=BytgonEmoji.html((on+off)+' · <span style="color:var(--ok)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-up"/></svg>'+on+'</span> <span style="color:var(--danger)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square"/></svg>'+off+'</span>'); }catch(e){}
+  }
+  if(appsH2){
+    inp=document.createElement('input'); inp.id='appsSearch'; inp.type='search'; inp.placeholder='filtrar…';
+    inp.title='Filtra tus apps por nombre, dominio o estado (en vivo)';
+    inp.addEventListener('input',applyFilter);
+    inp.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Escape'){ inp.value=''; applyFilter(); inp.blur(); } });
+    autoBtn=document.createElement('button'); autoBtn.id='appsAuto'; autoBtn.type='button'; autoBtn.className='ghost sm'; BytgonEmoji.setText(autoBtn,'⏱ auto');
+    autoBtn.title='Auto-actualizar la lista cada 15s (estado y releases al día sin tocar nada)';
+    function setAuto(on){ try{ localStorage.setItem(AK,on?'1':''); }catch(e){}
+      autoBtn.classList.toggle('on',on);
+      if(autoT){ clearInterval(autoT); autoT=null; }
+      if(on) autoT=setInterval(function(){ try{ loadApps(true); }catch(e){} },15000); }
+    autoBtn.addEventListener('click',function(){ setAuto(!autoBtn.classList.contains('on')); });
+    var rl=appsH2.querySelector('#appsReload');
+    appsH2.insertBefore(inp, rl||null); appsH2.insertBefore(autoBtn, rl||null);
+    try{ if(localStorage.getItem(AK)==='1') setAuto(true); }catch(e){}
+  }
+  /* envolver loadApps: tras cada pintado, re-aplicar filtro + resumen */
+  if(typeof loadApps==='function'){
+    var _load=loadApps;
+    loadApps=function(silent){ var p=_load(silent);
+      Promise.resolve(p).then(function(){ setTimeout(function(){ applyFilter(); counts(); },0); }).catch(function(){});
+      return p; };
+  }
+
+  /* ---- ⌘K PALETA de comandos ---- */
+  var pal=document.createElement('div'); pal.id='dlPal';
+  pal.innerHTML='<div id="dlPalBox"><input id="dlPalInp" placeholder="Escribe: nombre de app, deploy, github, terminal…"><div id="dlPalList"></div></div>';
+  document.body.appendChild(pal);
+  var pinp=pal.querySelector('#dlPalInp'), plist=pal.querySelector('#dlPalList'), pidx=0, pitems=[];
+  function flashCard(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('dlflash'); void el.offsetWidth; el.classList.add('dlflash'); }catch(e){} }
+  function cardByEmoji(em){ var out=null; document.querySelectorAll('#main .card h2').forEach(function(h){ if(!out&&(h.getAttribute('data-mw-em')===em||h.textContent.indexOf(em)>=0)) out=h.closest('.card'); }); return out; } /* v182: el emoji del título ya es un icono horneado → se busca por data-mw-em */
+  function actions(){
+    var A=[];
+    A.push({ic:'➕',tx:'Nuevo deploy (GitHub / central / ZIP)',kb:'',go:function(){ var c=cardByEmoji('➕'); if(c){ flashCard(c); var f=c.querySelector('input'); if(f) setTimeout(function(){ f.focus(); },350); } }});
+    A.push({ic:'⬆',tx:'Subir a GitHub ahora',go:function(){ var b=document.getElementById('ghPushNow'); if(b) b.click(); }});
+    A.push({ic:'⬇',tx:'Bajar de GitHub ahora',go:function(){ var b=document.getElementById('ghPullNow'); if(b) b.click(); }});
+    A.push({ic:'🔁',tx:'Sync completo con GitHub',go:function(){ var b=document.getElementById('ghSyncNow'); if(b) b.click(); }});
+    A.push({ic:'🔌',tx:'Ir a Conexiones',go:function(){ var c=document.getElementById('connCard'); if(c) flashCard(c); }});
+    A.push({ic:'⌨',tx:'Ir a la Terminal',go:function(){ var c=cardByEmoji('⌨'); if(c) flashCard(c); }});
+    A.push({ic:'↻',tx:'Actualizar lista de apps',go:function(){ try{ loadApps(); }catch(e){} }});
+    A.push({ic:'🗂',tx:'Abrir Files Lab',kb:'↵',go:function(){ location.href='/files-lab.html'; }});
+    A.push({ic:'🐲',tx:'Abrir Panel admin',go:function(){ location.href='/admin.html'; }});
+    try{ (typeof APPS!=='undefined'&&APPS||[]).forEach(function(a){
+      A.push({ic:'🚀',tx:'App: '+(a.name||'')+(a.domain?(' · '+a.domain):''),go:function(){
+        var target=null; document.querySelectorAll('#appsList .appcard').forEach(function(c){ if(!target&&c.textContent.indexOf(a.name)>=0) target=c; });
+        if(target) flashCard(target); }}); }); }catch(e){}
+    return A;
+  }
+  function paint(){
+    var q=(pinp.value||'').trim().toLowerCase();
+    pitems=actions().filter(function(a){ return !q||a.tx.toLowerCase().indexOf(q)>=0; });
+    pidx=Math.max(0,Math.min(pidx,pitems.length-1));
+    plist.innerHTML=BytgonEmoji.html(pitems.map(function(a,i){ return '<div class="pi'+(i===pidx?' on':'')+'" data-i="'+i+'"><span>'+a.ic+'</span><span>'+a.tx.replace(/</g,'&lt;')+'</span><span class="kb">'+(i===pidx?'↵':'')+'</span></div>'; }).join('')
+      ||'<div class="pi dim" style="cursor:default">Sin resultados…</div>');
+    Array.prototype.forEach.call(plist.querySelectorAll('.pi[data-i]'),function(el){
+      el.addEventListener('click',function(){ run(+el.dataset.i); });
+      el.addEventListener('mouseenter',function(){ pidx=+el.dataset.i; paint(); }); });
+  }
+  function open(){ pal.classList.add('on'); pinp.value=''; pidx=0; paint(); setTimeout(function(){ pinp.focus(); },30); }
+  function close(){ pal.classList.remove('on'); }
+  function run(i){ var a=pitems[i]; close(); if(a&&a.go) try{ a.go(); }catch(e){} }
+  pal.addEventListener('click',function(e){ if(e.target===pal) close(); });
+  pinp.addEventListener('input',function(){ pidx=0; paint(); });
+  pinp.addEventListener('keydown',function(e){
+    e.stopPropagation();
+    if(e.key==='ArrowDown'){ e.preventDefault(); pidx=Math.min(pidx+1,pitems.length-1); paint(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); pidx=Math.max(pidx-1,0); paint(); }
+    else if(e.key==='Enter'){ e.preventDefault(); run(pidx); }
+    else if(e.key==='Escape'){ close(); }
+  });
+  window.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){ e.preventDefault(); pal.classList.contains('on')?close():open(); }
+  });
+
+  /* ---- sello ---- */
+  if(topEl){ var stamp=document.createElement('span'); stamp.className='pill';
+    stamp.innerHTML='<b style="color:var(--violet)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkle"/></svg>120</b>';
+    stamp.title='LAUNCH LAB v87 — VENTANAS MAC canon (●●● 16px, tear-to-float, dock, lanzador) + piel + grid + /⏱ + Ctrl+K. FlexDock viejo retirado: cero controles duplicados.';
+    topEl.appendChild(stamp); }
+}catch(e){ try{ console.warn('[dl86]',e); }catch(_){} }
+})();
+</script>
+<script id="dl87mac">
+/* ═══════════════════════════════════════════════════════════════════════
+   🖥 v87 — VENTANAS MAC canon (el sistema de files-lab, a medida aquí)
+   Cada card del tablero es una VENTANA: nace ENCAJADA en su hueco del
+   grid (idéntico a siempre); arrastra su barra ●●● y se ARRANCA a
+   flotante libre (mover + redimensionar); 🟡 = al dock de iconos
+   grandes; 🔴 = cerrar (reabre desde el lanzador de herramientas);
+   🟢 o doble-click = volver a encajar. El FlexDock viejo está retirado:
+   AQUÍ no hay controles duplicados. try/catch total.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){ 'use strict';
+try{
+  var topEl=document.getElementById('top'), main=document.getElementById('main');
+  if(!topEl||!main) return;
+  var META={ '🔌':{id:'conn',ic:'🔌',tx:'Conexiones'}, '➕':{id:'new',ic:'➕',tx:'Deploy'},
+             '🚀':{id:'apps',ic:'🚀',tx:'Apps'}, '⌨':{id:'term',ic:'⌨',tx:'Terminal'} };
+  var K='dl_mac87', st; try{ st=JSON.parse(localStorage.getItem(K)||'null')||{}; }catch(e){ st={}; }
+  var zTop=8700, saveT=null;
+  function save(){ clearTimeout(saveT); saveT=setTimeout(function(){ try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} },250); }
+
+  /* registro de ventanas: cards de primer nivel por su emoji de h2 */
+  var W=[]; Array.prototype.forEach.call(main.querySelectorAll(':scope > .card'),function(card){
+    var h=card.querySelector('h2'); if(!h) return;
+    var mwId=h.getAttribute('data-mw'); for(var em in META){ if((mwId&&META[em].id===mwId)||h.textContent.indexOf(em)>=0){ W.push({el:card,meta:META[em]}); st[META[em].id]=st[META[em].id]||{mode:'tile'}; return; } }
+  });
+  if(!W.length) return;
+
+  /* lanzador de herramientas bajo el topbar */
+  var barra=document.createElement('div'); barra.id='mwBarra';
+  W.forEach(function(w){ var b=document.createElement('button'); b.type='button';
+    BytgonEmoji.setText(b,w.meta.ic+' '+w.meta.tx); b.dataset.mw=w.meta.id;
+    b.title=BytgonEmoji.text(w.meta.tx+' — clic: abrir / traer al frente');
+    b.addEventListener('click',function(){ openWin(w); });
+    barra.appendChild(b); w.chip=b; });
+  var hint=document.createElement('span'); hint.className='dim'; hint.style.cssText='margin-left:auto;font-size:10.5px';
+  BytgonEmoji.setText(hint,'ventanas Mac: arrastra su barra ●●● · 🟡 dock · 🟢/2·click encajar');
+  barra.appendChild(hint);
+  main.parentNode.insertBefore(barra, main);
+  function topOff(){ try{ barra.style.top=(topEl.offsetHeight||46)+'px'; }catch(e){} }
+  topOff(); try{ new ResizeObserver(topOff).observe(topEl); }catch(e){}
+
+  /* dock */
+  var dock=document.createElement('div'); dock.id='mwDock'; document.body.appendChild(dock);
+  function dockPaint(){ dock.innerHTML='';
+    W.forEach(function(w){ if(st[w.meta.id].mode!=='min') return;
+      var d=document.createElement('div'); d.className='dk'; BytgonEmoji.setText(d,w.meta.ic); d.setAttribute('data-lbl',w.meta.tx);
+      d.title=BytgonEmoji.text(w.meta.tx+' — clic para desplegar');
+      d.addEventListener('click',function(){ st[w.meta.id].mode=st[w.meta.id].back||'tile'; applyW(w); focusW(w); dockPaint(); save(); });
+      dock.appendChild(d); }); }
+
+  /* aplicar estado */
+  function applyW(w){ var s=st[w.meta.id], el=w.el;
+    el.classList.remove('mwMin','mwClosed','mwFloat');
+    el.style.left=el.style.top=el.style.width=el.style.height='';
+    if(s.mode==='closed'){ el.classList.add('mwClosed'); }
+    else if(s.mode==='min'){ el.classList.add('mwMin'); }
+    else if(s.mode==='float'){ el.classList.add('mwFloat');
+      el.style.left=(s.x||60)+'px'; el.style.top=(s.y||90)+'px';
+      el.style.width=(s.w||Math.min(640,window.innerWidth-120))+'px';
+      el.style.height=(s.h||Math.min(560,window.innerHeight-160))+'px';
+      el.style.zIndex=s.z||++zTop; }
+    w.chip.classList.toggle('wclosed',s.mode==='closed');
+    w.chip.classList.toggle('wopen',s.mode==='tile'||s.mode==='float'); }
+  function focusW(w){ var s=st[w.meta.id]; s.z=++zTop;
+    W.forEach(function(x){ x.el.classList.toggle('mwFocus',x===w); });
+    if(s.mode==='float') w.el.style.zIndex=s.z;
+    save(); }
+  function openWin(w){ var s=st[w.meta.id];
+    if(s.mode==='closed'||s.mode==='min'){ s.mode=s.back||'tile'; applyW(w); }
+    focusW(w);
+    try{ w.el.scrollIntoView({behavior:'smooth',block:'center'}); w.el.classList.remove('dlflash'); void w.el.offsetWidth; w.el.classList.add('dlflash'); }catch(e){} }
+
+  /* v143 · redimensionar desde TODOS los bordes y esquinas (como un PC):
+     zonas de 6px (bordes) y 14px (esquinas) con cursor; N/W también mueven
+     la ventana; mínimos + límites de pantalla; al soltar, persiste. */
+  function edgeRz(el, on, focus, live, done, MINW, MINH){
+    var CUR={n:'ns-resize',s:'ns-resize',e:'ew-resize',w:'ew-resize',ne:'nesw-resize',sw:'nesw-resize',nw:'nwse-resize',se:'nwse-resize'};
+    var drag=null;
+    function zone(e){
+      var r=el.getBoundingClientRect(), x=e.clientX, y=e.clientY, E=6, C=14;
+      if(x<r.left-2||x>r.right+2||y<r.top-2||y>r.bottom+2) return '';
+      var L=x-r.left<E, R=r.right-x<E, T=y-r.top<E, B=r.bottom-y<E;
+      if(!L&&!R&&!T&&!B) return '';
+      var Lc=x-r.left<C, Rc=r.right-x<C, Tc=y-r.top<C, Bc=r.bottom-y<C;
+      if((T&&Lc)||(L&&Tc)) return 'nw'; if((T&&Rc)||(R&&Tc)) return 'ne';
+      if((B&&Lc)||(L&&Bc)) return 'sw'; if((B&&Rc)||(R&&Bc)) return 'se';
+      return T?'n':B?'s':L?'w':'e';
+    }
+    el.addEventListener('pointermove',function(e){ if(drag) return;
+      if(!on()){ if(el._rz){ el.style.cursor=''; el._rz=0; } return; }
+      var z=zone(e);
+      if(z){ el.style.cursor=CUR[z]; el._rz=1; } else if(el._rz){ el.style.cursor=''; el._rz=0; } });
+    el.addEventListener('pointerdown',function(e){
+      if(!on()||e.button!==0) return; var z=zone(e); if(!z) return;
+      e.preventDefault(); e.stopPropagation(); try{ focus(); }catch(_){ }
+      var r=el.getBoundingClientRect();
+      drag={ z:z, sx:e.clientX, sy:e.clientY, x:r.left, y:r.top, w:r.width, h:r.height };
+      function mv(ev){
+        var dx=ev.clientX-drag.sx, dy=ev.clientY-drag.sy, z2=drag.z;
+        var x=drag.x, y=drag.y, w=drag.w, h=drag.h;
+        if(z2.indexOf('e')>=0) w+=dx; if(z2.indexOf('s')>=0) h+=dy;
+        if(z2.indexOf('w')>=0){ w-=dx; x+=dx; } if(z2.indexOf('n')>=0){ h-=dy; y+=dy; }
+        if(w<MINW){ if(z2.indexOf('w')>=0) x-=(MINW-w); w=MINW; }
+        if(h<MINH){ if(z2.indexOf('n')>=0) y-=(MINH-h); h=MINH; }
+        if(x<0){ w+=x; x=0; } if(y<0){ h+=y; y=0; }
+        w=Math.min(w,window.innerWidth-x-4); h=Math.min(h,window.innerHeight-y-4);
+        live(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+      }
+      function up(){ var r2=el.getBoundingClientRect();
+        done(Math.round(r2.left),Math.round(r2.top),Math.round(r2.width),Math.round(r2.height));
+        drag=null;
+        window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); }
+      window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up);
+    }, true); /* captura: en el borde superior gana a la barra ●●● */
+  }
+
+  /* barra ●●● por ventana (el h2 de la card sigue siendo el título: cero duplicados) */
+  W.forEach(function(w){
+    var el=w.el, s=function(){ return st[w.meta.id]; };
+    var bar=document.createElement('div'); bar.className='mwBar';
+    bar.innerHTML='<span class="tl c" title="Cerrar (reabre en el lanzador)"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></span>'+
+      '<span class="tl m" title="Minimizar al dock"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-minus"/></svg></span>'+
+      '<span class="tl z" title="Encajar en el tablero ⇄ flotante (también doble-click)"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-maximize-2"/></svg></span>'+
+      '<span class="tl t" title="Día ⇄ Noche (toda la casa)"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></span>'+
+      '<span class="mwHint">arrastra = ventana · 2·click = encajar</span>';
+    el.insertBefore(bar, el.firstChild);
+    bar.querySelector('.tl.c').addEventListener('click',function(e){ e.stopPropagation();
+      s().back=(s().mode==='float')?'float':'tile'; s().mode='closed'; applyW(w); dockPaint(); save(); });
+    bar.querySelector('.tl.m').addEventListener('click',function(e){ e.stopPropagation();
+      s().back=(s().mode==='float')?'float':'tile'; s().mode='min'; applyW(w); dockPaint(); save(); });
+    function toggleTile(){ s().mode=(s().mode==='float')?'tile':'float'; applyW(w); focusW(w); save(); }
+    bar.querySelector('.tl.z').addEventListener('click',function(e){ e.stopPropagation(); toggleTile(); });
+    var _tt=bar.querySelector('.tl.t'); if(_tt) _tt.addEventListener('click',function(e){ e.stopPropagation(); byToggleTheme(); }); /* v100 */
+    bar.addEventListener('dblclick',function(e){ if(!e.target.closest('.tl')) toggleTile(); });
+    el.addEventListener('pointerdown',function(){ if(s().mode==='float') focusW(w); });
+    bar.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.tl')||window.innerWidth<861) return;
+      var sx=e.clientX, sy=e.clientY, torn=(s().mode==='float'), ox=s().x||0, oy=s().y||0, moved=false;
+      function mv(ev){ var dx=ev.clientX-sx, dy=ev.clientY-sy;
+        if(!torn){ if(Math.abs(dx)+Math.abs(dy)<9) return;
+          torn=true; moved=true; var r=el.getBoundingClientRect();
+          s().mode='float'; s().w=Math.min(Math.round(r.width),window.innerWidth-80);
+          s().h=Math.min(Math.round(r.height),window.innerHeight-140);
+          s().x=Math.max(4,ev.clientX-Math.round(s().w*.3)); s().y=Math.max(4,ev.clientY-14);
+          sx=ev.clientX; sy=ev.clientY; ox=s().x; oy=s().y;
+          el.classList.add('mwDrag'); applyW(w); focusW(w); return; }
+        moved=true;
+        s().x=Math.max(0,Math.min(ox+dx,window.innerWidth-120));
+        s().y=Math.max(0,Math.min(oy+dy,window.innerHeight-80));
+        el.style.left=s().x+'px'; el.style.top=s().y+'px'; }
+      function up(){ el.classList.remove('mwDrag'); if(moved) save();
+        window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); }
+      window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); e.preventDefault();
+    });
+    try{ new ResizeObserver(function(){ if(s().mode!=='float') return;
+      clearTimeout(el._mwro); el._mwro=setTimeout(function(){ var r=el.getBoundingClientRect();
+        if(r.width>80){ s().w=Math.round(r.width); s().h=Math.round(r.height); save(); } },160); }).observe(el); }catch(e){}
+    /* v143 — agrandar desde TODOS los bordes y esquinas */
+    edgeRz(el,
+      function(){ return s().mode==='float' && window.innerWidth>860; },
+      function(){ focusW(w); },
+      function(x,y,w2,h2){ el.style.left=x+'px'; el.style.top=y+'px'; el.style.width=w2+'px'; el.style.height=h2+'px'; },
+      function(x,y,w2,h2){ var v=s(); v.x=x; v.y=y; v.w=w2; v.h=h2; applyW(w); save(); },
+      360,220);
+    applyW(w);
+  });
+  dockPaint();
+  window.addEventListener('resize',function(){ clearTimeout(window._mwr); window._mwr=setTimeout(function(){
+    W.forEach(function(w){ var s=st[w.meta.id]; if(s.mode!=='float') return;
+      s.x=Math.max(0,Math.min(s.x||0,window.innerWidth-120)); s.y=Math.max(0,Math.min(s.y||0,window.innerHeight-80)); applyW(w); }); topOff(); },150); });
+}catch(e){ try{ console.warn('[dl87mac]',e); }catch(_){} }
+})();
+</script>
+<script>
+/* ═══ v120 · binder del selector 🔎 Buscador del chat (comparte la clave
+   by_search_scope con el buscador del admin — misma origin, mismo LS). ═══ */
+(function(){ try{
+  var seg=document.getElementById('bySearchSeg'); if(!seg) return;
+  /* v122 — memoria + COOKIE primero (la cuota rota del LS no puede fallarlo) */
+  var _c=null;
+  function cur(){ if(_c) return _c;
+    try{ var m=document.cookie.match(/(?:^|;\s*)by_search_scope=(vps|both|ask)/); if(m) return (_c=m[1]); }catch(e){}
+    try{ var v=localStorage.getItem('by_search_scope'); if(v==='vps'||v==='both'||v==='ask') return (_c=v); }catch(e){}
+    return (_c='vps'); }
+  function paint(){ var c=cur(); seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.s===c); }); }
+  seg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+    _c=b.dataset.s;
+    try{ document.cookie='by_search_scope='+_c+';path=/;max-age=31536000'; }catch(e){}
+    try{ localStorage.setItem('by_search_scope', _c); }catch(e){} paint(); }); });
+  paint();
+}catch(e){} })();
+</script>
+</body>
+</html>

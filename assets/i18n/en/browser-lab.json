@@ -1,0 +1,126 @@
+{
+ "_": {
+  "area": "browser-lab",
+  "v": 255,
+  "nota": "Browser Lab (browser-lab.html): barra, pestañas, marcadores, historial, panel del agente y ayuda, y los mensajes del proxy (api/browser-proxy.js). Las páginas web van en un marco (la capa no entra). Lo del usuario (sus marcadores, su historial, el texto que lee el modo lectura) va en \"no\". Fuente: logs/dic/browser-lab.py del traductor T2.",
+  "no": [
+   ".rli .t",
+   "#qBm .lb",
+   "#readerBody"
+  ]
+ },
+ "t": {
+  "Bytgon · Browser": "Bytgon · Browser",
+  "Bytgon Browser": "Bytgon Browser",
+  "Tu navegador propio, en armonía con el agente.": "Your own browser, in step with the agent.",
+  "Entrar con Google": "Sign in with Google",
+  "Nueva pestaña (Ctrl+T)": "New tab (Ctrl+T)",
+  "Atrás (Alt+←)": "Back (Alt+←)",
+  "Adelante (Alt+→)": "Forward (Alt+→)",
+  "Recargar (Ctrl+R)": "Reload (Ctrl+R)",
+  "Estado de seguridad": "Security status",
+  "Busca o escribe una dirección — el navega contigo": "Search or type an address — Bytgon browses with you",
+  "Guardar en marcadores": "Bookmark it",
+  "Buscar en la página (Ctrl+F)": "Find in page (Ctrl+F)",
+  "Modo lectura": "Reader mode",
+  "Oscurecer la web": "Darken the website",
+  "Captura de pantalla": "Screenshot",
+  "Marcadores e historial": "Bookmarks and history",
+  "Panel del agente": "Agent panel",
+  "Día / Noche": "Day / Night",
+  "Marcadores": "Bookmarks",
+  "Historial": "History",
+  "Navega tú, navega el agente — a la vez, en el mismo cristal.": "You browse, the agent browses — at the same time, in the same window.",
+  "Busca en la web o escribe una URL…": "Search the web or type a URL…",
+  "Accesos rápidos": "Shortcuts",
+  "Tus marcadores": "Your bookmarks",
+  "Herramientas Bytgon": "Bytgon tools",
+  "Buscar en la página…": "Find in page…",
+  "Captura": "Screenshot",
+  "Bytgon te acompaña": "Bytgon is with you",
+  "Seguir": "Follow",
+  "Seguir al agente en vivo": "Follow the agent live",
+  "Cuando el agente navegue, lo verás abrirse aquí en vivo. Puedes tomar el volante cuando quieras.": "When the agent browses, you'll see it open here live. You can take the wheel whenever you like.",
+  "Extraer texto": "Extract text",
+  "Abrir chat": "Open chat",
+  "Zoom": "Zoom",
+  "Ver código fuente": "View source",
+  "Copiar URL": "Copy URL",
+  "Abrir en pestaña nueva del sistema": "Open in a new system tab",
+  "Borrar historial": "Clear history",
+  "Cómo funciona": "How it works",
+  "sin ticket": "no ticket",
+  "Panel / Chat": "Panel / Chat",
+  "Cerebro": "Brain",
+  "Wikipedia": "Wikipedia",
+  "Reddit": "Reddit",
+  "Hacker News": "Hacker News",
+  "Nueva pestaña": "New tab",
+  "Quitado de marcadores": "Removed from bookmarks",
+  "Guardado": "Saved",
+  "Sin marcadores aún. Pulsa ☆ en una página.": "No bookmarks yet. Tap ☆ on a page.",
+  "Sin historial.": "No history.",
+  "Aún no tienes marcadores.": "You don't have any bookmarks yet.",
+  "Abre una página primero": "Open a page first",
+  "No se pudo capturar. La captura headless necesita un proveedor (Browserless/ScrapingBee); el navegado normal no lo necesita.": "Couldn't capture it. Headless capture needs a provider (Browserless/ScrapingBee); normal browsing doesn't.",
+  "Página guardada": "Page saved",
+  "El agente abrió esta página": "The agent opened this page",
+  "Cómo funciona el Bytgon Browser": "How the Bytgon Browser works",
+  "Este navegador vive dentro de tu central. Las páginas se cargan a través de un": "This browser lives inside your server. Pages load through a",
+  "proxy": "proxy",
+  "que las reescribe para que se vean aquí como en cualquier navegador (por eso funcionan webs que normalmente bloquean el embebido).": "that rewrites them so they show here as in any browser (that's why websites that usually block embedding work).",
+  "En armonía con el agente:": "In step with the agent:",
+  "cuando le pides a Bytgon que investigue o abra algo, verás las páginas abrirse aquí en vivo (interruptor «Seguir» del panel": "when you ask Bytgon to research or open something, you'll see the pages open here live (the “Follow” switch in the panel",
+  "). Puedes tomar el volante en cualquier momento.": "). You can take the wheel at any moment.",
+  "Ctrl+L dirección · Ctrl+T nueva pestaña · Ctrl+W cerrar · Ctrl+R recargar · Ctrl+F buscar · Alt+←/→ atrás/adelante.": "Ctrl+L address · Ctrl+T new tab · Ctrl+W close · Ctrl+R reload · Ctrl+F find · Alt+←/→ back/forward.",
+  "Privacidad y seguridad:": "Privacy and security:",
+  "las webs se abren aisladas (no pueden leer tu sesión ni tus datos) y se bloquean las redes privadas. La": "websites open isolated (they can't read your session or your data) and private networks are blocked.",
+  "captura de páginas con mucho JavaScript usa un proveedor headless si lo tienes configurado; el resto no lo necesita.": "Capturing JavaScript-heavy pages uses a headless provider if you have one set up; everything else doesn't need it.",
+  "Abre una página": "Open a page",
+  "Seguiré al agente en vivo": "I'll follow the agent live",
+  "Pausado: te avisaré sin cambiar tu página": "Paused: I'll let you know without changing your page",
+  "Bytgon Browser listo": "Bytgon Browser ready",
+  "La captura headless necesita BROWSERLESS_TOKEN o SCRAPINGBEE_API_KEY. El renderizado normal (proxy) no la necesita.": "Headless capture needs BROWSERLESS_TOKEN or SCRAPINGBEE_API_KEY. Normal rendering (proxy) doesn't.",
+  "ticket inválido o caducado": "invalid or expired ticket",
+  "URL inválida": "Invalid URL",
+  "Demasiadas peticiones con este pase. Recarga el Bytgon Browser.": "Too many requests with this pass. Reload the Bytgon Browser.",
+  "destino bloqueado: la página lleva a una red privada o a un servicio interno": "destination blocked: the page leads to a private network or an internal service",
+  "ticket inválido": "invalid ticket",
+  "petición no reconocida": "unrecognized request",
+  "No pude cargar esta página": "I couldn't load this page",
+  "Prueba el modo 📸 Captura o 📄 Lectura desde la barra del Bytgon Browser.": "Try 📸 Screenshot or 📄 Reader mode from the Bytgon Browser bar.",
+  "Noche": "Night",
+  "DuckDuckGo": "DuckDuckGo",
+  "Filtrar": "Filter"
+ },
+ "p": [
+  [
+   "Texto extraído — (.+)",
+   "Text extracted — $1"
+  ],
+  [
+   "Texto copiado \\((\\d+) car\\.\\)",
+   "Text copied ($1 chars)"
+  ],
+  [
+   "1 enlaces guardados",
+   "1 link saved"
+  ],
+  [
+   "(\\d+) enlaces guardados",
+   "$1 links saved"
+  ],
+  [
+   "Bytgon abrió: (.+)",
+   "Bytgon opened: $1"
+  ],
+  [
+   "Bytgon navegó a (.+) · pulsa para verlo",
+   "Bytgon went to $1 · tap to see it"
+  ],
+  [
+   "Resultado en tmp/browser/(.+)\\.json \\(poll GET \\?jobId=(.+)\\)",
+   "Result in tmp/browser/$1.json (poll GET ?jobId=$2)"
+  ]
+ ]
+}

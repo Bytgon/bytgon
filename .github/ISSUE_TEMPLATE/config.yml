@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem · Fallo de seguridad
+    url: https://github.com/Bytgon/bytgon/blob/main/SECURITY.md
+    about: Please do not open a public issue. Write to contact@bytgon.com · Por favor, no abras una incidencia pública. Escribe a contact@bytgon.com
+  - name: Questions and help · Preguntas y ayuda
+    url: https://bytgon.com
+    about: The support chat on the website answers in English and Spanish · El chat de soporte de la web contesta en español y en inglés

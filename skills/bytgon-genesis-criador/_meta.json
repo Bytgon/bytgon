@@ -1,0 +1,19 @@
+{
+  "name": "bytgon-genesis-criador",
+  "description": "Manual del agente para los modelos ORIGINALES Bytgon Génesis (Neutron→God): redes neuronales reales byte-level que nacen de 0 y se entrenan en el dispositivo del usuario. Cubre: mapa y cableado (assets/bytgon-genesis.js v1.2 + models/bytgon-genesis/*.md + IndexedDB bytgon_genesis_v1 + provider bytgon_genesis), API pública window.BytgonGenesis (chat/hatch/trainToggle/grow/feedText/export/import/status), arquitectura del núcleo (RMSNorm+RoPE HD=32+SwiGLU, V=260, 24 etapas d64→4608), entrenamiento v1.2 (AdamW, pérdida ponderada por rol 0.35/1.0, TRES despensas con ración garantizada del Corazón y los Saberes, voz serena EMA, aliento en 2 fases, lossHeart), generación (KV cache, top-k+min-p+anti-eco 6 bytes), evolución Net2Net preservante + 🌱 crecer solo con regla de confort, formato .bytgon BGN1 retrocompatible, REGLAS DE ORO para editar el motor sin romperlo (CORE_SRC de una línea, U+0001 literal, ids estables, node --check), playbook de diagnóstico y crianza (expectativas honestas por etapa, comida óptima, ritual del criador), y ROADMAP v60+ priorizado (WebGPU, modo profesor por distilación, cartilla escolar, 👍/👎, sueños validados, conversor safetensors/GGUF, Grid federado, BPE creciente, LoRA-bebé y más). Usar siempre que el usuario pregunte por el criadero, Neutron, el huevo, los modelos génesis, su entrenamiento o cómo mejorarlos.",
+  "version": "1.0.0",
+  "tags": [
+    "genesis",
+    "neutron",
+    "criadero",
+    "llm-local",
+    "entrenamiento",
+    "red-neuronal",
+    "transformer",
+    "net2net",
+    "ema",
+    "bytgon",
+    "roadmap",
+    "v60"
+  ]
+}

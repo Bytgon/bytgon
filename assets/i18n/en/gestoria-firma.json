@@ -1,0 +1,95 @@
+{
+ "_": {
+  "area": "gestoria-firma",
+  "v": 255,
+  "nota": "Firma electrónica de Bytgon Gestoría (Paperwork): página pública para quien firma. El título y los datos del documento, el nombre de quien firma y el mensaje del emisor no se traducen.",
+  "no": [
+   "#docTitle",
+   "#docMeta",
+   ".typed",
+   "#vout b",
+   ".mono"
+  ]
+ },
+ "t": {
+  "Firma electrónica": "Electronic signature",
+  "Verificar un documento firmado": "Verify a signed document",
+  "Dibujar": "Draw",
+  "Escribir": "Type",
+  "Borrar": "Clear",
+  "Firmar el documento": "Sign the document",
+  "Firmas como": "You sign as",
+  "Nombre completo": "Full name",
+  "Código recibido por correo": "Code received by email",
+  "Enviar código": "Send code",
+  "Acepto firmar este documento electrónicamente y que mi firma, nombre, fecha, hora y dirección IP queden registrados como evidencia (firma electrónica conforme al Reglamento eIDAS 910/2014, art. 25).": "I agree to sign this document electronically and that my signature, name, date, time and IP address are recorded as evidence (electronic signature under eIDAS Regulation 910/2014, art. 25).",
+  "Documento firmado": "Document signed",
+  "Enlace válido hasta": "Link valid until",
+  "Este enlace de firma no es válido o ha caducado.": "This signing link is not valid or has expired.",
+  "Ya has firmado este documento.": "You already signed this document.",
+  "Dibuja o escribe tu firma, pon tu nombre y acepta.": "Draw or type your signature, write your name and accept.",
+  "Código enviado. Mira tu correo.": "Code sent. Check your inbox.",
+  "Esperando a los demás firmantes.": "Waiting for the other signers.",
+  "Todas las firmas recogidas: el PDF sellado está listo.": "All signatures collected: the sealed PDF is ready.",
+  "Huella": "Hash",
+  "Firmado": "Signed",
+  "SELLO NO VÁLIDO": "SEAL INVALID",
+  "No hay ningún documento firmado con esa huella.": "No signed document with that hash.",
+  "Firma electrónica · Bytgon Gestoría": "Electronic signature · Bytgon Paperwork",
+  "Bytgon Gestoría": "Bytgon Paperwork",
+  "Introduce la huella SHA-256 que aparece en el PDF firmado o en la página de evidencias.": "Enter the SHA-256 hash shown on the signed PDF or on the evidence page.",
+  "Verificar": "Verify",
+  "Documento": "Document",
+  "Zona de firma": "Signature area",
+  "Firma con el dedo o el ratón.": "Sign with your finger or the mouse.",
+  "Escribe tu nombre completo": "Type your full name",
+  "Bytgon Gestoría · Firma electrónica simple/avanzada con evidencias (huella SHA-256 + sello Ed25519). Los datos se procesan en el servidor del emisor.": "Bytgon Paperwork · Simple/advanced electronic signature with evidence (SHA-256 hash + Ed25519 seal). Data is processed on the sender's server.",
+  "PDF": "PDF",
+  "código incorrecto": "wrong code",
+  "debes aceptar firmar electrónicamente": "you must agree to sign electronically",
+  "dibuja o escribe tu firma": "draw or type your signature",
+  "documento no encontrado": "document not found",
+  "el código ha caducado": "the code has expired",
+  "enlace no válido": "invalid link",
+  "falta el código enviado por correo": "the code sent by email is missing",
+  "firma demasiado grande": "signature too large",
+  "imagen de firma no válida": "invalid signature image",
+  "la solicitud ha caducado": "the request has expired",
+  "ya firmado": "already signed",
+  "enlace de firma no válido o caducado": "invalid or expired signing link",
+  "indica hash o inv": "give hash or inv",
+  "completed": "completed",
+  "signing": "signing",
+  "pending": "pending"
+ },
+ "p": [
+  [
+   "Firmas como: (.+)",
+   "You sign as: $1"
+  ],
+  [
+   "Enlace válido hasta (.+)",
+   "Link valid until $1"
+  ],
+  [
+   "Huella: (.+)",
+   "Hash: $1"
+  ],
+  [
+   "You sign as: (.+)",
+   "You sign as: $1"
+  ],
+  [
+   "Link valid until (.+)",
+   "Link valid until $1"
+  ],
+  [
+   "Hash: (.+)",
+   "Hash: $1"
+  ],
+  [
+   "Signed (\\d.+)",
+   "Signed $1"
+  ]
+ ]
+}

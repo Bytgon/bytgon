@@ -1,0 +1,1777 @@
+{
+ "_": {
+  "area": "3d-studio",
+  "v": 255,
+  "nota": "3D Studio (3d-studio.html, todo en línea, y lo que enseña api/3d-studio.js). Rig = rig, riggear = rig, hornear = bake, arcilla = clay.",
+  "no": [
+   "#libList .nm",
+   "#projGrid .pj > b"
+  ]
+ },
+ "t": {
+  "Bytgon 3D Studio": "Bytgon 3D Studio",
+  "Entrar con Google": "Sign in with Google",
+  "Día activado": "Day mode on",
+  "Noche activada": "Night mode on",
+  "Nombre del proyecto": "Project name",
+  "Estado de guardado": "Save status",
+  "Proyectos (abrir / nuevo)": "Projects (open / new)",
+  "Proyectos": "Projects",
+  "Guardar (Ctrl+S)": "Save (Ctrl+S)",
+  "Deshacer (Ctrl+Z)": "Undo (Ctrl+Z)",
+  "Rehacer (Ctrl+Y)": "Redo (Ctrl+Y)",
+  "Importar GLB / OBJ / STL / FBX / SVG / imagen": "Import GLB / OBJ / STL / FBX / SVG / image",
+  "Juego: prueba tu escena en tercera persona y expórtala como juego web/PWA (instalable en Android/iOS/PC) o para Unity": "Game: play your scene in third person and export it as a web/PWA game (installable on Android/iOS/PC) or for Unity",
+  "Exportar GLB / OBJ / STL": "Export GLB / OBJ / STL",
+  "Render PNG / vídeo turntable": "PNG render / turntable video",
+  "Render": "Render",
+  "Conexiones IA (keys)": "AI connections (keys)",
+  "Sincronización con el agente": "Sync with the agent",
+  "Primitivas": "Primitives",
+  "Ico": "Ico",
+  "Luces y más": "Lights and more",
+  "Robot": "Robot",
+  "Toon": "Toon",
+  "Alien": "Alien",
+  "Madera": "Wood",
+  "Riggeados con esqueleto Mixamo y 27 animaciones listas. Selecciónalos y elige clip en la barra inferior.": "Rigged with a Mixamo skeleton and 27 ready-made animations. Select one and pick a clip in the bottom bar.",
+  "Crear desde texto": "Create from text",
+  "tres perros marrones bailando y una casa…": "three brown dogs dancing and a house…",
+  "Crear desde el texto": "Create from the text",
+  "Generador procedural": "Procedural generator",
+  "Filtrar los 118 generadores…": "Filter the 118 generators…",
+  "Regenera el objeto procedural seleccionado con otra semilla": "Regenerates the selected procedural object with another seed",
+  "Re-generar selección (otra seed)": "Regenerate selection (new seed)",
+  "Buscar modelos": "Search models",
+  "Todo": "All",
+  "Curado": "Curated",
+  "Sketchfab": "Sketchfab",
+  "Buscar modelos 3D": "Search 3D models",
+  "Catálogo libre (GLB reales)": "Free catalog (real GLBs)",
+  "Cargando catálogo…": "Loading catalog…",
+  "Importar por URL": "Import from URL",
+  "Cualquier GLB directo (Sketchfab download, Poly Haven, etc.) se guarda en tu repo.": "Any direct GLB (Sketchfab download, Poly Haven, etc.) is saved to your repo.",
+  "Assets del proyecto": "Project assets",
+  "Clips de animación": "Animation clips",
+  "Clic = aplicar al objeto seleccionado (personaje, riggeado o GLB Mixamo). Añade más arrastrando FBX/BVH/GLB o un": "Click = apply to the selected object (character, rigged model or Mixamo GLB). Add more by dragging FBX/BVH/GLB or a",
+  "ZIP entero de animaciones": "whole ZIP of animations",
+  "Packs": "Packs",
+  "Bibliotecas completas de animaciones (FBX, GLB o BVH). «": "Complete animation libraries (FBX, GLB or BVH). “",
+  "Animaciones": "Animations",
+  "(clic = aplicar al seleccionado)": "(click = apply to the selected object)",
+  "Texto → 3D": "Text → 3D",
+  "Un cohete retro rojo y blanco… Una casita de madera con chimenea… Un bosque de pinos nevado…": "A red and white retro rocket… A little wooden house with a chimney… A snowy pine forest…",
+  "Generar 3D": "Generate 3D",
+  "IA (Meshy/Tripo/Stability/Trellis)": "AI (Meshy/Tripo/Stability/Trellis)",
+  "Relieve local (heightmap, sin key)": "Local relief (heightmap, no key)",
+  "Extrusión local (silueta, sin key)": "Local extrusion (silhouette, no key)",
+  "Convertir a 3D": "Convert to 3D",
+  "Pega keys en": "Paste keys into",
+  "para IA real.": "for real AI.",
+  "Seleccionar (Q)": "Select (Q)",
+  "Mover (G)": "Move (G)",
+  "Rotar (R)": "Rotate (R)",
+  "Escalar (S)": "Scale (S)",
+  "Imán / snap": "Snap",
+  "Ejes locales/globales": "Local/global axes",
+  "Sombreado material": "Material shading",
+  "Wireframe": "Wireframe",
+  "Clay / normales": "Clay / normals",
+  "Frontal (1)": "Front (1)",
+  "Derecha (3)": "Right (3)",
+  "Superior (7)": "Top (7)",
+  "Ortográfica (5)": "Orthographic (5)",
+  "Encuadrar selección (F)": "Frame selection (F)",
+  "Rejilla": "Grid",
+  "Duplicar (Shift+D)": "Duplicate (Shift+D)",
+  "Eliminar (Supr/X)": "Delete (Del/X)",
+  "Órbita: arrastrar · Pan: botón central/⇧ · Zoom: rueda · G/R/S herramientas · F encuadrar · Supr borrar": "Orbit: drag · Pan: middle button/⇧ · Zoom: wheel · G/R/S tools · F frame · Del deletes",
+  "Suelta aquí tu GLB / OBJ / STL / FBX / SVG / ZIP (modelo + texturas) / imagen": "Drop your GLB / OBJ / STL / FBX / SVG / ZIP (model + textures) / image here",
+  "Wire": "Wire",
+  "Clay": "Clay",
+  "Mat": "Mat",
+  "Coloca los": "Place the",
+  "solo tienes que ir": "you just keep",
+  "Modo guiado: toca el modelo para colocar el punto activo e ir al siguiente": "Guided mode: tap the model to place the active point and move to the next one",
+  "Izquierda y derecha en espejo": "Mirror left and right",
+  "Espejo": "Mirror",
+  "Afinar las 15 esferas en 3D con el gizmo": "Fine-tune the 15 spheres in 3D with the gizmo",
+  "Cancelar (Esc)": "Cancel (Esc)",
+  "Auto-detectar por silueta": "Auto-detect from the silhouette",
+  "Auto": "Auto",
+  "Vincular": "Bind",
+  "Extraer clips": "Extract clips",
+  "Convierto cada animación al": "I convert each animation to the",
+  "esqueleto del estudio": "studio's skeleton",
+  "(retarget automático desde Mixamo, UE5/Quaternius, Rokoko o BVH) y la guardo en": "(automatic retarget from Mixamo, UE5/Quaternius, Rokoko or BVH) and save it in",
+  "para cualquier personaje.": "for any character.",
+  "nombre del pack": "pack name",
+  "marcar/desmarcar todo": "check/uncheck all",
+  "Extraer": "Extract",
+  "Mocap": "Mocap",
+  "Cerrar (Esc)": "Close (Esc)",
+  "Webcam": "Webcam",
+  "Vídeo…": "Video…",
+  "nombre del clip": "clip name",
+  "Grabar": "Record",
+  "Guardar clip": "Save clip",
+  "Exportar esqueleto Mixamo en .bvh (Blender, Unity, Unreal, C4D…)": "Export the Mixamo skeleton as .bvh (Blender, Unity, Unreal, C4D…)",
+  "BVH ⬇": "BVH ⬇",
+  "Modela a mano: toca o arrastra sobre la bola para": "Sculpt by hand: tap or drag over the ball to",
+  "añadir": "add",
+  "Añadir materia": "Add material",
+  "Quitar materia (agujeros)": "Remove material (holes)",
+  "Mover la bola más cercana": "Move the nearest ball",
+  "Simetría X": "X symmetry",
+  "Deshacer el último trazo": "Undo the last stroke",
+  "Pincel": "Brush",
+  "(triángulos recalculados en vivo)": "(triangles recalculated live)",
+  "optimizar al hornear (menos triángulos)": "optimize when baking (fewer triangles)",
+  "Salir del modo arcilla (Esc)": "Exit clay mode (Esc)",
+  "Hornear a GLB": "Bake to GLB",
+  "Juego": "Game",
+  "Tu escena, jugable en tercera persona:": "Your scene, playable in third person:",
+  "Probar ahora": "Play now",
+  "Componentes": "Components",
+  "añadir…": "add…",
+  "Perseguir al héroe": "Chase the hero",
+  "Meta (ganar)": "Goal (win)",
+  "Reglas: ❤": "Rules: ❤",
+  "vidas · caída pierde bajo Y": "lives · falling below Y loses",
+  "ZIP con index.html jugable + PWA instalable. Los modelos se sirven desde tu web publicada.": "ZIP with a playable index.html + installable PWA. Models are served from your published website.",
+  "Exportar juego web · PWA (.zip)": "Export web game · PWA (.zip)",
+  "Assets/ con tus modelos (OBJ + GLB) y guía de montaje (beta)": "Assets/ with your models (OBJ + GLB) and a setup guide (beta)",
+  "Exportar para Unity (.zip · beta)": "Export for Unity (.zip · beta)",
+  "Genera build_android.bat/.sh + BytgonBuilder.cs + README: doble clic y tu Unity compila la APK real (usa tu build de 1 clic si el proyecto lo trae)": "Generates build_android.bat/.sh + BytgonBuilder.cs + README: double-click and your Unity builds the real APK (it uses your one-click build if the project has one)",
+  "Build Kit APK (del ZIP Unity)": "APK Build Kit (from the Unity ZIP)",
+  "Forge": "Forge",
+  "APK nativa propia": "Your own native APK",
+  "Compila una": "Build a",
+  "APK Android nativa": "native Android APK",
+  "de tu juego": "of your game",
+  "sin Unity ni Android Studio": "without Unity or Android Studio",
+  "— Bytgon la empaqueta y la firma (esquema v2). Instálala directamente en el móvil.": "— Bytgon packages and signs it (v2 scheme). Install it straight on your phone.",
+  "Mi Juego": "My Game",
+  "Compilar APK nativa": "Build native APK",
+  "Unity nativo": "Native Unity",
+  "Desktop": "Desktop",
+  "Abre y": "Open and",
+  "desde el estudio: detecto tu Unity instalado, el script de build del proyecto, y te doy el log en vivo.": "from the studio: I detect your installed Unity and the project's build script, and give you the live log.",
+  "C:\\ruta\\a\\tu\\proyecto Unity": "C:\\path\\to\\your\\Unity project",
+  "Analizar el proyecto: versión, escenas, script de build": "Analyze the project: version, scenes, build script",
+  "Abrir el proyecto en el editor de Unity": "Open the project in the Unity editor",
+  "Abrir en Unity": "Open in Unity",
+  "Compilar en batchmode con el script de build del proyecto (sin abrir el editor)": "Build in batchmode with the project's build script (without opening the editor)",
+  "Compilar": "Build",
+  "Leer una escena .unity y traer su esquema (objetos, luces, posiciones) al visor": "Read a .unity scene and bring its layout (objects, lights, positions) into the viewer",
+  "Importar escena": "Import scene",
+  "Abrir la carpeta de builds del proyecto": "Open the project's builds folder",
+  "Builds": "Builds",
+  "PWA / iOS": "PWA / iOS",
+  ": publica el zip y pégalo en": ": publish the zip and paste it into",
+  "→ APK y App Store en 1 clic. También puedes": "→ APK and App Store in 1 click. You can also",
+  "arrastrar aquí un ZIP de proyecto Unity": "drag a Unity project ZIP here",
+  "Rig Lab": "Rig Lab",
+  "Toca la foto para colocar el punto activo e ir al siguiente": "Tap the photo to place the active point and move to the next one",
+  "Volver a detectar por silueta": "Detect again from the silhouette",
+  "Vincular y probar ▶": "Bind and test ▶",
+  "Vincular y probar": "Bind and test",
+  "Probando «walk»": "Testing “walk”",
+  "Mira el visor: ¿los brazos y piernas se doblan bien? La cámara y el gizmo son tuyos.": "Look at the viewer: do the arms and legs bend properly? The camera and the gizmo are yours.",
+  "Deshacer y reajustar": "Undo and readjust",
+  "¡Perfecto!": "Perfect!",
+  "FRENTE — coloca aquí los puntos (⬌ ⬍)": "FRONT — place the points here (⬌ ⬍)",
+  "PERFIL — ajusta la profundidad (⬌)": "SIDE — adjust the depth (⬌)",
+  "Modo guiado: toca la foto para colocar el punto activo e ir al siguiente": "Guided mode: tap the photo to place the active point and move to the next one",
+  "Imán: los puntos se pegan a la silueta del modelo": "Snap: the points stick to the model's silhouette",
+  "Imán": "Snap",
+  "Re-detectar los puntos automáticamente por silueta": "Re-detect the points automatically from the silhouette",
+  "Pesos": "Weights",
+  "Vóxel geodésico (pro)": "Geodesic voxel (pro)",
+  "Cápsulas (rápido)": "Capsules (fast)",
+  "Volver a elegir plantilla": "Choose a template again",
+  "Riggear y probar ▶": "Rig and test ▶",
+  "Riggear y probar": "Rig and test",
+  "Probando el rig": "Testing the rig",
+  "Mira el visor: ¿se dobla todo bien? Puedes orbitar la cámara. Si algo raro, deshaz y reajusta los puntos.": "Look at the viewer: does everything bend properly? You can orbit the camera. If something looks odd, undo and readjust the points.",
+  "¡Has ganado!": "You win!",
+  "Generando modelo 3D…": "Generating 3D model…",
+  "Los proveedores IA tardan 1–3 min": "AI providers take 1–3 min",
+  "Propiedades": "Properties",
+  "Ir al inicio": "Go to start",
+  "Play/Pausa (Espacio)": "Play/Pause (Space)",
+  "Stop": "Stop",
+  "Auto-key: al mover con play parado se crean keyframes": "Auto-key: moving things while playback is stopped creates keyframes",
+  "Insertar keyframe de posición+rotación+escala del seleccionado (I)": "Insert a position+rotation+scale keyframe for the selection (I)",
+  "Key": "Key",
+  "Borrar keyframes del seleccionado en el tiempo actual": "Delete the selection's keyframes at the current time",
+  "Animación del seleccionado:": "Animation of the selection:",
+  "Repetir en bucle": "Loop",
+  "In place: sin desplazamiento de raíz (walk/run)": "In place: no root motion (walk/run)",
+  "Espejar izquierda/derecha": "Mirror left/right",
+  "Los clips y keyframes se exportan en el GLB ✔": "Clips and keyframes are exported in the GLB ✔",
+  "Nombre de la nueva escena": "Name of the new scene",
+  "Formato": "Format",
+  "GLB (con animaciones) — recomendado": "GLB (with animations) — recommended",
+  "OBJ (solo geometría)": "OBJ (geometry only)",
+  "STL (impresión 3D)": "STL (3D printing)",
+  "JSON del proyecto (respaldo)": "Project JSON (backup)",
+  "Ámbito": "Scope",
+  "Toda la escena": "The whole scene",
+  "Solo selección": "Selection only",
+  "Guardar en repo": "Save to repo",
+  "además de descargar (assets/3d/models)": "as well as downloading (assets/3d/models)",
+  "Tipo": "Type",
+  "Imagen PNG": "PNG image",
+  "Vídeo turntable (WebM, 360°)": "Turntable video (WebM, 360°)",
+  "Resolución": "Resolution",
+  "Vista ×1": "View ×1",
+  "Con fondo": "With background",
+  "Transparente (PNG)": "Transparent (PNG)",
+  "Duración": "Duration",
+  "Renderizar": "Render",
+  "Conexiones IA 3D": "3D AI connections",
+  "Proveedores personalizados": "Custom providers",
+  "URL base o de su documentación de API": "Base URL or its API documentation URL",
+  "API key (opcional)": "API key (optional)",
+  "Analizo su API automáticamente (deep-scan tolerante). La key se queda en tu navegador.": "I analyze its API automatically (tolerant deep scan). The key stays in your browser.",
+  "Buscar APIs de 3D con IA disponibles y añadirlas con 1 clic": "Find available 3D AI APIs and add them in 1 click",
+  "Descubrir APIs": "Discover APIs",
+  "Guardar en el dock": "Save to the dock",
+  "Encajar a su columna (también doble-click)": "Snap to its column (or double-click)",
+  "Día ⇄ Noche (toda la casa)": "Day ⇄ Night (whole house)",
+  "Crear": "Create",
+  "Escena": "Scene",
+  "Escena local": "Local scene",
+  "Suelo": "Floor",
+  "Mi primera escena 3D": "My first 3D scene",
+  "Consejos: cuerpo entero en plano, buena luz, fondo despejado. La IA (MediaPipe Pose) corre EN TU NAVEGADOR — nada se sube a ningún servidor. Con vídeo: dale a ⏺ y luego ▶ en el vídeo.": "Tips: whole body in frame, good light, a clear background. The AI (MediaPipe Pose) runs IN YOUR BROWSER — nothing is uploaded to any server. With a video: press ⏺ and then ▶ on the video.",
+  "Las keys se guardan en tu navegador (compartidas con el panel) y se envían solo a tu propio backend. Con cualquiera de ellas, «Texto→3D» e «Imagen→3D» usan IA real; sin keys, el Studio usa su generador procedural y los modos locales.": "Keys are kept in your browser (shared with the panel) and are only sent to your own backend. With any of them, “Text→3D” and “Image→3D” use real AI; without keys, the Studio uses its procedural generator and the local modes.",
+  "Auto-Rig": "Auto-Rig",
+  "Rig Pro": "Rig Pro",
+  "v57: auto-rigging de última generación — plantillas humanoide/cuadrúpedo/cadena, visor 2D de 2 vistas, esqueleto en vivo y pesos vóxel-geodésicos": "v57: state-of-the-art auto-rigging — humanoid/quadruped/chain templates, a 2-view 2D viewer, a live skeleton and geodesic voxel weights",
+  "Casa": "House",
+  "Árbol": "Tree",
+  "Pino": "Pine",
+  "Roca": "Rock",
+  "Terreno": "Terrain",
+  "Montañas": "Mountains",
+  "Coche": "Car",
+  "Cohete": "Rocket",
+  "Espada": "Sword",
+  "Mesa": "Table",
+  "Silla": "Chair",
+  "Taza": "Cup",
+  "Lámpara": "Lamp",
+  "Torre": "Tower",
+  "Castillo": "Castle",
+  "Planeta": "Planet",
+  "Cristal": "Crystal",
+  "Barril": "Barrel",
+  "Caja": "Crate",
+  "Cactus": "Cactus",
+  "Seta": "Mushroom",
+  "Nieve": "Snowman",
+  "Pozo": "Well",
+  "Valla": "Fence",
+  "Puente": "Bridge",
+  "Edificio": "Building",
+  "Ciudad": "City",
+  "Bosque": "Forest",
+  "Pueblo": "Village",
+  "Barco": "Ship",
+  "Ovni": "UFO",
+  "Perro": "Dog",
+  "Gato": "Cat",
+  "Caballo": "Horse",
+  "Vaca": "Cow",
+  "Cerdo": "Pig",
+  "Oveja": "Sheep",
+  "Conejo": "Rabbit",
+  "Oso": "Bear",
+  "Elefante": "Elephant",
+  "Jirafa": "Giraffe",
+  "León": "Lion",
+  "Zorro": "Fox",
+  "Lobo": "Wolf",
+  "Ciervo": "Deer",
+  "Pingüino": "Penguin",
+  "Pájaro": "Bird",
+  "Pato": "Duck",
+  "Gallina": "Chicken",
+  "Búho": "Owl",
+  "Pez": "Fish",
+  "Tiburón": "Shark",
+  "Delfín": "Dolphin",
+  "Ballena": "Whale",
+  "Tortuga": "Turtle",
+  "Rana": "Frog",
+  "Serpiente": "Snake",
+  "Araña": "Spider",
+  "Dragón": "Dragon",
+  "Dino": "Dino",
+  "Pulpo": "Octopus",
+  "Cangrejo": "Crab",
+  "Mariposa": "Butterfly",
+  "Abeja": "Bee",
+  "Flor": "Flower",
+  "Hierba": "Grass",
+  "Arbusto": "Bush",
+  "Palmera": "Palm tree",
+  "Tronco": "Log",
+  "Hoguera": "Campfire",
+  "Tienda": "Tent",
+  "Antorcha": "Torch",
+  "Cama": "Bed",
+  "Sofá": "Sofa",
+  "Estantería": "Bookshelf",
+  "Puerta": "Door",
+  "Escalera": "Stairs",
+  "Banco": "Bench",
+  "Guitarra": "Guitar",
+  "Tele": "TV",
+  "Portátil": "Laptop",
+  "Móvil": "Phone",
+  "Reloj": "Clock",
+  "Libro": "Book",
+  "Botella": "Bottle",
+  "Cofre": "Chest",
+  "Llave": "Key",
+  "Corona": "Crown",
+  "Moneda": "Coin",
+  "Poción": "Potion",
+  "Escudo": "Shield",
+  "Hacha": "Axe",
+  "Martillo": "Hammer",
+  "Pico": "Pickaxe",
+  "Varita": "Wand",
+  "Globo": "Balloon",
+  "Paraguas": "Umbrella",
+  "Molino": "Windmill",
+  "Faro": "Lighthouse",
+  "Iglú": "Igloo",
+  "Pirámide": "Pyramid",
+  "Volcán": "Volcano",
+  "Nube": "Cloud",
+  "Estrella": "Star",
+  "Corazón": "Heart",
+  "Farola": "Streetlight",
+  "Cono": "Cone",
+  "Cartel": "Sign",
+  "Avión": "Plane",
+  "Helicóptero": "Helicopter",
+  "Tren": "Train",
+  "Camión": "Truck",
+  "Bici": "Bike",
+  "Hamburguesa": "Burger",
+  "Tarta": "Cake",
+  "Donut": "Donut",
+  "Manzana": "Apple",
+  "Cubo": "Cube",
+  "Esfera": "Sphere",
+  "Icoesfera": "Icosphere",
+  "Cilindro": "Cylinder",
+  "Toro": "Torus",
+  "Nudo": "Knot",
+  "Círculo": "Circle",
+  "Cápsula": "Capsule",
+  "Plano": "Plane",
+  "Luz": "Light",
+  "Sol": "Sun",
+  "Foco": "Spotlight",
+  "Cielo": "Sky",
+  "Grupo": "Group",
+  "Personaje": "Character",
+  "Objeto": "Object",
+  "Nombre del objeto": "Object name",
+  "Ancho": "Width",
+  "Alto": "Height",
+  "Fondo": "Depth",
+  "Radio": "Radius",
+  "Detalle": "Detail",
+  "Tubo": "Tube",
+  "Tamaño": "Size",
+  "Altura": "Height",
+  "Manzanas": "Blocks",
+  "Árboles": "Trees",
+  "Casas": "Houses",
+  "Postes": "Posts",
+  "Selecciona un objeto…": "Select an object…",
+  "Posición": "Position",
+  "Rotación°": "Rotation°",
+  "Escala": "Scale",
+  "Visible": "Visible",
+  "Sombra": "Shadow",
+  "Seed": "Seed",
+  "Semilla aleatoria": "Random seed",
+  "Estilo": "Style",
+  "Texto 3D": "3D text",
+  "Grosor": "Thickness",
+  "Imagen → 3D": "Image → 3D",
+  "Modo": "Mode",
+  "Relieve": "Relief",
+  "Extrusión": "Extrusion",
+  "Profundidad": "Depth",
+  "Invertir": "Invert",
+  "Color": "Color",
+  "Intensidad": "Intensity",
+  "Alcance": "Range",
+  "Ángulo°": "Angle°",
+  "Color suelo": "Ground color",
+  "Material": "Material",
+  "Metal": "Metal",
+  "Rugosidad": "Roughness",
+  "Emisivo": "Emissive",
+  "Opacidad": "Opacity",
+  "Textura": "Texture",
+  "Repetición": "Repeat",
+  "Malla": "Mesh",
+  "— sin clip —": "— no clip —",
+  "— nada seleccionado": "— nothing selected",
+  "Foto": "Photo",
+  "Puntos": "Points",
+  "Prueba": "Test",
+  "Plantilla": "Template",
+  "Básico": "Basic",
+  "Arcilla": "Clay",
+  "Girar": "Spin",
+  "Mover ping-pong": "Ping-pong move",
+  "Perseguir héroe": "Chase hero",
+  "Coleccionable": "Collectible",
+  "Zona de daño": "Damage zone",
+  "Meta": "Goal",
+  "¡Nivel completado!": "Level complete!",
+  "Script JS": "JS script",
+  "(selecciona un objeto)": "(select an object)",
+  "Juego Bytgon": "Bytgon game",
+  "Bytgon Game": "Bytgon Game",
+  "Hips": "Hips",
+  "Spine": "Spine",
+  "Neck": "Neck",
+  "Head": "Head",
+  "Chest": "Chest",
+  "Left": "Left",
+  "Right": "Right",
+  "Barbilla": "Chin",
+  "Ingle": "Groin",
+  "Codo izq": "Left elbow",
+  "Muñeca izq": "Left wrist",
+  "Rodilla izq": "Left knee",
+  "Codo der": "Right elbow",
+  "Muñeca der": "Right wrist",
+  "Rodilla der": "Right knee",
+  "Humanoide": "Humanoid",
+  "Personas, robots, monstruos bípedos. Compatible con TODA la biblioteca: 27 clips del estudio, tus 🎬 clips y el 🎥 mocap.": "People, robots, two-legged monsters. Works with the WHOLE library: the studio's 27 clips, your 🎬 clips and 🎥 mocap.",
+  "Justo bajo la cara, donde termina la cabeza": "Just below the face, where the head ends",
+  "Pecho": "Chest",
+  "Centro del pecho (esternón)": "Center of the chest (sternum)",
+  "Entre las dos piernas": "Between the two legs",
+  "Hombro izq": "Left shoulder",
+  "Articulación del hombro IZQUIERDO": "LEFT shoulder joint",
+  "Centro del codo": "Center of the elbow",
+  "Donde empieza la mano": "Where the hand begins",
+  "Hombro der": "Right shoulder",
+  "Articulación del hombro DERECHO": "RIGHT shoulder joint",
+  "Centro de la rodilla": "Center of the knee",
+  "Tobillo izq": "Left ankle",
+  "Articulación del tobillo": "Ankle joint",
+  "Tobillo der": "Right ankle",
+  "Cuadrúpedo": "Quadruped",
+  "Perros, gatos, caballos, dragones a 4 patas. Genera sus propios clips de marcha (walk, trot, idle, cola) al vincular.": "Dogs, cats, horses, four-legged dragons. It generates its own gait clips (walk, trot, idle, tail) when binding.",
+  "Cabeza": "Head",
+  "Centro de la cabeza (entre las orejas)": "Center of the head (between the ears)",
+  "Cuello": "Neck",
+  "Donde el cuello sale del cuerpo": "Where the neck leaves the body",
+  "Withers": "Withers",
+  "Cruz": "Withers",
+  "Lomo justo encima de las patas delanteras": "Back just above the front legs",
+  "Lomo": "Back",
+  "Mitad de la espalda": "Middle of the back",
+  "Rump": "Rump",
+  "Grupa": "Rump",
+  "Lomo justo encima de las patas traseras": "Back just above the hind legs",
+  "Nace cola": "Tail base",
+  "Donde nace la cola": "Where the tail starts",
+  "Punta cola": "Tail tip",
+  "Punta de la cola": "Tip of the tail",
+  "Arriba de la pata delantera, pegado al cuerpo": "Top of the front leg, against the body",
+  "Mitad de la pata delantera": "Middle of the front leg",
+  "Donde la pata delantera toca el suelo": "Where the front leg touches the ground",
+  "Arriba de la pata trasera, pegado al cuerpo": "Top of the hind leg, against the body",
+  "Mitad de la pata trasera": "Middle of the hind leg",
+  "Donde la pata trasera toca el suelo": "Where the hind leg touches the ground",
+  "Cadena": "Chain",
+  "onda · vaivén · giro": "wave · sway · twist",
+  "Peces, serpientes, tentáculos, plantas, colas sueltas. Una cadena de huesos del punto A al B con clips de onda.": "Fish, snakes, tentacles, plants, loose tails. A chain of bones from point A to B with wave clips.",
+  "La raíz (la parte que NO se mueve)": "The root (the part that does NOT move)",
+  "Fin": "End",
+  "Inicio": "Start",
+  "La punta (la parte que más ondea)": "The tip (the part that waves the most)",
+  "Deshacer el rig actual": "Undo the current rig",
+  "Este modelo ya tiene rig o animaciones propias. Lo deshago (el archivo original no se toca) y seguimos con Rig Pro.": "This model already has its own rig or animations. I'll undo it (the original file isn't touched) and we'll carry on with Rig Pro.",
+  "Elige la": "Choose the",
+  "Número de huesos de la cadena": "Number of bones in the chain",
+  "Colocar": "Place",
+  "para ir tocando uno a uno. En el PERFIL ajusta la profundidad ⬌ de cadera/pecho/cabeza. Luego": "to tap them one by one. In the SIDE view adjust the ⬌ depth of the hips/chest/head. Then",
+  "Riggear": "Rig",
+  "Coloca los puntos sobre el": "Place the points on the",
+  "(los he pre-colocado por silueta). La separación de las patas la calculo yo. Luego": "(I've pre-placed them from the silhouette). I work out the leg spacing myself. Then",
+  ": tendrás walk · trot · idle · cola.": ": you'll get walk · trot · idle · tail.",
+  "Marca": "Mark",
+  "(raíz fija) y": "(fixed root) and",
+  "(punta que ondea), elige cuántos huesos, y": "(waving tip), choose how many bones, and",
+  "Cadera ⬌": "Hips ⬌",
+  "Pecho ⬌": "Chest ⬌",
+  "Cabeza ⬌": "Head ⬌",
+  "Todos los puntos están colocados — pulsa": "All the points are placed — press",
+  "Colocando": "Placing",
+  "toca su sitio en la foto": "tap its spot on the photo",
+  "Reajusta los puntos y vuelve a": "Readjust the points and go back to",
+  "Usar SU esqueleto": "Use ITS skeleton",
+  "No he entendido el prompt 🤔": "I didn't understand the prompt 🤔",
+  "No he entendido el prompt": "I didn't understand the prompt",
+  "el archivo no trae esqueleto": "the file has no skeleton",
+  "Marca al menos un clip": "Check at least one clip",
+  "Selecciona el modelo a riggear": "Select the model to rig",
+  "El modelo aún se está cargando…": "The model is still loading…",
+  "Modo 3D: toca una esfera y muévela con el gizmo": "3D mode: tap a sphere and move it with the gizmo",
+  "Colocación por caja (la silueta no parece humanoide de pie) — ajusta los puntos o usa 🎯 Colocar": "Box placement (the silhouette doesn't look like a standing humanoid) — adjust the points or use 🎯 Place",
+  "Puntos detectados sobre la silueta — repásalos y 🦴 Vincular": "Points detected on the silhouette — check them and 🦴 Bind",
+  "Auto-rig cancelado": "Auto-rig canceled",
+  "Paneles a tu gusto: arrastra los tiradores (laterales y sobre la timeline) · chevrons o [ ] colapsan · doble clic = reset": "Panels your way: drag the handles (on the sides and above the timeline) · chevrons or [ ] collapse · double-click = reset",
+  "Cargando IA de pose (MediaPipe)…": "Loading the pose AI (MediaPipe)…",
+  "Webcam lista — colócate de cuerpo entero y dale a ⏺": "Webcam ready — get your whole body in frame and press ⏺",
+  "Vídeo cargado — pulsa ⏺ y reproduce el vídeo (▶). Al pausar/terminar, se corta la toma.": "Video loaded — press ⏺ and play the video (▶). Pausing or ending the video ends the take.",
+  "Elige 📷 Webcam o 📁 Vídeo primero": "Choose 📷 Webcam or 📁 Video first",
+  "Toma demasiado corta": "Take too short",
+  "captura inestable (¿se veía el cuerpo entero?) — más luz, encuadre completo y repite": "unstable capture (was the whole body visible?) — more light, a full frame, and try again",
+  "Clip de mocap guardado — selecciona un personaje 🧍 (o riggea con 🦴) y aplícalo desde 🎬": "Mocap clip saved — select a character 🧍 (or rig one with 🦴) and apply it from 🎬",
+  "BVH exportado (esqueleto Mixamo) — listo para Blender, Unity, Unreal, C4D…": "BVH exported (Mixamo skeleton) — ready for Blender, Unity, Unreal, C4D…",
+  "Modo arcilla: toca/arrastra sobre la bola para modelar · ➖ agujeros · ✋ mover · 🍞 hornear": "Clay mode: tap/drag over the ball to sculpt · ➖ holes · ✋ move · 🍞 bake",
+  "No hay arcilla seleccionada": "No clay selected",
+  "¡Horneada! Ahora es un GLB normal: dale 🦴 Auto-Rig para animarla, textúrala o expórtala": "Baked! It's a normal GLB now: 🦴 Auto-Rig it to animate it, texture it or export it",
+  "Necesitas un personaje 🧍: añade uno desde Crear o riggea un modelo con 🦴 Auto-Rig": "You need a character 🧍: add one from Create or rig a model with 🦴 Auto-Rig",
+  "WASD mover · Shift correr · Espacio saltar · arrastra = cámara · Esc para salir": "WASD to move · Shift to run · Space to jump · drag = camera · Esc to exit",
+  "Selecciona primero el objeto al que darle el comportamiento": "First select the object to give the behavior to",
+  "Fin de la partida": "Game over",
+  "Sin vidas": "Out of lives",
+  "Te has caído al vacío": "You fell into the void",
+  "¡Cuidado!": "Watch out!",
+  "¡Auch!": "Ouch!",
+  "Empaquetando tu juego…": "Packaging your game…",
+  "¡Juego exportado! Sube la carpeta a tu hosting y a jugar — el README trae el APK en 1 clic": "Game exported! Upload the folder to your hosting and play — the README has the 1-click APK",
+  "Exportando para Unity (beta)…": "Exporting for Unity (beta)…",
+  "Export para Unity listo (beta): Assets/ con OBJ + GLB + guía de montaje": "Unity export ready (beta): Assets/ with OBJ + GLB + a setup guide",
+  "modelo vacío": "empty model",
+  "Este modelo ya trae huesos reconocidos: los 27 clips, tus 🎬 clips y el 🎥 mocap funcionan por retarget SIN tocar nada. Cierro el Lab y listo.": "This model already has recognized bones: the 27 clips, your 🎬 clips and 🎥 mocap work through retargeting WITHOUT touching anything. I'll close the Lab and we're done.",
+  "Usando su esqueleto nativo: elige un clip en la Biblioteca 🎬 o en Animar": "Using its native skeleton: choose a clip in the 🎬 Library or in Animate",
+  "Re-riggear desde cero": "Re-rig from scratch",
+  "Horneo la pose visible, quito su esqueleto y creamos uno nuevo con la foto 2D (útil si sus huesos están rotos o incompletos).": "I bake the visible pose, remove its skeleton and we create a new one from the 2D photo (useful if its bones are broken or incomplete).",
+  "Vuelve el modelo original (el GLB no se toca) y reajustamos los puntos desde la foto.": "The original model comes back (the GLB isn't touched) and we readjust the points from the photo.",
+  "Dejarlo como está.": "Leave it as it is.",
+  "Sacando la foto del modelo…": "Taking the model's photo…",
+  "Puntos auto-detectados sobre la silueta — arrástralos o usa 🎯 Colocar, y 🦴 Vincular": "Points auto-detected on the silhouette — drag them or use 🎯 Place, then 🦴 Bind",
+  "Coloca los 8 puntos sobre la foto (🎯 Colocar te guía tocando) y pulsa 🦴 Vincular": "Place the 8 points on the photo (🎯 Place guides you as you tap) and press 🦴 Bind",
+  "Los 8 puntos están colocados — pulsa 🦴 Vincular y probar": "All 8 points are placed — press 🦴 Bind and test",
+  "Rig deshecho — el modelo vuelve a su original (el GLB nunca se toca)": "Rig undone — the model is back to its original (the GLB is never touched)",
+  "Rig aplicado — cámbiale el clip cuando quieras": "Rig applied — change its clip whenever you want",
+  "¡Riggeado! 27 clips + tus 🎬 clips y 🎥 mocap listos para este modelo": "Rigged! 27 clips + your 🎬 clips and 🎥 mocap ready for this model",
+  "Reajusta los puntos y vuelve a 🦴 Vincular": "Readjust the points and 🦴 Bind again",
+  "Puntos re-detectados — repásalos y 🦴 Vincular": "Points re-detected — check them and 🦴 Bind",
+  "No distingo una silueta humanoide clara — coloca los puntos con 🎯": "I can't make out a clear humanoid silhouette — place the points with 🎯",
+  "la que defina tu build de 1 clic (p. ej. Builds/…apk)": "whatever your 1-click build defines (e.g. Builds/…apk)",
+  "Arrastra primero el ZIP de tu proyecto Unity al visor y vuelve a pulsar 🛠": "First drag your Unity project's ZIP into the viewer and press 🛠 again",
+  "falta compilar plantilla": "template needs building",
+  "Primer uso: en tu repo, pestaña": "First use: in your repo, open",
+  "Actions": "Actions",
+  "Run workflow": "Run workflow",
+  "(1 vez, ~2 min). Luego este botón forja APKs al instante.": "(once, ~2 min). After that, this button forges APKs instantly.",
+  "Falta compilar la plantilla una vez: repo → Actions → «Build APK Template» → Run workflow": "The template needs to be built once: repo → Actions → “Build APK Template” → Run workflow",
+  "Forjando APK nativa… (empaquetando y firmando)": "Forging native APK… (packaging and signing)",
+  "el backend no devolvió la APK": "the backend didn't return the APK",
+  "Falta compilar la plantilla: repo → Actions → «Build APK Template (Bytgon Forge)» → Run workflow (1 vez)": "The template needs building: repo → Actions → “Build APK Template (Bytgon Forge)” → Run workflow (once)",
+  "asset sin path/url": "asset without a path/url",
+  "Modelo re-escalado automáticamente": "Model rescaled automatically",
+  "Esqueleto Mixamo: también puedes ponerle los 27 clips del estudio y tus 🎬 (además de sus animaciones)": "Mixamo skeleton: you can also give it the studio's 27 clips and your 🎬 (on top of its own animations)",
+  "Esqueleto Mixamo detectado: 27 clips + tus 🎬 clips de datos disponibles": "Mixamo skeleton detected: 27 clips + your 🎬 data clips available",
+  "no se pudo cargar la imagen": "couldn't load the image",
+  "imagen sin origen": "image with no source",
+  "la silueta está vacía (prueba a Invertir en Propiedades)": "the silhouette is empty (try Invert in Properties)",
+  "svg sin origen": "svg with no source",
+  "Lote importado como GLB (texturas enlazadas y embebidas)": "Batch imported as GLB (textures linked and embedded)",
+  "— el archivo se guardó igualmente en la Biblioteca 📚": "— the file was saved to the Library 📚 anyway",
+  "sin animación": "no animation",
+  "El ZIP no contiene modelos (glb/gltf/fbx/obj)": "The ZIP contains no models (glb/gltf/fbx/obj)",
+  "Este .gltf referencia archivos externos (.bin/texturas): arrástralos JUNTOS o mételo todo en un ZIP para que se enlacen.": "This .gltf references external files (.bin/textures): drag them in TOGETHER, or put everything in a ZIP so they get linked.",
+  "Cargando FBX…": "Loading FBX…",
+  "FBX convertido a GLB e importado (animaciones incluidas si las trae)": "FBX converted to GLB and imported (animations included if it has any)",
+  "BVH cargado — extrae el clip al esqueleto del estudio": "BVH loaded — extract the clip to the studio's skeleton",
+  "Imagen convertida en relieve 3D (cámbiala a \"extrusión\" en Propiedades)": "Image turned into a 3D relief (switch it to “extrusion” in Properties)",
+  "— guardado igualmente en la Biblioteca 📚 (sin vista previa)": "— saved to the Library 📚 anyway (no preview)",
+  "Nada que exportar": "Nothing to export",
+  "Sin mallas exportables": "No exportable meshes",
+  "Render PNG listo": "PNG render ready",
+  "Turntable WebM listo": "WebM turntable ready",
+  "Selecciona un objeto": "Select an object",
+  "Auto-key: mover con el gizmo crea keyframes": "Auto-key: moving with the gizmo creates keyframes",
+  "Auto-key desactivado": "Auto-key off",
+  "Escribe qué quieres crear ✨": "Write what you want to create ✨",
+  "Escribe qué quieres crear": "Write what you want to create",
+  "Selecciona un objeto procedural": "Select a procedural object",
+  "Ese objeto no es procedural": "That object isn't procedural",
+  "Nueva seed": "New seed",
+  "Sin resultados — prueba en inglés (dragon, sword…).": "No results — try in English (dragon, sword…).",
+  "Añadir directo ·": "Add directly ·",
+  "Importar al repo ·": "Import to repo ·",
+  "Sketchfab necesita tu token gratuito — pégalo en 🔌 Conexiones": "Sketchfab needs your free token — paste it into 🔌 Connections",
+  "Clip de personaje (riggeado)": "Character clip (rigged)",
+  "Clip de objeto": "Object clip",
+  "Selecciona un objeto primero": "Select an object first",
+  "Ese clip es para personajes o modelos riggeados — pásale 🦴 Auto-Rig": "That clip is for characters or rigged models — run 🦴 Auto-Rig on it",
+  "Para personajes usa los clips 🕺": "For characters, use the 🕺 clips",
+  "Clip de datos (retarget universal)": "Data clip (universal retarget)",
+  "extraer clips de este modelo": "extract clips from this model",
+  "Retarget de sus animaciones al esqueleto del estudio (para usarlas en cualquier personaje)": "Retarget its animations to the studio's skeleton (to use them on any character)",
+  "Añadir a la escena": "Add to the scene",
+  "Aún no hay clips — arrastra un FBX/BVH/ZIP o instala un pack.": "No clips yet — drag in an FBX/BVH/ZIP or install a pack.",
+  "Selecciona antes un personaje o modelo riggeado": "Select a character or rigged model first",
+  "Ese pack no trae animaciones": "That pack has no animations",
+  "Ese FBX no trae animaciones": "That FBX has no animations",
+  "Sube packs a": "Upload packs to",
+  "del repo o arrastra tus ZIPs directamente al visor.": "in the repo or drag your ZIPs straight into the viewer.",
+  "Instalar": "Install",
+  "Vacío — importa o genera modelos.": "Empty — import or generate models.",
+  "Ese archivo no se puede colocar en escena": "That file can't be placed in the scene",
+  "Importando desde URL…": "Importing from URL…",
+  "Importado al repo": "Imported to the repo",
+  "Auto (cadena de fallback)": "Auto (fallback chain)",
+  "Meshy AI": "Meshy AI",
+  "Tripo AI": "Tripo AI",
+  "Hyper3D (Rodin)": "Hyper3D (Rodin)",
+  "Replicate": "Replicate",
+  "Procedural local (sin key)": "Local procedural (no key)",
+  "Escribe qué quieres generar ✨": "Write what you want to generate ✨",
+  "Escribe qué quieres generar": "Write what you want to generate",
+  "Sube primero una imagen 🖼️": "Upload an image first 🖼️",
+  "Sube primero una imagen": "Upload an image first",
+  "Imagen 3D": "3D image",
+  "Imagen → 3D con IA…": "Image → 3D with AI…",
+  "Ninguno aún — añade el primero abajo ↓": "None yet — add the first one below ↓",
+  "Pega la URL del proveedor o de su documentación": "Paste the provider's URL or its documentation URL",
+  "Meshy API Key": "Meshy API key",
+  "Tripo API Key": "Tripo API key",
+  "Hyper3D / Rodin Key": "Hyper3D / Rodin key",
+  "Stability API Key": "Stability API key",
+  "Replicate API Token": "Replicate API token",
+  "Sketchfab Token (descargas gratis)": "Sketchfab token (free downloads)",
+  "Neural4D Key (beta)": "Neural4D key (beta)",
+  "Conexiones guardadas y verificadas": "Connections saved and verified",
+  "Buscando integraciones de 3D-IA…": "Looking for 3D AI integrations…",
+  "Nada nuevo por añadir — ya tienes todas las integraciones del registro": "Nothing new to add — you already have every integration in the registry",
+  "➕ Añadir": "➕ Add",
+  "Aún no hay proyectos: crea el primero arriba ⤴": "No projects yet: create the first one above ⤴",
+  "Escena nueva": "New scene",
+  "Guardado local (sin backend)": "Saved locally (no backend)",
+  "Fusionado con los cambios del agente": "Merged with the agent's changes",
+  "el modelo está vacío o aún carga": "the model is empty or still loading",
+  "no encuentro mallas riggeables": "I can't find riggable meshes",
+  "⚡ cápsulas": "⚡ capsules",
+  "💎 vóxel geodésico": "💎 geodesic voxel",
+  "faltan los puntos Inicio y Fin": "the Start and End points are missing",
+  "Sacando las fotos del modelo…": "Taking the model's photos…",
+  "PERFIL — coloca los puntos sobre el animal": "SIDE — place the points on the animal",
+  "MODELO — marca Inicio y Fin de la cadena": "MODEL — mark the Start and End of the chain",
+  "💎 vóxel-geodésicos": "💎 geodesic voxel",
+  "¡Riggeado con Rig Pro! Mira cómo se mueve": "Rigged with Rig Pro! Watch it move",
+  "Rig deshecho — el modelo vuelve a su original (el archivo nunca se toca)": "Rig undone — the model is back to its original (the file is never touched)",
+  "Puntos re-detectados por silueta — repásalos y ✨ Riggear": "Points re-detected from the silhouette — check them and ✨ Rig",
+  "¡Riggeado con ✨ Rig Pro! Sus clips están en la barra 🎭 de abajo": "Rigged with ✨ Rig Pro! Its clips are in the 🎭 bar below",
+  "sin Unity detectado": "no Unity detected",
+  "Escribe la ruta del proyecto Unity": "Enter the Unity project's path",
+  "no instalado": "not installed",
+  "— (se generan por código)": "— (created in code)",
+  "Método de build:": "Build method:",
+  "genérico (inyectar BytgonBuilder.cs)": "generic (inject BytgonBuilder.cs)",
+  "Primero elige el proyecto (🔍)": "First choose the project (🔍)",
+  "Ya hay un build en marcha": "A build is already running",
+  "Lanzando Unity en batchmode… (la primera vez tarda más: se importa la Library)": "Launching Unity in batchmode… (the first time takes longer: the Library is imported)",
+  "Unity terminó sin errores": "Unity finished without errors",
+  "Build con errores: mira el log": "Build with errors: check the log",
+  "conexión del log perdida": "log connection lost",
+  "Primero analiza el proyecto (🔍)": "Analyze the project first (🔍)",
+  "El proyecto no tiene escenas .unity guardadas — este juego las genera por código al compilar": "The project has no saved .unity scenes — this game generates them in code when building",
+  "Leyendo la escena de Unity…": "Reading the Unity scene…",
+  "no pude extraer objetos de esa escena": "I couldn't extract objects from that scene",
+  "Abriendo el proyecto en el editor de Unity… (puede tardar)": "Opening the project in the Unity editor… (it may take a while)",
+  "¡Bienvenido! Escena \"básico\" creada: añade objetos desde ➕ Crear": "Welcome! A “basic” scene was created: add objects from ➕ Create",
+  "8 puntos": "8 points",
+  "tocando": "tapping",
+  "el modelo.": "the model.",
+  "recalcula sola": "rebuilds itself",
+  "WASD/flechas": "WASD/arrows",
+  "mueven,": "move,",
+  "corre,": "runs,",
+  "(Esc sale)": "(Esc exits)",
+  "compila proyectos Unity REALES": "build REAL Unity projects",
+  "(beta).": "(beta).",
+  "al visor.": "into the viewer.",
+  "Re-Auto": "Re-Auto",
+  "Dur.": "Dur.",
+  "Vel.": "Speed",
+  "segundos": "seconds",
+  "(local · colores, cantidades, acciones)": "(local · colors, quantities, actions)",
+  "(beta · auto-configurables)": "(beta · self-configuring)",
+  "Bibliot.": "Library",
+  "rev —": "rev —",
+  "(retarget universal)": "(universal retarget)",
+  "(Anything World local)": "(Anything World local)",
+  "(web · CC0/CC-BY)": "(web · CC0/CC-BY)",
+  "PolyHaven": "PolyHaven",
+  "(Hyper3D · Meshy · Tripo)": "(Hyper3D · Meshy · Tripo)",
+  "persp": "persp",
+  "dragon, sword, chair…": "dragon, sword, chair…",
+  "Un cohete retro rojo y blanco…": "A red and white retro rocket…",
+  "Una casita de madera con chimenea…": "A little wooden house with a chimney…",
+  "Un bosque de pinos nevado…": "A snowy pine forest…",
+  "v106 — LATIDO del tema (theme.js retirado) + VENTANAS MAC canon (Crear y Escena arrancables ●●●) + piel AURORA. Sus splitters nativos siguen mandando.": "v106 — theme HEARTBEAT (theme.js retired) + canonical MAC WINDOWS (Create and Scene can be dragged out ●●●) + AURORA skin. Its native splitters still rule.",
+  "Escena sin título": "Untitled scene",
+  "Ambiente": "Ambient",
+  "Colinas": "Hills",
+  "Explorador": "Explorer",
+  "Tarima": "Stage",
+  "Bailarín": "Dancer",
+  "Vacío": "Empty",
+  "Solo luces. Lienzo en blanco.": "Lights only. A blank canvas.",
+  "Suelo + cubo (la escena de partida).": "Floor + cube (the starting scene).",
+  "Suelo + personaje riggeado en idle, listo para animar.": "Floor + a rigged character in idle, ready to animate.",
+  "Isla": "Island",
+  "Isla con colinas, árboles y un explorador.": "An island with hills, trees and an explorer.",
+  "Manzana de edificios procedurales.": "A block of procedural buildings.",
+  "Escenario": "Stage",
+  "Tarima, foco de color y bailarín.": "A stage, a colored spotlight and a dancer.",
+  "asset necesita path (repo) o url": "asset needs a path (repo) or a url",
+  "style inválido": "invalid style",
+  "objeto no encontrado": "object not found",
+  "los personajes ya vienen riggeados": "characters come already rigged",
+  "una luz no se puede riggear": "a light can't be rigged",
+  "proyecto vacío": "empty project",
+  "proyecto no encontrado": "project not found",
+  "conflicto de revisión": "revision conflict",
+  "relee con op:\"describe\" y reintenta": "reread with op:\"describe\" and try again",
+  "texto→3D e imagen→3D con texturas PBR (recomendado)": "text→3D and image→3D with PBR textures (recommended)",
+  "texto→3D e imagen→3D muy rápido": "very fast text→3D and image→3D",
+  "texto→3D e imagen→3D calidad producción": "production-quality text→3D and image→3D",
+  "Stability Fast 3D": "Stability Fast 3D",
+  "imagen→3D en segundos (SPAR3D)": "image→3D in seconds (SPAR3D)",
+  "Replicate (Trellis)": "Replicate (Trellis)",
+  "imagen→3D (Trellis) y texto→3D (Shap-E)": "image→3D (Trellis) and text→3D (Shap-E)",
+  "SIN KEY: casa, árbol, cohete, robot, ciudad, bosque… al instante con seed": "NO KEY: house, tree, rocket, robot, city, forest… instantly with a seed",
+  "Catálogo libre": "Free catalog",
+  "SIN KEY: GLB libres (Soldado y CesiumMan riggeados, zorro/caballo/loros animados…) + búsqueda en GitHub/Sketchfab/Poly Haven": "NO KEY: free GLBs (rigged Soldier and CesiumMan, animated fox/horse/parrots…) + search on GitHub/Sketchfab/Poly Haven",
+  "Sketchfab (descargas)": "Sketchfab (downloads)",
+  "buscar 800k+ modelos CC gratis; descargar GLB requiere TU token de Sketchfab": "search 800k+ free CC models; downloading a GLB needs YOUR Sketchfab token",
+  "Meshy sin GLB en la respuesta": "Meshy: no GLB in the response",
+  "Meshy: timeout esperando el modelo": "Meshy: timed out waiting for the model",
+  "Tripo sin GLB en la respuesta": "Tripo: no GLB in the response",
+  "Tripo: timeout esperando el modelo": "Tripo: timed out waiting for the model",
+  "Rodin: respuesta sin uuid/subscription_key": "Rodin: response without uuid/subscription_key",
+  "Rodin sin GLB en la descarga": "Rodin: no GLB in the download",
+  "Rodin: timeout esperando el modelo": "Rodin: timed out waiting for the model",
+  "Stability Fast 3D requiere imagen": "Stability Fast 3D needs an image",
+  "Replicate sin GLB en la salida": "Replicate: no GLB in the output",
+  "API gratuita texto→3D. Endpoints beta auto-tolerantes (deep-scan): si Neural4D cambia rutas, re-configúralo con provider_add {doc_url} o edítalo en 🔌 Conexiones.": "Free text→3D API. Fault-tolerant beta endpoints (deep scan): if Neural4D changes its routes, reconfigure it with provider_add {doc_url} or edit it in 🔌 Connections.",
+  "no pude deducir base_url: pásame base_url (ej. https://api.proveedor.com) o su doc_url": "I couldn't work out base_url: give me base_url (e.g. https://api.provider.com) or its doc_url",
+  "gen3d necesita prompt o image": "gen3d needs a prompt or an image",
+  "Todos los proveedores fallaron o faltan keys": "Every provider failed or keys are missing",
+  "Zorro (animado: Survey/Walk/Run)": "Fox (animated: Survey/Walk/Run)",
+  "CesiumMan (riggeado + walk)": "CesiumMan (rigged + walk)",
+  "BrainStem (robot animado)": "BrainStem (animated robot)",
+  "Pato clásico": "Classic duck",
+  "Casco dañado (PBR pro)": "Damaged helmet (PBR pro)",
+  "Aguacate": "Avocado",
+  "Botella de agua": "Water bottle",
+  "Farol": "Lantern",
+  "Coche de juguete": "Toy car",
+  "Pez payaso (barba)": "Barramundi fish",
+  "Corsé (PBR)": "Corset (PBR)",
+  "Camión de leche (ruedas animadas)": "Milk truck (animated wheels)",
+  "Soldado (riggeado: Idle/Walk/Run)": "Soldier (rigged: Idle/Walk/Run)",
+  "X Bot (riggeado, 6 clips Mixamo)": "X Bot (rigged, 6 Mixamo clips)",
+  "Robot expresivo (14 clips)": "Expressive robot (14 clips)",
+  "Caballo (galope)": "Horse (gallop)",
+  "Flamenco (vuelo)": "Flamingo (flight)",
+  "Loro (vuelo)": "Parrot (flight)",
+  "Cigüeña (vuelo)": "Stork (flight)",
+  "según el pack": "depends on the pack",
+  "ver licencia del repo": "see the repo's license",
+  "CC (ver página)": "CC (see the page)",
+  "importar requiere tu token de Sketchfab (🔌 Conexiones)": "importing needs your Sketchfab token (🔌 Connections)",
+  "Sketchfab requiere tu API token (pégalo en 🔌 Conexiones → Sketchfab)": "Sketchfab needs your API token (paste it into 🔌 Connections → Sketchfab)",
+  "ese modelo de Sketchfab no ofrece GLB directo (solo gltf.zip)": "that Sketchfab model doesn't offer a direct GLB (only gltf.zip)",
+  "url inválida": "invalid URL",
+  "archivo > 24MB (usa un GLB más ligero)": "file > 24 MB (use a lighter GLB)",
+  "texto/imagen→3D; el motor v53 sondea sus endpoints": "text/image→3D; the v53 engine probes its endpoints",
+  "Sloyd": "Sloyd",
+  "props y edificios paramétricos": "parametric props and buildings",
+  "los que traen spec se añaden con provider_add {spec}; luego pega su API key en 🔌 Conexiones": "the ones with a spec are added with provider_add {spec}; then paste their API key into 🔌 Connections",
+  "key presente (Rodin no expone endpoint de ping; se validará al generar)": "key present (Rodin has no ping endpoint; it'll be checked when generating)",
+  "token presente; se valida al descargar un modelo": "token present; it's checked when downloading a model",
+  "🔒 ninguna variante de auth pasó (¿key válida? ¿otro header?)": "🔒 no auth variant worked (valid key? another header?)",
+  "APK/ZIP inválido (sin EOCD)": "Invalid APK/ZIP (no EOCD)",
+  "no encontrado": "not found",
+  "base64 o data_url requerido": "base64 or data_url required",
+  "archivo > 24MB": "file > 24 MB",
+  "Instalar» las convierte al esqueleto del estudio.": "Install” converts them to the studio's skeleton.",
+  "Sin keys, el generador procedural y los modos locales funcionan igualmente. Pega keys en": "Without keys, the procedural generator and the local modes still work. Paste keys into",
+  ": barbilla e ingle ·": ": chin and groin ·",
+  "lado izq (codo, muñeca, rodilla) ·": "left side (elbow, wrist, knee) ·",
+  "lado der. Con": "right side. With",
+  "materia;": "material;",
+  "quita;": "removes;",
+  "mueve la bola más cercana. La malla se": "moves the nearest ball. The mesh",
+  "(nunca se rompe) y con": "(it never breaks) and with",
+  "la horneas a GLB — luego puedes darle": "you bake it to GLB — then you can give it",
+  "Auto-Rig y animarla.": "Auto-Rig and animate it.",
+  "salta, arrastra para orbitar. El héroe es el personaje seleccionado (o el primero con esqueleto": "jumps, drag to orbit. The hero is the selected character (or the first one with a skeleton",
+  "plantilla": "template",
+  "que más se parezca a tu modelo. Con": "that best matches your model. With",
+  "el rig trae sus propios clips; con": "the rig brings its own clips; with",
+  "tienes toda la biblioteca.": "you get the whole library.",
+  "He": "I've",
+  "auto-detectado": "auto-detected",
+  "los puntos por silueta: arrástralos para afinar (": "the points from the silhouette: drag them to fine-tune (",
+  "espejo activo), o usa": "mirror on), or use",
+  "perfil": "side view",
+  "→ «Build APK Template (Bytgon Forge)» →": "→ “Build APK Template (Bytgon Forge)” →",
+  "· sugerido": "· suggested",
+  "walk · trot · idle · cola ·": "walk · trot · idle · tail ·",
+  "walk · trot · idle · cola": "walk · trot · idle · tail",
+  "onda · vaivén · giro ·": "wave · sway · twist ·",
+  "APK y App Store en 1 clic. También puedes": "APK and App Store in 1 click. You can also",
+  "Personas, robots, monstruos bípedos. Compatible con TODA la biblioteca: 27 clips del estudio, tus": "People, robots, two-legged monsters. Works with the WHOLE library: the studio's 27 clips, your",
+  "clips y el": "clips and",
+  "mocap.": "mocap.",
+  "Colocación por caja (la silueta no parece humanoide de pie) — ajusta los puntos o usa": "Box placement (the silhouette doesn't look like a standing humanoid) — adjust the points or use",
+  "Puntos detectados sobre la silueta — repásalos y": "Points detected on the silhouette — check them and",
+  "Elige": "Choose",
+  "Webcam o": "Webcam or",
+  "Vídeo primero": "Video first",
+  "Clip de mocap guardado — selecciona un personaje": "Mocap clip saved — select a character",
+  "(o riggea con": "(or rig one with",
+  ") y aplícalo desde": ") and apply it from",
+  "Modo arcilla: toca/arrastra sobre la bola para modelar ·": "Clay mode: tap/drag over the ball to sculpt ·",
+  "agujeros ·": "holes ·",
+  "mover ·": "move ·",
+  "hornear": "bake",
+  "¡Horneada! Ahora es un GLB normal: dale": "Baked! It's a normal GLB now:",
+  "Auto-Rig para animarla, textúrala o expórtala": "Auto-Rig it to animate it, texture it or export it",
+  "Necesitas un personaje": "You need a character",
+  ": añade uno desde Crear o riggea un modelo con": ": add one from Create or rig a model with",
+  "Este modelo ya trae huesos reconocidos: los 27 clips, tus": "This model already has recognized bones: the 27 clips, your",
+  "mocap funcionan por retarget SIN tocar nada. Cierro el Lab y listo.": "mocap work through retargeting WITHOUT touching anything. I'll close the Lab and we're done.",
+  "Usando su esqueleto nativo: elige un clip en la Biblioteca": "Using its native skeleton: choose a clip in the",
+  "o en Animar": "Library or in Animate",
+  "Puntos auto-detectados sobre la silueta — arrástralos o usa": "Points auto-detected on the silhouette — drag them or use",
+  "Colocar, y": "Place, then",
+  "Coloca los 8 puntos sobre la foto (": "Place the 8 points on the photo (",
+  "Colocar te guía tocando) y pulsa": "Place guides you as you tap) and press",
+  "Los 8 puntos están colocados — pulsa": "All 8 points are placed — press",
+  "¡Riggeado! 27 clips + tus": "Rigged! 27 clips + your",
+  "clips y": "clips and",
+  "mocap listos para este modelo": "mocap ready for this model",
+  "Puntos re-detectados — repásalos y": "Points re-detected — check them and",
+  "No distingo una silueta humanoide clara — coloca los puntos con": "I can't make out a clear humanoid silhouette — place the points with",
+  "Esqueleto Mixamo: también puedes ponerle los 27 clips del estudio y tus": "Mixamo skeleton: you can also give it the studio's 27 clips and your",
+  "(además de sus animaciones)": "(on top of its own animations)",
+  "Esqueleto Mixamo detectado: 27 clips + tus": "Mixamo skeleton detected: 27 clips + your",
+  "clips de datos disponibles": "data clips available",
+  "— guardado igualmente en la Biblioteca": "— saved to the Library",
+  "(sin vista previa)": "anyway (no preview)",
+  "Sketchfab necesita tu token gratuito — pégalo en": "Sketchfab needs your free token — paste it into",
+  "Conexiones": "Connections",
+  "Ese clip es para personajes o modelos riggeados — pásale": "That clip is for characters or rigged models — run",
+  "Añadir": "Add",
+  "cápsulas": "capsules",
+  "vóxel geodésico": "geodesic voxel",
+  "vóxel-geodésicos": "geodesic voxel",
+  "Puntos re-detectados por silueta — repásalos y": "Points re-detected from the silhouette — check them and",
+  "¡Riggeado con": "Rigged with",
+  "Rig Pro! Sus clips están en la barra": "Rig Pro! Its clips are in the bar",
+  "de abajo": "below",
+  "Primero elige el proyecto (": "First choose the project (",
+  "Primero analiza el proyecto (": "Analyze the project first (",
+  "¡Bienvenido! Escena \"básico\" creada: añade objetos desde": "Welcome! A “basic” scene was created: add objects from",
+  "API gratuita texto→3D. Endpoints beta auto-tolerantes (deep-scan): si Neural4D cambia rutas, re-configúralo con provider_add {doc_url} o edítalo en": "Free text→3D API. Fault-tolerant beta endpoints (deep scan): if Neural4D changes its routes, reconfigure it with provider_add {doc_url} or edit it in",
+  "Conexiones.": "Connections.",
+  "importar requiere tu token de Sketchfab (": "importing needs your Sketchfab token (",
+  "Conexiones)": "Connections)",
+  "Sketchfab requiere tu API token (pégalo en": "Sketchfab needs your API token (paste it into",
+  "Conexiones → Sketchfab)": "Connections → Sketchfab)",
+  "los que traen spec se añaden con provider_add {spec}; luego pega su API key en": "the ones with a spec are added with provider_add {spec}; then paste their API key into",
+  "ninguna variante de auth pasó (¿key válida? ¿otro header?)": "no auth variant worked (valid key? another header?)",
+  "«Build APK Template (Bytgon Forge)» →": "“Build APK Template (Bytgon Forge)” →",
+  "Arrastra primero el ZIP de tu proyecto Unity al visor y vuelve a pulsar": "First drag your Unity project's ZIP into the viewer and press again",
+  "— el archivo se guardó igualmente en la Biblioteca": "— the file was saved to the Library anyway",
+  "Para personajes usa los clips": "For characters, use the clips",
+  "arrastra = ventana · 2·click = encajar": "drag = window · double-click = snap",
+  "Cigüeña": "Stork",
+  "Loro": "Parrot",
+  "Flamenco": "Flamingo",
+  "BoomBox": "BoomBox",
+  "2 caras": "2-sided",
+  "clay": "clay",
+  "asset": "asset",
+  "light": "light",
+  "proc": "proc",
+  "prim": "prim",
+  "character": "character",
+  "group": "group",
+  "Aún no hay clips — arrastra un FBX/BVH/ZIP o instala un": "No clips yet — drag in an FBX/BVH/ZIP or install a",
+  "pack.": "pack.",
+  "idle": "idle",
+  "walk": "walk",
+  "run": "run",
+  "jump": "jump",
+  "wave": "wave",
+  "dance": "dance",
+  "punch": "punch",
+  "kick": "kick",
+  "sit": "sit",
+  "die": "die",
+  "cheer": "cheer",
+  "look": "look",
+  "fly": "fly",
+  "sneak": "sneak",
+  "swim": "swim",
+  "crawl": "crawl",
+  "climb": "climb",
+  "clap": "clap",
+  "bow": "bow",
+  "salute": "salute",
+  "yes": "yes",
+  "no": "no",
+  "zombie": "zombie",
+  "shoot": "shoot",
+  "slash": "slash",
+  "spin": "spin",
+  "bounce": "bounce",
+  "float": "float",
+  "shake": "shake",
+  "orbit": "orbit",
+  "pulse": "pulse",
+  "swing": "swing",
+  "wobble": "wobble",
+  "flip": "flip",
+  "hop": "hop",
+  "bricks": "bricks",
+  "checker": "checker",
+  "dots": "dots",
+  "grid": "grid",
+  "noise": "noise",
+  "stripes": "stripes",
+  "wood": "wood",
+  "Neural4D (beta)": "Neural4D (beta)",
+  "— ninguna —": "— none —",
+  "Build terminado": "Build finished",
+  "creado": "created",
+  "Tu estudio 3D: tú y tu agente construís el mismo mundo 3D a la vez.": "Your 3D studio: you and your agent build the same 3D world at the same time.",
+  "Modelado, personajes riggeados, animación, generador procedural, IA texto/imagen→3D y export GLB.": "Modeling, rigged characters, animation, a procedural generator, text/image→3D AI and GLB export.",
+  "Mocap: captura movimiento con tu webcam o un vídeo (sin límite de duración)": "Mocap: capture motion with your webcam or a video (no length limit)",
+  "Modelar arcilla: añade y quita materia tocando; la malla se recalcula sola": "Clay modeling: add and remove material by touching; the mesh rebuilds itself",
+  "Personajes riggeados": "Rigged characters",
+  "(vista frontal, por puntos)": "(front view, with markers)",
+  "webcam o vídeo → animación (sin límite)": "webcam or video → animation (no limit)",
+  "Añadir un comportamiento (un componente) al objeto seleccionado": "Add a behavior (a component) to the selected object",
+  "La profundidad va fija a la altura del cuerpo: tú solo colocas ⬌ y ⬍.": "Depth is fixed at body height: you only place ⬌ and ⬍."
+ },
+ "p": [
+  [
+   "(.+) — clic para desplegar",
+   "$T1 — click to expand"
+  ],
+  [
+   "Bytgon 3D Studio v(\\d+) ·",
+   "Bytgon 3D Studio v$1 ·"
+  ],
+  [
+   "Geometría · (.+)",
+   "Geometry · $1"
+  ],
+  [
+   "Procedural · (.+)",
+   "Procedural · $1"
+  ],
+  [
+   "No encuentro el clip «(.+)»",
+   "I can't find the clip “$t1”"
+  ],
+  [
+   "no reconozco suficientes huesos \\((.+)\\)",
+   "I don't recognize enough bones ($1)"
+  ],
+  [
+   "Sin repo: el clip «(.+)» queda guardado en el proyecto",
+   "No repo: the clip “$t1” stays saved in the project"
+  ],
+  [
+   "(\\d+) clip/s convertidos al esqueleto del estudio — aplícalos desde 🎬 en la Biblioteca",
+   "$1 clip(s) converted to the studio's skeleton — apply them from 🎬 in the Library"
+  ],
+  [
+   "(\\d+) clip/s convertidos al esqueleto del estudio — aplícalos desde en la Biblioteca",
+   "$1 clip(s) converted to the studio's skeleton — apply them from the Library"
+  ],
+  [
+   "▶ Probando «(.+)» en (.+)",
+   "▶ Testing “$t1” on $2"
+  ],
+  [
+   "Probando «(.+)» en (.+)",
+   "Testing “$t1” on $2"
+  ],
+  [
+   "clip «(.+)» no encontrado",
+   "clip “$t1” not found"
+  ],
+  [
+   "Toca el modelo para colocar: (.+)",
+   "Tap the model to place: $t1"
+  ],
+  [
+   "Vídeo: (.+)",
+   "Video: $1"
+  ],
+  [
+   "(\\d+) frames a 30fps listos — 💾 Guardar clip para usarlo \\(o BVH ⬇\\)",
+   "$1 frames at 30 fps ready — 💾 Save clip to use it (or BVH ⬇)"
+  ],
+  [
+   "Mocap aplicado a «(.+)» y reproduciéndose ▶ — también queda en 🎬 Biblioteca",
+   "Mocap applied to “$t1” and playing ▶ — it's also in the 🎬 Library"
+  ],
+  [
+   "(.+) añadido a «(.+)» — dale ▶ para probar",
+   "$t1 added to “$t2” — press ▶ to try it"
+  ],
+  [
+   "Error en script de un objeto: (.+)",
+   "Error in an object's script: $1"
+  ],
+  [
+   "· (\\d+) prefabs \\(no expandidos aún\\)",
+   "· $1 prefabs (not expanded yet)"
+  ],
+  [
+   "Colocando 1/8: (.+) — toca la foto",
+   "Placing 1/8: $t1 — tap the photo"
+  ],
+  [
+   "Colocando (\\d+)/(\\d+): (.+) — toca la foto",
+   "Placing $1/$2: $t3 — tap the photo"
+  ],
+  [
+   "Kit listo: copia sus archivos a la raíz del proyecto y doble clic a build_android\\.bat → APK real con TU Unity (.+)",
+   "Kit ready: copy its files to the project's root and double-click build_android.bat → a real APK with YOUR Unity $1"
+  ],
+  [
+   "¡APK nativa lista! \\((\\S+ KB)\\) — pásala al móvil e instálala \\(permite «orígenes desconocidos»\\)\\. Firmada con esquema v2 💛",
+   "Native APK ready! ($1) — copy it to your phone and install it (allow “unknown sources”). Signed with the v2 scheme 💛"
+  ],
+  [
+   "Este modelo trae SU esqueleto \\((\\d+) huesos mapeados\\): 27 clips \\+ 🎬 clips de datos \\+ 🎥 mocap por retarget — SIN auto-rig",
+   "This model has ITS OWN skeleton ($1 bones mapped): 27 clips + 🎬 data clips + 🎥 mocap through retargeting — NO auto-rig"
+  ],
+  [
+   "Esqueleto propio detectado \\((\\d+) huesos mapeados\\): 27 clips \\+ 🎬 clips \\+ 🎥 mocap por retarget universal — sin auto-rig",
+   "Own skeleton detected ($1 bones mapped): 27 clips + 🎬 clips + 🎥 mocap through universal retargeting — no auto-rig"
+  ],
+  [
+   "Sin repo \\((.+)\\): el archivo vivirá solo en esta sesión",
+   "No repo ($1): the file will only live in this session"
+  ],
+  [
+   "modelo no soportado en el lote: \\.(.+)",
+   "model not supported in the batch: .$1"
+  ],
+  [
+   "Importando lote: (.+) \\+ (\\d+) archivo/s…",
+   "Importing batch: $1 + $2 file(s)…"
+  ],
+  [
+   "importado con «(.+)» enlazada como textura 🎨",
+   "imported with “$t1” linked as a texture 🎨"
+  ],
+  [
+   "Pack de animaciones detectado: (\\d+) archivo/s — elige cuáles convertir 🎬",
+   "Animation pack detected: $1 file(s) — choose which to convert 🎬"
+  ],
+  [
+   "(.+) → (.+) importado con sus texturas",
+   "$1 → $2 imported with its textures"
+  ],
+  [
+   "¿Aplicar «(.+)» como TEXTURA a «(.+)»\\? Aceptar = textura · Cancelar = crear plano/relieve 3D con la imagen",
+   "Apply “$t1” as a TEXTURE to “$t2”? OK = texture · Cancel = create a 3D plane/relief from the image"
+  ],
+  [
+   "Aplicar «(.+)» como TEXTURA a «(.+)»\\? Aceptar = textura · Cancelar = crear plano/relieve 3D con la imagen",
+   "Apply “$t1” as a TEXTURE to “$t2”? OK = texture · Cancel = create a 3D plane/relief from the image"
+  ],
+  [
+   "Guardado en (.+)",
+   "Saved in $1"
+  ],
+  [
+   "Keyframe en (\\S+s)",
+   "Keyframe at $1"
+  ],
+  [
+   "Generar (.+) procedural \\(cada seed es única\\)",
+   "Generate a procedural $t1 (each seed is unique)"
+  ],
+  [
+   "Añadido: (.+)",
+   "Added: $t1"
+  ],
+  [
+   "Importando (.+)…",
+   "Importing $1…"
+  ],
+  [
+   "(.+) importado al repo",
+   "$1 imported to the repo"
+  ],
+  [
+   "Catálogo no disponible: (.+)",
+   "Catalog not available: $t1"
+  ],
+  [
+   "«(.+)» no tiene esqueleto — pásale 🦴 Auto-Rig y vuelve a intentarlo",
+   "“$t1” has no skeleton — run 🦴 Auto-Rig on it and try again"
+  ],
+  [
+   "¿Borrar el clip (.+)\\?",
+   "Delete the clip $1?"
+  ],
+  [
+   "Borrar el clip (.+)\\?",
+   "Delete the clip $1?"
+  ],
+  [
+   "Sin repo: (.+)",
+   "No repo: $t1"
+  ],
+  [
+   "Cargando (.+)…",
+   "Loading $1…"
+  ],
+  [
+   "Formato de pack no soportado: (.+)",
+   "Unsupported pack format: $1"
+  ],
+  [
+   "¿Borrar (.+) del repo\\?",
+   "Delete $1 from the repo?"
+  ],
+  [
+   "Borrar (.+) del repo\\?",
+   "Delete $1 from the repo?"
+  ],
+  [
+   "Generando \"(.+)\"…",
+   "Generating “$t1”…"
+  ],
+  [
+   "Generado con (.+) y guardado en el repo",
+   "Created with $1 and saved to the repo"
+  ],
+  [
+   "Modelo creado con (.+)",
+   "Model created with $1"
+  ],
+  [
+   "(.+) — prueba el modo Relieve/Extrusión local",
+   "$t1 — try the local Relief/Extrusion mode"
+  ],
+  [
+   "¿Quitar el proveedor «(.+)»\\?",
+   "Remove the provider “$t1”?"
+  ],
+  [
+   "Quitar el proveedor «(.+)»\\?",
+   "Remove the provider “$t1”?"
+  ],
+  [
+   "Analizando la API de (.+)…",
+   "Analyzing $1's API…"
+  ],
+  [
+   "(.+) añadido — pega su API key aquí y prueba a generar",
+   "$1 added — paste its API key here and try generating"
+  ],
+  [
+   "(.+) añadido — (.+)",
+   "$1 added — $T2"
+  ],
+  [
+   "(.+) añadido",
+   "$1 added"
+  ],
+  [
+   "¿Eliminar \"(.+)\"\\?",
+   "Delete “$t1”?"
+  ],
+  [
+   "Eliminar \"(.+)\"\\?",
+   "Delete “$t1”?"
+  ],
+  [
+   "Guardado \\(rev (\\d+)\\)",
+   "Saved (rev $1)"
+  ],
+  [
+   "El agente actualizó el proyecto: recargado \\(rev (\\d+)\\)",
+   "The agent updated the project: reloaded (rev $1)"
+  ],
+  [
+   "El agente Bytgon editó la escena \\(rev (\\d+)\\)",
+   "The Bytgon agent edited the scene (rev $1)"
+  ],
+  [
+   "¡Rig vinculado! \\((.+)\\)",
+   "Rig bound! ($t1)"
+  ],
+  [
+   "Riggeando con pesos (.+)…",
+   "Rigging with $t1 weights…"
+  ],
+  [
+   "Unity (\\S+)",
+   "Unity $1"
+  ],
+  [
+   "usaré (.+)",
+   "I'll use $1"
+  ],
+  [
+   "¡APK compilada! (.+)",
+   "APK built! $1"
+  ],
+  [
+   "Unity salió con código (\\S+) — (.+)",
+   "Unity exited with code $1 — $t2"
+  ],
+  [
+   "Unity salió con código (\\S+)",
+   "Unity exited with code $1"
+  ],
+  [
+   "¿Qué escena importo\\? (.+)",
+   "Which scene should I import? $1"
+  ],
+  [
+   "Escena «(.+)» importada como esquema: (\\d+) objetos \\(cajas = mallas de Unity\\)",
+   "Scene “$t1” imported as a layout: $2 objects (boxes = Unity meshes)"
+  ],
+  [
+   "Backend no disponible \\((.+)\\): modo LOCAL con guardado en el navegador",
+   "Backend not available ($1): LOCAL mode, saving in the browser"
+  ],
+  [
+   "prim\\.type inválido \\((.+)\\)",
+   "invalid prim.type ($1)"
+  ],
+  [
+   "proc\\.gen inválido \\((.+)\\)",
+   "invalid proc.gen ($1)"
+  ],
+  [
+   "light\\.type inválido \\((.+)\\)",
+   "invalid light.type ($1)"
+  ],
+  [
+   "character\\.style inválido \\((.+)\\)",
+   "invalid character.style ($1)"
+  ],
+  [
+   "objeto no encontrado: (.+)",
+   "object not found: $1"
+  ],
+  [
+   "componente inválido \\((.+)\\)",
+   "invalid component ($1)"
+  ],
+  [
+   "duplicado de (.+)",
+   "duplicate of $1"
+  ],
+  [
+   "pega su API key en 🔌 Conexiones \\(campo \"(.+)\"\\) o como env (.+)_API_KEY",
+   "paste its API key into 🔌 Connections (field “$1”) or as env $2_API_KEY"
+  ],
+  [
+   "(.+): la tarea terminó en \"(.+)\"",
+   "$1: the task ended in “$2”"
+  ],
+  [
+   "Configurado desde OpenAPI \\((.+)\\)\\.",
+   "Configured from OpenAPI ($1)."
+  ],
+  [
+   "Endpoints deducidos de la documentación \\((.+)\\)\\. Revísalos si falla\\.",
+   "Endpoints worked out from the documentation ($1). Check them if it fails."
+  ],
+  [
+   "proveedor (.+) sin key \\(pégala en 3D Studio → 🔌 Conexiones o en Vercel env\\)",
+   "provider $1 has no key (paste it in 3D Studio → 🔌 Connections or in the Vercel env)"
+  ],
+  [
+   "Sin key de IA 3D: construido al instante con el generador procedural v2 \\(~(\\d+) generadores \\+ personajes, gratis, con seed\\)\\. Pega una key \\(Meshy/Tripo/Hyper3D/Neural4D…\\) en 🔌 Conexiones para modelos IA reales\\.",
+   "No 3D AI key: built instantly with the procedural generator v2 (~$1 generators + characters, free, with a seed). Paste a key (Meshy/Tripo/Hyper3D/Neural4D…) into 🔌 Connections for real AI models."
+  ],
+  [
+   "Poly Haven: (.+) no publica glTF",
+   "Poly Haven: $1 doesn't publish glTF"
+  ],
+  [
+   "sin API key: pégala en 🔌 Conexiones \\(campo \"(.+)\"\\) o env (.+)_API_KEY",
+   "no API key: paste it into 🔌 Connections (field “$1”) or env $2_API_KEY"
+  ],
+  [
+   "se validará al generar; si falla, edita su spec con la doc(.*)",
+   "it'll be checked when generating; if it fails, edit its spec with the docs$1"
+  ],
+  [
+   "1 objetos · 1 mallas · (\\d[\\d.,]*) tris",
+   "1 object · 1 mesh · $1 tris"
+  ],
+  [
+   "1 objetos · (\\d+) mallas · (\\d[\\d.,]*) tris",
+   "1 object · $1 meshes · $2 tris"
+  ],
+  [
+   "(\\d+) objetos · 1 mallas · (\\d[\\d.,]*) tris",
+   "$1 objects · 1 mesh · $2 tris"
+  ],
+  [
+   "(\\d+) objetos · (\\d+) mallas · (\\d[\\d.,]*) tris",
+   "$1 objects · $2 meshes · $3 tris"
+  ],
+  [
+   "(\\d+) obj",
+   "$1 obj"
+  ],
+  [
+   "1 objetos · rev (\\d+)",
+   "1 object · rev $1"
+  ],
+  [
+   "(\\d+) objetos · rev (\\d+)",
+   "$1 objects · rev $2"
+  ],
+  [
+   "· (\\d[\\d.,]*) tris · 1 bolas",
+   "· $1 tris · 1 ball"
+  ],
+  [
+   "· (\\d[\\d.,]*) tris · (\\d+) bolas",
+   "· $1 tris · $2 balls"
+  ],
+  [
+   "(\\d+) huesos",
+   "$1 bones"
+  ],
+  [
+   "(\\d+) puntos",
+   "$1 points"
+  ],
+  [
+   "(.+) copia",
+   "$t1 copy"
+  ],
+  [
+   "Resolviendo esqueleto \\((\\d+) frames\\)…",
+   "Solving the skeleton ($1 frames)…"
+  ],
+  [
+   "Escenas: (.+) · Paquetes: (.+) · AR ✓",
+   "Scenes: $t1 · Packages: $2 · AR ✓"
+  ],
+  [
+   "Escenas: (.+) · Paquetes: (.+)",
+   "Scenes: $t1 · Packages: $2"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) omitidas · (\\d+) prefabs \\(no expandidos aún\\) — (.+)\\. 🛠 Kit APK listo en 🕹",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 skipped · $4 prefabs (not expanded yet) — $5. 🛠 APK kit ready in 🕹"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) omitidas — (.+)\\. 🛠 Kit APK listo en 🕹",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 skipped — $4. 🛠 APK kit ready in 🕹"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) prefabs \\(no expandidos aún\\) — (.+)\\. 🛠 Kit APK listo en 🕹",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 prefabs (not expanded yet) — $4. 🛠 APK kit ready in 🕹"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces — (.+)\\. 🛠 Kit APK listo en 🕹",
+   "Unity project imported (beta): $1 meshes · $2 lights — $3. 🛠 APK kit ready in 🕹"
+  ],
+  [
+   "retarget nativo: (.+)",
+   "native retarget: $t1"
+  ],
+  [
+   "Webcam: (.+)",
+   "Webcam: $t1"
+  ],
+  [
+   "Solver: (.+)",
+   "Solver: $t1"
+  ],
+  [
+   "Hornear: (.+)",
+   "Bake: $t1"
+  ],
+  [
+   "Export juego: (.+)",
+   "Game export: $t1"
+  ],
+  [
+   "Unity import: (.+)",
+   "Unity import: $t1"
+  ],
+  [
+   "Unity export: (.+)",
+   "Unity export: $t1"
+  ],
+  [
+   "Foto: (.+)",
+   "Photo: $t1"
+  ],
+  [
+   "Vincular: (.+)",
+   "Bind: $t1"
+  ],
+  [
+   "Kit: (.+)",
+   "Kit: $t1"
+  ],
+  [
+   "Forge: (.+)",
+   "Forge: $t1"
+  ],
+  [
+   "Asset: (.+)",
+   "Asset: $t1"
+  ],
+  [
+   "Fuente 3D: (.+)",
+   "3D font: $t1"
+  ],
+  [
+   "Imagen→3D: (.+)",
+   "Image→3D: $t1"
+  ],
+  [
+   "SVG→3D: (.+)",
+   "SVG→3D: $t1"
+  ],
+  [
+   "Lote (.+): (.+)",
+   "Batch $1: $t2"
+  ],
+  [
+   "Pack: (.+)",
+   "Pack: $t1"
+  ],
+  [
+   "Conflicto: (.+)",
+   "Conflict: $t1"
+  ],
+  [
+   "Rig Pro: (.+)",
+   "Rig Pro: $t1"
+  ],
+  [
+   "Rig: (.+)",
+   "Rig: $t1"
+  ],
+  [
+   "Importar escena: (.+)",
+   "Import scene: $t1"
+  ],
+  [
+   "Repo: (.+)",
+   "Repo: $t1"
+  ],
+  [
+   "GitHub: (.+)",
+   "GitHub: $t1"
+  ],
+  [
+   "Colocando (\\d+)/(\\d+): (.+)",
+   "Placing $1/$2: $t3"
+  ],
+  [
+   "Descomprimiendo (.+)…",
+   "Unzipping $1…"
+  ],
+  [
+   "Grabando turntable (\\S+s)…",
+   "Recording turntable $1…"
+  ],
+  [
+   "Buscando «destacados»…",
+   "Searching featured models…"
+  ],
+  [
+   "Buscando «(.+)»…",
+   "Searching for “$1”…"
+  ],
+  [
+   "(\\d+)/(\\d+) puntos",
+   "$1/$2 points"
+  ],
+  [
+   "Probando «clip»",
+   "Testing “clip”"
+  ],
+  [
+   "Probando «(.+)»",
+   "Testing “$t1”"
+  ],
+  [
+   "BUILD OK → (.+)",
+   "BUILD OK → $1"
+  ],
+  [
+   "rev (\\d+)",
+   "rev $1"
+  ],
+  [
+   "Textura aplicada a (.+)",
+   "Texture applied to $t1"
+  ],
+  [
+   "Formato no soportado: \\.(.+)",
+   "Unsupported format: .$1"
+  ],
+  [
+   "(.+) importado",
+   "$1 imported"
+  ],
+  [
+   "(.+) \\(copia\\)",
+   "$t1 (copy)"
+  ],
+  [
+   "(Meshy|Tripo|Replicate|Rodin): (.+)",
+   "$1: $t2"
+  ],
+  [
+   "Stability (\\S+): (.+)",
+   "Stability $1: $t2"
+  ],
+  [
+   "descarga GLB (\\S+) (.+)",
+   "$1 GLB download $2"
+  ],
+  [
+   "descarga (\\S+) (.+)",
+   "$1 download $2"
+  ],
+  [
+   "descarga (.+)",
+   "download $1"
+  ],
+  [
+   "(.+): ningún endpoint aceptó la petición · probé: (.+) · abre 🔌 Conexiones → ✏️ y ajusta base_url/create con su documentación(.*)",
+   "$1: no endpoint accepted the request · tried: $2 · open 🔌 Connections → ✏️ and adjust base_url/create with its documentation$3"
+  ],
+  [
+   "(.+) \\(sondeo\\): (.+)",
+   "$1 (polling): $t2"
+  ],
+  [
+   "(.+): respondió pero sin URL de modelo \\(glb/obj/fbx…\\) — ajusta task_path/poll de su spec en 🔌 Conexiones",
+   "$1: it answered but with no model URL (glb/obj/fbx…) — adjust task_path/poll in its spec in 🔌 Connections"
+  ],
+  [
+   "op desconocida: (.+)\\. Consulta ops_help\\.",
+   "unknown op: $1. See ops_help."
+  ],
+  [
+   "op desconocida: (.+)",
+   "unknown op: $1"
+  ],
+  [
+   "kind desconocido: (.+)",
+   "unknown kind: $1"
+  ],
+  [
+   "(\\d+) clip/s convertidos al esqueleto del estudio — aplícalos desde",
+   "$1 clip(s) converted to the studio's skeleton — apply them from"
+  ],
+  [
+   "en la Biblioteca",
+   "in the Library"
+  ],
+  [
+   "(\\d+) frames a 30fps listos —",
+   "$1 frames at 30 fps ready —"
+  ],
+  [
+   "Guardar clip para usarlo \\(o BVH ⬇\\)",
+   "Save clip to use it (or BVH ⬇)"
+  ],
+  [
+   "Mocap aplicado a «(.+)» y reproduciéndose ▶ — también queda en",
+   "Mocap applied to “$t1” and playing ▶ — it's also in the"
+  ],
+  [
+   "Biblioteca",
+   "Library"
+  ],
+  [
+   "Este modelo trae SU esqueleto \\((\\d+) huesos mapeados\\): 27 clips \\+",
+   "This model has ITS OWN skeleton ($1 bones mapped): 27 clips +"
+  ],
+  [
+   "clips de datos \\+",
+   "data clips +"
+  ],
+  [
+   "mocap por retarget — SIN auto-rig",
+   "mocap through retargeting — NO auto-rig"
+  ],
+  [
+   "Esqueleto propio detectado \\((\\d+) huesos mapeados\\): 27 clips \\+",
+   "Own skeleton detected ($1 bones mapped): 27 clips +"
+  ],
+  [
+   "clips \\+",
+   "clips +"
+  ],
+  [
+   "mocap por retarget universal — sin auto-rig",
+   "mocap through universal retargeting — no auto-rig"
+  ],
+  [
+   "«(.+)» no tiene esqueleto — pásale",
+   "“$t1” has no skeleton — run"
+  ],
+  [
+   "Auto-Rig y vuelve a intentarlo",
+   "Auto-Rig on it and try again"
+  ],
+  [
+   "pega su API key en",
+   "paste its API key into"
+  ],
+  [
+   "Conexiones \\(campo \"(.+)\"\\) o como env (.+)_API_KEY",
+   "Connections (field “$1”) or as env $2_API_KEY"
+  ],
+  [
+   "proveedor (.+) sin key \\(pégala en 3D Studio →",
+   "provider $1 has no key (paste it in 3D Studio →"
+  ],
+  [
+   "Conexiones o en Vercel env\\)",
+   "Connections or in the Vercel env)"
+  ],
+  [
+   "Sin key de IA 3D: construido al instante con el generador procedural v2 \\(~(\\d+) generadores \\+ personajes, gratis, con seed\\)\\. Pega una key \\(Meshy/Tripo/Hyper3D/Neural4D…\\) en",
+   "No 3D AI key: built instantly with the procedural generator v2 (~$1 generators + characters, free, with a seed). Paste a key (Meshy/Tripo/Hyper3D/Neural4D…) into"
+  ],
+  [
+   "Conexiones para modelos IA reales\\.",
+   "Connections for real AI models."
+  ],
+  [
+   "sin API key: pégala en",
+   "no API key: paste it into"
+  ],
+  [
+   "Conexiones \\(campo \"(.+)\"\\) o env (.+)_API_KEY",
+   "Connections (field “$1”) or env $2_API_KEY"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) omitidas · (\\d+) prefabs \\(no expandidos aún\\) — (.+)\\.",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 skipped · $4 prefabs (not expanded yet) — $5."
+  ],
+  [
+   "Kit APK listo en",
+   "APK kit ready in"
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) omitidas — (.+)\\.",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 skipped — $4."
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces · (\\d+) prefabs \\(no expandidos aún\\) — (.+)\\.",
+   "Unity project imported (beta): $1 meshes · $2 lights · $3 prefabs (not expanded yet) — $4."
+  ],
+  [
+   "Proyecto Unity importado \\(beta\\): (\\d+) mallas · (\\d+) luces — (.+)\\.",
+   "Unity project imported (beta): $1 meshes · $2 lights — $3."
+  ],
+  [
+   "(.+): ningún endpoint aceptó la petición · probé: (.+) · abre",
+   "$1: no endpoint accepted the request · tried: $2 · open"
+  ],
+  [
+   "Conexiones →",
+   "Connections →"
+  ],
+  [
+   "y ajusta base_url/create con su documentación(.*)",
+   "and adjust base_url/create with its documentation$1"
+  ],
+  [
+   "(.+): respondió pero sin URL de modelo \\(glb/obj/fbx…\\) — ajusta task_path/poll de su spec en",
+   "$1: it answered but with no model URL (glb/obj/fbx…) — adjust task_path/poll in its spec in"
+  ],
+  [
+   "Conexiones",
+   "Connections"
+  ],
+  [
+   "([\\w.+-]+@[\\w.-]+)",
+   "$1"
+  ],
+  [
+   "(\\d{1,2}/\\d{1,2}/\\d{4},? \\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?)",
+   "$1"
+  ],
+  [
+   "(.+) \\((clay|asset|light|proc|prim|character|group|text3d|img3d|svg3d|empty)((?::[\\w-]+)?)\\)",
+   "$t1 ($2$3)"
+  ],
+  [
+   "Luz · (\\w+)",
+   "Light · $1"
+  ],
+  [
+   "(https?://\\S+) · builtin",
+   "$1 · built-in"
+  ],
+  [
+   "agente: 1 ops",
+   "agent: 1 op"
+  ],
+  [
+   "agente: (\\d+) ops",
+   "agent: $1 ops"
+  ],
+  [
+   "((?:Ctrl|Alt|Shift|Cmd|Meta)(?:\\+(?:Ctrl|Alt|Shift))*\\+[^\\sA-Za-z0-9])",
+   "$1"
+  ],
+  [
+   "GitHub (GET|PUT|POST|DELETE) (.+)",
+   "GitHub $1 $2"
+  ]
+ ]
+}

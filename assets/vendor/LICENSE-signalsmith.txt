@@ -1,0 +1,1 @@
+signalsmith-stretch 1.3.2 — licencia MIT — https://signalsmith-audio.co.uk/code/stretch.git

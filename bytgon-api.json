@@ -1,0 +1,4 @@
+{
+  "_comment": "Respaldo MANUAL del API para assets/api-base.js. Pon aquí la URL de tu proyecto en VERCEL u otro origen que YA sirva /api en JSON — NUNCA el dominio roto que intentas arreglar (un dominio roto no puede ser su propio respaldo). Solo https://. Ejemplo: \"https://bytgon.vercel.app\". Además, el servidor del VPS mantiene automáticamente bytgon-api.local.json con sus dominios sanos; no hace falta tocar nada.",
+  "bases": []
+}

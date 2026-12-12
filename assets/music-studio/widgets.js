@@ -1,0 +1,64 @@
+// assets/music-studio/widgets.js — Bytgon Music Studio 2 · controles de estudio sobre el kit: knob (arrastre vertical fino con
+// Shift, doble clic restablece, rueda, entrada por teclado, etiqueta con unidad), fader vertical con medidor L/R, medidor,
+// teclado de piano (ratón y táctil), selector de pasos y utilidades de formato (dB, Hz, ms, ¢). Sin emojis; iconos del sprite.
+import { el, esc, clamp, round } from '../studio-kit/kit.js?v=2550';
+export const fmtDb = (g) => (g <= 0.0001 ? '-inf' : (20 * Math.log10(g)).toFixed(1) + ' dB');
+export const fmtHz = (hz) => (hz >= 1000 ? (hz / 1000).toFixed(hz >= 10000 ? 1 : 2) + ' kHz' : Math.round(hz) + ' Hz');
+export const fmtMs = (s) => (s < 1 ? Math.round(s * 1000) + ' ms' : s.toFixed(2) + ' s');
+export const fmtPct = (v) => Math.round(v * 100) + ' %';
+export const fmtPan = (v) => (Math.abs(v) < 0.005 ? 'C' : (v < 0 ? 'L' : 'R') + Math.round(Math.abs(v) * 100));
+/** knob rotatorio: {min,max,value,step,log,label,unit|fmt,def,onChange(v,{commit}),size} */
+export function knob(o = {}) {
+  const size = o.size || 40; const min = o.min ?? 0, max = o.max ?? 1; const def = o.def ?? o.value ?? min; let v = clamp(o.value ?? def, min, max);
+  const w = el(`<div class="ms-knob" tabindex="0" role="slider" aria-label="${esc(o.label || '')}" style="--s:${size}px"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="track" d="M 7.6 32.4 A 17 17 0 1 1 32.4 32.4"/><path class="arc" d="M 7.6 32.4 A 17 17 0 1 1 32.4 32.4"/><line class="ptr" x1="20" y1="20" x2="20" y2="6"/></svg>${o.label ? `<span class="lbl">${esc(o.label)}</span>` : ''}<span class="val"></span></div>`);
+  const arc = w.querySelector('.arc'), ptr = w.querySelector('.ptr'), val = w.querySelector('.val'); const LEN = 17 * Math.PI * 1.5; arc.style.strokeDasharray = `${LEN}`;
+  const toF = (x) => (o.log ? Math.log(x / min) / Math.log(max / min) : (x - min) / (max - min)); const fromF = (f) => (o.log ? min * Math.pow(max / min, f) : min + (max - min) * f);
+  const fmt = o.fmt || ((x) => (o.unit ? `${round(x, o.precision ?? 2)} ${o.unit}` : String(round(x, o.precision ?? 2))));
+  const draw = () => { const f = clamp(toF(v), 0, 1); const bip = o.bipolar; if (bip) { const c = toF(o.center ?? 0); const a = Math.min(c, f), b = Math.max(c, f); arc.style.strokeDashoffset = `${LEN * (1 - b)}`; arc.style.strokeDasharray = `${LEN * (b - a)} ${LEN}`; arc.style.transform = `rotate(${a * 270}deg)`; arc.style.transformOrigin = '20px 20px'; } else arc.style.strokeDashoffset = `${LEN * (1 - f)}`; ptr.style.transform = `rotate(${-135 + f * 270}deg)`; ptr.style.transformOrigin = '20px 20px'; val.textContent = fmt(v); w.setAttribute('aria-valuenow', String(round(v, 3))); };
+  const set = (nv, commit = false, silent = false) => { nv = clamp(nv, min, max); if (o.step) nv = Math.round(nv / o.step) * o.step; const changed = nv !== v; v = nv; draw(); if (!silent && (changed || commit) && o.onChange) o.onChange(v, { commit }); };
+  let drag = null; w.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); w.setPointerCapture(e.pointerId); drag = { y: e.clientY, f: toF(v), id: e.pointerId }; w.classList.add('on'); });
+  w.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const dy = drag.y - e.clientY; const fine = e.shiftKey ? 0.2 : 1; set(fromF(clamp(drag.f + dy / 150 * fine, 0, 1))); });
+  const end = (e) => { if (!drag) return; drag = null; w.classList.remove('on'); set(v, true); }; w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
+  w.addEventListener('dblclick', () => set(def, true)); w.addEventListener('wheel', (e) => { if (!w.matches(':hover')) return; e.preventDefault(); set(fromF(clamp(toF(v) - Math.sign(e.deltaY) * (e.shiftKey ? 0.005 : 0.02), 0, 1)), true); }, { passive: false });
+  w.addEventListener('keydown', (e) => { const k = e.key; const st = e.shiftKey ? 0.002 : 0.02; if (k === 'ArrowUp' || k === 'ArrowRight') { e.preventDefault(); set(fromF(clamp(toF(v) + st, 0, 1)), true); } else if (k === 'ArrowDown' || k === 'ArrowLeft') { e.preventDefault(); set(fromF(clamp(toF(v) - st, 0, 1)), true); } else if (k === 'Home') set(min, true); else if (k === 'End') set(max, true); else if (k === 'Backspace' || k === 'Delete') set(def, true); });
+  val.addEventListener('dblclick', (e) => { e.stopPropagation(); const inp = el(`<input class="sk-in" style="width:64px;font-size:11px" value="${esc(String(round(v, o.precision ?? 2)))}">`); val.replaceWith(inp); inp.focus(); inp.select(); const done = (ok) => { if (ok) { const n = parseFloat(inp.value.replace(',', '.')); if (isFinite(n)) set(n, true); } inp.replaceWith(val); draw(); }; inp.onkeydown = (ev) => { if (ev.key === 'Enter') done(true); if (ev.key === 'Escape') done(false); }; inp.onblur = () => done(true); });
+  draw(); w.set = (nv) => set(nv, false, true); w.get = () => v; w.setLabel = (t) => { const l = w.querySelector('.lbl'); if (l) l.textContent = t; }; return w;
+}
+/** fader vertical con medidor estéreo: {value(0..2), onChange, height} */
+export function fader(o = {}) {
+  const min = 0, max = o.max ?? 2; let v = clamp(o.value ?? 0.8, min, max); const H = o.height || 150;
+  const w = el(`<div class="ms-fader" style="--h:${H}px" tabindex="0" role="slider" aria-label="${esc(o.label || 'Volumen')}"><div class="rail"><div class="scale"></div><div class="meter"><i></i><i></i></div><div class="handle"></div></div><div class="val"></div></div>`);
+  const handle = w.querySelector('.handle'), val = w.querySelector('.val'), rail = w.querySelector('.rail'), mL = w.querySelector('.meter i:first-child'), mR = w.querySelector('.meter i:last-child');
+  const toF = (g) => Math.pow(g / max, 0.5), fromF = (f) => max * f * f; /* curva: 0 dB (1.0) cerca del 70 % del recorrido */
+  const sc = w.querySelector('.scale'); for (const db of [6, 0, -6, -12, -24, -48]) { const g = Math.pow(10, db / 20); if (g > max) continue; const f = toF(g); sc.appendChild(el(`<span style="bottom:${(f * 100).toFixed(1)}%">${db > 0 ? '+' + db : db}</span>`)); }
+  const draw = () => { handle.style.bottom = `calc(${(toF(v) * 100).toFixed(2)}% - 8px)`; val.textContent = fmtDb(v); w.setAttribute('aria-valuenow', fmtDb(v)); };
+  const set = (nv, commit = false, silent = false) => { nv = clamp(nv, min, max); const changed = nv !== v; v = nv; draw(); if (!silent && (changed || commit) && o.onChange) o.onChange(v, { commit }); };
+  let drag = null; rail.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); rail.setPointerCapture(e.pointerId); const r = rail.getBoundingClientRect(); drag = { id: e.pointerId, r, f0: toF(v), y0: e.clientY, direct: !e.target.classList.contains('handle') }; if (drag.direct) set(fromF(clamp(1 - (e.clientY - r.top) / r.height, 0, 1))); });
+  rail.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const fine = e.shiftKey ? 0.25 : 1; set(fromF(clamp(drag.f0 + (drag.y0 - e.clientY) / drag.r.height * fine, 0, 1))); });
+  const end = () => { if (!drag) return; drag = null; set(v, true); }; rail.addEventListener('pointerup', end); rail.addEventListener('pointercancel', end);
+  w.addEventListener('dblclick', (e) => { if (e.target.closest('.val')) return; set(o.def ?? 0.8, true); }); w.addEventListener('wheel', (e) => { e.preventDefault(); set(fromF(clamp(toF(v) - Math.sign(e.deltaY) * (e.shiftKey ? 0.005 : 0.02), 0, 1)), true); }, { passive: false });
+  w.addEventListener('keydown', (e) => { const st = e.shiftKey ? 0.002 : 0.02; if (e.key === 'ArrowUp') { e.preventDefault(); set(fromF(clamp(toF(v) + st, 0, 1)), true); } else if (e.key === 'ArrowDown') { e.preventDefault(); set(fromF(clamp(toF(v) - st, 0, 1)), true); } else if (e.key === 'Backspace' || e.key === 'Delete') set(o.def ?? 0.8, true); });
+  val.addEventListener('dblclick', (e) => { e.stopPropagation(); const inp = el(`<input class="sk-in" style="width:60px;font-size:11px" value="${esc((20 * Math.log10(Math.max(v, 1e-5))).toFixed(1))}">`); val.replaceWith(inp); inp.focus(); inp.select(); const done = (ok) => { if (ok) { const n = parseFloat(inp.value.replace(',', '.')); if (isFinite(n)) set(Math.pow(10, n / 20), true); } inp.replaceWith(val); draw(); }; inp.onkeydown = (ev) => { if (ev.key === 'Enter') done(true); if (ev.key === 'Escape') done(false); }; inp.onblur = () => done(true); });
+  let peakL = 0, peakR = 0; w.meter = (l, r) => { peakL = Math.max(l, peakL * 0.92); peakR = Math.max(r, peakR * 0.92); mL.style.height = `${clamp(toF(l) * 100, 0, 100).toFixed(1)}%`; mR.style.height = `${clamp(toF(r) * 100, 0, 100).toFixed(1)}%`; mL.classList.toggle('hot', l > 0.99); mR.classList.toggle('hot', r > 0.99); };
+  draw(); w.set = (nv) => set(nv, false, true); w.get = () => v; return w;
+}
+/** medidor compacto horizontal (0..1) */
+export function meterBar() { const w = el('<div class="ms-meterbar"><i></i><i></i></div>'); const [a, b] = w.children; w.update = (l, r) => { a.style.width = `${clamp(Math.pow(l, 0.5) * 100, 0, 100).toFixed(1)}%`; b.style.width = `${clamp(Math.pow(r, 0.5) * 100, 0, 100).toFixed(1)}%`; a.classList.toggle('hot', l > 0.99); b.classList.toggle('hot', r > 0.99); }; return w; }
+/** teclado de piano horizontal: {from, to, onDown(midi,vel), onUp(midi), highlight:(midi)=>cls} */
+export function pianoKeys(o = {}) {
+  const from = o.from ?? 48, to = o.to ?? 84; const w = el('<div class="ms-keys" role="group" aria-label="Teclado"></div>'); const whites = []; let x = 0; const keys = new Map();
+  for (let m = from; m <= to; m++) { const pc = m % 12; const black = [1, 3, 6, 8, 10].includes(pc); if (!black) { const k = el(`<button class="k w" data-m="${m}" type="button" aria-label="${esc(midiLabel(m))}" style="left:${x * 24}px"></button>`); if (pc === 0) k.appendChild(el(`<span>C${Math.floor(m / 12) - 1}</span>`)); w.appendChild(k); keys.set(m, k); whites.push(m); x++; } }
+  x = 0; for (let m = from; m <= to; m++) { const pc = m % 12; const black = [1, 3, 6, 8, 10].includes(pc); if (black) { const k = el(`<button class="k b" data-m="${m}" type="button" aria-label="${esc(midiLabel(m))}" style="left:${x * 24 - 8}px"></button>`); w.appendChild(k); keys.set(m, k); } else x++; }
+  w.style.width = `${whites.length * 24}px`; const down = new Set(); const press = (m, vel) => { if (down.has(m)) return; down.add(m); keys.get(m) && keys.get(m).classList.add('down'); o.onDown && o.onDown(m, vel); }; const rel = (m) => { if (!down.has(m)) return; down.delete(m); keys.get(m) && keys.get(m).classList.remove('down'); o.onUp && o.onUp(m); };
+  let active = null; const midiAt = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); const k = t && t.closest && t.closest('.k'); return k ? +k.dataset.m : null; };
+  w.addEventListener('pointerdown', (e) => { const m = midiAt(e); if (m == null) return; e.preventDefault(); w.setPointerCapture(e.pointerId); const r = e.target.getBoundingClientRect(); const vel = clamp(0.3 + 0.7 * ((e.clientY - r.top) / Math.max(1, r.height)), 0.2, 1); active = m; press(m, vel); });
+  w.addEventListener('pointermove', (e) => { if (active == null) return; const m = midiAt(e); if (m != null && m !== active) { rel(active); active = m; press(m, 0.8); } });
+  const up = () => { if (active != null) { rel(active); active = null; } }; w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up);
+  w.press = press; w.release = rel; w.highlight = (fn) => { for (const [m, k] of keys) { k.classList.remove('scale', 'root', 'chord'); const c = fn && fn(m); if (c) k.classList.add(c); } }; w.keys = keys; return w;
+}
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+export const midiLabel = (m) => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+/** segmento de opciones con iconos: [{v,l,icon,title}] */
+export function segment(items, value, onChange, { cls = '' } = {}) { const w = el(`<div class="sk-seg ${cls}" role="group"></div>`); for (const it of items) { const b = el(`<button type="button" data-v="${esc(String(it.v))}" title="${esc(it.title || it.l || '')}">${it.icon ? `<svg class="bgi" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=199#bsi-${it.icon}"/></svg>` : ''}${it.l ? `<span>${esc(it.l)}</span>` : ''}</button>`); b.classList.toggle('on', String(it.v) === String(value)); b.onclick = () => { for (const x of w.children) x.classList.toggle('on', x === b); onChange(it.v); }; w.appendChild(b); } w.set = (v) => { for (const x of w.children) x.classList.toggle('on', x.dataset.v === String(v)); }; return w; }
+/** valor con unidad en una fila de propiedad (etiqueta + control + valor) */
+export function propRow(label, control, { hint = '' } = {}) { const r = el(`<div class="ms-prop"><label title="${esc(hint)}">${esc(label)}</label></div>`); r.appendChild(control); return r; }

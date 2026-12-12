@@ -1,0 +1,1483 @@
+{
+ "_": {
+  "area": "brain",
+  "v": 255,
+  "nota": "Memoria 2 y el Cerebro (brain.html, assets/memoria/). Recuerdos, Esencial, Cerebro (red y en vivo), Buscar, Notas, Tiempo, Salud y Ajustes, y lo que enseña el servidor (api/memory.js, lib/mm-*.js). Lo del usuario (recuerdos, líneas esenciales, notas, mensajes, ideas, claves) va en \"no\". Fuente: logs/dic/brain.py del traductor T2.",
+  "no": [
+   ".mm-item[data-item] .t",
+   ".mm-item[data-item] .sn",
+   ".mm-item[data-sug] .t",
+   ".mm-item[data-d] .t",
+   ".mm-item[data-hit] .sn",
+   ".mm-item[data-hit] .d .mono",
+   ".mm-item[data-open] .t",
+   ".mm-item[data-id] .t",
+   ".mm-item .t.mono",
+   ".mm-item:not(:has(> .ic.user)) .sn",
+   ".mm-chip[data-item]",
+   ".mm-chip[data-kw]",
+   ".mm-ctx",
+   "#mmNList .mm-item:not([data-p^=\"memory/notes/diario/\"]) .t",
+   "#mmNList .sn",
+   "#mmNPreview",
+   ".mm-editor .mm-chip",
+   ".mm-side h3",
+   ".mm-kwlist tbody td:nth-child(-n+2)",
+   ".mm-hop .mm-chip",
+   ".tk .tx",
+   ".tk .ch",
+   ".mm-convs .t",
+   ".mm-prev",
+   ".row.wrap + ol",
+   ".sk-dialog:has(.mm-kv2) > .hd h3",
+   ".mm-chip[data-idea]",
+   ".mm-chip[data-note]",
+   ".mm-chip[data-p]",
+   ".mm-chip[data-mk]",
+   ".mm-chip[data-file]",
+   ".mm-chip[data-w]",
+   ".mm-chip.pair",
+   ".mm-chips > span.mm-chip",
+   ".mm-fchip[data-t]",
+   ".mm-fchip[data-tag]",
+   ".mm-item[data-item] .d > span[title] ~ span ~ span:not(:has(svg))",
+   ".mm-item[data-d] .d > span:nth-child(n+3)",
+   "#mmNList .mm-item .d > span:not(:first-child):not(:has(svg))"
+  ]
+ },
+ "t": {
+  "domingo": "Sunday",
+  "Domingo": "Sunday",
+  "lunes": "Monday",
+  "Lunes": "Monday",
+  "martes": "Tuesday",
+  "Martes": "Tuesday",
+  "miércoles": "Wednesday",
+  "Miércoles": "Wednesday",
+  "jueves": "Thursday",
+  "Jueves": "Thursday",
+  "viernes": "Friday",
+  "Viernes": "Friday",
+  "sábado": "Saturday",
+  "Sábado": "Saturday",
+  "enero": "January",
+  "Enero": "January",
+  "febrero": "February",
+  "Febrero": "February",
+  "marzo": "March",
+  "Marzo": "March",
+  "abril": "April",
+  "Abril": "April",
+  "mayo": "May",
+  "Mayo": "May",
+  "junio": "June",
+  "Junio": "June",
+  "julio": "July",
+  "Julio": "July",
+  "agosto": "August",
+  "Agosto": "August",
+  "septiembre": "September",
+  "Septiembre": "September",
+  "octubre": "October",
+  "Octubre": "October",
+  "noviembre": "November",
+  "Noviembre": "November",
+  "diciembre": "December",
+  "Diciembre": "December",
+  "Bytgon · Memoria": "Bytgon · Memory",
+  "Memoria": "Memory",
+  "Lo que tu agente sabe de ti, lo que ha aprendido y todo lo que habéis hablado. Vive en tu servidor.": "What your agent knows about you, what it has learned and everything you've talked about. It lives on your server.",
+  "Entrar con Google": "Sign in with Google",
+  "Secciones": "Sections",
+  "La memoria necesita JavaScript.": "Memory needs JavaScript.",
+  "Sin conexión con el servidor": "No connection to the server",
+  "El servidor aún no tiene la memoria nueva.": "The server doesn't have the new memory yet.",
+  "Inicio": "Home",
+  "Esencial": "Core",
+  "Recuerdos": "Memories",
+  "Cerebro": "Brain",
+  "Buscar": "Search",
+  "Notas": "Notes",
+  "Tiempo": "Timeline",
+  "Salud": "Health",
+  "Ajustes": "Settings",
+  "Busca o apunta: «metricool», «recuerda que…», «siempre…»": "Search or jot down: “metricool”, “remember that…”, “always…”",
+  "Buscar o apuntar": "Search or jot down",
+  "Bandeja": "Inbox",
+  "Bandeja: lo que espera tu decisión": "Inbox: what's waiting for your decision",
+  "Nuevo": "New",
+  "Sin conexión": "Offline",
+  "No llegan cambios en vivo: reintentando": "Live updates aren't arriving: retrying",
+  "Indexando…": "Indexing…",
+  "El índice trabaja en segundo plano: puedes seguir usando todo": "The index works in the background: you can keep using everything",
+  "Índice parado": "Index stopped",
+  "Agente trabajando": "Agent working",
+  "Míralo pensar en vivo: Cerebro → En vivo": "Watch it think live: Brain → Live",
+  "Conversación en curso": "Conversation in progress",
+  "El agente está hablando: lo nuevo entra solo en el índice": "The agent is talking: new messages go into the index on their own",
+  "Al día": "Up to date",
+  "Índice listo": "Index ready",
+  "Intro": "Enter",
+  "Añadir a Instrucciones permanentes": "Add to Permanent instructions",
+  "Añadir a «Sobre ti»": "Add to “About you”",
+  "Guardar como recuerdo": "Save as a memory",
+  "¿Qué recordaría el agente con esto?": "What would the agent remember with this?",
+  "Ya estaba en Esencial": "It was already in Core",
+  "Falta reiniciar Bytgon": "Bytgon needs a restart",
+  "La memoria nueva necesita tu propio servidor": "The new memory needs your own server",
+  "No se pudo cargar la memoria": "Couldn't load the memory",
+  "La página ya es la nueva, pero el servidor en marcha sigue siendo el anterior. Reinicia el servicio (sudo systemctl restart bytgon) y recarga.": "The page is already the new one, but the running server is still the old one. Restart the service (sudo systemctl restart bytgon) and reload.",
+  "Abrir la versión clásica": "Open the classic version",
+  "No se pudo cargar": "Couldn't load it",
+  "No se pudo": "Couldn't do it",
+  "Bytgon se ha actualizado y falta reiniciarlo.": "Bytgon has been updated and needs a restart.",
+  "Ya ves el Cerebro nuevo —se mueve, despliega constelaciones y deja buscar entre lo dibujado—, pero lo que depende del servidor (traer ideas que no están en el dibujo, los caminos, los descubrimientos, la historia, el directo del agente y las notas) se activa al reiniciar el servicio una vez (": "You can already see the new Brain —it moves, opens constellations and lets you search what's drawn—, but what depends on the server (bringing in ideas that aren't drawn, paths, discoveries, history, the agent live and notes) turns on when you restart the service once (",
+  "Falta reiniciar Bytgon para que el agente use esta memoria.": "Bytgon needs a restart for the agent to use this memory.",
+  "La suite ya funciona, pero el agente en marcha sigue con el sistema anterior: lo que guarde aparece aquí igual, aunque todavía no lleva consigo la memoria esencial ni la evocación nueva. Reinicia el servicio una vez (": "The suite already works, but the running agent is still on the old system: what it saves still shows up here, although it doesn't carry the core memory or the new recall yet. Restart the service once (",
+  "El motor de memoria se ha puesto en marcha al abrir esta página; tras el próximo reinicio arrancará solo con el servidor.": "The memory engine started when you opened this page; after the next restart it will start with the server on its own.",
+  "Tu agente está trabajando ahora.": "Your agent is working right now.",
+  "Puedes verle pensar en directo —cada idea que nombra, cada herramienta que usa— y dejarle notas sin interrumpirle.": "You can watch it think live —every idea it mentions, every tool it uses— and leave it notes without interrupting it.",
+  "Verlo en vivo": "Watch it live",
+  "GitHub está encendido «en caliente».": "GitHub is turned on “live”.",
+  "Cada guardado del panel hace además un commit. La memoria no lo necesita: vive en este servidor. Puedes apagarlo en Files Lab → Conexiones.": "Every save in the panel also makes a commit. Memory doesn't need it: it lives on this server. You can turn it off in Files Lab → Connections.",
+  "Bytgon se ha actualizado y falta reiniciarlo: esto se activa al reiniciar el servicio una vez.": "Bytgon has been updated and needs a restart: this turns on when you restart the service once.",
+  "Bytgon se ha actualizado y falta reiniciarlo: esta parte del Cerebro se activa al reiniciar el servicio.": "Bytgon has been updated and needs a restart: this part of the Brain turns on when you restart the service.",
+  "Apunte": "Memo",
+  "Preferencia": "Preference",
+  "Instrucción": "Instruction",
+  "Decisión": "Decision",
+  "Lección": "Lesson",
+  "Referencia": "Reference",
+  "Persona": "Person",
+  "Hecho": "Fact",
+  "Receta": "Recipe",
+  "Suceso": "Event",
+  "Proyecto": "Project",
+  "Recuerdo": "Memory",
+  "Diario": "Diary",
+  "Mensajes": "Messages",
+  "Lo que tú escribes y lo que responde el agente": "What you write and what the agent replies",
+  "Tu cuaderno de notas enlazadas": "Your notebook of linked notes",
+  "Lo que el agente ha guardado": "What the agent has saved",
+  "Documentos": "Documents",
+  "Archivos .md y .txt del proyecto": "The project's .md and .txt files",
+  "Código": "Code",
+  "Programación interna: funciones, variables, estilos": "Internal programming: functions, variables, styles",
+  "Herramientas": "Tools",
+  "Lo que el agente ejecutó por dentro": "What the agent ran under the hood",
+  "Cómo se llama, para qué está y cómo habla tu agente.": "What your agent is called, what it's for and how it talks.",
+  "Te llamas… · Tu tono es…": "Your name is… · Your tone is…",
+  "Lo que debe saber siempre de ti: nombre, idioma, negocio, gustos.": "What it should always know about you: name, language, business, tastes.",
+  "Se llama… · Prefiere…": "Their name is… · They prefer…",
+  "Lo que debe hacer (o no hacer) siempre, en cualquier conversación.": "What it should always do (or not do), in any conversation.",
+  "Siempre… · Nunca…": "Always… · Never…",
+  "Lo que está vigente ahora mismo. Cada línea lleva su fecha.": "What's current right now. Each line carries its date.",
+  "Hasta el día 19…": "Until the 19th…",
+  "tú": "you",
+  "el agente": "the agent",
+  "captado solo": "picked up automatically",
+  "importado": "imported",
+  "lo dijiste tú": "you said it",
+  "leído fuera": "read elsewhere",
+  "deducido por el agente": "worked out by the agent",
+  "Quién soy": "Who I am",
+  "Sobre ti": "About you",
+  "Instrucciones permanentes": "Permanent instructions",
+  "Contexto vigente": "Current context",
+  "Rueda o pellizco: acercar · arrastrar el fondo: mover · doble clic en una idea: buscarla · botón derecho: más ·": "Wheel or pinch: zoom · drag the background: move · double-click an idea: search for it · right-click: more ·",
+  "soltar": "deselect",
+  "fallo del índice": "index failure",
+  "solo lectura": "read-only",
+  "Soltar": "Unpin",
+  "Fijar": "Pin",
+  "Descartar": "Discard",
+  "Como recuerdo": "As a memory",
+  "Guardar": "Save",
+  "contradicción(es)": "contradiction(s)",
+  "con posible clave": "with a possible key",
+  "lo que tu agente sabe, aprende y recuerda — todo en tu servidor": "what your agent knows, learns and remembers — all on your server",
+  "En qué andas estos días": "What you're up to these days",
+  "Abrir la red": "Open the network",
+  "Lo último que aprendí": "The latest things I learned",
+  "líneas que lleva siempre consigo": "lines it always carries",
+  "vacía: dile quién eres": "empty: tell it who you are",
+  "Recuerdos vigentes": "Current memories",
+  "preparando el índice…": "preparing the index…",
+  "en tu cuaderno": "in your notebook",
+  "tu cuaderno enlazado": "your linked notebook",
+  "Espera tu decisión": "Waiting for your decision",
+  "Para repasar": "To review",
+  "El repaso ordena sin borrar nada: lo que se archive se puede volver a activar.": "The review tidies up without deleting anything: whatever is archived can be turned back on.",
+  "Ver": "View",
+  "Todavía no hay recuerdos": "No memories yet",
+  "Dile a tu agente «recuerda que…» o escribe arriba lo que quieras guardar.": "Tell your agent “remember that…” or type above whatever you want to save.",
+  "Lo que he usado hace poco": "What I've used recently",
+  "evocado solo": "recalled automatically",
+  "lo buscó el agente": "the agent looked it up",
+  "Cuando hables con tu agente, aquí aparecerán los temas de los últimos días.": "When you talk to your agent, the topics of the last few days will show up here.",
+  "El índice aún se está preparando.": "The index is still being prepared.",
+  "lo que tu agente lleva consigo en todas las conversaciones": "what your agent carries into every conversation",
+  "Así lo lee el agente": "How the agent reads it",
+  "Pocas líneas y claras. Esto no depende de que el agente «se acuerde»: viaja siempre con él. Tú las escribes aquí, o se lo dices en el chat («a partir de ahora…», «me llamo…») y él las apunta.": "A few clear lines. This doesn't depend on the agent “remembering”: it always travels with it. You write them here, or tell it in the chat (“from now on…”, “my name is…”) and it writes them down.",
+  "Línea": "Line",
+  "Personalidad del dragón (avatar)": "Dragon personality (avatar)",
+  "Abrir el Dragon Lab": "Open the Dragon Lab",
+  "Usar como «Quién soy»": "Use as “Who I am”",
+  "Línea quitada": "Line removed",
+  "Ya estaba": "It was already there",
+  "Sustituye a una línea parecida": "Replaces a similar line",
+  "Añadido": "Added",
+  "Ahora mismo no lleva nada": "Right now it carries nothing",
+  "Se añade al contexto al empezar cada conversación. Si lo cambias a mitad de una, el agente recibe la versión nueva en su siguiente mensaje.": "It's added to the context at the start of each conversation. If you change it mid-conversation, the agent gets the new version in its next message.",
+  "(vacío: el agente no recibe ninguna línea permanente)": "(empty: the agent doesn't get any permanent lines)",
+  "Añadido a «Quién soy»": "Added to “Who I am”",
+  "Probar evocación": "Test recall",
+  "Repaso": "Review",
+  "Fijados": "Pinned",
+  "Filtrar recuerdos…": "Filter memories…",
+  "Filtrar recuerdos": "Filter memories",
+  "Orden": "Order",
+  "Recientes primero": "Newest first",
+  "Importantes primero": "Most important first",
+  "Más usados": "Most used",
+  "Más antiguos": "Oldest",
+  "Todo": "All",
+  "Apuntes": "Memos",
+  "Hechos": "Facts",
+  "Recetas": "Recipes",
+  "Vigentes": "Current",
+  "Antiguos": "Old",
+  "Volátiles": "Volatile",
+  "Sustituidos": "Replaced",
+  "Nada con esos filtros": "Nothing with those filters",
+  "Prueba con otras palabras, o búscalo en todas las conversaciones desde Buscar.": "Try other words, or search all conversations from Search.",
+  "Pulsa «Nuevo» o dile al agente «recuerda que…».": "Tap “New” or tell the agent “remember that…”.",
+  "No hay diario anterior": "There's no previous diary",
+  "Una cajita de ajustes que el agente usa con": "A little settings box the agent uses with",
+  ". No es para conocimiento. Los valores con pinta de clave nunca se enseñan.": ". It's not for knowledge. Values that look like keys are never shown.",
+  "Vacío": "Empty",
+  "El agente dejará de encontrar esta clave. No se puede deshacer.": "The agent will no longer find this key. This can't be undone.",
+  "Borrada": "Deleted",
+  "Sin movimientos todavía": "No changes yet",
+  "Aquí queda apuntado cada cambio de la memoria: quién guardó, editó u olvidó qué, y cuándo. Lo olvidado se puede recuperar.": "Every change to the memory is logged here: who saved, edited or forgot what, and when. Anything forgotten can be restored.",
+  "Claves": "Keys",
+  "Historial": "History",
+  "en todo lo que habéis hablado, tus notas y lo que el agente recuerda": "in everything you've talked about, your notes and what the agent remembers",
+  "Escribe y pulsa Intro… «frase exacta» -excluir rol:usuario desde:2026-10 tipo:nota #etiqueta": "Type and press Enter… “exact phrase” -exclude role:user since:2026-10 type:note #tag",
+  "\"frase exacta\"": "\"exact phrase\"",
+  "-excluir": "-exclude",
+  "rol:usuario": "role:user",
+  "rol:agente": "role:assistant",
+  "desde:30d": "since:30d",
+  "tipo:recuerdo": "type:memory",
+  "tipo:nota": "type:note",
+  "¿Dónde hablamos de…?": "Where did we talk about…?",
+  "Encuentra cualquier cosa dicha en una conversación, aunque haga meses. Sin acentos ni mayúsculas. Si pones varias palabras, tienen que estar todas.": "Find anything said in a conversation, even months ago. No accents or capitals needed. If you type several words, they all have to be there.",
+  "No se pudo buscar": "Couldn't search",
+  "Tú": "You",
+  "· ningún sitio tiene todas las palabras: se muestran los que tienen alguna": "· nowhere has all the words: showing the ones that have some",
+  "ningún sitio tiene todas las palabras: se muestran los que tienen alguna": "nowhere has all the words: showing the ones that have some",
+  "Tu nota": "Your note",
+  "Clave-valor": "Key-value",
+  "activa": "on",
+  "apagada": "off",
+  "nunca": "never",
+  "Disco libre": "Free disk",
+  "Memoria esencial": "Core memory",
+  "Nota": "Note",
+  "Procedimiento": "Procedure",
+  "Etiquetas": "Tags",
+  "Ninguna": "None",
+  "tarda más y ocupa más memoria": "slower and uses more memory",
+  "/home/usuario/apuntes o docs/manuales": "/home/user/notes or docs/manuals",
+  "responde": "responds",
+  "Fijar arriba": "Pin to top",
+  "Probando…": "Testing…",
+  "memory/layers/": "memory/layers/",
+  "memory/core.json": "memory/core.json",
+  "data/memory/": "data/memory/",
+  "memory/notes/": "memory/notes/",
+  "apagado": "off",
+  "encendido": "on",
+  "en caliente": "live",
+  "solo espejo": "mirror only",
+  "Idea: pin": "Idea: pinned",
+  "Idea: unpin": "Idea: unpinned",
+  "Idea: ban": "Idea: hidden",
+  "Idea: unban": "Idea: shown again",
+  "Idea: alias": "Idea: merged",
+  "Idea: unalias": "Idea: separated",
+  "ene": "Jan",
+  "feb": "Feb",
+  "mar": "Mar",
+  "abr": "Apr",
+  "may": "May",
+  "jun": "Jun",
+  "jul": "Jul",
+  "ago": "Aug",
+  "sep": "Sep",
+  "oct": "Oct",
+  "nov": "Nov",
+  "dic": "Dec",
+  "automático": "automatic",
+  "Más resultados": "More results",
+  "Los documentos y el código no se buscan hasta que los actives en Ajustes → Fuentes.": "Documents and code aren't searched until you turn them on in Settings → Sources.",
+  "Nota de hoy": "Today's note",
+  "Cada cuadro es un día; más azul, más conversación. Toca uno para ver qué pasó.": "Each square is a day; the bluer, the more conversation. Tap one to see what happened.",
+  "Aún no hay días": "No days yet",
+  "Sin conversaciones ese día.": "No conversations that day.",
+  "Lo que se guardó": "What was saved",
+  "Notas tocadas": "Notes touched",
+  "la memoria vive en tu servidor y no depende de nadie más": "the memory lives on your server and depends on no one else",
+  "Motor de memoria": "Memory engine",
+  "Índice": "Index",
+  "Servicios externos": "External services",
+  "Probar el sistema": "Test the system",
+  "Probar ahora": "Test now",
+  "Fuentes del índice": "Index sources",
+  "Fuente": "Source",
+  "Trozos": "Chunks",
+  "Última": "Last",
+  "Poner al día": "Update now",
+  "Releer todo": "Re-read everything",
+  "Elegir fuentes": "Choose sources",
+  "Dónde está todo": "Where everything is",
+  "Recuerdos, hechos y recetas": "Memories, facts and recipes",
+  "Índice y registros (se rehacen solos)": "Index and logs (they rebuild themselves)",
+  "Exportar copia": "Export a copy",
+  "Son archivos de texto normales: se pueden leer, copiar y abrir con otras herramientas (las notas, con Obsidian).": "They're plain text files: you can read, copy and open them with other tools (the notes, with Obsidian).",
+  "arranca con el servidor": "starts with the server",
+  "arrancó al abrir la suite": "started when the suite opened",
+  "Trabajando": "Working",
+  "En reposo": "Idle",
+  "aún sin leer": "not read yet",
+  "Guarda un recuerdo de prueba, lo evoca, lo busca en el índice y lo borra, todo sobre tu instalación real y sin dejar rastro. Tarda menos de un segundo y no gasta nada.": "Saves a test memory, recalls it, looks it up in the index and deletes it, all on your real installation and without leaving a trace. It takes under a second and costs nothing.",
+  "Diario anterior": "Previous diary",
+  "Restos del sistema anterior": "Leftovers from the previous system",
+  "No se borra nada sin que lo confirmes por escrito.": "Nothing is deleted unless you confirm it in writing.",
+  "Todo en orden": "All good",
+  "Algo no ha ido bien: mira el detalle": "Something didn't go well: check the details",
+  "Poniendo al día…": "Updating…",
+  "Releer todas las conversaciones": "Re-read all conversations",
+  "Se vuelven a leer todos los archivos desde cero, en segundo plano. Solo hace falta si sospechas que falta algo.": "All files are read again from scratch, in the background. Only needed if you suspect something is missing.",
+  "Releer": "Re-read",
+  "Releyendo en segundo plano…": "Re-reading in the background…",
+  "No se pudo exportar": "Couldn't export",
+  "Copia descargada": "Copy downloaded",
+  "Ese archivo no es una copia válida": "That file isn't a valid copy",
+  "Limpiar restos del sistema anterior": "Clean up leftovers from the previous system",
+  "Escribe LIMPIAR en mayúsculas": "Type LIMPIAR in capitals",
+  "Almacén en disco": "On-disk storage",
+  "Guardar y leer un recuerdo": "Save and read a memory",
+  "no aparece tras guardarlo": "it doesn't show up after saving it",
+  "Evocarlo por su contenido": "Recall it by its content",
+  "la evocación no lo encontró": "recall didn't find it",
+  "Hilo del índice": "Index thread",
+  "sin respuesta": "no response",
+  "la búsqueda no encontró el recuerdo de prueba": "the search didn't find the test memory",
+  "vacía (nada que inyectar)": "empty (nothing to inject)",
+  "Olvidar y no dejar rastro": "Forget it and leave no trace",
+  "no había recuerdo de prueba": "there was no test memory",
+  "sigue ahí": "it's still there",
+  "la evocación aún lo devuelve": "recall still returns it",
+  "borrado y fuera de la evocación": "deleted and out of recall",
+  "sin datos": "no data",
+  "GitHub ENCENDIDO y en caliente (cada guardado hace commit)": "GitHub ON and live (every save makes a commit)",
+  "GitHub encendido solo como espejo manual": "GitHub on only as a manual mirror",
+  "GitHub sin configurar": "GitHub not set up",
+  "· Vercel sin configurar": "· Vercel not set up",
+  "Registros antiguos del pulso del cerebro (memory/brain.live.*.jsonl)": "Old brain pulse logs (memory/brain.live.*.jsonl)",
+  "Caché del Cerebro anterior (memory/brain.cache.json)": "Previous Brain cache (memory/brain.cache.json)",
+  "Falta la confirmación.": "The confirmation is missing.",
+  "· tarda más y ocupa más memoria": "· slower and uses more memory",
+  "se aplican al momento, sin reiniciar": "they apply straight away, without a restart",
+  "Qué se indexa": "What gets indexed",
+  "Por defecto, solo tus mensajes, tus notas y los recuerdos: ligero e inmediato. Los documentos, el código y la actividad de herramientas se suman cuando tú quieras, y en la Red puedes elegir en cada momento cuáles ver.": "By default, only your messages, your notes and the memories: light and instant. Documents, code and tool activity are added whenever you want, and in the Network you can choose at any moment which ones to see.",
+  "Otras carpetas con documentos": "Other folders with documents",
+  "Cuando pides recordar algo": "When you ask it to remember something",
+  "Evocación en cada mensaje": "Recall on every message",
+  "Notas como máximo por mensaje": "Maximum notes per message",
+  "0 = no evocar nada automáticamente": "0 = don't recall anything automatically",
+  "Exigencia": "Strictness",
+  "más alta = solo lo que venga muy al caso": "higher = only what's very relevant",
+  "Probar con un mensaje": "Try it with a message",
+  "Privacidad y orden": "Privacy and tidiness",
+  "Ocultar claves y contraseñas": "Hide keys and passwords",
+  "Lo que parezca un secreto se sustituye por «[secreto oculto]» antes de guardarse": "Anything that looks like a secret is replaced with “[secreto oculto]” before it's saved",
+  "Repaso nocturno": "Nightly review",
+  "Une duplicados y archiva estados caducados, él solo, cada noche. Sin coste y reversible; nunca borra": "Merges duplicates and archives expired states on its own, every night. Free and reversible; it never deletes",
+  "Hora del repaso": "Review time",
+  "hora del servidor": "server time",
+  "Búsqueda por significado con servicios externos:": "Meaning-based search with external services:",
+  ". La memoria encuentra por palabras, raíces y asociaciones aprendidas de tus propias conversaciones, sin enviar nada fuera.": ". The memory finds things by words, roots and associations learned from your own conversations, without sending anything out.",
+  "Tamaño de la memoria esencial": "Core memory size",
+  "Lo esencial viaja en cada conversación: cuanto más corto, más barato y más claro para el modelo.": "Core memory travels in every conversation: the shorter it is, the cheaper and clearer for the model.",
+  "Guardarlo siempre": "Always save it",
+  "Preguntarme": "Ask me",
+  "No intervenir": "Don't step in",
+  "Si dices «recuerda que…» y el agente no lo apunta, lo guarda el sistema con tus palabras. Lo dudoso va a la bandeja.": "If you say “remember that…” and the agent doesn't write it down, the system saves it in your words. Anything doubtful goes to the inbox.",
+  "Nada se guarda solo: todo lo que parezca digno de recordar va a la bandeja para que decidas.": "Nothing is saved on its own: anything that seems worth remembering goes to the inbox for you to decide.",
+  "Solo se guarda lo que el agente decida guardar.": "Only what the agent decides to save is saved.",
+  "caracteres como máximo": "characters at most",
+  ": activa «Documentos» para indexarla": ": turn on “Documents” to index it",
+  "Carpeta quitada": "Folder removed",
+  "Carpeta añadida": "Folder added",
+  "Carpeta añadida: activa «Documentos» para indexarla": "Folder added: turn on “Documents” to index it",
+  "El agente está en reposo: la verá en su próximo mensaje": "The agent is idle: it will see it in its next message",
+  "guardada en Recuerdos": "saved in Memories",
+  "sobre tu cerebro de siempre": "over your usual brain",
+  "idea nueva": "new idea",
+  "Era el estado de un momento concreto: seguramente ya cambió. Si sigue siendo verdad, confírmalo.": "It was the state at a specific moment: it has probably changed by now. If it's still true, confirm it.",
+  "Es un apunte antiguo: el agente lo trata con cautela. Si sigue siendo verdad, confírmalo.": "It's an old memo: the agent treats it with caution. If it's still true, confirm it.",
+  "No": "No",
+  "Sí": "Yes",
+  "Nueva nota": "New note",
+  "Título": "Title",
+  "etiquetas, separadas por comas": "tags, separated by commas",
+  "Ahora no": "Not now",
+  "sin canal": "no channel",
+  "Buscar en las notas…": "Search notes…",
+  "Las notas son archivos de texto que puedes enlazar entre sí con [[dobles corchetes]]. El agente también las lee y las encuentra al buscar.": "Notes are text files you can link to each other with [[double brackets]]. The agent also reads them and finds them when searching.",
+  "Tu cuaderno está vacío": "Your notebook is empty",
+  "Elige una nota o crea una": "Choose a note or create one",
+  "para enlazar otra nota.": "to link another note.",
+  "De qué va": "What it's about",
+  "Crear": "Create",
+  "Ponle un título": "Give it a title",
+  "Volver a la lista": "Back to the list",
+  "Vista previa": "Preview",
+  "Contenido de la nota": "Note content",
+  "Negrita": "Bold",
+  "Cursiva": "Italic",
+  "Lista": "List",
+  "Enlazar una nota": "Link a note",
+  "Etiqueta": "Tag",
+  "Cita": "Quote",
+  "sin guardar": "unsaved",
+  "Copiar enlace [[…]]": "Copy link [[…]]",
+  "Alias (otros nombres)…": "Aliases (other names)…",
+  "Otros nombres de esta nota": "Other names for this note",
+  "Separados por comas: sirven para enlazarla y para encontrar menciones": "Separated by commas: used to link it and to find mentions",
+  "Guardar como plantilla": "Save as template",
+  "Plantilla creada": "Template created",
+  "Mover a la papelera": "Move to trash",
+  "Esa nota aún no existe": "That note doesn't exist yet",
+  "Enlaza a": "Links to",
+  "Ideas de esta nota": "Ideas in this note",
+  "Se parecen": "Similar",
+  "Sin enlaces todavía. Escribe": "No links yet. Type",
+  "no guardado": "not saved",
+  "La nota cambió por otro lado": "The note changed somewhere else",
+  "Quedarme con lo mío": "Keep mine",
+  "Recargar la otra versión": "Reload the other version",
+  "Recuperar": "Restore",
+  "La papelera está vacía.": "The trash is empty.",
+  "Papelera de notas": "Notes trash",
+  "Los archivos siguen en memory/notes/.trash/ hasta que los borres tú": "The files stay in memory/notes/.trash/ until you delete them",
+  "Recuperada": "Restored",
+  "En blanco": "Blank",
+  "Reunión": "Meeting",
+  "Siempre": "All time",
+  "7 días": "7 days",
+  "30 días": "30 days",
+  "1 año": "1 year",
+  "Cerebro de ideas": "Brain of ideas",
+  "Historia": "History",
+  "Reproducir la historia de tu cerebro": "Play back your brain's history",
+  "Acercar": "Zoom in",
+  "Alejar": "Zoom out",
+  "Encajar": "Fit",
+  "Falta reiniciar Bytgon.": "Bytgon needs a restart.",
+  "Mientras tanto ves tu cerebro con lo que ya está dibujado; buscar ideas de fuera, caminos, descubrimientos y el directo se activan al reiniciar.": "Meanwhile you see your brain with what's already drawn; searching for ideas outside it, paths, discoveries and the live view turn on after a restart.",
+  "Vale": "OK",
+  "Explorar": "Explore",
+  "En vivo": "Live",
+  "Lo que escribes tú": "What you write",
+  "Enviados": "Sent",
+  "Lo que responde el agente": "What the agent replies",
+  "Recibidos": "Received",
+  "Buscar una idea en tu cerebro…": "Search for an idea in your brain…",
+  "Buscar una idea en el cerebro": "Search for an idea in the brain",
+  "Deja al menos una fuente": "Leave at least one source",
+  "Se leerá lo que el agente ejecutó en tus conversaciones (órdenes y resultados resumidos). Tarda unos segundos la primera vez y ocupa algo más de memoria. Puedes apagarlo cuando quieras en Ajustes.": "What the agent ran in your conversations will be read (commands and summarized results). It takes a few seconds the first time and uses a bit more memory. You can turn it off anytime in Settings.",
+  "Se indexará en segundo plano, sin frenar nada. Puedes apagarlo cuando quieras en Ajustes.": "It will be indexed in the background, without slowing anything down. You can turn it off anytime in Settings.",
+  "Separación": "Spacing",
+  "Más separación = más aire entre ideas y nombres. También puedes arrastrar cualquier idea: se queda donde la sueltes.": "More spacing = more room between ideas and names. You can also drag any idea: it stays where you drop it.",
+  "Tamaño de los nombres": "Label size",
+  "Nombres": "Labels",
+  "Movimiento": "Motion",
+  "Colorear el fondo de cada tema": "Color each topic's background",
+  "Volver a distribuir todo desde cero para esta pantalla": "Lay everything out again from scratch for this screen",
+  "Recolocar": "Rearrange",
+  "Los que caben": "Those that fit",
+  "Principales": "Main ones",
+  "Vivo": "Lively",
+  "Calmado": "Calm",
+  "Quieto": "Still",
+  "Cuántas ideas": "How many ideas",
+  "Ocultar las que salen en casi todo": "Hide the ones that show up in almost everything",
+  "Incluir palabras corrientes (archivo, error…)": "Include common words (file, error…)",
+  "Fijadas e ignoradas…": "Pinned and ignored…",
+  "Ver como red": "View as network",
+  "Ver como lista": "View as list",
+  "Soltar las que he movido (0)": "Release the ones I moved (0)",
+  "Cómo se ve tu cerebro": "How your brain looks",
+  "Despertando tu cerebro…": "Waking up your brain…",
+  "Aún no hay nada que dibujar": "Nothing to draw yet",
+  "La red se forma sola con lo que hables con tu agente. Aquí verás las ideas que más se repiten y cómo se relacionan.": "The network forms on its own from what you talk about with your agent. Here you'll see the ideas that come up most and how they relate.",
+  "Sin ideas con estos filtros": "No ideas with these filters",
+  "Prueba otro periodo u otra fuente.": "Try another period or another source.",
+  "No se pudo cargar la red": "Couldn't load the network",
+  "Abrir su constelación": "Open its constellation",
+  "Camino desde aquí hasta…": "Path from here to…",
+  "Buscar en las conversaciones": "Search the conversations",
+  "Informe de esta idea": "Report on this idea",
+  "Soltar (ya no fija)": "Unpin (no longer fixed)",
+  "Fijar: que salga siempre": "Pin: always show it",
+  "Ya no está fijada": "No longer pinned",
+  "Fijada": "Pinned",
+  "No mostrar esta idea": "Don't show this idea",
+  "Última vez": "Last time",
+  "Camino hasta…": "Path to…",
+  "Informe": "Report",
+  "Dónde aparece": "Where it appears",
+  "en alza": "rising",
+  "sale en casi todo": "shows up in almost everything",
+  "traída a la red": "brought into the network",
+  "Evolución por meses": "Month by month",
+  "Va con": "Goes with",
+  "Fijada: siempre aparecerá en la red": "Pinned: it will always appear in the network",
+  "Es lo mismo que…": "It's the same as…",
+  "Se contarán juntas bajo el nombre que escribas": "They'll be counted together under the name you type",
+  "p. ej. vídeo": "e.g. video",
+  "Fundir": "Merge",
+  "Fundidas": "Merged",
+  "Crear una nota sobre esto": "Create a note about this",
+  "Guardar un recuerdo sobre esto": "Save a memory about this",
+  "Camino desde": "Path from",
+  ": toca la idea de destino o búscala arriba.": ": tap the destination idea or search for it above.",
+  "Buscando el camino…": "Finding the path…",
+  "Una de las dos ideas no aparece con las fuentes elegidas": "One of the two ideas doesn't appear with the chosen sources",
+  "sale muy pocas veces": "shows up very rarely",
+  "es demasiado corriente": "is too common",
+  "Camino": "Path",
+  "La cadena de ideas que más une estas dos en lo que habéis hablado. Cada salto está probado por mensajes reales.": "The chain of ideas that most connects these two in what you've talked about. Each hop is backed by real messages.",
+  "Guardar como informe": "Save as a report",
+  "Cerrar el camino": "Close the path",
+  "El más fuerte": "The strongest",
+  "Otro camino": "Another path",
+  "Es la misma idea.": "It's the same idea.",
+  "Escribiendo el informe…": "Writing the report…",
+  "Informe guardado en Notas → informes": "Report saved in Notes → informes",
+  "El agente repasa lo que revela tu cerebro.": "The agent goes over what your brain reveals.",
+  "Luego": "Later",
+  "Tu cerebro": "Your brain",
+  "Cada círculo es una idea; el color, su tema. Toca una y todo lo que va con ella se ordena a su alrededor. Arrástralas: se quedan donde las sueltes.": "Each circle is an idea; the color, its topic. Tap one and everything that goes with it arranges itself around it. Drag them: they stay where you drop them.",
+  "Descubrimientos": "Discoveries",
+  "ver todo ·": "see all ·",
+  "Las más presentes": "The most present",
+  "Ocultarlas": "Hide them",
+  "No se pudieron calcular ahora.": "They couldn't be calculated right now.",
+  "Cuando haya más conversaciones aparecerán aquí las ideas en alza, los puentes entre temas y lo que se va quedando dormido.": "When there are more conversations, rising ideas, bridges between topics and what's going dormant will show up here.",
+  "Aún no hay bastante historia para reproducirla": "There isn't enough history to play back yet",
+  "Idea": "Idea",
+  "Tema": "Topic",
+  "Fijadas (siempre visibles)": "Pinned (always visible)",
+  "Ignoradas (nunca aparecen)": "Ignored (never shown)",
+  "Volver a mostrar": "Show again",
+  "Separar": "Separate",
+  "Ideas fijadas, ignoradas y fundidas": "Pinned, ignored and merged ideas",
+  "Quitar": "Remove",
+  "Agente": "Agent",
+  "aparece": "appears",
+  "aparecen": "appear",
+  "notas": "notes",
+  "recuerdos": "memories",
+  "documentos": "documents",
+  "código": "code",
+  "herramientas": "tools",
+  "mensajes": "messages",
+  "fijada": "pinned",
+  "Conversaciones": "Conversations",
+  "Conv.": "Conv.",
+  "Tarea": "Task",
+  "volátil": "volatile",
+  "Importancia": "Importance",
+  "Vigencia": "Validity",
+  "Automática": "Automatic",
+  "Estable (dura años)": "Stable (lasts years)",
+  "Con versión (puede cambiar)": "Versioned (may change)",
+  "Volátil (estado de un momento)": "Volatile (a moment's state)",
+  "Deja de valer el": "Stops being valid on",
+  "Fijar (prioridad al evocar)": "Pin (priority when recalling)",
+  "Qué es": "What it is",
+  "crítica": "critical",
+  "Sujeto": "Subject",
+  "El usuario": "The user",
+  "Relación": "Relation",
+  "Valor": "Value",
+  "Un hecho nuevo con el mismo sujeto y relación sustituye al anterior.": "A new fact with the same subject and relation replaces the previous one.",
+  "Nombre de la receta": "Recipe name",
+  "Publicar un artículo en el blog": "Publish a blog post",
+  "Pasos (uno por línea)": "Steps (one per line)",
+  "Qué hay que recordar": "What to remember",
+  "Escríbelo como se lo dirías a alguien que llega nuevo.": "Write it the way you'd tell someone who's new.",
+  "Las claves y contraseñas se ocultan solas: la memoria no guarda secretos.": "Keys and passwords are hidden automatically: the memory doesn't store secrets.",
+  "Nuevo recuerdo": "New memory",
+  "No se pudo guardar": "Couldn't save it",
+  "Ya lo tenía: confirmado con la fecha de hoy": "I already had it: confirmed with today's date",
+  "Cambios guardados": "Changes saved",
+  "Se ocultó un dato con pinta de clave o contraseña": "A value that looked like a key or password was hidden",
+  "Recuperado": "Restored",
+  "Ese recuerdo ya no existe": "That memory no longer exists",
+  "Editado": "Edited",
+  "Confirmado": "Confirmed",
+  "Olvidado": "Forgotten",
+  "Lo apuntó": "Written down by",
+  "Evocado": "Recalled",
+  "Procedencia": "Origin",
+  "Sigue vigente": "Still valid",
+  "Era el estado de un momento concreto: seguramente ya cambió.": "It was the state at a specific moment: it has probably changed by now.",
+  "Es un apunte antiguo: el agente lo trata con cautela.": "It's an old memo: the agent treats it with caution.",
+  "Cadena": "Chain",
+  "Ver la conversación donde se aprendió": "See the conversation where it was learned",
+  "a petición": "on request",
+  "Sin movimientos registrados.": "No changes recorded.",
+  "Confirmado con la fecha de hoy": "Confirmed with today's date",
+  "Olvidar": "Forget",
+  "Volver a activar": "Turn back on",
+  "Vuelve a estar vigente": "It's valid again",
+  "Archivar": "Archive",
+  "Archivado: deja de evocarse": "Archived: it's no longer recalled",
+  "Esa conversación ya no está en el índice": "That conversation is no longer in the index",
+  "Mensajes anteriores": "Earlier messages",
+  "Automático (no lo escribiste tú)": "Automatic (you didn't write it)",
+  "Aviso del sistema": "System notice",
+  "Mensajes siguientes": "Later messages",
+  "Guardar algo de aquí": "Save something from here",
+  "No se pudo abrir": "Couldn't open it",
+  "Entrada del diario anterior (solo lectura)": "Entry from the previous diary (read-only)",
+  "Convertir en recuerdo": "Turn into a memory",
+  "Retocar": "Touch up",
+  "Nada pendiente": "Nothing pending",
+  "Aquí llegan las cosas que parecen dignas de recordar pero que prefiero que decidas tú, y las propuestas del agente que no salen de tus palabras.": "This is where things that seem worth remembering arrive when I'd rather you decide, plus the agent's proposals that don't come from your own words.",
+  "Retocar antes de guardar": "Touch up before saving",
+  "Descartada": "Discarded",
+  "Bandeja de la memoria": "Memory inbox",
+  "Tú decides qué se queda": "You decide what stays",
+  "Esencial: línea nueva": "Core: new line",
+  "Esencial: línea cambiada": "Core: line changed",
+  "Esencial: línea quitada": "Core: line removed",
+  "Esencial: bloque editado": "Core: block edited",
+  "Captado de tu mensaje": "Picked up from your message",
+  "Nota nueva": "New note",
+  "Nota guardada": "Note saved",
+  "Nota a la papelera": "Note moved to trash",
+  "Importación": "Import",
+  "Clave borrada": "Key deleted",
+  "Limpieza": "Cleanup",
+  "Archivo añadido": "File added",
+  "Archivo quitado": "File removed",
+  "Ya estaba recuperado": "It was already restored",
+  "El repaso une": "The review merges",
+  "estado(s) caducado(s) y tapa": "expired state(s) and hides",
+  "secreto(s). No borra nada: todo se puede volver a activar.": "secret(s). It doesn't delete anything: everything can be turned back on.",
+  "La memoria está limpia: nada que repasar.": "The memory is clean: nothing to review.",
+  "Dicen casi lo mismo": "They say almost the same thing",
+  "Hechos que se contradicen": "Facts that contradict each other",
+  "Estados de un momento que ya pasó": "States of a moment that has passed",
+  "Caducados por fecha": "Expired by date",
+  "Fijados hace mucho": "Pinned long ago",
+  "Con algo que parece una clave": "With something that looks like a key",
+  "Antiguos y nunca usados": "Old and never used",
+  "Repaso de la memoria": "Memory review",
+  "Hacer el repaso": "Run the review",
+  "Escribe un mensaje como se lo dirías al agente…": "Type a message as you'd say it to the agent…",
+  "Verás exactamente qué recuerdos le llegarían al agente con ese mensaje, por qué, y cuáles se quedan fuera por no venir al caso.": "You'll see exactly which memories would reach the agent with that message, why, and which are left out for not being relevant.",
+  "se evocaría": "would be recalled",
+  "Nada viene al caso": "Nothing is relevant",
+  "Con ese mensaje el agente no recibiría ningún recuerdo (y así debe ser cuando nada tiene que ver).": "With that message the agent wouldn't get any memory (and that's how it should be when nothing is related).",
+  "Lo que recordaría el agente": "What the agent would remember",
+  "Línea esencial…": "Core line…",
+  "Idea:": "Idea:",
+  "Guía": "Guide",
+  "Cómo quieres que lo haga": "How you want it done",
+  "Énfasis": "Emphasis",
+  "En qué debe poner más atención": "What it should pay most attention to",
+  "Algo que se te ha ocurrido (se guarda)": "Something that came to mind (it's saved)",
+  "Recuerda": "Remember",
+  "Algo que no debe olvidar (se guarda)": "Something it mustn't forget (it's saved)",
+  "entregada en vuelo": "delivered mid-flight",
+  "la verá en su siguiente paso": "it will see it on its next step",
+  "la verá en su próximo mensaje": "it will see it in its next message",
+  "· sobre tu cerebro de siempre": "· over your usual brain",
+  "Usando una herramienta…": "Using a tool…",
+  "sin actividad": "no activity",
+  "esperando a que tu agente se ponga a trabajar": "waiting for your agent to get to work",
+  "Seguir siempre lo último que se mueva": "Always follow the latest thing that moves",
+  "Auto": "Auto",
+  "Dibujar la sesión sobre tu cerebro de siempre, o sola": "Draw the session over your usual brain, or on its own",
+  "Fondo": "Background",
+  "Pensando": "Thinking",
+  "Fallo del proveedor": "Provider failure",
+  "fin del turno": "end of turn",
+  "el turno terminó con error": "the turn ended with an error",
+  "El agente mueve tu cerebro": "The agent is moving your brain",
+  "El directo no responde": "The live view isn't responding",
+  "El directo del agente llega con esta actualización y se activa al reiniciar el servicio una vez (": "The agent's live view comes with this update and turns on when you restart the service once (",
+  "). Hasta entonces el agente en marcha no emite su pulso.": "). Until then the running agent doesn't emit its pulse.",
+  "No se pudo leer el estado del agente. Vuelve a entrar en unos segundos.": "Couldn't read the agent's status. Come back in a few seconds.",
+  "El pulso del agente": "The agent's pulse",
+  "Aquí verás, al momento, lo que tu agente piensa, dice y hace en la conversación abierta o en cualquier tarea en segundo plano. Escríbele en el chat y este cerebro se enciende.": "Here you'll see, as it happens, what your agent thinks, says and does in the open conversation or in any background task. Write to it in the chat and this brain lights up.",
+  "Déjale una nota sin interrumpirle…": "Leave it a note without interrupting it…",
+  "Nota para el agente": "Note for the agent",
+  "Enviar la nota": "Send the note",
+  "Le llega mientras trabaja, entre un paso y el siguiente. «Idea» y «Recuerda» se guardan además en tu memoria.": "It gets it while working, between one step and the next. “Idea” and “Remember” are also saved in your memory.",
+  "No se pudo enviar": "Couldn't send it",
+  "Entregada en vuelo: la tiene ya": "Delivered mid-flight: it has it now",
+  "La verá en su siguiente paso": "It will see it on its next step",
+  "· guardada en Recuerdos": "· saved in Memories",
+  "Pulso": "Pulse",
+  "Dejar una nota": "Leave a note",
+  "· idea nueva": "· new idea",
+  "De tu cerebro de siempre: aún no ha salido en esta sesión.": "From your usual brain: it hasn't come up in this session yet.",
+  "Céntrate en esto": "Focus on this",
+  "Explícame esto": "Explain this to me",
+  "Déjalo fuera": "Leave it out",
+  "Ver en mi cerebro": "See it in my brain",
+  "Se lo he dicho: lo tiene ya": "I told it: it has it now",
+  "Se lo he dicho: lo verá en su siguiente paso": "I told it: it will see it on its next step",
+  "Lo verá en su próximo mensaje": "It will see it in its next message",
+  "Nota enviada al agente": "Note sent to the agent",
+  "Dile: céntrate en esto": "Tell it: focus on this",
+  "Dile: explícame esto": "Tell it: explain this to me",
+  "Dile: déjalo fuera": "Tell it: leave it out",
+  "Repasa lo que revela tu cerebro.": "It goes over what your brain reveals.",
+  "El agente ha escrito un informe": "The agent wrote a report",
+  "↻ Continuación automática": "↻ Automatic continuation",
+  "Petición demasiado grande": "Request too large",
+  "JSON no válido": "Invalid JSON",
+  "Falta la palabra": "The word is missing",
+  "Indica en qué palabra se funde": "Say which word to merge it into",
+  "Operación desconocida": "Unknown operation",
+  "Ruta no válida": "Invalid path",
+  "Esa carpeta no está entre las que indexa la memoria": "That folder isn't one of the ones the memory indexes",
+  "Ese archivo es privado": "That file is private",
+  "Solo se pueden abrir archivos de texto": "Only text files can be opened",
+  "Ese archivo ya no existe": "That file no longer exists",
+  "No es un archivo": "It's not a file",
+  "Archivo demasiado grande para verlo aquí (más de 1,5 MB)": "File too large to view here (over 1.5 MB)",
+  "La memoria nueva vive en el disco de tu servidor u ordenador. En un alojamiento sin disco (serverless) sigue disponible la versión clásica.": "The new memory lives on your server's or computer's disk. On hosting without a disk (serverless) the classic version is still available.",
+  "sustituido por": "replaced by",
+  "Esa acción necesita POST": "That action needs POST",
+  "No se fija: es un estado volátil (de un momento concreto) y caduca solo.": "It isn't pinned: it's a volatile state (of a specific moment) and expires on its own.",
+  "Para una receta hacen falta un nombre y sus pasos.": "A recipe needs a name and its steps.",
+  "Falta el texto del recuerdo.": "The memory text is missing.",
+  "Ese recuerdo ya no existe.": "That memory no longer exists.",
+  "Un dato volátil (un estado de un momento) no se puede fijar: caduca solo. Cámbialo a estable si de verdad no va a cambiar.": "A volatile value (a moment's state) can't be pinned: it expires on its own. Change it to stable if it really won't change.",
+  "El texto no puede quedar vacío.": "The text can't be empty.",
+  "No encuentro ese olvido en el diario de cambios.": "I can't find that forget action in the change log.",
+  "Di qué línea quitar (su id o parte del texto).": "Say which line to remove (its id or part of its text).",
+  "Esa sugerencia ya no está.": "That suggestion is gone.",
+  "Ruta de nota no válida": "Invalid note path",
+  "Esa nota ya no existe": "That note no longer exists",
+  "La nota necesita un título": "The note needs a title",
+  "La nota cambió desde que la abriste (otra pestaña o el agente). Recárgala antes de guardar para no pisar esos cambios.": "The note changed since you opened it (another tab or the agent). Reload it before saving so you don't overwrite those changes.",
+  "La nota supera 1 MB": "The note is over 1 MB",
+  "No está en la papelera": "It's not in the trash",
+  "Falta el nombre": "The name is missing",
+  "El archivo está vacío": "The file is empty",
+  "Máximo 8 MB por archivo": "8 MB max per file",
+  "No es una copia de memoria de Bytgon.": "It's not a Bytgon memory backup."
+ },
+ "p": [
+  [
+   "Índice al día · (.+)",
+   "Index up to date · $t1"
+  ],
+  [
+   "la memoria no usa ninguno · (.+)",
+   "the memory uses none of them · $t1"
+  ],
+  [
+   "(\\S+) · (\\S+) líneas",
+   "$t1 · $t2 lines"
+  ],
+  [
+   "(\\d+) en la constelación · (\\d+) más",
+   "$1 in the constellation · $2 more"
+  ],
+  [
+   "(\\S+) recuerdos · (\\S+) líneas esenciales · (\\S+) notas",
+   "$t1 memories · $t2 core lines · $t3 notes"
+  ],
+  [
+   "Camino · (.+) → (.+)",
+   "Path · $1 → $2"
+  ],
+  [
+   "Informe · (.+)",
+   "Report · $1"
+  ],
+  [
+   "· (\\d+) por (.+)",
+   "· $1 by $t2"
+  ],
+  [
+   "· evocado (\\S+) para «(.+)»",
+   "· recalled $t1 for “$2”"
+  ],
+  [
+   "Indexando (\\d+) %",
+   "Indexing $1%"
+  ],
+  [
+   "Indexando (.+)…",
+   "Indexing $1…"
+  ],
+  [
+   "Guardado de tu conversación: «(.+)» y (\\d+) más",
+   "Saved from your conversation: “$1” and $2 more"
+  ],
+  [
+   "Guardado de tu conversación: «(.+)»",
+   "Saved from your conversation: “$1”"
+  ],
+  [
+   "Hay 1 sugerencia\\(s\\) nueva\\(s\\) en la bandeja",
+   "There's 1 new suggestion in the inbox"
+  ],
+  [
+   "Hay (\\d+) sugerencia\\(s\\) nueva\\(s\\) en la bandeja",
+   "There are $1 new suggestions in the inbox"
+  ],
+  [
+   "El agente ha escrito un informe: «(.+)»\\.?",
+   "The agent wrote a report: “$1”"
+  ],
+  [
+   "El agente quiere enseñarte algo en tu Cerebro: (.+)",
+   "The agent wants to show you something in your Brain: $1"
+  ],
+  [
+   "El agente quiere enseñarte algo en tu Cerebro",
+   "The agent wants to show you something in your Brain"
+  ],
+  [
+   "Buscar «(.+)»",
+   "Search “$1”"
+  ],
+  [
+   "Nueva nota «(.+)»",
+   "New note “$1”"
+  ],
+  [
+   "Añadido a «(.+)»: el agente lo llevará en cada conversación",
+   "Added to “$t1”: the agent will carry it into every conversation"
+  ],
+  [
+   "Para «(.+)»",
+   "For “$t1”"
+  ],
+  [
+   "(\\S+) mensajes en el índice",
+   "$t1 messages in the index"
+  ],
+  [
+   "Añadir línea a (.+)",
+   "Add a line to $t1"
+  ],
+  [
+   "Es lo que el agente escribió de sí mismo para su avatar(.*)\\. No afecta a su comportamiento hasta que lo pases a Esencial\\.",
+   "It's what the agent wrote about itself for its avatar$1. It doesn't affect its behavior until you move it to Core."
+  ],
+  [
+   "(\\S+) caracteres en cada conversación nueva",
+   "$t1 characters in every new conversation"
+  ],
+  [
+   "(\\S+) caracteres van en cada conversación",
+   "$t1 characters go into every conversation"
+  ],
+  [
+   "Se muestran (\\S+) de (\\S+)\\. Afina con el filtro\\.",
+   "Showing $t1 of $t2. Narrow it down with the filter."
+  ],
+  [
+   "Este es el diario del sistema anterior \\((\\S+) entradas en (\\S+) días\\)\\. Se conserva tal cual, el agente lo sigue encontrando al buscar, y lo nuevo se guarda ya como recuerdos\\.",
+   "This is the previous system's diary ($t1 entries over $t2 days). It's kept as it is, the agent still finds it when searching, and new things are now saved as memories."
+  ],
+  [
+   "valor oculto \\((\\S+) caracteres\\) — los secretos deberían vivir en el \\.env del servidor",
+   "hidden value ($t1 characters) — secrets should live in the server's .env"
+  ],
+  [
+   "Borrar «(.+)»",
+   "Delete “$1”"
+  ],
+  [
+   "Herramienta (.+)",
+   "Tool $1"
+  ],
+  [
+   "Nada para «(.+)»",
+   "Nothing for “$1”"
+  ],
+  [
+   "Prueba con menos palabras o con otra forma de decirlo\\. (.+)",
+   "Try fewer words or another way of saying it. $t1"
+  ],
+  [
+   "Prueba con menos palabras o con otra forma de decirlo\\.",
+   "Try fewer words or another way of saying it."
+  ],
+  [
+   "(\\S+) días con actividad desde el (.+)",
+   "$t1 days with activity since $t2"
+  ],
+  [
+   "(\\S+) días con actividad",
+   "$t1 days with activity"
+  ],
+  [
+   "(\\d+) idea en esta sesión",
+   "$1 idea in this session"
+  ],
+  [
+   "(\\d+) ideas en esta sesión",
+   "$1 ideas in this session"
+  ],
+  [
+   "(\\d+) herramienta",
+   "$1 tool"
+  ],
+  [
+   "(\\d+) herramientas",
+   "$1 tools"
+  ],
+  [
+   "Dicha (\\S+) vez en esta sesión",
+   "Said $t1 time in this session"
+  ],
+  [
+   "Dicha (\\S+) veces en esta sesión",
+   "Said $t1 times in this session"
+  ],
+  [
+   "tú (\\d+), el agente (\\d+)",
+   "you $1, the agent $2"
+  ],
+  [
+   "desde el (.+)",
+   "since $t1"
+  ],
+  [
+   "(\\S+) mensajes",
+   "$t1 messages"
+  ],
+  [
+   "(\\S+) conv\\.",
+   "$t1 conv."
+  ],
+  [
+   "la memoria ocupa (.+)",
+   "the memory takes up $t1"
+  ],
+  [
+   "puesto al día (.+)",
+   "updated $t1"
+  ],
+  [
+   "· el índice se ha reiniciado 1 vez/veces",
+   "· the index has restarted once"
+  ],
+  [
+   "· el índice se ha reiniciado (\\S+) vez/veces",
+   "· the index has restarted $t1 times"
+  ],
+  [
+   "1 archivo\\(s\\) que ya no usa nadie",
+   "1 file nobody uses anymore"
+  ],
+  [
+   "(\\S+) archivo\\(s\\) que ya no usa nadie",
+   "$t1 files nobody uses anymore"
+  ],
+  [
+   "1 archivo\\(s\\), (\\S+ MB)",
+   "1 file, $1"
+  ],
+  [
+   "(\\S+) archivo\\(s\\), (\\S+ MB)",
+   "$t1 files, $2"
+  ],
+  [
+   "Índice al día en (\\S+ ms)",
+   "Index up to date in $1"
+  ],
+  [
+   "Hecho en (\\S+ s)",
+   "Done in $1"
+  ],
+  [
+   "Importado: (\\S+) recuerdos, (\\S+) líneas esenciales, (\\S+) notas \\((\\S+) ya estaban\\)",
+   "Imported: $t1 memories, $t2 core lines, $t3 notes ($t4 were already there)"
+  ],
+  [
+   "Se borrarán 1 archivo\\(s\\) \\((.+)\\) que ya no usa nadie\\. Escribe LIMPIAR para confirmar\\.",
+   "1 file ($t1) that nobody uses anymore will be deleted. Type LIMPIAR to confirm."
+  ],
+  [
+   "Se borrarán (\\S+) archivo\\(s\\) \\((.+)\\) que ya no usa nadie\\. Escribe LIMPIAR para confirmar\\.",
+   "$t1 files ($t2) that nobody uses anymore will be deleted. Type LIMPIAR to confirm."
+  ],
+  [
+   "Borrados 1 archivo\\(s\\): (.+) libres",
+   "Deleted 1 file: $t1 freed"
+  ],
+  [
+   "Borrados (\\S+) archivo\\(s\\): (.+) libres",
+   "Deleted $t1 files: $t2 freed"
+  ],
+  [
+   "(.+): indexando en segundo plano…",
+   "$t1: indexing in the background…"
+  ],
+  [
+   "(.+) ya no se indexa",
+   "$t1 is no longer indexed"
+  ],
+  [
+   "«(.+)» está en la papelera",
+   "“$1” is in the trash"
+  ],
+  [
+   "¿Crear «(.+)»\\?",
+   "Create “$1”?"
+  ],
+  [
+   "Crear «(.+)»",
+   "Create “$1”"
+  ],
+  [
+   "La enlazan \\((\\d+)\\)",
+   "Linked from ($1)"
+  ],
+  [
+   "La mencionan sin enlazar \\((\\d+)\\)",
+   "Mentioned without a link ($1)"
+  ],
+  [
+   "Título cambiado: 1 nota\\(s\\) que la enlazaban se han actualizado",
+   "Title changed: 1 note that linked to it was updated"
+  ],
+  [
+   "Título cambiado: (\\d+) nota\\(s\\) que la enlazaban se han actualizado",
+   "Title changed: $1 notes that linked to it were updated"
+  ],
+  [
+   "Activar «(.+)»",
+   "Turn on “$t1”"
+  ],
+  [
+   "Soltar las que he movido \\((\\d+)\\)",
+   "Release the ones I moved ($1)"
+  ],
+  [
+   "Leyendo tus conversaciones… (.+)",
+   "Reading your conversations… $1"
+  ],
+  [
+   "«(.+)» no aparece con las fuentes elegidas",
+   "“$1” doesn't appear with the chosen sources"
+  ],
+  [
+   "«(.+)» ya no aparece en la red",
+   "“$1” no longer appears in the network"
+  ],
+  [
+   "también: (.+)",
+   "also: $1"
+  ],
+  [
+   "(\\S+) veces lo dijiste tú",
+   "you said it $t1 times"
+  ],
+  [
+   "(\\S+) (notas|recuerdos|documentos|código|herramientas)",
+   "$t1 $t2"
+  ],
+  [
+   "(\\S+) el agente",
+   "$t1 the agent"
+  ],
+  [
+   "Ver las (\\S+) apariciones",
+   "See all $t1 appearances"
+  ],
+  [
+   "(\\S+) vigentes",
+   "$t1 current"
+  ],
+  [
+   "(\\S+) fijados",
+   "$t1 pinned"
+  ],
+  [
+   "(\\S+) recuerdos vigentes",
+   "$t1 current memories"
+  ],
+  [
+   "(\\d+) ideas de (\\S+)",
+   "$1 ideas out of $t2"
+  ],
+  [
+   "(\\S+) enviados",
+   "$t1 sent"
+  ],
+  [
+   "(\\S+) recibidos",
+   "$t1 received"
+  ],
+  [
+   "1 palabras corrientes ocultas",
+   "1 common word hidden"
+  ],
+  [
+   "(\\d+) palabras corrientes ocultas",
+   "$1 common words hidden"
+  ],
+  [
+   "(\\S+) líneas",
+   "$t1 lines"
+  ],
+  [
+   "(\\S+/) · 1 archivos",
+   "$1 · 1 file"
+  ],
+  [
+   "(\\S+/) · (\\S+) archivos",
+   "$1 · $2 files"
+  ],
+  [
+   "(\\S+) mensajes indexados",
+   "$1 messages indexed"
+  ],
+  [
+   "(\\d+),(\\d+) (B|KB|MB|GB|TB)",
+   "$1.$2 $3"
+  ],
+  [
+   "(\\d+) (B|KB|MB|GB|TB)",
+   "$1 $2"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\\d{4}), (\\d{2}:\\d{2})",
+   "$t2 $1, $3, $4"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic), (\\d{2}:\\d{2})",
+   "$t2 $1, $3"
+  ],
+  [
+   "Guardado por (.+)",
+   "Saved by $t1"
+  ],
+  [
+   "(\\S+) apuntes · (\\S+) hechos · (\\S+) recetas",
+   "$1 memos · $2 facts · $3 recipes"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\\d{4}): (\\S+) mensajes",
+   "$t2 $1, $3: $4 messages"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic): (\\S+) mensajes",
+   "$t2 $1: $3 messages"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\\d{4})",
+   "$t2 $1, $3"
+  ],
+  [
+   "(\\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)",
+   "$t2 $1"
+  ],
+  [
+   "GitHub (apagado|en caliente|solo espejo)",
+   "GitHub $t1"
+  ],
+  [
+   "Vercel (apagado|encendido)",
+   "Vercel $t1"
+  ],
+  [
+   "guardado (\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?)",
+   "saved $1"
+  ],
+  [
+   "borrada (hace .+|ahora)",
+   "deleted $t1"
+  ],
+  [
+   "Agente: (.+)",
+   "Agent: $1"
+  ],
+  [
+   "hasta (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)(?: \\d{4})?)",
+   "until $t1"
+  ],
+  [
+   "parecido (\\d+) %",
+   "$1% similar"
+  ],
+  [
+   "Repaso hecho: (\\S+) unidos · (\\S+) archivados · (\\S+) secretos tapados",
+   "Review done: $1 merged · $2 archived · $3 secrets hidden"
+  ],
+  [
+   "pertinencia (\\S+)",
+   "relevance $1"
+  ],
+  [
+   "frescura (\\S+)",
+   "freshness $1"
+  ],
+  [
+   "importancia (\\S+)",
+   "importance $1"
+  ],
+  [
+   "fijado (\\S+)",
+   "pinned $1"
+  ],
+  [
+   "(\\d+) ms",
+   "$1 ms"
+  ],
+  [
+   "sustituye a 1 anterior",
+   "replaces 1 earlier one"
+  ],
+  [
+   "sustituye a (\\d+) anterior",
+   "replaces $1 earlier ones"
+  ],
+  [
+   "(\\S+) palabras distintas",
+   "$1 distinct words"
+  ],
+  [
+   "el índice se ha reiniciado 1 vez/veces",
+   "the index has restarted once"
+  ],
+  [
+   "el índice se ha reiniciado (\\S+) vez/veces",
+   "the index has restarted $1 times"
+  ],
+  [
+   "(\\d+ [^,]+), (\\d+ [^,]+)",
+   "$T1, $T2"
+  ],
+  [
+   "(\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+)",
+   "$T1, $T2, $T3"
+  ],
+  [
+   "(\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+)",
+   "$T1, $T2, $T3, $T4"
+  ],
+  [
+   "(\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+), (\\d+ [^,]+)",
+   "$T1, $T2, $T3, $T4, $T5"
+  ],
+  [
+   "Céntrate sobre todo en «(.+)»\\.",
+   "Focus above all on “$1”."
+  ],
+  [
+   "Cuando puedas, explícame mejor lo de «(.+)»\\.",
+   "When you can, explain “$1” to me in more detail."
+  ],
+  [
+   "Deja fuera «(.+)»: no sigas por ahí\\.",
+   "Leave “$1” out: don't go down that road."
+  ],
+  [
+   "Fundir «(.+)» con otra idea",
+   "Merge “$1” with another idea"
+  ],
+  [
+   "«(.+)» y «(.+)» no se tocan: no comparten conversaciones ni ideas intermedias",
+   "“$1” and “$2” don't touch: they share no conversations or ideas in between"
+  ],
+  [
+   "«(.+)» sale muy pocas veces para trazar un camino",
+   "“$1” shows up too rarely to trace a path"
+  ],
+  [
+   "«(.+)» es demasiado corriente para trazar un camino",
+   "“$1” is too common to trace a path"
+  ],
+  [
+   "(\\S+) mensaje con las dos",
+   "$t1 message with both"
+  ],
+  [
+   "(\\S+) mensajes con las dos",
+   "$t1 messages with both"
+  ],
+  [
+   "El agente te enseña «(.+)»\\.",
+   "The agent shows you “$1”."
+  ],
+  [
+   "El agente resalta (\\d+) idea\\.",
+   "The agent highlights $1 idea."
+  ],
+  [
+   "El agente resalta (\\d+) ideas\\.",
+   "The agent highlights $1 ideas."
+  ],
+  [
+   "(.+) aparece en casi todo\\.",
+   "$1 appears in almost everything."
+  ],
+  [
+   "(.+) aparecen en casi todo\\.",
+   "$1 appear in almost everything."
+  ],
+  [
+   "hace (\\d+) días que no sale",
+   "hasn't come up for $1 days"
+  ],
+  [
+   "Editar (.+)",
+   "Edit $t1"
+  ],
+  [
+   "Guardado: (.+)",
+   "Saved: $1"
+  ],
+  [
+   "Olvidado: «(.+)»",
+   "Forgotten: “$1”"
+  ],
+  [
+   "(\\d) de 5",
+   "$1 of 5"
+  ],
+  [
+   "Historial y usos \\((\\d+)\\)",
+   "History and uses ($1)"
+  ],
+  [
+   "Lleva (\\d+) días sin confirmarse\\.",
+   "It hasn't been confirmed for $1 days."
+  ],
+  [
+   "por (tú|el agente|captado solo|importado)",
+   "by $t1"
+  ],
+  [
+   "Palabras que cuentan: (.+)",
+   "Words that count: $1"
+  ],
+  [
+   "casó: (.+)",
+   "matched: $1"
+  ],
+  [
+   "no llega \\((\\S+) < (\\S+)\\)",
+   "doesn't make it ($t1 < $t2)"
+  ],
+  [
+   "penalización (.+)",
+   "penalty $1"
+  ],
+  [
+   "peso (\\S+)",
+   "weight $t1"
+  ],
+  [
+   "último movimiento (.+)",
+   "last movement $t1"
+  ],
+  [
+   "Le han venido 1 recuerdo",
+   "1 memory came to mind"
+  ],
+  [
+   "Le han venido (\\d+) recuerdos",
+   "$1 memories came to mind"
+  ],
+  [
+   "Herramienta usada (\\d+) vez en esta sesión\\.",
+   "Tool used $1 time in this session."
+  ],
+  [
+   "Herramienta usada (\\d+) veces en esta sesión\\.",
+   "Tool used $1 times in this session."
+  ],
+  [
+   "Te enseña «(.+)»\\.",
+   "It shows you “$1”."
+  ],
+  [
+   "Te enseña el camino (.+)\\.",
+   "It shows you the path $1."
+  ],
+  [
+   "Ha escrito el informe «(.+)»\\.",
+   "It wrote the report “$1”."
+  ],
+  [
+   "Acción desconocida: (.+)",
+   "Unknown action: $1"
+  ],
+  [
+   "Ese recuerdo ya no existe: (.+)",
+   "That memory no longer exists: $1"
+  ],
+  [
+   "No cabe en «(.+)»: ocupa (\\S+) de (\\S+) caracteres y esta línea mide (\\S+)\\..*",
+   "It doesn't fit in “$t1”: it takes $t2 of $t3 characters and this line is $t4 long. Summarize or remove lines you no longer need first."
+  ],
+  [
+   "No encuentro esa línea en «(.+)»\\.",
+   "I can't find that line in “$t1”."
+  ],
+  [
+   "Ese texto casa con (\\d+) líneas: sé más concreto o usa el id\\.",
+   "That text matches $1 lines: be more specific or use the id."
+  ],
+  [
+   "No cabe: (\\S+) caracteres y el tope del bloque es (\\S+)\\. Acorta alguna línea o sube el tope en Ajustes\\.",
+   "It doesn't fit: $t1 characters and the block limit is $t2. Shorten a line or raise the limit in Settings."
+  ],
+  [
+   "guardado y leído \\((.+)\\)",
+   "saved and read ($1)"
+  ],
+  [
+   "encontrado en (\\S+) ms",
+   "found in $1 ms"
+  ],
+  [
+   "lee y escribe en (.+)",
+   "reads and writes in $1"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1, $t3 $2, $4"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo)",
+   "$t1, $t3 $2"
+  ],
+  [
+   "(Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1 $2"
+  ]
+ ]
+}

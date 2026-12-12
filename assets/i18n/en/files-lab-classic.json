@@ -1,0 +1,1404 @@
+{
+ "_": {
+  "area": "files-lab-classic",
+  "v": 255,
+  "nota": "Files Lab clásico (files-lab-classic.html): versión anterior que se conserva. Cobertura de lo principal. Lo del usuario (nombres de archivos y carpetas, rutas, contenido) va en \"no\". Fuente: logs/dic/files-lab-classic.py del traductor T2.",
+  "no": [
+   ".nm",
+   ".fn",
+   ".msg",
+   ".agentout",
+   ".tvlbl",
+   ".mono",
+   "#editor",
+   ".CodeMirror",
+   ".cm-editor"
+  ]
+ },
+ "t": {
+  "Bytgon · Files Lab": "Bytgon · Files Lab",
+  "Files": "Files",
+  "Entrar con Google": "Sign in with Google",
+  "Archivos + GitHub + VPS + Desktop, en uno. Con merge inteligente y agente co-piloto.": "Files + GitHub + VPS + Desktop, in one. With smart merging and an agent co-pilot.",
+  "Explorador": "Explorer",
+  "Explorador — clic para desplegar": "Explorer — click to expand",
+  "Árbol": "Tree",
+  "Árbol.": "Tree.",
+  "Lista": "List",
+  "Iconos pequeños": "Small icons",
+  "Iconos medianos": "Medium icons",
+  "Iconos grandes": "Large icons",
+  "▫ Iconos pequeños": "▫ Small icons",
+  "Papelera": "Trash",
+  "Papelera de reciclaje": "Recycle bin",
+  "Historial": "History",
+  "Historial de commits": "Commit history",
+  "Ramas": "Branches",
+  "Cleaner": "Cleaner",
+  "Transferencias": "Transfers",
+  "Conexiones": "Connections",
+  "Deploys": "Deploys",
+  "Central": "Server",
+  "Local": "Local",
+  "Sistema": "System",
+  "Serverless": "Serverless",
+  "Desktop local": "Local desktop",
+  "VPS (local)": "VPS (local)",
+  "VPS (árbol local)": "VPS (local tree)",
+  "Desktop (árbol local)": "Desktop (local tree)",
+  "Rama (GitHub)": "Branch (GitHub)",
+  "Todo": "All",
+  "Solo sistema": "System only",
+  "Recargar explorador": "Reload explorer",
+  "Ajusta el ancho del explorador": "Adjust the explorer width",
+  "Qué árbol explora el panel izquierdo": "Which tree the left panel explores",
+  "Cargar árbol": "Load tree",
+  "cargando árbol…": "loading tree…",
+  "cargando…": "loading…",
+  "Leyendo carpeta…": "Reading folder…",
+  "Leyendo archivos…": "Reading files…",
+  "Árbol vacío.": "Empty tree.",
+  "árbol vacío": "empty tree",
+  "árbol limpio": "clean tree",
+  "árbol local": "local tree",
+  "sin árbol": "no tree",
+  "Carga primero el árbol.": "Load the tree first.",
+  "Abrir/cerrar todas las ramas": "Open/close all branches",
+  "Había demasiadas ramas abiertas: pliego al primer nivel para que se vea de un vistazo.": "There were too many open branches: I'm folding to the first level so it fits at a glance.",
+  "Filtra el árbol: todo · núcleo del dragón (código) · media (imágenes, vídeo, audio, 3D) · datos vivos (chats, memoria) · añadidos (webs, apps, subidas)": "Filter the tree: all · dragon core (code) · media (images, video, audio, 3D) · live data (chats, memory) · extras (websites, apps, uploads)",
+  "núcleo": "core",
+  "núcleo (siempre)": "core (always)",
+  "núcleo primero": "core first",
+  "añadido": "extra",
+  "añadidos": "extras",
+  "añadidos ·": "extras ·",
+  "media (lo más pesado)": "media (the heaviest)",
+  "imágenes ·": "images ·",
+  "vídeo": "video",
+  "vídeo ·": "video ·",
+  "código ·": "code ·",
+  "raíz": "root",
+  "(raíz)": "(root)",
+  "/ raíz": "/ root",
+  "raíz del VPS": "VPS root",
+  "raíz VPS (solo lectura)": "VPS root (read-only)",
+  "RAÍZ de tu VPS con CONTROL TOTAL: editar, subir, renombrar, papelera del sistema. Clic derecho = opciones.": "Your VPS ROOT with FULL CONTROL: edit, upload, rename, system trash. Right-click = options.",
+  "Fuera del proyecto (sistema)": "Outside the project (system)",
+  "la central": "the server",
+  "la central (árbol local)": "the server (local tree)",
+  "tu central": "your server",
+  "de la central": "on the server",
+  "según la central": "according to the server",
+  "Bytgon principal (la central)": "Main Bytgon (the server)",
+  "Bytgon principal (la central): todo obedece a esto. Clic para cambiar.": "Main Bytgon (the server): everything follows it. Click to change.",
+  "Elegir el Bytgon principal (la central)": "Choose the main Bytgon (the server)",
+  "Central cambiada": "Server changed",
+  "Cambiando la central…": "Changing the server…",
+  "Tu central es el VPS → explorando el ÁRBOL LOCAL (máxima velocidad, cero GitHub). Cambia de fuente arriba cuando quieras.": "Your server is the VPS → exploring the LOCAL TREE (top speed, zero GitHub). Change the source above whenever you like.",
+  "El árbol local no está disponible aquí: abre el Files Lab desde el dominio del VPS/Desktop, o usa GitHub.": "The local tree isn't available here: open Files Lab from the VPS/Desktop domain, or use GitHub.",
+  "Esta acción corre en tu VPS. Ábrela desde el dominio del VPS.": "This action runs on your VPS. Open it from the VPS's domain.",
+  "Instalación local pura: no hay GitHub conectado.": "Purely local installation: no GitHub connected.",
+  "(sin repo git)": "(no git repo)",
+  "Buscar… (Enter · tecla /)": "Search… (Enter · / key)",
+  "Buscar aquí…": "Search here…",
+  "Buscar en esta carpeta… (Enter abre el primero)": "Search this folder… (Enter opens the first)",
+  "Buscar DENTRO de los archivos… (Enter)": "Search INSIDE files… (Enter)",
+  "Buscar también DENTRO de los archivos (contenido). Por defecto solo por nombre.": "Also search INSIDE the files (content). By default, by name only.",
+  "Buscando archivos…": "Searching files…",
+  "Buscando dentro de los archivos…": "Searching inside the files…",
+  "Ordenar": "Sort",
+  "Tipo": "Type",
+  "tamaño": "size",
+  "Tamaño": "Size",
+  "⚖ tamaño": "⚖ size",
+  "Fecha de modificación": "Date modified",
+  "▲ Ascendente — de menor a mayor": "▲ Ascending — smallest first",
+  "▼ Descendente — de mayor a menor": "▼ Descending — largest first",
+  "Agrupar": "Group",
+  "Agrupar: tipo": "Group: type",
+  "Agrupar: tamaño": "Group: size",
+  "Agrupar: día modificación": "Group: day modified",
+  "Agrupar: día de borrado": "Group: day deleted",
+  "Sin agrupar": "No grouping",
+  "Por tipo": "By type",
+  "Por tamaño": "By size",
+  "Por día de modificación": "By day modified",
+  "a · hoy": "a · today",
+  "b · ayer": "b · yesterday",
+  "c · esta semana": "c · this week",
+  "d · este mes": "d · this month",
+  "e · más antiguo": "e · older",
+  "a · borrado hoy": "a · deleted today",
+  "b · borrado ayer": "b · deleted yesterday",
+  "zz · sin fecha": "zz · no date",
+  "0 · carpetas": "0 · folders",
+  "0 · vacío": "0 · empty",
+  "1 · pequeño (<10 KB)": "1 · small (<10 KB)",
+  "Ver como lista": "View as list",
+  "Modificado": "Modified",
+  "Creado": "Created",
+  "GitHub no da fechas en el listado — en la fuente GitHub ordeno por nombre. En Local, fechas reales.": "GitHub doesn't give dates in the listing — in the GitHub source I sort by name. In Local, real dates.",
+  "Carpeta vacía. Arrastra archivos aquí para subirlos a esta carpeta.": "Empty folder. Drag files here to upload them to this folder.",
+  "Subir un nivel (con = atrás y adelante). También puedes SOLTAR archivos aquí para moverlos a la carpeta de arriba.": "Up one level (with = back and forward). You can also DROP files here to move them to the folder above.",
+  "Bajar nivel — aún no hay carpeta anterior (sube un nivel o entra en carpetas y podrás volver)": "Down a level — there's no previous folder yet (go up a level or into folders and you can come back)",
+  "Bajar nivel — vuelve a la última carpeta que visitaste (con = atrás/adelante). Clic derecho: historial de carpetas.": "Down a level — back to the last folder you visited (with = back/forward). Right-click: folder history.",
+  "Aún no hay ninguna carpeta anterior — navega o sube un nivel y podrás volver": "There's no previous folder yet — browse or go up a level and you can come back",
+  "El historial de carpetas está vacío aún": "The folder history is still empty",
+  "Ya estás en la raíz": "You're already at the root",
+  "Entrar en la carpeta": "Open the folder",
+  "Abrir su carpeta contenedora": "Open its containing folder",
+  "Ver contenido": "View contents",
+  "Ver el contenido": "View the contents",
+  "clic: ver contenido · clic derecho: menú": "click: view contents · right-click: menu",
+  "clic: abrir · doble-clic derecho: ir a su carpeta": "click: open · right double-click: go to its folder",
+  "Selecciona algo primero (clic, Ctrl+clic, o escribe su nombre)": "Select something first (click, Ctrl+click, or type its name)",
+  "Seleccionar todo (Ctrl+A)": "Select all (Ctrl+A)",
+  "Desmarcar todo": "Unselect all",
+  "Nueva carpeta": "New folder",
+  "Nuevo archivo": "New file",
+  "Carpeta creada": "Folder created",
+  "Renombrar / mover": "Rename / move",
+  "Nueva ruta (mover/renombrar):": "New path (move/rename):",
+  "Copiar ruta": "Copy path",
+  "Ruta copiada": "Path copied",
+  "Copiar ruta original": "Copy original path",
+  "Pegar DENTRO de esta carpeta": "Paste INTO this folder",
+  "(mover aquí)": "(move here)",
+  "para MOVER": "to MOVE",
+  "Nada copiado todavía — Ctrl+C (copiar) o Ctrl+X (cortar) primero": "Nothing copied yet — Ctrl+C (copy) or Ctrl+X (cut) first",
+  "Ya están en esa carpeta": "They're already in that folder",
+  "Sin permiso de escritura en esa carpeta.": "No write permission in that folder.",
+  "No pude copiar": "I couldn't copy it",
+  "Archivo grande: edítalo por Terminal o descárgalo.": "Large file: edit it in the Terminal or download it.",
+  "Vista / Editar": "View / Edit",
+  "Este archivo es del SISTEMA Bytgon": "This file is part of the Bytgon SYSTEM",
+  "Esta carpeta CONTIENE archivos del SISTEMA Bytgon": "This folder CONTAINS Bytgon SYSTEM files",
+  "Necesario para que tu dragón funcione. Consérvalo.": "Needed for your dragon to work. Keep it.",
+  "necesario para el dragón ·": "needed for the dragon ·",
+  "Dato vivo (memoria/historia). Cuídalo; si pesa mucho, el agente puede compactarlo.": "Live data (memory/history). Look after it; if it's large, the agent can compact it.",
+  "Media: no rompe el funcionamiento. Si pesa, candidato a nube o GitHub aparte.": "Media: it doesn't break anything. If it's large, a candidate for the cloud or a separate GitHub.",
+  "Añadido (webs, apps, subidas). No es del núcleo: decide tú si sigue aquí o fuera.": "Extra (websites, apps, uploads). Not part of the core: you decide whether it stays here or elsewhere.",
+  "A la papelera": "Move to trash",
+  "A la papelera (instantáneo)": "Move to trash (instant)",
+  "A la papelera…": "Move to trash…",
+  "A la papelera del sistema": "To the system trash",
+  "A la papelera del sistema…": "To the system trash…",
+  "A la papelera del SISTEMA (instantáneo)": "To the SYSTEM trash (instant)",
+  "En la papelera": "In the trash",
+  "Abriendo la papelera…": "Opening the trash…",
+  "Recargar la papelera": "Reload the trash",
+  "Buscar en la papelera…": "Search the trash…",
+  "Buscar también DENTRO de los archivos de la papelera (texto, hasta 100 archivos de ≤512 KB). Las carpetas no se escanean: restáuralas para mirar dentro.": "Also search INSIDE the trash files (text, up to 100 files of ≤512 KB). Folders aren't scanned: restore them to look inside.",
+  "Todo lo que tiras a la papelera vive aquí": "Everything you throw in the trash lives here",
+  "Lo que borres en el explorador (Local) aparecerá aquí, recuperable.": "What you delete in the explorer (Local) will appear here, recoverable.",
+  "Lo que borres en la / raíz aparecerá aquí, recuperable.": "What you delete at the / root will appear here, recoverable.",
+  "Nombre y ruta original": "Name and original path",
+  "Restaurar": "Restore",
+  "Restaurar a su carpeta original": "Restore to its original folder",
+  "Restaurar en… (elegir ruta)": "Restore to… (choose path)",
+  "Restaurar todo": "Restore all",
+  "Restaurando todo…": "Restoring everything…",
+  "Nada que restaurar": "Nothing to restore",
+  "Restáurala para volver a explorarla": "Restore it to explore it again",
+  "Devolver TODO a sus carpetas originales (los que choquen con un archivo existente se quedan en la papelera)": "Return EVERYTHING to its original folders (those that clash with an existing file stay in the trash)",
+  "Borrar DEFINITIVO (para siempre)": "Delete PERMANENTLY (forever)",
+  "Borrado para siempre": "Deleted forever",
+  "Borrado": "Deleted",
+  "Borrando definitivo…": "Deleting permanently…",
+  "Vaciar": "Empty",
+  "Vaciar la papelera — borrado DEFINITIVO, esto sí es para siempre": "Empty the trash — PERMANENT deletion, this really is forever",
+  "Vaciando la papelera…": "Emptying the trash…",
+  "La papelera ya está vacía": "The trash is already empty",
+  "Papelera vacía": "Trash emptied",
+  "La papelera también ocupa: vacíala desde la ⌨ Terminal cuando estés seguro.": "The trash takes up space too: empty it from the ⌨ Terminal when you're sure.",
+  "Última pregunta, de verdad: ¿borrar definitivamente TODO lo de la papelera?": "Last question, really: permanently delete EVERYTHING in the trash?",
+  "¿Restaurar TODO lo de la papelera del sistema a sus rutas originales?": "Restore EVERYTHING in the system trash to its original paths?",
+  "No reconozco su ruta original. ¿A qué ruta lo restauro?": "I don't recognize its original path. Which path should I restore it to?",
+  "Ya existe algo en esa ruta. ¿Restaurar con otra ruta?": "There's already something at that path. Restore to another path?",
+  "del sistema": "system",
+  "recuperable al instante": "recoverable instantly",
+  "Marcados → papelera": "Marked → trash",
+  "Marcados → papelera (con confirmación)": "Marked → trash (with confirmation)",
+  "· las carpetas no se escanean (restáuralas para mirar dentro)": "· folders aren't scanned (restore them to look inside)",
+  "Para ver la papelera aquí, sube api/admin-repo.js y lib/local-tree.js (API v140) a tu central — 1 minuto y listo.": "To see the trash here, upload api/admin-repo.js and lib/local-tree.js (API v140) to your server — 1 minute and done.",
+  "Tu servidor aún no tiene la API v140 de la papelera — sube api/admin-repo.js y lib/local-tree.js (o dime y te lo explico).": "Your server doesn't have the trash API v140 yet — upload api/admin-repo.js and lib/local-tree.js (or ask me and I'll explain).",
+  "GitHub no necesita papelera: sus borrados son commits — se recuperan en": "GitHub doesn't need a trash: its deletions are commits — they're recovered in",
+  "Borrar (1 commit)": "Delete (1 commit)",
+  "Borrados en un commit": "Deleted in one commit",
+  "Borrando en un commit…": "Deleting in one commit…",
+  "Borrado (recuperable en Historial)": "Deleted (recoverable in History)",
+  "Subir…": "Upload…",
+  "Subir archivos aquí…": "Upload files here…",
+  "⬆ Subir (nuevo)": "⬆ Upload (new)",
+  "Subir & Merge": "Upload & Merge",
+  "Subir con análisis y merge inteligente": "Upload with analysis and smart merge",
+  "Subir igualmente": "Upload anyway",
+  "Subirlo tal cual (como archivo)": "Upload it as is (as a file)",
+  "Suelta": "Drop",
+  "Suelta para subir": "Drop to upload",
+  "Arrastra AQUÍ archivos, carpetas o .zip": "Drag files, folders or .zip HERE",
+  "Arrastra archivos,": "Drag files,",
+  "archivos, carpetas o .zip": "files, folders or .zip",
+  "carpetas enteras": "whole folders",
+  "cualquier tamaño": "any size",
+  "Destino de la subida:": "Upload destination:",
+  "Carpeta destino:": "Destination folder:",
+  "a la carpeta actual": "to the current folder",
+  "Elegir archivos": "Choose files",
+  "Elegir archivos y reanudar…": "Choose files and resume…",
+  "Elegir carpeta": "Choose folder",
+  "Elegir carpeta de mi PC…": "Choose a folder on my PC…",
+  "Descomprimir y fusionar su contenido": "Unzip and merge its contents",
+  "Zip gigante: lo subo tal cual por streaming (para fusionar su contenido, descomprímelo en tu PC y arrastra la carpeta).": "Huge zip: I'll upload it as is by streaming (to merge its contents, unzip it on your PC and drag the folder).",
+  "ZIP no válido (no encuentro el directorio central).": "Invalid ZIP (I can't find the central directory).",
+  "ZIP64 (muy grande) no soportado aquí: descomprímelo en tu equipo y arrastra la carpeta.": "ZIP64 (very large) isn't supported here: unzip it on your computer and drag the folder.",
+  "Bajar a mi PC": "Download to my PC",
+  "Bajar como .zip": "Download as .zip",
+  "Bajar el proyecto a tu ordenador": "Download the project to your computer",
+  "Descargar a mi carpeta": "Download to my folder",
+  "Descargar a mi PC": "Download to my PC",
+  "Destino en tu PC y modo": "Destination on your PC and mode",
+  "Elige una carpeta de tu PC (o usa el zip).": "Choose a folder on your PC (or use the zip).",
+  "Elige primero la carpeta de tu PC.": "Choose the folder on your PC first.",
+  "Tu navegador no permite elegir carpeta (usa Chrome/Edge) — puedes bajar el .zip.": "Your browser can't choose a folder (use Chrome/Edge) — you can download the .zip.",
+  "Sin elegir carpeta: baja lo marcado como un único .zip": "No folder chosen: download what's marked as a single .zip",
+  "— sin carpeta elegida —": "— no folder chosen —",
+  "Preparando descarga…": "Preparing download…",
+  "Demasiados archivos para un zip clásico (>65k).": "Too many files for a classic zip (>65k).",
+  "Cancelado por ti. Lo ya descargado se queda.": "Cancelled by you. What's already downloaded stays.",
+  "Si un archivo ya existe en tu carpeta:": "If a file already exists in your folder:",
+  "solo bajar lo que no tengo": "only download what I don't have",
+  "sobrescribir con la versión del origen": "overwrite with the source version",
+  "merge delicado (no pierdo nada mío)": "careful merge (I lose nothing of mine)",
+  "en cola": "queued",
+  "falló": "failed",
+  "Fallidas": "Failed",
+  "Reintentar las fallidas": "Retry the failed ones",
+  "No hay transferencias fallidas.": "There are no failed transfers.",
+  "Quitar las completadas de la lista": "Clear completed from the list",
+  "Quitar de la lista": "Remove from the list",
+  "Pausar/reanudar TODO": "Pause/resume ALL",
+  "Descartar pendientes": "Discard pending",
+  "Subidas pendientes descartadas.": "Pending uploads discarded.",
+  "Ningún archivo elegido coincide (mismo nombre y tamaño) con las subidas pendientes.": "No chosen file matches (same name and size) the pending uploads.",
+  "no pude iniciar la subida": "couldn't start the upload",
+  "no pude finalizar la subida": "couldn't finish the upload",
+  "no pude lanzar el trabajo": "couldn't launch the job",
+  "Nada marcado para subir.": "Nothing marked to upload.",
+  "No hay archivos marcados.": "No files marked.",
+  "Analizar antes de subir": "Analyze before uploading",
+  "Analizar con el agente": "Analyze with the agent",
+  "Agente: analizar": "Agent: analyze",
+  "Agente: merge": "Agent: merge",
+  "Agente: analizar y explicar": "Agent: analyze and explain",
+  "Agente: hacer el merge": "Agent: do the merge",
+  "Aplicar plan": "Apply plan",
+  "Aplicar a TODOS los distintos:": "Apply to ALL the different ones:",
+  "Elige una acción para aplicar a todos.": "Choose an action to apply to all.",
+  "— elige acción —": "— choose an action —",
+  "— elegir —": "— choose —",
+  "Decidir luego": "Decide later",
+  "Omitir": "Skip",
+  "Omitir (idéntico)": "Skip (identical)",
+  "IDÉNTICO": "IDENTICAL",
+  "Sobrescribir tal cual": "Overwrite as is",
+  "Merge automático": "Automatic merge",
+  "merge automático": "automatic merge",
+  "Merge con marcadores (revisar luego)": "Merge with markers (review later)",
+  "Merge del agente": "Agent's merge",
+  "Conservar la mía": "Keep mine",
+  "Usar la del origen": "Use the source one",
+  "Rechazar": "Reject",
+  "Rechazado (guardado en backups)": "Rejected (saved in backups)",
+  "Aplicado (con backup)": "Applied (with backup)",
+  "Calculando diff…": "Calculating diff…",
+  "Diff": "Diff",
+  "Sin diff de líneas disponible.": "No line diff available.",
+  "Preparando merges…": "Preparing merges…",
+  "Binario distinto al del origen (no hay merge de líneas).": "Binary differs from the source (no line merge).",
+  "Cambios solapados en las mismas líneas.": "Overlapping changes on the same lines.",
+  "Comparar": "Compare",
+  "Comparar y fusionar dos ramas": "Compare and merge two branches",
+  "Elige dos ramas distintas": "Choose two different branches",
+  "Fusiona una rama/versión dentro de otra": "Merges one branch/version into another",
+  "Fusionar head → base": "Merge head → base",
+  "Base (destino)": "Base (destination)",
+  "Head (lo que entra)": "Head (incoming)",
+  "No hay archivos DISTINTOS pendientes de analizar.": "There are no DIFFERENT files pending analysis.",
+  "Nada que aplicar con el plan actual.": "Nothing to apply with the current plan.",
+  "Ver/ocultar el informe del agente": "Show/hide the agent's report",
+  "Agente para Files Lab": "Agent for Files Lab",
+  "Configurar proveedor/modelo del agente para este panel": "Set up the agent's provider/model for this panel",
+  "Modelo (vacío = el guardado / por defecto)": "Model (empty = the saved one / default)",
+  "Copiar contexto para el agente": "Copy context for the agent",
+  "Contexto copiado — pégaselo al agente": "Context copied — paste it to the agent",
+  "Contexto": "Context",
+  "Usar mi selección del panel admin (recomendado: cambia sola si cambias allí)": "Use my selection from the admin panel (recommended: it changes when you change it there)",
+  "Elegir otro SOLO para Files Lab:": "Choose another ONLY for Files Lab:",
+  "el del panel admin": "the admin panel's",
+  "keys del .env del servidor": "keys from the server's .env",
+  "Forzar keys del .env del servidor (ignorar las del navegador)": "Force keys from the server's .env (ignore the browser's)",
+  "forzado: keys del .env del servidor": "forced: keys from the server's .env",
+  "(tu panel usa un modelo local; para Files Lab uso tu mejor cloud)": "(your panel uses a local model; for Files Lab I use your best cloud model)",
+  "(el agente no devolvió texto)": "(the agent returned no text)",
+  "Abriendo commit de la central…": "Opening commit from the server…",
+  "Cargando commit…": "Loading commit…",
+  "Cargando historial…": "Loading history…",
+  "Leyendo el historial de la central…": "Reading the server's history…",
+  "Buscando en todo el historial…": "Searching the whole history…",
+  "Buscar en TODOS los commits (mensaje, autor, sha)…": "Search ALL commits (message, author, sha)…",
+  "Cargar más ↓": "Load more ↓",
+  "Commits de TU central (git local + journal del Modo Autónomo)": "Commits on YOUR server (local git + Autonomous Mode journal)",
+  "Commits del repo GitHub": "GitHub repo commits",
+  "de la central (git local + journal)": "on the server (local git + journal)",
+  "Es el primer commit; no hay estado anterior.": "It's the first commit; there's no previous state.",
+  "⤺ Deshacer este commit": "⤺ Undo this commit",
+  "⧉ Restaurar TODO el repo a este punto": "⧉ Restore the WHOLE repo to this point",
+  "⤺ archivo": "⤺ file",
+  "Revertir solo este archivo a su estado anterior": "Revert just this file to its previous state",
+  "Mensaje del commit": "Commit message",
+  "Mensaje del commit / registro": "Commit message / log",
+  "Mensaje del commit de sincronización:": "Sync commit message:",
+  "Estado git": "Git status",
+  "git de la central": "the server's git",
+  "Ver en GitHub ↗": "View on GitHub ↗",
+  "Ver todo el repo": "View the whole repo",
+  "Todo el repo": "The whole repo",
+  "· todo el repo": "· the whole repo",
+  "Traer": "Pull",
+  "Traer de GitHub": "Pull from GitHub",
+  "Traer de GitHub (ff-only)": "Pull from GitHub (ff-only)",
+  "Trayendo de GitHub": "Pulling from GitHub",
+  "Trayendo de GitHub…": "Pulling from GitHub…",
+  "Volcar": "Push",
+  "Volcar ahora": "Push now",
+  "Volcar → GitHub": "Push → GitHub",
+  "Volcar la central a GitHub": "Push the server to GitHub",
+  "Volcando a GitHub": "Pushing to GitHub",
+  "Sincronizar VPS → GitHub": "Sync VPS → GitHub",
+  "Sincronizando VPS → GitHub (seguro)…": "Syncing VPS → GitHub (safe)…",
+  "Sync completo": "Full sync",
+  "Sync completo hecho": "Full sync done",
+  "Ya hay una sincronización en marcha — mira el progreso.": "A sync is already running — check its progress.",
+  "Conflicto: el repo cambió, recarga y reintenta.": "Conflict: the repo changed, reload and retry.",
+  "Aplicando en GitHub…": "Applying on GitHub…",
+  "GitHub: commit(s) aplicados": "GitHub: commit(s) applied",
+  "Central ↔ GitHub": "Server ↔ GitHub",
+  "Puente git del VPS (avanzado)": "VPS git bridge (advanced)",
+  "Sincronización protegida (REST, sin git)": "Protected sync (REST, no git)",
+  "push autenticado listo": "authenticated push ready",
+  "sin GITHUB_TOKEN en el VPS": "no GITHUB_TOKEN on the VPS",
+  "Funciona en VPS y Desktop aunque git no esté configurado.": "Works on VPS and Desktop even if git isn't set up.",
+  "Para VPS con checkout git:": "For a VPS with a git checkout:",
+  "pendientes de tu aprobación": "awaiting your approval",
+  "Pendientes de aprobación (protección de la central):": "Awaiting approval (server protection):",
+  "protección de central ACTIVA aquí": "server protection ACTIVE here",
+  "sin guardia aquí": "no guard here",
+  "perderías avances": "you'd lose progress",
+  "ROJO (perderías avances)": "RED (you'd lose progress)",
+  "incluir los rojos": "include the red ones",
+  "sin perder nada": "without losing anything",
+  "solo añade (no pierde nada)": "only adds (loses nothing)",
+  "Journal del Modo Autónomo (guardados del emulador — chats, memoria, estudios…):": "Autonomous Mode journal (emulator saves — chats, memory, studios…):",
+  "bytgon: sync desde VPS": "bytgon: sync from VPS",
+  "bytgon: volcado desde la central": "bytgon: pushed from the server",
+  "feat: subir actualización X": "feat: upload update X",
+  "Conexiones — tú decides qué usa Bytgon": "Connections — you decide what Bytgon uses",
+  "Conexiones guardadas": "Connections saved",
+  "Guardando conexiones…": "Saving connections…",
+  "Conexiones (v66): interruptores maestros de GitHub y Vercel. Clic para gestionarlos.": "Connections (v66): master switches for GitHub and Vercel. Click to manage them.",
+  "GitHub OFF": "GitHub OFF",
+  "GitHub espejo": "GitHub mirror",
+  "GitHub en caliente": "GitHub live",
+  "Vercel ON": "Vercel ON",
+  "Vercel OFF": "Vercel OFF",
+  "APAGADO — todo corre en tu central": "OFF — everything runs on your server",
+  "APAGADO por ti": "turned OFF by you",
+  "no configurado": "not set up",
+  "sin configurar": "not set up",
+  "en caliente (cada guardado commitea)": "live (every save commits)",
+  "Ahora mismo:": "Right now:",
+  "Ahora mismo EN CALIENTE: cada guardado también commitea (y Vercel puede rebuildear).": "LIVE right now: every save also commits (and Vercel may rebuild).",
+  "¿Apagar GitHub del todo? Nada se pierde: todo sigue en tu central.": "Turn GitHub off completely? Nothing is lost: everything stays on your server.",
+  "¿Apagar Vercel? Bytgon dejará de usarlo para todo; tu central asume el 100%.": "Turn Vercel off? Bytgon will stop using it for everything; your server takes on 100%.",
+  "Si algún día lo quieres, enciéndelo en Conexiones.": "If you ever want it, turn it on in Connections.",
+  "auto-builds de Vercel en cada commit": "Vercel auto-builds on every commit",
+  "Con auto-builds ON + GitHub en caliente, cada acción puede facturar un build. Recomendado: OFF si tu central es el VPS.": "With auto-builds ON + GitHub live, every action can bill a build. Recommended: OFF if your server is the VPS.",
+  "Deploys de Vercel": "Vercel deploys",
+  "Cargar deploys": "Load deploys",
+  "Cargando deploys…": "Loading deploys…",
+  "Sin deploys o Vercel no configurado.": "No deploys or Vercel not set up.",
+  "Historial de despliegues con su estado y commit. Puedes redeployar o promover a producción.": "Deployment history with its status and commit. You can redeploy or promote to production.",
+  "¿Redeployar?": "Redeploy?",
+  "Redeploy lanzado": "Redeploy started",
+  "¿Promover a producción?": "Promote to production?",
+  "Promovido a producción": "Promoted to production",
+  "Abrir Launch Lab": "Open Launch Lab",
+  "Launch Lab — el «Vercel» de TU VPS": "Launch Lab — the “Vercel” of YOUR VPS",
+  "Launch Lab: el «Vercel» de TU VPS — deploys con dominios, HTTPS, releases y rollback": "Launch Lab: the “Vercel” of YOUR VPS — deploys with domains, HTTPS, releases and rollback",
+  "Despliega cualquier web o app": "Deploy any website or app",
+  "en tu propio VPS": "on your own VPS",
+  "releases con rollback instantáneo": "releases with instant rollback",
+  "File Cleaner — tu disco, explicado": "File Cleaner — your disk, explained",
+  "Escanear disco": "Scan disk",
+  "Calcular peso (du)": "Calculate size (du)",
+  "Escaneando el disco (df + du + top pesados)… ~20-40s": "Scanning the disk (df + du + top heaviest)… ~20-40s",
+  "Escanear disco para ver el mapa completo de tu almacenamiento.": "Scan the disk to see the full map of your storage.",
+  "Carpetas más pesadas": "Heaviest folders",
+  "Los archivos más pesados del proyecto": "The project's heaviest files",
+  "Los vídeos .mp4 suelen ser lo que más pesa": "The .mp4 videos are usually the heaviest",
+  "incluir vídeos .mp4": "include .mp4 videos",
+  "Quitar pesadas": "Remove heavy ones",
+  "Regenerables y papelera del proyecto": "Regenerable files and the project's trash",
+  "uso del disco": "disk usage",
+  "Disco casi lleno: mira abajo qué se lo come.": "Disk almost full: see below what's eating it.",
+  "Disco con aire.": "Disk has room.",
+  "Va llenándose: buen momento para limpiar.": "It's filling up: a good time to clean up.",
+  "Nunca borra nada solo": "It never deletes anything on its own",
+  "Limpiar": "Clean",
+  "grandes: mejor en nube o en un GitHub aparte para liberar disco.": "large: better in the cloud or a separate GitHub to free up disk.",
+  "Desmarca archivos >50MB y carpetas pesadas conocidas (node_modules, _backups, builds…)": "Unmarks files >50MB and known heavy folders (node_modules, _backups, builds…)",
+  "Excluir rutas concretas (prefijos, una por línea — opcional)": "Exclude specific paths (prefixes, one per line — optional)",
+  "Solo código fuente": "Source code only",
+  "Solo el código fuente del proyecto (la receta del zip ligero): html, md, server.js, api, lib, skills, models, assets js/css…": "Only the project's source code (the light zip recipe): html, md, server.js, api, lib, skills, models, assets js/css…",
+  "Qué incluir:": "What to include:",
+  "El Árbol vivo de tu proyecto": "Your project's living tree",
+  "Ver sus enlaces en el Árbol": "See its links in the Tree",
+  "Sin enlaces visibles.": "No visible links.",
+  "Los enlaces se leen del contenido: usa la fuente Local.": "Links are read from the content: use the Local source.",
+  "Encajar a su sitio (también doble-click)": "Snap into place (also double-click)",
+  "Encajar grande ⇄ flotante (también doble-click)": "Snap large ⇄ floating (also double-click)",
+  "Minimizar al Dock": "Minimize to the Dock",
+  "Guardar en el Dock": "Save to the Dock",
+  "Cerrar (se reabre desde el lanzador)": "Close (reopens from the launcher)",
+  "Tu consola con superpoderes:": "Your console with superpowers:",
+  "Terminal de tu VPS": "Your VPS terminal",
+  "Se abre en la ⌨ Terminal para que TÚ lo lances": "It opens in the ⌨ Terminal for YOU to run it",
+  "⌨ Comando preparado en la Terminal — revísalo y dale ▶ tú.": "⌨ Command ready in the Terminal — review it and press ▶ yourself.",
+  "un clic = ejecutar": "one click = run",
+  "paleta de comandos organizada por grupos": "command palette organized by groups",
+  "Móvil": "Mobile",
+  "El manifiesto (assets/bytgon-manifest.js) no cargó — recarga la página.": "The manifest (assets/bytgon-manifest.js) didn't load — reload the page.",
+  "Base Lab: el «Firebase» de TU casa — usuarios, base de datos en tiempo real, storage y reglas para tus apps (o Firebase externo, tú eliges)": "Base Lab: the “Firebase” of YOUR house — users, real-time database, storage and rules for your apps (or an external Firebase, you choose)",
+  "Semilla Lab: clona, regala y publica tu Bytgon — réplicas limpias sin tus cosas personales, verificadas y con ensayo de arranque real": "Seed Lab: clone, give away and publish your Bytgon — clean replicas without your personal things, verified and with a real startup rehearsal",
+  "¿Quieres CLONAR o REGALAR tu Bytgon?": "Want to CLONE or GIVE AWAY your Bytgon?",
+  "Para eso está el nuevo": "For that, use the new",
+  "Consultando VPS…": "Checking the VPS…",
+  "Renombrar/mover": "Rename/move",
+  "Historial de la central (git local + journal)": "Server history (local git + journal)",
+  "dir": "dir",
+  "Día activado": "Day mode on",
+  "Noche activada": "Night mode on",
+  "Día ⇄ Noche (toda la casa)": "Day ⇄ Night (whole house)",
+  "OK —": "OK —",
+  "Orden inteligente:": "Smart order:",
+  "Pulsa": "Press",
+  "vacía": "empty",
+  "Sin cambios": "No changes",
+  "día": "day",
+  "el archivo": "the file",
+  "la carpeta (y su contenido)": "the folder (and its contents)",
+  "la carpeta ENTERA": "the WHOLE folder",
+  "carpeta de tu PC": "your PC folder",
+  "De": "Of",
+  ": los grandes viajan en streaming directo a tu central (sin límites).": ": large ones stream straight to your server (no limits).",
+  "Todo se analiza contra el destino ANTES de tocar nada. También puedes soltar sobre una": "Everything is checked against the destination BEFORE anything is touched. You can also drop onto a",
+  "carpeta del explorador o sobre una rama del": "folder in the explorer or onto a branch of the",
+  "→ se analizan contra": "→ they're checked against",
+  "antes de tocar nada.": "before anything is touched.",
+  "Ordenar el visor y el": "Sort the viewer and the",
+  ". Antes de tocar nada, Bytgon compara cada archivo con el destino y te dice si es": ". Before touching anything, Bytgon compares each file with the destination and tells you whether it's",
+  "— con las líneas": "— with the lines",
+  "+añadidas": "+added",
+  ", y un veredicto:": ", and a verdict:",
+  ". Por archivo eliges: subir tal cual,": ". For each file you choose: upload as is,",
+  "que el agente lo analice": "have the agent analyze it",
+  "que el agente haga el merge": "have the agent do the merge",
+  "Análisis del merge —": "Merge analysis —",
+  "Incluir también los (sobrescribir perdería avances). Por defecto se respetan y quedan para decisión individual.": "Also include the red ones (overwriting would lose progress). By default they're kept and left for you to decide one by one.",
+  "Elige el": "Choose the",
+  "origen": "source",
+  "(árbol del VPS o repo GitHub), marca qué carpetas/archivos quieres (los": "(VPS tree or GitHub repo), tick the folders/files you want (the",
+  "y las carpetas pesadas vienen desmarcados solos), elige una": "files and heavy folders come unticked on their own), choose",
+  "y el modo: descargar solo lo nuevo, sobrescribir, o": "and the mode: download only what's new, overwrite, or",
+  "merge delicado": "careful merge",
+  "(compara con lo que ya tienes y fusiona sin perder nada tuyo). Antes de sobrescribir puede hacer": "(compares with what you already have and merges without losing anything of yours). Before overwriting it can make a",
+  "backup local": "local backup",
+  "de tus archivos. También puedes bajarlo todo como": "of your files. You can also download everything as a",
+  ": réplica limpia sin tus cosas personales, saneada, verificada con node --check y con ensayo de arranque real.": ": a clean replica without your personal stuff, sanitized, verified with node --check and a real startup test.",
+  "Dibuja las conexiones REALES entre archivos (imports, src, href, fetch /api…) por CARRILES EXTERIORES con el nombre del origen en cada entrada. Fuente Local.": "Draws the REAL connections between files (imports, src, href, fetch /api…) along OUTER LANES with the source's name at each entry. Local source.",
+  "enlaces": "links",
+  "Una sola columna, sin curvas de rama (mínimo coste). Los enlaces se ven igual.": "A single column, no branch curves (lowest cost). Links look the same.",
+  "ligero": "light",
+  "Tu proyecto en VERTICAL, de un vistazo: el": "Your project VERTICALLY, at a glance: the",
+  "tronco central": "central trunk",
+  "reparte las carpetas en dos alas equilibradas; cada": "splits the folders into two balanced wings; each",
+  "rama": "branch",
+  "(clic = abrir/cerrar) muestra su": "(click = open/close) shows its",
+  "peso total": "total size",
+  ", y las hojas dicen qué son:": ", and the leaves say what they are:",
+  "3D. Con": "3D. With",
+  ", cada archivo tiene SU color y sus conexiones viajan por": ", each file has ITS own color and its connections travel along",
+  "carriles propios": "lanes of their own",
+  "que no se pisan (● origen · ○ destino): toca un archivo y solo sus hilos brillan; toca el fondo y vuelven todos suaves. Clic en hoja = abrir ·": "that never overlap (● source · ○ target): tap a file and only its threads light up; tap the background and they all go soft again. Click a leaf = open ·",
+  "arrastra archivos sobre una rama": "drag files onto a branch",
+  "= subir AHÍ. En móvil o": "= upload THERE. On a phone or in",
+  "ligero: una columna con el canal de enlaces por FUERA del tronco. Ordena todo (nombre/tamaño/fecha) con el selector del explorador.": "light mode: one column with the links channel OUTSIDE the trunk. Sort everything (name/size/date) with the explorer's selector.",
+  "Nada de la categoría": "Nothing in the category",
+  "en esta fuente.": "in this source.",
+  "Prueba con «todo», otra categoría, u otra fuente (Local / GitHub / Sistema).": "Try “all”, another category, or another source (Local / GitHub / System).",
+  "árbol recortado": "trimmed tree",
+  "Shift+clic = pegarlo para editarlo": "Shift+click = paste it to edit it",
+  ", Guarda los tuyos con +. Historial ↑↓, «cd» con prompt vivo, y los restart se lanzan sueltos con reconexión sola. La MISMA terminal vive en el panel admin (botón flotante ⌨) y en el Deploy Lab.": ", save your own with +. History ↑↓, “cd” with a live prompt, and restarts run detached and reconnect on their own. The SAME terminal lives in the admin panel (floating ⌨ button) and in the Deploy Lab.",
+  ": escanea, te dice qué es cada cosa (": ": it scans, tells you what each thing is (",
+  "El historial de la fuente activa del explorador": "The history of the explorer's active source",
+  "(merge de GitHub con detección de conflictos). Ideal para juntar dos avances del proyecto.": "(GitHub merge with conflict detection). Ideal for bringing two lines of work on the project together.",
+  "La central es la copia que MANDA. Todo lo demás se sincroniza respecto a ella y el agente guarda ahí por defecto. En la central, los cambios entrantes que": "The server is the copy in CHARGE. Everything else syncs against it and the agent saves there by default. On the server, incoming changes that",
+  "modifican o borran": "modify or delete",
+  "quedan": "are left",
+  "— nada se pisa solo.": "— nothing gets overwritten on its own.",
+  "sube los cambios locales a GitHub con commits sobre el árbol actual (jamás pisa el resto).": "uploads local changes to GitHub with commits on top of the current tree (it never overwrites the rest).",
+  "baja lo de GitHub respetando la protección de la central.": "brings down what's on GitHub while respecting the server's protection.",
+  "nunca": "never",
+  "force. v54: identidad git y token del repo se aplican solos (arregla el \"push rechazado\"). Ábrelo desde el dominio del VPS.": "force. v54: the git identity and the repo token are applied automatically (fixes the \"push rejected\"). Open it from the VPS domain.",
+  ": repo de GitHub, carpeta de la central o ZIP → build automático → dominio + HTTPS →": ": GitHub repo, server folder or ZIP → automatic build → domain + HTTPS →",
+  ", logs, supervisor y auto-deploy. Sin límites y sin facturas. Ahí también viven los interruptores de GitHub y Vercel.": ", logs, supervisor and auto-deploy. No limits and no bills. The GitHub and Vercel switches live there too.",
+  ": solo si tienes Vercel encendido en Conexiones.": ": only if you have Vercel turned on in Connections.",
+  "· cargando…": "· loading…",
+  "La central es la copia que manda: las subidas van ahí por defecto, el agente guarda ahí, y los cambios entrantes que modifican o borran algo en ella quedan": "The server is the copy in charge: uploads go there by default, the agent saves there, and incoming changes that modify or delete something on it are left",
+  "(árbol local, con backup)": "(local tree, with backup)",
+  "Ruta del sistema: subida directa por streaming (sin diff).": "System path: direct streaming upload (no diff).",
+  "El actual se respalda antes (backup automático).": "The current one is backed up first (automatic backup).",
+  "El agente lo analiza AHORA (solo lectura, sin subir nada) y con su informe decides": "The agent analyzes it NOW (read-only, without uploading anything) and you decide with its report",
+  "Los botones": "The",
+  "analizar /": "analyze /",
+  "merge usan este cerebro vía": "merge buttons use this brain via",
+  "= con key guardada)": "= key saved)",
+  "Con esto en la mano, ¿qué hacemos con este archivo? (queda guardado en": "With this in hand, what do we do with this file? (it's saved in",
+  "Contenido aún sin cargar: se completa solo al abrirla (▸) o al marcarla": "Contents not loaded yet: they fill in when you open it (▸) or tick it",
+  "… (abre ▸ para cargar)": "… (open ▸ to load)",
+  "sobrescrito con la del origen (backup hecho si lo marcaste)": "overwritten with the source's version (backed up if you ticked it)",
+  "toda la central": "the whole server",
+  "Sin lista de archivos.": "No file list.",
+  "La búsqueda por mensaje es del historial de GitHub (elige GitHub arriba). En la central: el reloj sobre una carpeta/archivo filtra su historial.": "Searching by message is for the GitHub history (choose GitHub above). On the server: the clock on a folder/file filters its history.",
+  "Con avisos —": "With warnings —",
+  "Con avisos": "With warnings",
+  "nada nuevo": "nothing new",
+  "Tu Bytgon vive en": "Your Bytgon lives on",
+  "Marcados = tu selección para": "Ticked = your selection for",
+  "Nada. (Se ignoran binarios, node_modules, .git…)": "Nothing. (Binaries, node_modules, .git… are ignored)",
+  "Nada (el code search de GitHub tarda un poco en indexar lo nuevo).": "Nothing (GitHub's code search takes a while to index new things).",
+  "(árbol local)": "(local tree)",
+  "La búsqueda por contenido corre sobre tu central (Local). En GitHub solo por nombre.": "Content search runs on your server (Local). On GitHub, by name only.",
+  "carpetas de la raíz: muévelas (cortar) o usa la Terminal (cp -r)": "root folders: move them (cut) or use the Terminal (cp -r)",
+  "keys de tu navegador": "keys from your browser",
+  "key del navegador": "browser key",
+  ".env del servidor": "server's .env",
+  "sin proveedor en el navegador → keys del .env del servidor": "no provider in the browser → keys from the server's .env",
+  "encendido (opcional)": "on (optional)",
+  "APAGADO": "OFF",
+  "⬆ Subir (streaming)": "⬆ Upload (streaming)",
+  "⬆ Subir (streaming, con backup)": "⬆ Upload (streaming, with backup)",
+  "¿Qué hago con este zip?": "What do I do with this zip?",
+  "Vercel está": "Vercel is",
+  "— tu central hace todo el trabajo y el": "— your server does all the work and the",
+  "Vercel está sin configurar — tu central hace todo el trabajo y el": "Vercel isn't set up — your server does all the work and the",
+  "Fusionado": "Merged",
+  "lista": "list",
+  "(código vital), luego datos, añadidos y al final media pesada — si algo se corta, el funcionamiento ya está a salvo. Los >40MB nunca van a GitHub (viven en tu central). Si un lote falla, se reintenta ×3, se apunta y el volcado CONTINÚA.": "(vital code), then data, extras and heavy media last — if something gets cut off, everything needed to run is already safe. Files over 40MB never go to GitHub (they live on your server). If a batch fails, it's retried ×3, logged, and the push CONTINUES.",
+  "(Bytgon · Disco y limpieza · Git · Red · Sistema · Launch Lab), cada uno explicado —": "(Bytgon · Disk and cleanup · Git · Network · System · Launch Lab), each one explained —",
+  "= por nombre de archivo · = DENTRO del contenido (grep en la central / code search en GitHub)": "= by file name · = INSIDE the content (grep on the server / code search on GitHub)",
+  "backup local antes de sobrescribir (en": "local backup before overwriting (in",
+  "binario/grande — cópialo por ⌨ Terminal (cp)": "binary/large — copy it with the ⌨ Terminal (cp)",
+  "media ·": "media ·",
+  "datos vivos ·": "live data ·",
+  "regenerable), cuánto pesa, a qué afecta y qué te sugiere — marcar para papelera, mover a nube/GitHub aparte, o conservar. Tú decides con un clic explícito, siempre con confirmación. Si el disco se llena al 100%, aquí está el porqué.": "regenerable), how much it weighs, what it affects and what it suggests — mark for the trash, move to the cloud/a separate GitHub, or keep. You decide with an explicit click, always with confirmation. If the disk fills up to 100%, here's why.",
+  "(fue un rename, no un borrado). Restaurar lo devuelve a su carpeta original · Borrar definitivo sí es para siempre · como la papelera de tu PC: busca (también dentro de los archivos), ordena por columnas, vistas de lista o iconos, agrupa, clic derecho para el menú.": "(it was a rename, not a deletion). Restore puts it back in its original folder · Delete permanently really is forever · just like your PC's trash: search (inside files too), sort by columns, list or icon views, group, right-click for the menu.",
+  "El agente analiza AHORA (solo lectura) los marcados como — o todos los DISTINTOS si no marcaste ninguno — SIN subir nada. Luego decides con sus informes.": "The agent analyzes NOW (read-only) the ones marked as — or all the DIFFERENT ones if you didn't mark any — WITHOUT uploading anything. Then you decide with its reports.",
+  "Marcado TODO lo cargado. Ojo: es un árbol gigante — las carpetas con «…» se completan al abrirlas o marcarlas una a una.": "Ticked EVERYTHING loaded. Careful: it's a huge tree — folders with “…” fill in when you open or tick them one by one.",
+  "merge con marcadores <<<<<<< escrito — revísalo con calma": "merge with <<<<<<< markers written — review it calmly",
+  ". Las": ". The",
+  "son las keys que YA guardaste en el panel admin (mismo navegador) y las del servidor viven en el .env — aquí no hay que pegar nada.": "are the keys you ALREADY saved in the admin panel (same browser), and the server's live in the .env — nothing to paste here.",
+  "v164 · Marca EXACTAMENTE los archivos del SISTEMA Bytgon según el manifiesto canónico (assets/bytgon-manifest.js) — la selección precisa del agente": "v164 · Ticks EXACTLY the Bytgon SYSTEM files according to the canonical manifest (assets/bytgon-manifest.js) — the agent's precise selection",
+  ". GitHub y Vercel son": ". GitHub and Vercel are",
+  "opcionales": "optional",
+  ": al apagarlos nada se rompe — chats, memoria, scheduler, estudios y archivos siguen al 100% en la central (Modo Autónomo). El panel completo está en": ": turning them off breaks nothing — chats, memory, scheduler, studios and files keep running 100% on the server (Autonomous Mode). The full panel is in",
+  "árbol gigante: las carpetas con «…» se completan solas al abrirlas (▸) o al marcarlas": "huge tree: folders with “…” fill in on their own when you open (▸) or tick them",
+  "server": "server",
+  "local": "local",
+  ".zip": ".zip",
+  "local@bytgon": "local@bytgon",
+  "arrastra = ventana · 2·click = grande": "drag = window · double-click = large",
+  "arrastra = ventana · borde dcho = ancho": "drag = window · right edge = width",
+  "v70: la RAÍZ más profunda de tu VPS — ver y controlar TODAS las rutas del sistema (solo lectura; escribir = ⌨ Terminal)": "v70: the deepest ROOT of your VPS — see and control ALL the system paths (read-only; to write = ⌨ Terminal)",
+  "Archivo del SISTEMA Bytgon — necesario para su buen funcionamiento: no lo borres": "Bytgon SYSTEM file — required for Bytgon to work properly: don't delete it",
+  "Secretos de tu Bytgon — no lo borres ni lo compartas JAMÁS": "Your Bytgon's secrets — NEVER delete or share this",
+  "Esta carpeta contiene archivos del SISTEMA Bytgon — cuidado al borrar": "This folder contains Bytgon SYSTEM files — be careful when deleting",
+  "ESCRITORIO Mac del futuro: nacen encajadas; arrastra su barra para hacerlas ventanas libres; botón verde o doble-click = grande; amarillo = dock. Clic aquí = alternar con modo clásico.": "The DESKTOP of the future: windows start docked; drag their bar to make them free windows; green button or double-click = large; yellow = dock. Click here = toggle classic mode.",
+  "· comparando contra": "· comparing against",
+  "Origen": "Source",
+  "Plegar/desplegar": "Collapse/expand",
+  "Re-analizar": "Re-analyze",
+  "Ver": "View",
+  "dudoso": "uncertain",
+  "fecha mod.": "date modified",
+  "lote": "batch",
+  "merge seguro": "safe merge",
+  "nombre": "name",
+  "tipo": "type"
+ },
+ "p": [
+  [
+   "Fusionado (\\S+)",
+   "Merged $1"
+  ],
+  [
+   "Ruta original: (.+) Borrado: (.+) En papelera: (.+)",
+   "Original path: $1 Deleted: $2 In trash: $3"
+  ],
+  [
+   "Borrado: (.+) En papelera: (.+)",
+   "Deleted: $1 In trash: $2"
+  ],
+  [
+   "(.+) · bajar",
+   "$t1 · go down"
+  ],
+  [
+   "iconos (\\S+)",
+   "icons $1"
+  ],
+  [
+   "Ramas: (.+)",
+   "Branches: $1"
+  ],
+  [
+   "(\\d+) pendiente\\(s\\)",
+   "$1 pending"
+  ],
+  [
+   "GitHub \\((.+)\\)",
+   "GitHub ($t1)"
+  ],
+  [
+   "visto (.+)",
+   "seen $t1"
+  ],
+  [
+   "Aviso: (.+)",
+   "Warning: $1"
+  ],
+  [
+   "Aviso /(.+?): (.+)",
+   "Warning /$1: $2"
+  ],
+  [
+   "Aviso (\\S+): (.+)",
+   "Warning $1: $2"
+  ],
+  [
+   "(\\d+) ítems",
+   "$1 items"
+  ],
+  [
+   "(\\d+) sel",
+   "$1 sel."
+  ],
+  [
+   "🐲 ¡OJO! (\\d+) de los seleccionados son del SISTEMA Bytgon \\(o lo contienen\\) — borrarlos puede romper el agente: (.+) ¿Continuar igualmente\\?",
+   "🐲 CAREFUL! $1 of the selected items are part of the Bytgon SYSTEM (or contain it) — deleting them can break the agent: $2 Continue anyway?"
+  ],
+  [
+   "(.+) · ruta del sistema",
+   "$1 · system path"
+  ],
+  [
+   "Binario \\((.+)\\)\\.",
+   "Binary ($1)."
+  ],
+  [
+   "🐲 ¡OJO! (.+) — borrarlo puede romper el agente\\. /(.+) ¿Seguro que quieres seguir\\?",
+   "🐲 CAREFUL! $t1 — deleting it can break the agent. /$2 Are you sure you want to continue?"
+  ],
+  [
+   "(.+) · GitHub no \\(>40MB\\)",
+   "$1 · GitHub no (>40MB)"
+  ],
+  [
+   "(\\d+) archivo\\(s\\) · (\\d+) nuevos · (\\d+) idénticos · (\\d+) distintos",
+   "$1 file(s) · $2 new · $3 identical · $4 different"
+  ],
+  [
+   "⏳ (\\d+) analizando",
+   "⏳ $1 analyzing"
+  ],
+  [
+   "Plan: subir (\\d+) · merge (\\d+) · analizar (\\d+) · agente (\\d+) · omitir (\\d+)",
+   "Plan: upload $1 · merge $2 · analyze $3 · agent $4 · skip $5"
+  ],
+  [
+   "sin decidir: (\\d+)",
+   "undecided: $1"
+  ],
+  [
+   "(\\d+) respetados",
+   "$1 respected"
+  ],
+  [
+   "(\\d+) grandes solo aceptan subir/omitir",
+   "$1 large ones can only be uploaded or skipped"
+  ],
+  [
+   "Conflictos \\(mismas líneas cambiadas en destino y entrante\\): (\\d+)",
+   "Conflicts (same lines changed in the destination and incoming): $1"
+  ],
+  [
+   "línea base ~(\\d+)",
+   "base line ~$1"
+  ],
+  [
+   "Subiendo (\\d+)/(\\d+): (.+) \\((.+)\\)…",
+   "Uploading $1/$2: $3 ($t4)…"
+  ],
+  [
+   "Agente del Files Lab — (.+) · clic para cambiar",
+   "Files Lab agent — $t1 · click to change"
+  ],
+  [
+   "Agente: (.+)",
+   "Agent: $1"
+  ],
+  [
+   "El agente está comparando /(.+)…",
+   "The agent is comparing /$1…"
+  ],
+  [
+   "El agente está fusionando /(.+)…",
+   "The agent is merging /$1…"
+  ],
+  [
+   "El agente está analizando /(.+)…",
+   "The agent is analyzing /$1…"
+  ],
+  [
+   "Análisis del agente — /(.+)",
+   "Agent analysis — /$1"
+  ],
+  [
+   "Análisis — /(.+)",
+   "Analysis — /$1"
+  ],
+  [
+   "Análisis /(.+?): (.+)",
+   "Analysis /$1: $2"
+  ],
+  [
+   "Análisis de /(.+)",
+   "Analysis of /$1"
+  ],
+  [
+   "Decisión para /(.+?): (.+)",
+   "Decision for /$1: $2"
+  ],
+  [
+   "Merge — /(.+)",
+   "Merge — /$1"
+  ],
+  [
+   "(\\d+) informe\\(s\\) listos — revisa el informe en cada fila y decide con calma\\.",
+   "$1 report(s) ready — check the report on each row and decide calmly."
+  ],
+  [
+   "Destino: (.+) · (\\d+) archivo\\(s\\) marcados",
+   "Destination: $t1 · $2 file(s) ticked"
+  ],
+  [
+   "🐲 Marcado el SISTEMA exacto \\((\\d+) archivos\\)\\. Para una réplica completa saneada y verificada usa 🥚 Semilla Lab\\.",
+   "🐲 Ticked the exact SYSTEM ($1 files). For a complete, sanitized and verified replica use 🥚 Seed Lab."
+  ],
+  [
+   "nuevo /(.+)",
+   "new /$1"
+  ],
+  [
+   "idéntico /(.+)",
+   "identical /$1"
+  ],
+  [
+   "conservado \\(ya existe\\) /(.+)",
+   "kept (already exists) /$1"
+  ],
+  [
+   "sobrescrito /(.+)",
+   "overwritten /$1"
+  ],
+  [
+   "decide tú \\(binario\\) /(.+)",
+   "you decide (binary) /$1"
+  ],
+  [
+   "tu copia ya contiene todo lo del origen /(.+)",
+   "your copy already contains everything from the source /$1"
+  ],
+  [
+   "fusionado sin perder nada /(.+)",
+   "merged without losing anything /$1"
+  ],
+  [
+   "decide tú \\((.+)\\) /(.+)",
+   "you decide ($t1) /$2"
+  ],
+  [
+   "(\\d+) conflicto\\(s\\)",
+   "$1 conflict(s)"
+  ],
+  [
+   "(\\d+) conflicto\\(s\\) 3-vías",
+   "$1 3-way conflict(s)"
+  ],
+  [
+   "base histórica (\\S+)",
+   "historical base $1"
+  ],
+  [
+   "— Hecho: (\\d+) nuevos · (\\d+) sobrescritos · (\\d+) fusionados · (\\d+) conservados/idénticos · (\\d+) backup\\(s\\)",
+   "— Done: $1 new · $2 overwritten · $3 merged · $4 kept/identical · $5 backup(s)"
+  ],
+  [
+   "(\\d+) esperando tu decisión ↓",
+   "$1 waiting for your decision ↓"
+  ],
+  [
+   "(\\d+) zona\\(s\\)",
+   "$1 zone(s)"
+  ],
+  [
+   "(\\d+) zona\\(s\\) modificada\\(s\\)",
+   "$1 zone(s) changed"
+  ],
+  [
+   "Conservada tu versión de /(.+)\\.",
+   "Kept your version of /$1."
+  ],
+  [
+   "(.+) · historial de TU VPS \\(independiente de GitHub\\)",
+   "$t1 · YOUR VPS history (independent of GitHub)"
+  ],
+  [
+   "journal · (\\d+) archivo\\(s\\)",
+   "journal · $1 file(s)"
+  ],
+  [
+   "(\\d+) coincidencia\\(s\\)",
+   "$1 match(es)"
+  ],
+  [
+   "Nodo actual: (.+) · entorno: (.+)",
+   "Current node: $1 · environment: $2"
+  ],
+  [
+   "aviso sync: (.+)",
+   "sync warning: $1"
+  ],
+  [
+   "(LOCAL|GITHUB) → nuevos (\\d+) · cambiados (\\d+) · borrados (\\d+)",
+   "$1 → new $2 · changed $3 · deleted $4"
+  ],
+  [
+   "lote (\\d+)/(\\d+)",
+   "batch $1/$2"
+  ],
+  [
+   "(.+) — en 2º plano \\(puedes seguir usando el panel\\)…",
+   "$t1 — in the background (you can keep using the panel)…"
+  ],
+  [
+   "Enlaces: (.+)",
+   "Links: $1"
+  ],
+  [
+   "(.+): sin enlaces \\(salientes ni entrantes\\) entre lo visible\\. Abre más ramas\\.",
+   "$1: no links (outgoing or incoming) among what's visible. Open more branches."
+  ],
+  [
+   "\\((\\d+) seleccionados\\)",
+   "($1 selected)"
+  ],
+  [
+   "Libres: (.+)\\.",
+   "Free: $1."
+  ],
+  [
+   "¿Enviar a la papelera (\\d+) elemento\\(s\\)\\? Instantáneo y recuperable en \\.bytgon-sync/trash/ \\(vaciar = tú, desde la Terminal\\)\\.",
+   "Send $1 item(s) to the trash? Instant and recoverable in .bytgon-sync/trash/ (emptying = you, from the Terminal)."
+  ],
+  [
+   "(\\d+)/(\\d+) en la papelera — re-escanea para ver el disco respirar\\.",
+   "$1/$2 in the trash — rescan to see the disk breathe."
+  ],
+  [
+   "\"(.+)\" dentro de la central — (\\d+) resultado\\(s\\)",
+   "“$1” on the server — $2 result(s)"
+  ],
+  [
+   "\"(.+)\" en el repo GitHub — (\\d+) resultado\\(s\\)",
+   "“$1” in the GitHub repo — $2 result(s)"
+  ],
+  [
+   "(\\d+) archivo\\(s\\) con \"(.+)\" \\(árbol local\\)",
+   "$1 file(s) with “$2” (local tree)"
+  ],
+  [
+   "(\\d+) archivo\\(s\\) con \"(.+)\"",
+   "$1 file(s) with “$2”"
+  ],
+  [
+   "Dentro de los archivos · (\\d+) coincidencia\\(s\\)",
+   "Inside the files · $1 match(es)"
+  ],
+  [
+   "(.+) — Ctrl\\+V \\(o clic derecho → Pegar\\)",
+   "$t1 — Ctrl+V (or right-click → Paste)"
+  ],
+  [
+   "«(.+)» tiene (\\d+) archivos\\. ¿Copiarla entera igualmente\\?",
+   "“$1” has $2 files. Copy it whole anyway?"
+  ],
+  [
+   "Lo copiado vive en el árbol «(.+)» — ábrelo ahí para pegarlo",
+   "What you copied lives in the “$t1” tree — open it there to paste it"
+  ],
+  [
+   "No puedo pegar «(.+)» dentro de sí misma",
+   "I can't paste “$1” inside itself"
+  ],
+  [
+   "No puedo mover «(.+)» dentro de sí misma",
+   "I can't move “$1” inside itself"
+  ],
+  [
+   "ya existe «(.+)» en el destino",
+   "“$1” already exists in the destination"
+  ],
+  [
+   "(\\d+) listo\\(s\\)",
+   "$1 done"
+  ],
+  [
+   "(\\d+) fallaron",
+   "$1 failed"
+  ],
+  [
+   "(\\d+) movido\\(s\\)",
+   "$1 moved"
+  ],
+  [
+   "(\\d+) restaurado\\(s\\)",
+   "$1 restored"
+  ],
+  [
+   "(\\d+) se quedan \\(choque o sin ruta\\)",
+   "$1 stay (conflict or no path)"
+  ],
+  [
+   "Bajar nivel — volver a «(.+)» · atrás/adelante · clic derecho: historial",
+   "Up one level — back to “$1” · back/forward · right-click: history"
+  ],
+  [
+   "Ordenar por… \\((.+)\\)",
+   "Sort by… ($t1)"
+  ],
+  [
+   "(\\d+) elemento\\(s\\) · (.+)",
+   "$1 item(s) · $t2"
+  ],
+  [
+   "¿Restaurar «(.+)» a su sitio\\? → (.+)",
+   "Restore “$1” to its place? → $2"
+  ],
+  [
+   "En la papelera del SISTEMA el borrado definitivo se hace desde la Terminal \\(así nada grave pasa con un clic\\): rm -rf \"(.+)\"",
+   "In the SYSTEM trash, permanent deletion is done from the Terminal (so nothing serious happens with one click): rm -rf \"$1\""
+  ],
+  [
+   "La papelera del SISTEMA se vacía desde la Terminal \\(a propósito, para que nada grave pase con un clic\\): rm -rf (.+)",
+   "The SYSTEM trash is emptied from the Terminal (on purpose, so nothing serious happens with one click): rm -rf $1"
+  ],
+  [
+   "¿VACIAR la papelera de la central\\? (\\d+) elemento\\(s\\) · (.+) Esto sí es PARA SIEMPRE\\.",
+   "EMPTY the server's trash? $1 item(s) · $2 This really is FOREVER."
+  ],
+  [
+   "¿Restaurar TODO \\((\\d+) elemento\\(s\\)\\) a sus carpetas originales\\? Los que choquen con algo existente se quedan en la papelera \\(te aviso\\)\\.",
+   "Restore EVERYTHING ($1 item(s)) to their original folders? Those that clash with something existing stay in the trash (I'll let you know)."
+  ],
+  [
+   "Archivo binario \\((.+)\\)\\. Restáuralo para trabajar con él\\.",
+   "Binary file ($1). Restore it to work with it."
+  ],
+  [
+   "Buscando «(.+)» dentro de los archivos de la papelera…",
+   "Searching for “$1” inside the files in the trash…"
+  ],
+  [
+   "Buscando… (\\d+)/(\\d+) archivos",
+   "Searching… $1/$2 files"
+  ],
+  [
+   "(\\d+) grande\\(s\\) saltado\\(s\\)",
+   "$1 large one(s) skipped"
+  ],
+  [
+   "Dentro de los archivos · (\\d+) con coincidencias",
+   "Inside the files · $1 with matches"
+  ],
+  [
+   "(\\d+) con error",
+   "$1 with errors"
+  ],
+  [
+   "Nada llamado «(.+)» en esta carpeta — mira abajo la búsqueda por contenido\\.",
+   "Nothing called “$1” in this folder — see the content search below."
+  ],
+  [
+   "Nada llamado «(.+)» en esta carpeta — toca la probeta para buscar DENTRO de los archivos\\.",
+   "Nothing called “$1” in this folder — tap the test tube to search INSIDE the files."
+  ],
+  [
+   "\\(tu panel usa un modelo local; para Files Lab uso tu mejor cloud\\) (.+)",
+   "(your panel uses a local model; for Files Lab I use your best cloud one) $t1"
+  ],
+  [
+   "del panel admin: (\\S+)",
+   "from the admin panel: $1"
+  ],
+  [
+   "elegido para Files Lab: (\\S+)",
+   "chosen for Files Lab: $1"
+  ],
+  [
+   "Central: (.+) ·",
+   "Server: $t1 ·"
+  ],
+  [
+   "Central: (.+)",
+   "Server: $t1"
+  ],
+  [
+   "Conexiones \\(v66\\) GitHub: (.+) Vercel: (.+) Clic para gestionar\\.",
+   "Connections (v66) GitHub: $t1 Vercel: $t2 Click to manage."
+  ],
+  [
+   "espejo \\(modo (.+)\\) — Modo Autónomo: el estado vive en la central",
+   "mirror ($1 mode) — Autonomous Mode: the state lives on the server"
+  ],
+  [
+   "Archivo grande \\((.+)\\): viaja en STREAMING directo a la central, sin diff de contenido\\. El actual se respalda antes \\(backup automático\\)\\.",
+   "Large file ($1): it STREAMS straight to the server, with no content diff. The current one is backed up first (automatic backup)."
+  ],
+  [
+   "Archivo grande \\((.+)\\): viaja en STREAMING directo a la central, sin diff de contenido\\.",
+   "Large file ($1): it STREAMS straight to the server, with no content diff."
+  ],
+  [
+   "\\(base histórica: (\\S*), afinidad (\\S+)\\)",
+   "(historical base: $1, affinity $2)"
+  ],
+  [
+   "analizando (\\d+) archivo\\(s\\) contra (la central \\(árbol local\\)|GitHub)…",
+   "analyzing $1 file(s) against $t2…"
+  ],
+  [
+   "¿Qué hago con este zip \\((\\d+) archivo\\(s\\) dentro\\)\\?",
+   "What do I do with this zip ($1 file(s) inside)?"
+  ],
+  [
+   "HTTP (\\d+) — trozo falló en (.+)",
+   "HTTP $1 — chunk failed at $2"
+  ],
+  [
+   "¿Tirar a la papelera (la carpeta ENTERA|el archivo)\\? (.+) Es instantáneo \\(un solo rename\\) y recuperable en \\.bytgon-sync/trash/\\. Para borrado definitivo: ⌨ Terminal → rm -rf\\.",
+   "Move $t1 to the trash? $2 It's instant (a single rename) and recoverable in .bytgon-sync/trash/. To delete permanently: ⌨ Terminal → rm -rf."
+  ],
+  [
+   "¿Tirar a la papelera (\\d+) elemento\\(s\\)\\? Instantáneo y recuperable en \\.bytgon-sync/trash/\\.",
+   "Move $1 item(s) to the trash? Instant and recoverable in .bytgon-sync/trash/."
+  ],
+  [
+   "¿Borrar (la carpeta \\(y su contenido\\)|el archivo) del repo GitHub\\? (.+) \\(un commit; recuperable desde el Historial\\)",
+   "Delete $t1 from the GitHub repo? $2 (one commit; recoverable from History)"
+  ],
+  [
+   "¿Borrar (\\d+) elemento\\(s\\) del repo GitHub en UN commit\\? \\(recuperable desde Historial\\)",
+   "Delete $1 item(s) from the GitHub repo in ONE commit? (recoverable from History)"
+  ],
+  [
+   "(\\d+) archivo\\(s\\) DISTINTOS siguen sin decisión y se OMITIRÁN\\. ¿Continuar igualmente\\?",
+   "$1 DIFFERENT file(s) still have no decision and will be SKIPPED. Continue anyway?"
+  ],
+  [
+   "(\\d+)/(\\d+) subidos al sistema",
+   "$1/$2 uploaded to the system"
+  ],
+  [
+   "(\\d+) fallaron \\(mira su fila\\)",
+   "$1 failed (check its row)"
+  ],
+  [
+   "Local: (\\d+) subido\\(s\\) por streaming",
+   "Local: $1 uploaded by streaming"
+  ],
+  [
+   "(\\d+) con error \\(mira su fila y el panel de transferencias\\)",
+   "$1 with errors (check its row and the transfers panel)"
+  ],
+  [
+   "El agente va a analizar (\\d+) archivo\\(s\\), uno a uno, sin subir nada\\. ¿Vamos\\?",
+   "The agent will analyze $1 file(s), one by one, without uploading anything. Shall we?"
+  ],
+  [
+   "Selección demasiado grande para un zip en el navegador \\((.+)\\)\\. Desmarca carpetas pesadas o usa la descarga a carpeta\\.",
+   "Selection too large for a zip in the browser ($1). Untick heavy folders or use the download to a folder."
+  ],
+  [
+   "Zip generado con (\\d+) archivo\\(s\\) \\((.+)\\)",
+   "Zip created with $1 file(s) ($2)"
+  ],
+  [
+   "(\\d+) error\\(es\\)",
+   "$1 error(s)"
+  ],
+  [
+   "(\\d+) archivo\\(s\\)",
+   "$1 file(s)"
+  ],
+  [
+   "Commits git de la central \\(rama (.+)\\):",
+   "Git commits on the server (branch $1):"
+  ],
+  [
+   "La central aún no tiene historial propio( \\(sin repo git\\))?: aparecerá según trabajes en Modo Autónomo\\.",
+   "The server has no history of its own yet: it will appear as you work in Autonomous Mode."
+  ],
+  [
+   "Deshacer el commit (\\S+) \\(devuelve SUS archivos al estado anterior\\) ¿Continuar\\? \\(seguro: nunca se pierde historial\\)",
+   "Undo commit $1 (puts ITS files back to their previous state) Continue? (safe: history is never lost)"
+  ],
+  [
+   "Restaurar TODO el árbol del repo al estado del commit (\\S+)\\. Se crea un commit nuevo encima \\(no se borra historial\\)\\. ¿Continuar\\? \\(seguro: nunca se pierde historial\\)",
+   "Restore the WHOLE repo tree to the state of commit $1. A new commit is created on top (no history is deleted). Continue? (safe: history is never lost)"
+  ],
+  [
+   "Revertir SOLO (.+) a su estado anterior a (\\S+) ¿Continuar\\? \\(seguro: nunca se pierde historial\\)",
+   "Revert ONLY $1 to its state before $2 Continue? (safe: history is never lost)"
+  ],
+  [
+   "Hecho \\((\\S+)\\)",
+   "Done ($1)"
+  ],
+  [
+   "¿Hacer de (.+) el Bytgon principal\\? Todo pasará a obedecer a esa copia\\.",
+   "Make $1 the main Bytgon? Everything will follow that copy."
+  ],
+  [
+   "(\\d+) cambio\\(s\\) entrantes pendientes de tu aprobación \\(abajo\\)\\.",
+   "$1 incoming change(s) awaiting your approval (below)."
+  ],
+  [
+   "(?:(OK|Con avisos) — )?Volcado: (\\d+) archivo\\(s\\) en (\\d+) lote\\(s\\)",
+   "$t1 — Pushed: $2 file(s) in $3 batch(es)"
+  ],
+  [
+   "(\\d+) commit\\(s\\)",
+   "$1 commit(s)"
+  ],
+  [
+   "(\\d+) fallaron \\(quedan pendientes: vuelve a Volcar y se reintentan solos\\)",
+   "$1 failed (left pending: Push again and they retry on their own)"
+  ],
+  [
+   "⏭ (\\d+) excluidos por ti",
+   "⏭ $1 excluded by you"
+  ],
+  [
+   "(\\d+) grandes viven solo en la central",
+   "$1 large ones live only on the server"
+  ],
+  [
+   "(\\d+) sin reconciliar \\(haz Traer\\)",
+   "$1 not reconciled (do Pull)"
+  ],
+  [
+   "Traído: (\\d+) aplicado\\(s\\), (\\d+) retenidos para tu aprobación, (\\d+) backup\\(s\\)",
+   "Pulled: $1 applied, $2 held for your approval, $3 backup(s)"
+  ],
+  [
+   "rama (.+)",
+   "branch $1"
+  ],
+  [
+   "sin sincronizar \\(ahead\\): (\\S+)",
+   "not synced (ahead): $1"
+  ],
+  [
+   "por bajar \\(behind\\): (\\S+)",
+   "to pull (behind): $1"
+  ],
+  [
+   "(\\d+) cambios locales sin commitear",
+   "$1 local changes not committed"
+  ],
+  [
+   "Error JS: (.+) \\(línea (\\d+)\\) — mándame este texto y lo arreglo",
+   "JS error: $1 (line $2) — send me this text and I'll fix it"
+  ],
+  [
+   "Promesa rota: (.+)",
+   "Broken promise: $1"
+  ],
+  [
+   "(.+) \\(la central\\)",
+   "$1 (the server)"
+  ],
+  [
+   "No se pudo abrir: (.+)",
+   "Couldn't open: $1"
+  ],
+  [
+   "Subiendo a /(.+)",
+   "Uploading to /$1"
+  ],
+  [
+   "Subiendo a (.+)",
+   "Uploading to $1"
+  ],
+  [
+   "(\\d+)/(\\d+) en la papelera",
+   "$1/$2 in the trash"
+  ],
+  [
+   "Guardado (.+)",
+   "Saved $1"
+  ],
+  [
+   "Nombre del archivo nuevo \\(en (.+)\\):",
+   "New file name (in $1):"
+  ],
+  [
+   "Nombre de la carpeta nueva \\(en (.+)\\):",
+   "New folder name (in $1):"
+  ],
+  [
+   "(\\d+) archivos · (.+)",
+   "$1 files · $t2"
+  ],
+  [
+   "Cargando árbol del (.+)…",
+   "Loading the $1 tree…"
+  ],
+  [
+   "Cargando /(.+)…",
+   "Loading /$1…"
+  ],
+  [
+   "Nada llamado «(.+)» en esta carpeta(.*)",
+   "Nothing called “$1” in this folder$2"
+  ],
+  [
+   "Buscando «(.+)» dentro de los archivos de esta carpeta…",
+   "Searching for “$1” inside this folder's files…"
+  ],
+  [
+   "Sin coincidencias de contenido para «(.+)»\\.",
+   "No content matches for “$1”."
+  ],
+  [
+   "¿Mover (\\d+) elemento\\(s\\) a «(.+)»\\?",
+   "Move $1 item(s) to “$2”?"
+  ],
+  [
+   "Ruta original: (.+)",
+   "Original path: $1"
+  ],
+  [
+   "La papelera (.+) está vacía\\.",
+   "The $1 trash is empty."
+  ],
+  [
+   "Nada llamado «(.+)» en la papelera\\.",
+   "Nothing called “$1” in the trash."
+  ],
+  [
+   "¿Borrar DEFINITIVAMENTE «(.+)»\\? Esto sí es para siempre \\(no habrá papelera que lo salve\\)\\.",
+   "PERMANENTLY delete “$1”? This really is forever (no trash will save it)."
+  ],
+  [
+   "Restaurado → (.+)",
+   "Restored → $1"
+  ],
+  [
+   "Restaurar «(.+)» en la ruta:",
+   "Restore “$1” to the path:"
+  ],
+  [
+   "En la papelera desde (.+) · Restaurar para devolverlo a su sitio\\.",
+   "In the trash since $t1 · Restore to put it back."
+  ],
+  [
+   "(.+) — clic para desplegar",
+   "$1 — click to expand"
+  ],
+  [
+   "en pausa (\\d+)%",
+   "paused $1%"
+  ],
+  [
+   "Reanudar (\\d+) subida\\(s\\) pendiente\\(s\\)",
+   "Resume $1 pending upload(s)"
+  ],
+  [
+   "Reanudando (\\d+) subida\\(s\\) desde donde iban\\.",
+   "Resuming $1 upload(s) from where they were."
+  ],
+  [
+   "No pude leer lo soltado: (.+)",
+   "I couldn't read what was dropped: $1"
+  ],
+  [
+   "Vista… \\((.+)\\)",
+   "View… ($t1)"
+  ],
+  [
+   "Agrupar por…(.*)",
+   "Group by…$1"
+  ],
+  [
+   "Pegar (\\d+) elemento\\(s\\)(.*)",
+   "Paste $1 item(s)$2"
+  ],
+  [
+   "Historial de este (.+)",
+   "History of this $t1"
+  ],
+  [
+   "Análisis: (.+)",
+   "Analysis: $1"
+  ],
+  [
+   "No se pudo analizar: (.+)",
+   "Couldn't analyze: $1"
+  ],
+  [
+   "Cortar \\(mover\\)(.*)",
+   "Cut (move)$1"
+  ],
+  [
+   "Central = \\.bytgon-sync/trash \\(lo que borras en el árbol local\\) · Sistema = (\\S+) \\(lo que borras en / raíz\\)",
+   "Server = .bytgon-sync/trash (what you delete in the local tree) · System = $1 (what you delete at / root)"
+  ],
+  [
+   "¿Tirar a la PAPELERA DEL SISTEMA (la carpeta ENTERA|el archivo)\\? (.+) Instantáneo \\(mv\\) y recuperable en (\\S+)\\.",
+   "Move $t1 to the SYSTEM TRASH? $2 Instant (mv) and recoverable in $3."
+  ]
+ ]
+}

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Bytgon · Browser</title>
+<script src="/assets/api-base.js?v=185"></script>
+<script>
+/* ═══ v144 ☀️🌙 TEMA AUTOSUFICIENTE (patrón v100 · atributo data-bytheme) ═══ */
+document.documentElement.setAttribute('data-byself','bw144');
+document.documentElement.setAttribute('data-bythemebar','1');
+try{ var __m=null;
+  var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  /* el navegador ARRANCA en NOCHE por defecto (inmersivo), respeta la elección global */
+  if(__m==='day') document.documentElement.setAttribute('data-bytheme','day');
+  else document.documentElement.setAttribute('data-bytheme','night');
+}catch(e){ document.documentElement.setAttribute('data-bytheme','night'); }
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.removeItem('by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/')); }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  setTimeout(function(){ try{ el.setAttribute('data-bytheme',next); }catch(e){} },60);
+  try{ var b=document.createElement('div'); BytgonEmoji.setText(b,(next==='night'?'🌙 Noche':'☀️ Día'));
+    b.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:8px 18px;border-radius:999px;font:700 13px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.3);background:'+(next==='night'?'#0D1830':'#fff')+';color:'+(next==='night'?'#EAF2FF':'#0F2136')+';border:1px solid '+(next==='night'?'#2B4570':'#BACDE6');
+    document.body.appendChild(b); setTimeout(function(){ try{b.remove();}catch(_){}} ,1400);
+  }catch(e){}
+}catch(e){}};
+</script>
+<style>
+/* ═══════════════════ NOCHE (base :root) ═══════════════════ */
+:root{
+  --bg:#080C15; --bg2:#0A0F1B; --panel:#101725; --panel2:#0C1220; --panel3:#141E30;
+  --line:#1E2A3E; --line2:#2A3A52; --ink:#E9EFF8; --dim:#8B98AD; --faint:#5A6A84;
+  --cyan:#27D3F5; --blue:#5B8DEF; --violet:#A78BFA; --gold:#F6C453;
+  --ok:#2FBE8F; --warn:#F6B84B; --danger:#F76A6A;
+  --grad:linear-gradient(135deg,#19B6DC,#2F7BDB 52%,#6D4DE0);
+  --grad-soft:linear-gradient(135deg,#19b6dc26,#6d4de026);
+  --mono:ui-monospace,'Cascadia Code','JetBrains Mono',Consolas,monospace;
+  --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --rad:11px; --rad-s:7px; --ease:cubic-bezier(.22,.72,.24,1);
+  --chrome:rgba(13,20,34,.82); --glass:rgba(18,27,45,.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:
+  radial-gradient(1200px 600px at 82% -10%, #14223f55, transparent 60%),
+  radial-gradient(900px 500px at -8% 108%, #3a1f6b44, transparent 55%),
+  var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.hidden{display:none !important}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- login ---------- */
+#login{position:fixed;inset:0;display:grid;place-items:center;z-index:200}
+#login .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:38px 42px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);max-width:380px}
+#login h1{font-size:20px;margin:8px 0 4px;letter-spacing:.3px}
+#login p{color:var(--dim);font-size:13px;margin:0 0 20px}
+.btn{border:1px solid var(--line2);background:var(--panel3);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:600;font-size:14px;transition:.15s var(--ease)}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 24px #2f7bdb44}
+#loginErr{color:var(--danger);font-size:12px;margin-top:12px;min-height:16px}
+
+/* ---------- app grid ---------- */
+#app{display:grid;height:100vh;grid-template-rows:38px 48px 1fr 25px;grid-template-columns:1fr}
+
+/* ===== TAB STRIP ===== */
+#tabstrip{display:flex;align-items:flex-end;gap:5px;padding:5px 8px 0;background:var(--chrome);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#tabstrip::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;min-width:120px;max-width:220px;height:32px;padding:0 8px 0 11px;
+  background:var(--panel2);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;
+  color:var(--dim);font-size:12.5px;cursor:pointer;position:relative;transition:.14s var(--ease);flex:0 0 auto}
+.tab:hover{background:var(--panel3);color:var(--ink)}
+.tab.on{background:var(--panel);color:var(--ink);box-shadow:0 -2px 0 var(--cyan) inset}
+.tab .fav{width:15px;height:15px;border-radius:4px;flex:0 0 auto;object-fit:cover;background:#20304d}
+.tab .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.tab .x{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:12px;opacity:.6;border:0;background:transparent;color:inherit}
+.tab .x:hover{background:#ffffff1a;opacity:1}
+#newtab{flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--dim);font-size:18px;align-self:center}
+#newtab:hover{background:#ffffff14;color:var(--ink)}
+.spin-tab{width:13px;height:13px;border:2px solid var(--line2);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;flex:0 0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ===== CHROME (nav bar) ===== */
+#chrome{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--chrome);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{width:34px;height:34px;border-radius:9px;border:0;background:transparent;color:var(--ink);font-size:16px;display:grid;place-items:center;transition:.13s var(--ease)}
+.nav:hover:not(:disabled){background:#ffffff16}
+.nav:disabled{opacity:.28;cursor:default}
+#omni{flex:1;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:11px;transition:.15s var(--ease)}
+#omni:focus-within{border-color:var(--blue);background:var(--panel);box-shadow:0 0 0 3px #5b8def22}
+#secic{font-size:13px;flex:0 0 auto;opacity:.85}
+#url{flex:1;border:0;background:transparent;color:var(--ink);font-size:13.5px;outline:none}
+#url::placeholder{color:var(--faint)}
+#omni .mini{border:0;background:transparent;color:var(--dim);font-size:14px;padding:2px 4px;border-radius:6px}
+#omni .mini:hover{background:#ffffff14;color:var(--ink)}
+.tool{width:34px;height:34px;border-radius:9px;border:0;background:transparent;color:var(--ink);font-size:15px;display:grid;place-items:center;transition:.13s var(--ease);position:relative}
+.tool:hover{background:#ffffff16}
+.tool.on{background:var(--grad-soft);color:var(--cyan);box-shadow:0 0 0 1px #27d3f544 inset}
+.brandpill{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;background:var(--grad-soft);
+  border:1px solid #6d4de033;font-weight:800;font-size:12px;color:#cfe4ff;margin-left:2px}
+
+/* ===== MAIN ===== */
+#main{position:relative;display:grid;grid-template-columns:0 1fr 0;transition:grid-template-columns .22s var(--ease);overflow:hidden}
+#main.rail{grid-template-columns:246px 1fr 0}
+#main.agent{grid-template-columns:0 1fr 340px}
+#main.rail.agent{grid-template-columns:246px 1fr 340px}
+
+/* rail */
+#rail{overflow:hidden;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.railhd{display:flex;gap:4px;padding:9px 10px 6px}
+.railhd button{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--dim);border-radius:8px;padding:6px;font-size:12px;font-weight:600}
+.railhd button.on{background:var(--grad-soft);color:var(--ink);border-color:#6d4de044}
+.railbody{flex:1;overflow:auto;padding:4px 8px 12px}
+.rli{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--dim)}
+.rli:hover{background:#ffffff0e;color:var(--ink)}
+.rli img{width:16px;height:16px;border-radius:4px;flex:0 0 auto;background:#20304d}
+.rli .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.rli .del{opacity:0;border:0;background:transparent;color:var(--faint);font-size:12px}
+.rli:hover .del{opacity:.7}
+.rli .del:hover{color:var(--danger)}
+.railsearch{margin:2px 2px 8px;width:calc(100% - 4px);border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:7px 10px;font-size:12.5px;outline:none}
+.empty{color:var(--faint);font-size:12px;text-align:center;padding:24px 10px}
+
+/* webview */
+#stage{position:relative;overflow:hidden;background:#0b1220}
+.wv{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1220;display:none}
+.wv.on{display:block}
+#loadbar{position:absolute;top:0;left:0;height:3px;width:0;background:var(--grad);box-shadow:0 0 12px #27d3f5aa;z-index:20;transition:width .3s var(--ease),opacity .4s}
+#loadbar.done{opacity:0;width:100%}
+
+/* start page */
+#start{position:absolute;inset:0;overflow:auto;display:none;flex-direction:column;align-items:center;
+  padding:8vh 20px 40px;background:radial-gradient(900px 480px at 50% -6%, #16264a66, transparent 62%)}
+#start.on{display:flex}
+#start .drg{font-size:66px;filter:drop-shadow(0 10px 26px #27d3f544);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#start h1{font-size:26px;margin:10px 0 2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.3px}
+#start .sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+#bigsearch{width:min(680px,92vw);display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;
+  background:var(--glass);border:1px solid var(--line2);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#bigsearch:focus-within{border-color:var(--blue);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 3px #5b8def22}
+#bigsearch input{flex:1;border:0;background:transparent;color:var(--ink);font-size:16px;outline:none}
+#bigsearch button{border:0;background:var(--grad);color:#fff;width:40px;height:40px;border-radius:11px;font-size:17px}
+.quick{width:min(760px,94vw);margin-top:30px}
+.quick h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);margin:18px 6px 10px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.qcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);cursor:pointer;transition:.15s var(--ease);text-align:center}
+.qcard:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel3)}
+.qcard .ic{font-size:24px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--grad-soft)}
+.qcard img.ic{padding:0;object-fit:cover}
+.qcard .ic.ic-g::before{content:'🌐'}.qcard .ic.ic-s::before{content:'⭐'} /* v200: el emoji vivía dentro del atributo onerror y el convertidor de iconos rompía la comilla (salía un «'\">» suelto) */
+.qcard .lb{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* agent panel */
+#agent{overflow:hidden;background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.aghd{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.aghd .row{display:flex;align-items:center;gap:8px}
+.aghd .drg{font-size:22px}
+.aghd b{font-size:14px}
+.aghd .d{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
+.switch{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim)}
+.tgl{width:38px;height:22px;border-radius:22px;background:var(--line2);position:relative;transition:.18s var(--ease);border:0;flex:0 0 auto}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s var(--ease)}
+.tgl.on{background:var(--ok)}.tgl.on::after{left:18px}
+.agtools{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.agtools button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:600;transition:.14s var(--ease)}
+.agtools button:hover{border-color:var(--blue);background:var(--panel3)}
+#agfeed{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.afi{padding:9px 11px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:12px;animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.afi .u{color:var(--cyan);font-weight:600;word-break:break-all;cursor:pointer}
+.afi .u:hover{text-decoration:underline}
+.afi .n{color:var(--dim);margin-top:2px}
+.afi .tm{color:var(--faint);font-size:10.5px;margin-top:3px}
+.afi.sys{background:var(--grad-soft);border-color:#6d4de033}
+
+/* status */
+#status{display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--chrome);border-top:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+#status .u{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+#status .sello{font-weight:800;color:#cfe4ff;background:var(--grad-soft);padding:2px 9px;border-radius:8px;border:1px solid #6d4de033}
+#status .mode{color:var(--faint)}
+
+/* ---------- overlays ---------- */
+.ov{position:absolute;z-index:60}
+#findbar{top:8px;right:14px;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:6px 8px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#findbar input{border:0;background:var(--panel2);color:var(--ink);border-radius:7px;padding:6px 9px;font-size:13px;outline:none;width:180px}
+#findbar button{border:0;background:transparent;color:var(--dim);font-size:15px;width:28px;height:28px;border-radius:7px}
+#findbar button:hover{background:#ffffff14;color:var(--ink)}
+#findbar .cnt{color:var(--faint);font-size:11px;min-width:34px;text-align:center}
+.sheet{position:absolute;inset:0;z-index:70;background:rgba(6,10,20,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:30px}
+.sheet.on{display:grid}
+.sheetbox{background:var(--panel);border:1px solid var(--line2);border-radius:18px;max-width:820px;width:100%;max-height:100%;
+  display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden}
+.sheetbox .hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sheetbox .hd b{flex:1;font-size:14px}
+.sheetbox .hd button{border:0;background:transparent;color:var(--dim);font-size:18px;width:30px;height:30px;border-radius:8px}
+.sheetbox .hd button:hover{background:#ffffff14;color:var(--ink)}
+.sheetbox .bd{overflow:auto;padding:20px 26px}
+#readerBody{font-size:16px;line-height:1.75;color:#dfe8f6;white-space:pre-wrap;max-width:70ch;margin:0 auto}
+#readerBody h2{font-size:22px;margin:0 0 16px;color:#fff}
+#shotImg{max-width:100%;border-radius:10px;display:block;margin:0 auto}
+.menu{position:absolute;top:44px;right:12px;z-index:80;background:var(--panel);border:1px solid var(--line2);border-radius:13px;padding:6px;min-width:230px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none}
+.menu.on{display:block}
+.menu button{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:9px;font-size:13px;text-align:left}
+.menu button:hover{background:#ffffff12}
+.menu .sep{height:1px;background:var(--line);margin:5px 8px}
+.menu .mrow{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12.5px;color:var(--dim)}
+.menu .mrow .z{margin-left:auto;display:flex;gap:4px;align-items:center}
+.menu .mrow .z button{width:26px;height:26px;padding:0;justify-content:center;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.tst{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:10px 18px;border-radius:12px;font-size:13px;box-shadow:0 16px 44px rgba(0,0,0,.5);animation:pop .25s var(--ease);max-width:80vw}
+.tst.agent{background:linear-gradient(135deg,#122a4a,#1c1440);border-color:#6d4de055}
+
+/* ═══════════════════ DÍA (piel porcelana · vence con ≥2 ids / attr) ═══════════════════ */
+html[data-bytheme="day"]{
+  --bg:#EAF0F8; --bg2:#EEF3FA; --panel:#FFFFFF; --panel2:#F3F7FC; --panel3:#E9F0F9;
+  --line:#D9E3F0; --line2:#C4D3E6; --ink:#132339; --dim:#5B6E86; --faint:#93A4BC;
+  --chrome:rgba(255,255,255,.86); --glass:rgba(255,255,255,.7);
+}
+html[data-bytheme="day"] body{background:
+  radial-gradient(1200px 600px at 82% -10%, #cfe0f7aa, transparent 60%),
+  radial-gradient(900px 500px at -8% 108%, #e3d9f7aa, transparent 55%), var(--bg)}
+html[data-bytheme="day"] #app .tab.on{box-shadow:0 -2px 0 var(--blue) inset}
+html[data-bytheme="day"] #app .wv,html[data-bytheme="day"] #app #stage{background:#fff}
+html[data-bytheme="day"] #app .nav:hover:not(:disabled),
+html[data-bytheme="day"] #app .tool:hover,
+html[data-bytheme="day"] #app #newtab:hover,
+html[data-bytheme="day"] #app .tab .x:hover,
+html[data-bytheme="day"] #app .menu button:hover{background:#0a1c3a0d}
+html[data-bytheme="day"] #app #start{background:radial-gradient(900px 480px at 50% -6%, #cfe0f7aa, transparent 62%)}
+</style>
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<link rel="stylesheet" href="/assets/bytgon-mobile.css?v=200"><!-- v200: el lab en el teléfono y la tablet (rejilla minmax(0,1fr), barras que envuelven o se deslizan, rejilla escalada) -->
+<style id="bl-v215-movil">
+/* v215 · Browser Lab en el teléfono. Antes los paneles laterales (historial y agente) le quitaban su ancho a la página: en 393 px
+   quedaba una tira de 50 px. Ahora se superponen, y la barra de direcciones ocupa su propia fila entera. */
+@media (max-width:760px){
+  #app{grid-template-rows:38px auto minmax(0,1fr) 25px}
+  #chrome{flex-wrap:wrap;row-gap:4px;padding:6px 8px;height:auto}
+  #omni{order:9;flex:1 0 100%;min-width:0}
+  .brandpill{display:none}
+  #main,#main.rail,#main.agent,#main.rail.agent{grid-template-columns:minmax(0,1fr)}
+  #main>#stage{grid-column:1;min-width:0}
+  #main>#rail,#main>#agent{position:absolute;top:0;bottom:0;z-index:6;width:min(88vw,340px);box-shadow:0 0 40px rgba(0,0,0,.35);visibility:hidden;pointer-events:none}
+  #main>#rail{left:0}#main>#agent{right:0;left:auto}
+  #main.rail>#rail,#main.agent>#agent{visibility:visible;pointer-events:auto}
+}
+</style>
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+
+<!-- ░░░ LOGIN ░░░ -->
+<div id="login">
+  <div class="box">
+    <div style="font-size:38px;margin-bottom:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg></div>
+    <h1>Bytgon Browser</h1>
+    <p>Tu navegador propio, en armonía con el agente.</p>
+    <button id="loginBtn" class="btn primary">Entrar con Google</button>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ░░░ APP ░░░ -->
+<div id="app" class="hidden">
+
+  <!-- tabs -->
+  <div id="tabstrip"><button id="newtab" title="Nueva pestaña (Ctrl+T)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg></button></div>
+
+  <!-- chrome -->
+  <div id="chrome">
+    <button class="nav" id="bBack" title="Atrás (Alt+←)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-left"/></svg></button>
+    <button class="nav" id="bFwd" title="Adelante (Alt+→)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-play"/></svg></button>
+    <button class="nav" id="bReload" title="Recargar (Ctrl+R)">⟳</button>
+    <button class="nav" id="bHome" title="Inicio"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-home"/></svg></button>
+    <div id="omni">
+      <span id="secic" title="Estado de seguridad"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg></span>
+      <input id="url" placeholder="Busca o escribe una dirección — el navega contigo" autocomplete="off" spellcheck="false">
+      <button class="mini" id="bStar" title="Guardar en marcadores"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg></button>
+    </div>
+    <button class="tool" id="tFind" title="Buscar en la página (Ctrl+F)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg></button>
+    <button class="tool" id="tReader" title="Modo lectura"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-file"/></svg></button>
+    <button class="tool" id="tDark" title="Oscurecer la web"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-moon"/></svg></button>
+    <button class="tool" id="tShot" title="Captura de pantalla"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-camera"/></svg></button>
+    <button class="tool" id="tRail" title="Marcadores e historial"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-library"/></svg></button>
+    <button class="tool" id="tAgent" title="Panel del agente"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></button>
+    <button class="tool" id="tMenu" title="Menú">⋯</button>
+    <button class="tool" id="tTheme" title="Día / Noche" onclick="byToggleTheme()"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></button>
+  </div>
+
+  <!-- main -->
+  <div id="main">
+    <!-- rail -->
+    <aside id="rail">
+      <div class="railhd">
+        <button id="rbBm" class="on"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-star"/></svg> Marcadores</button>
+        <button id="rbHi"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-clock"/></svg> Historial</button>
+      </div>
+      <div class="railbody" id="railBody"></div>
+    </aside>
+
+    <!-- stage -->
+    <section id="stage">
+      <div id="loadbar"></div>
+      <div id="start" class="on">
+        <div class="drg"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div>
+        <h1>Bytgon Browser</h1>
+        <div class="sub">Navega tú, navega el agente — a la vez, en el mismo cristal.</div>
+        <div id="bigsearch">
+          <span style="font-size:18px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg></span>
+          <input id="bigInput" placeholder="Busca en la web o escribe una URL…" autocomplete="off" spellcheck="false">
+          <button id="bigGo"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-right"/></svg></button>
+        </div>
+        <div class="quick">
+          <h3>Accesos rápidos</h3>
+          <div class="qgrid" id="qTop"></div>
+          <h3>Tus marcadores</h3>
+          <div class="qgrid" id="qBm"></div>
+          <h3>Herramientas Bytgon</h3>
+          <div class="qgrid" id="qByt"></div>
+        </div>
+      </div>
+      <!-- find bar -->
+      <div id="findbar" class="ov hidden">
+        <input id="findInput" placeholder="Buscar en la página…">
+        <span class="cnt" id="findCnt"></span>
+        <button id="findPrev" title="Anterior"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-up"/></svg></button>
+        <button id="findNext" title="Siguiente"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-down"/></svg></button>
+        <button id="findClose" title="Cerrar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button>
+      </div>
+      <!-- reader sheet -->
+      <div id="readerSheet" class="sheet">
+        <div class="sheetbox">
+          <div class="hd"><span><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-file"/></svg></span><b>Modo lectura</b>
+            <button id="readerCopy" title="Copiar">⧉</button>
+            <button id="readerClose"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></div>
+          <div class="bd"><div id="readerBody"></div></div>
+        </div>
+      </div>
+      <!-- screenshot sheet -->
+      <div id="shotSheet" class="sheet">
+        <div class="sheetbox">
+          <div class="hd"><span><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-camera"/></svg></span><b>Captura</b>
+            <button id="shotDl" title="Descargar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg></button>
+            <button id="shotClose"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></div>
+          <div class="bd" id="shotBody"><img id="shotImg" alt=""><div id="shotNote" class="empty"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- agent panel -->
+    <aside id="agent">
+      <div class="aghd">
+        <div class="row"><span class="drg"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></span><b>Bytgon te acompaña</b>
+          <span class="switch">Seguir<button id="followTgl" class="tgl on" title="Seguir al agente en vivo"></button></span>
+        </div>
+        <div class="d">Cuando el agente navegue, lo verás abrirse aquí en vivo. Puedes tomar el volante cuando quieras.</div>
+      </div>
+      <div class="agtools">
+        <button id="agExtract"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-scroll-text"/></svg> Extraer texto</button>
+        <button id="agLinks"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-link"/></svg> Enlaces</button>
+        <button id="agSave"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-save"/></svg> Guardar</button>
+        <button id="agShot"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-camera"/></svg> Captura</button>
+        <button id="agAdmin"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-message-circle"/></svg> Abrir chat</button>
+      </div>
+      <div id="agfeed"></div>
+    </aside>
+  </div>
+
+  <!-- status -->
+  <div id="status">
+    <span class="u" id="stUrl">Listo.</span>
+    <span class="mode" id="stMode">proxy</span>
+    <span class="sello"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkle"/></svg>144</span>
+  </div>
+</div>
+
+<!-- menu -->
+<div class="menu" id="menu">
+  <div class="mrow"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg> Zoom <span class="z"><button id="zOut">－</button><span id="zLbl">100%</span><button id="zIn"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-plus"/></svg></button></span></div>
+  <div class="sep"></div>
+  <button id="mSource"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-receipt"/></svg> Ver código fuente</button>
+  <button id="mCopy"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-link"/></svg> Copiar URL</button>
+  <button id="mNewwin"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-app-window"/></svg> Abrir en pestaña nueva del sistema</button>
+  <div class="sep"></div>
+  <button id="mClearHi"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-brush-cleaning"/></svg> Borrar historial</button>
+  <button id="mHelp"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-circle-help"/></svg> Cómo funciona</button>
+</div>
+
+<div id="toast"></div>
+
+<!-- firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) --><!-- v147: el vigía --><!-- v146: pase de casa -->
+<script>
+'use strict';
+/* ═════════════════════════ Bytgon Browser · v144 ═════════════════════════ */
+const FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey:"TU_FIREBASE_API_KEY", authDomain:"TU-PROYECTO.firebaseapp.com", projectId:"TU-PROYECTO-FIREBASE" };
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- auth ---------- */
+$('#loginBtn').onclick = async ()=>{ try{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }catch(e){ BytgonEmoji.setText($('#loginErr'),e.message); } };
+auth.onAuthStateChanged(u=>{
+  if(u){ $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); boot(); }
+  else { $('#login').classList.remove('hidden'); $('#app').classList.add('hidden'); }
+});
+async function idToken(){ const u=auth.currentUser; if(!u) throw new Error('Sin sesión'); return u.getIdToken(); }
+
+/* ---------- ticket (firma para los GET del iframe) ---------- */
+let TICKET='', TICKET_EXP=0;
+async function ensureTicket(force){
+  if(!force && TICKET && Date.now()<TICKET_EXP-300000) return TICKET;
+  const tok=await idToken();
+  const r=await fetch('/api/browser-proxy?op=ticket',{headers:{Authorization:'Bearer '+tok}});
+  const d=await r.json(); if(!d.ok) throw new Error(d.error||'sin ticket');
+  TICKET=d.ticket; TICKET_EXP=d.exp; return TICKET;
+}
+function b64uEnc(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function proxUrl(abs){ return '/api/browser-proxy?u='+b64uEnc(abs)+'&k='+encodeURIComponent(TICKET); }
+function favUrl(u){ try{ const h=new URL(u).hostname; return proxUrl('https://icons.duckduckgo.com/ip3/'+h+'.ico'); }catch(e){ return ''; } }
+
+/* ---------- normalización (espejo del server) ---------- */
+function normUrl(input){ let s=(input||'').trim(); if(!s) return '';
+  if(/^https?:\/\//i.test(s)) return s;
+  if(/^[\w-]+(\.[\w-]+)+(\/|$|\?|:)/.test(s)) return 'https://'+s;
+  return 'https://duckduckgo.com/html/?q='+encodeURIComponent(s);
+}
+function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
+function isSecure(u){ return /^https:/i.test(u||''); }
+
+/* ---------- estado ---------- */
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let cfg = store.get('bw_cfg', { follow:true, zoom:1 });
+let bookmarks = store.get('bw_bm', []);
+let history_ = store.get('bw_hist', []);
+const BYT_TOOLS = [
+  {ic:'💬',lb:'Panel / Chat',u:'/admin.html'},
+  {ic:'🗂️',lb:'Files Lab',u:'/files-lab.html'},
+  {ic:'🧠',lb:'Cerebro',u:'/brain.html'},
+  {ic:'🗓️',lb:'Task Lab',u:'/task-lab.html'},
+  {ic:'🎨',lb:'Image Studio',u:'/image-studio.html'},
+  {ic:'🚀',lb:'Launch Lab',u:'/deploy-lab.html'},
+];
+const TOP_SITES = [
+  {lb:'Google',u:'https://www.google.com'},{lb:'YouTube',u:'https://www.youtube.com'},
+  {lb:'Wikipedia',u:'https://www.wikipedia.org'},{lb:'GitHub',u:'https://github.com'},
+  {lb:'Reddit',u:'https://www.reddit.com'},{lb:'Hacker News',u:'https://news.ycombinator.com'},
+  {lb:'DuckDuckGo',u:'https://duckduckgo.com'},{lb:'MDN',u:'https://developer.mozilla.org'},
+];
+
+/* ---------- pestañas ---------- */
+let tabs=[], active=null, seq=0;
+const stage=$('#stage'), tabstrip=$('#tabstrip'), startPage=$('#start');
+
+function newTab(url, {activate=true, background=false}={}){
+  const id='t'+(++seq);
+  const ifr=document.createElement('iframe');
+  ifr.className='wv'; ifr.id=id;
+  /* v225 · sin «allow-popups-to-escape-sandbox» (una ventana abierta por la página salía del aislamiento y podía cargar el proxy en el
+     origen del panel) y sin ventanas nuevas: los enlaces «en otra pestaña» ya los recoge el puente y abren una pestaña del propio lab */
+  ifr.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-downloads');
+  ifr.setAttribute('referrerpolicy','no-referrer');
+  ifr.setAttribute('allow','clipboard-write');
+  ifr.onload=()=>{ if(active&&active.id===id) stopLoad(); };
+  stage.appendChild(ifr);
+  const tab={ id, ifr, url:'', title:'Nueva pestaña', fav:'', stack:[], hi:-1, expect:null, zoom:cfg.zoom||1 };
+  tabs.push(tab);
+  renderTabs();
+  if(activate && !background) setActive(tab);
+  if(url) navigate(url,{tab});
+  else if(activate && !background) showStart(true);
+  return tab;
+}
+function closeTab(tab){
+  const i=tabs.indexOf(tab); if(i<0) return;
+  tab.ifr.remove(); tabs.splice(i,1);
+  if(active===tab){ active=null; const n=tabs[i]||tabs[i-1]; if(n) setActive(n); else newTab(''); }
+  renderTabs();
+}
+function setActive(tab){
+  active=tab;
+  tabs.forEach(t=>t.ifr.classList.toggle('on', t===tab));
+  renderTabs();
+  reflectTab();
+}
+function reflectTab(){
+  if(!active) return;
+  $('#url').value = active.url||'';
+  BytgonEmoji.setText($('#stUrl'), active.url || 'Listo.');
+  BytgonEmoji.setText($('#secic'), active.url ? (isSecure(active.url)?'🔒':'⚠️') : '🌐');
+  BytgonEmoji.setText($('#bStar'), bookmarks.some(b=>b.u===active.url)?'★':'☆');
+  $('#bBack').disabled = active.hi<=0;
+  $('#bFwd').disabled = active.hi>=active.stack.length-1;
+  showStart(!active.url);
+  BytgonEmoji.setText($('#zLbl'), Math.round((active.zoom||1)*100)+'%');
+}
+function showStart(on){ startPage.classList.toggle('on', on); if(active) active.ifr.style.visibility = on?'hidden':'visible'; }
+
+function renderTabs(){
+  [...tabstrip.querySelectorAll('.tab')].forEach(e=>e.remove());
+  const nt=$('#newtab');
+  tabs.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='tab'+(t===active?' on':'');
+    el.innerHTML = BytgonEmoji.html((t.loading?'<span class="spin-tab"></span>':`<img class="fav" src="${t.fav||''}" onerror="this.style.visibility='hidden'">`)+
+      `<span class="ttl">${esc(t.title||hostOf(t.url)||'Nueva pestaña')}</span><button class="x" title="Cerrar"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button>`);
+    el.onclick=(e)=>{ if(e.target.classList.contains('x')){ closeTab(t); } else setActive(t); };
+    tabstrip.insertBefore(el, nt);
+  });
+}
+
+/* ---------- navegación ---------- */
+let loadTimer=null;
+function startLoad(){ const b=$('#loadbar'); b.classList.remove('done'); b.style.width='12%';
+  clearInterval(loadTimer); let w=12; loadTimer=setInterval(()=>{ w=Math.min(w+Math.random()*14,88); b.style.width=w+'%'; },350);
+  if(active){ active.loading=true; renderTabs(); } }
+function stopLoad(){ const b=$('#loadbar'); clearInterval(loadTimer); b.style.width='100%'; setTimeout(()=>b.classList.add('done'),150);
+  if(active){ active.loading=false; renderTabs(); } }
+
+async function navigate(input,{tab=active, record=true}={}){
+  if(!tab){ tab=newTab(''); }
+  const url=normUrl(input); if(!url) return;
+  try{ await ensureTicket(); }catch(e){ toast('⚠️ '+e.message); return; }
+  showStart(false);
+  tab.expect=url; tab.url=url;
+  if(record){ tab.stack=tab.stack.slice(0,tab.hi+1); tab.stack.push(url); tab.hi=tab.stack.length-1; }
+  if(tab===active) reflectTab();
+  startLoad();
+  tab.ifr.removeAttribute('srcdoc');
+  tab.ifr.src = proxUrl(url);
+  applyZoomSoon(tab);
+}
+function goBack(){ if(active&&active.hi>0){ active.hi--; const u=active.stack[active.hi]; navSilent(u); } }
+function goFwd(){ if(active&&active.hi<active.stack.length-1){ active.hi++; const u=active.stack[active.hi]; navSilent(u); } }
+function navSilent(u){ active.expect=u; active.url=u; reflectTab(); startLoad(); active.ifr.removeAttribute('srcdoc'); active.ifr.src=proxUrl(u); }
+function reload(){ if(active&&active.url){ startLoad(); active.ifr.removeAttribute('srcdoc'); active.ifr.src=proxUrl(active.url)+'&_='+Date.now(); } }
+
+function pushHistory(url,title){
+  if(!url) return;
+  history_ = history_.filter(h=>h.u!==url);
+  history_.unshift({u:url,t:title||hostOf(url),at:Date.now()});
+  history_=history_.slice(0,600); store.set('bw_hist',history_);
+  if($('#rbHi').classList.contains('on')) renderRail();
+}
+
+/* ---------- puente (mensajes desde el iframe) ---------- */
+window.addEventListener('message',(e)=>{
+  const d=e.data; if(!d||!d.__bytgon) return;
+  const tab = tabs.find(t=>t.ifr && t.ifr.contentWindow===e.source);
+  if(!tab) return;
+  if(d.type==='nav'){
+    const url=d.url||tab.url;
+    tab.url=url; tab.title=BytgonEmoji.text(d.title||hostOf(url)); tab.fav=favUrl(url);
+    if(tab.expect){ // navegación que iniciamos nosotros
+      if(tab.stack[tab.hi]!==url){ tab.stack[tab.hi]=url; }
+      tab.expect=null;
+    } else if(!d.spa){ // clic en enlace dentro de la página
+      tab.stack=tab.stack.slice(0,tab.hi+1); tab.stack.push(url); tab.hi=tab.stack.length-1;
+    } else { tab.stack[tab.hi]=url; }
+    pushHistory(url, tab.title);
+    renderTabs();
+    if(tab===active) reflectTab();
+    if(tab===active) stopLoad();
+  }
+  else if(d.type==='newtab'){ newTab(d.url,{activate:true}); }
+  else if(d.type==='form'){ submitForm(tab,d); }
+  else if(d.type==='reader'){ openReader(d); }
+  else if(d.type==='extract'){ onExtract(d); }
+  else if(d.type==='findResult'){ /* opcional */ }
+});
+async function submitForm(tab,d){
+  try{ await ensureTicket(); startLoad();
+    const tok=await idToken();
+    const r=await fetch('/api/browser-proxy',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},
+      body:JSON.stringify({op:'form',u:b64uEnc(d.url),k:TICKET,method:d.method,data:d.data})});
+    const j=await r.json();
+    if(j.ok){ tab.url=j.url; tab.expect=null; tab.stack=tab.stack.slice(0,tab.hi+1); tab.stack.push(j.url); tab.hi=tab.stack.length-1;
+      tab.ifr.removeAttribute('src'); tab.ifr.srcdoc=j.html; reflectTab(); pushHistory(j.url,hostOf(j.url)); stopLoad(); }
+    else { toast('⚠️ '+(j.error||'formulario')); stopLoad(); }
+  }catch(e){ toast('⚠️ '+e.message); stopLoad(); }
+}
+function rpc(cmd,extra){ if(active&&active.ifr&&active.ifr.contentWindow){ try{ active.ifr.contentWindow.postMessage(Object.assign({__bytgonCmd:1,cmd},extra||{}),'*'); }catch(e){} } }
+
+/* ---------- zoom ---------- */
+function applyZoomSoon(tab){ setTimeout(()=>{ if(tab.zoom&&tab.zoom!==1) rpcTo(tab,'zoom',{v:tab.zoom}); },700); }
+function rpcTo(tab,cmd,extra){ try{ tab.ifr.contentWindow.postMessage(Object.assign({__bytgonCmd:1,cmd},extra||{}),'*'); }catch(e){} }
+function setZoom(z){ if(!active) return; active.zoom=Math.max(.5,Math.min(2.5,z)); cfg.zoom=active.zoom; store.set('bw_cfg',cfg);
+  rpc('zoom',{v:active.zoom}); BytgonEmoji.setText($('#zLbl'),Math.round(active.zoom*100)+'%'); }
+
+/* ---------- marcadores / historial (rail + start) ---------- */
+function toggleBm(){ if(!active||!active.url) return;
+  const i=bookmarks.findIndex(b=>b.u===active.url);
+  if(i>=0){ bookmarks.splice(i,1); toast('Quitado de marcadores'); }
+  else { bookmarks.unshift({u:active.url,t:active.title||hostOf(active.url),at:Date.now()}); toast('★ Guardado'); }
+  store.set('bw_bm',bookmarks); reflectTab(); renderRail(); renderStart();
+}
+let railMode='bm';
+function renderRail(){
+  const body=$('#railBody');
+  const list = railMode==='bm'?bookmarks:history_;
+  const q=($('#railSearch')&&$('#railSearch').value||'').toLowerCase();
+  const items = list.filter(x=>!q || (x.t||'').toLowerCase().includes(q) || (x.u||'').toLowerCase().includes(q));
+  let html = `<input id="railSearch" class="railsearch" placeholder="Filtrar…" value="${esc(q)}">`;
+  if(!items.length) html+=`<div class="empty">${railMode==='bm'?'Sin marcadores aún. Pulsa ☆ en una página.':'Sin historial.'}</div>`;
+  else html += items.map((x,idx)=>`<div class="rli" data-u="${esc(x.u)}"><img src="${favUrl(x.u)}" onerror="this.style.visibility='hidden'"><span class="t" title="${esc(x.u)}">${esc(x.t||hostOf(x.u))}</span><button class="del" data-i="${idx}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></div>`).join('');
+  body.innerHTML=BytgonEmoji.html(html);
+  const si=$('#railSearch'); if(si){ si.oninput=renderRail; si.focus(); si.setSelectionRange(si.value.length,si.value.length); }
+  body.querySelectorAll('.rli').forEach(el=>{
+    el.onclick=(e)=>{ if(e.target.classList.contains('del')){ const i=+e.target.dataset.i; (railMode==='bm'?bookmarks:history_).splice(i,1);
+        store.set(railMode==='bm'?'bw_bm':'bw_hist', railMode==='bm'?bookmarks:history_); renderRail(); renderStart(); }
+      else navigate(el.dataset.u); };
+  });
+}
+function renderStart(){
+  const qTop=$('#qTop'); qTop.innerHTML=BytgonEmoji.html(TOP_SITES.map(s=>`<div class="qcard" data-u="${esc(s.u)}"><img class="ic" src="${favUrl(s.u)}" onerror="this.outerHTML='<div class=\\'ic ic-g\\'></div>'"><span class="lb">${esc(s.lb)}</span></div>`).join(''));
+  const qBm=$('#qBm'); qBm.innerHTML = BytgonEmoji.html(bookmarks.length? bookmarks.slice(0,12).map(b=>`<div class="qcard" data-u="${esc(b.u)}"><img class="ic" src="${favUrl(b.u)}" onerror="this.outerHTML='<div class=\\'ic ic-s\\'></div>'"><span class="lb">${esc(b.t||hostOf(b.u))}</span></div>`).join('') : `<div class="empty" style="grid-column:1/-1">Aún no tienes marcadores.</div>`);
+  const qByt=$('#qByt'); qByt.innerHTML=BytgonEmoji.html(BYT_TOOLS.map(t=>`<div class="qcard" data-byt="${esc(t.u)}"><div class="ic">${t.ic}</div><span class="lb">${esc(t.lb)}</span></div>`).join(''));
+  document.querySelectorAll('#start .qcard').forEach(c=>{
+    c.onclick=()=>{ if(c.dataset.byt) window.open(c.dataset.byt,'_blank','noopener'); else navigate(c.dataset.u); };
+  });
+}
+
+/* ---------- lector / captura ---------- */
+function openReader(d){ $('#readerBody').innerHTML = BytgonEmoji.html(`<h2>${esc(d.title||'')}</h2>`+esc(d.html||'').replace(/\n/g,'<br>')); $('#readerSheet').classList.add('on'); }
+$('#readerClose').onclick=()=>$('#readerSheet').classList.remove('on');
+$('#readerCopy').onclick=()=>{ navigator.clipboard.writeText($('#readerBody').innerText); toast('Copiado'); };
+async function doShot(){
+  if(!active||!active.url){ toast('Abre una página primero'); return; }
+  toast('📸 Capturando…'); $('#shotImg').style.display='none'; $('#shotNote').textContent='Procesando…'; $('#shotSheet').classList.add('on');
+  try{ const tok=await idToken();
+    const r=await fetch('/api/browser-proxy',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({op:'shot',url:active.url,full:true})});
+    const j=await r.json();
+    if(j.ok&&j.base64){ $('#shotImg').src='data:'+(j.type||'image/png')+';base64,'+j.base64; $('#shotImg').style.display='block'; $('#shotNote').textContent=''; }
+    else { BytgonEmoji.setText($('#shotNote'), j.note||j.error||'No se pudo capturar. La captura headless necesita un proveedor (Browserless/ScrapingBee); el navegado normal no lo necesita.'); }
+  }catch(e){ BytgonEmoji.setText($('#shotNote'),e.message); }
+}
+$('#shotClose').onclick=()=>$('#shotSheet').classList.remove('on');
+$('#shotDl').onclick=()=>{ const a=document.createElement('a'); a.href=$('#shotImg').src; a.download='captura-'+hostOf(active.url)+'.png'; a.click(); };
+
+/* ---------- extracción (para el agente / usuario) ---------- */
+let extractMode='text';
+function onExtract(d){
+  if(extractMode==='links'){ const txt=(d.links||[]).map(l=>l.t+' — '+l.h).join('\n'); download('enlaces-'+hostOf(d.url)+'.txt',txt); toast(`🔗 ${d.links.length} enlaces guardados`); }
+  else if(extractMode==='save'){ download('pagina-'+hostOf(d.url)+'.txt','# '+(d.title||'')+'\n'+d.url+'\n\n'+d.text); toast('💾 Página guardada'); }
+  else { navigator.clipboard.writeText(d.text||'').then(()=>toast('🧠 Texto copiado ('+((d.text||'').length)+' car.)')); addFeed('sys','🧠 Texto extraído — '+ (d.title||hostOf(d.url)), d.url); }
+}
+function download(name,txt){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+
+/* ---------- panel del agente + cola en vivo ---------- */
+function addFeed(kind,txt,url){
+  const f=$('#agfeed'); const el=document.createElement('div'); el.className='afi'+(kind==='sys'?' sys':'');
+  el.innerHTML = BytgonEmoji.html((url?`<div class="u">${esc(url)}</div>`:'')+`<div class="n">${esc(txt)}</div><div class="tm">${new Date().toLocaleTimeString()}</div>`);
+  if(url){ el.querySelector('.u').onclick=()=>navigate(url); }
+  f.insertBefore(el,f.firstChild);
+  while(f.children.length>40) f.removeChild(f.lastChild);
+}
+/* v225 · la cola del agente se pregunta cada 2,5 s solo mientras hay movimiento (dos minutos tras su última visita); en calma, cada
+   10 s; con la pestaña oculta, cada 30 s; y ante un fallo (sesión caducada, servidor caído) se espera cada vez más, hasta un minuto.
+   Antes: cada 2,5 s sin parar —más de mil peticiones por hora—, también oculta y también sin sesión. */
+let queueTimer=null, queueHot=0, queueFails=0;
+function queueWait(ok){ return !ok ? Math.min(60000, 2500*Math.pow(2,queueFails)) : (document.hidden ? 30000 : (Date.now()-queueHot<120000 ? 2500 : 10000)); }
+async function pollQueue(){
+  let ok=false;
+  try{ if(auth.currentUser){ ok=await pollQueueOnce(); } }catch(e){}
+  queueFails = ok ? 0 : Math.min(queueFails+1, 6);
+  clearTimeout(queueTimer); queueTimer=setTimeout(pollQueue, queueWait(ok));
+}
+async function pollQueueOnce(){
+  try{ const tok=await auth.currentUser.getIdToken();
+    const r=await fetch('/api/browser-proxy?op=queue',{headers:{Authorization:'Bearer '+tok}});
+    if(!r.ok) return false; const j=await r.json();
+    if((j.items||[]).length) queueHot=Date.now();
+    (j.items||[]).forEach(it=>{
+      addFeed('agent', it.note||'El agente abrió esta página', it.url);
+      if(cfg.follow){
+        // abre en la pestaña activa (o una nueva si estás escribiendo) para que lo VEAS
+        navigate(it.url); toastAgent('🐲 Bytgon abrió: '+hostOf(it.url));
+      } else {
+        toastAgent('🐲 Bytgon navegó a '+hostOf(it.url)+' · pulsa para verlo', it.url);
+      }
+    });
+    return true;
+  }catch(e){ return false; }
+}
+function startQueue(){ clearTimeout(queueTimer); queueHot=Date.now(); queueFails=0; pollQueue(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ clearTimeout(queueTimer); pollQueue(); } });
+
+/* ---------- toasts ---------- */
+function toast(msg){ const t=document.createElement('div'); t.className='tst'; BytgonEmoji.setText(t,msg); $('#toast').appendChild(t); setTimeout(()=>t.remove(),2600); }
+function toastAgent(msg,url){ const t=document.createElement('div'); t.className='tst agent'; BytgonEmoji.setText(t,msg);
+  if(url){ t.style.pointerEvents='auto'; t.style.cursor='pointer'; t.onclick=()=>{ navigate(url); t.remove(); }; }
+  $('#toast').appendChild(t); setTimeout(()=>t.remove(),4200); }
+
+/* ---------- find bar ---------- */
+function openFind(){ $('#findbar').classList.remove('hidden'); $('#findInput').focus(); $('#findInput').select(); }
+function closeFind(){ $('#findbar').classList.add('hidden'); }
+$('#findInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ rpc('find',{q:$('#findInput').value,back:e.shiftKey}); } if(e.key==='Escape') closeFind(); });
+$('#findNext').onclick=()=>rpc('find',{q:$('#findInput').value});
+$('#findPrev').onclick=()=>rpc('find',{q:$('#findInput').value,back:true});
+$('#findClose').onclick=closeFind;
+
+/* ---------- menu ---------- */
+const menu=$('#menu');
+function toggleMenu(){ menu.classList.toggle('on'); }
+document.addEventListener('click',e=>{ if(!menu.contains(e.target)&&e.target!==$('#tMenu')) menu.classList.remove('on'); });
+$('#zIn').onclick=()=>setZoom((active?.zoom||1)+.1);
+$('#zOut').onclick=()=>setZoom((active?.zoom||1)-.1);
+$('#mSource').onclick=async()=>{ if(!active?.url) return; await ensureTicket(); window.open('/api/browser-proxy?op=raw&u='+b64uEnc(active.url)+'&k='+encodeURIComponent(TICKET),'_blank'); menu.classList.remove('on'); };
+$('#mCopy').onclick=()=>{ if(active?.url){ navigator.clipboard.writeText(active.url); toast('🔗 URL copiada'); } menu.classList.remove('on'); };
+$('#mNewwin').onclick=()=>{ if(active?.url) window.open(active.url,'_blank','noopener'); menu.classList.remove('on'); };
+$('#mClearHi').onclick=()=>{ history_=[]; store.set('bw_hist',[]); renderRail(); toast('🧹 Historial borrado'); menu.classList.remove('on'); };
+$('#mHelp').onclick=()=>{ openHelp(); menu.classList.remove('on'); };
+function openHelp(){ $('#readerBody').innerHTML='<h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg> Cómo funciona el Bytgon Browser</h2>'+
+  '<p>Este navegador vive dentro de tu central. Las páginas se cargan a través de un <b>proxy</b> que las reescribe para que se vean aquí como en cualquier navegador (por eso funcionan webs que normalmente bloquean el embebido).</p>'+
+  '<p><b>En armonía con el agente:</b> cuando le pides a Bytgon que investigue o abra algo, verás las páginas abrirse aquí en vivo (interruptor «Seguir» del panel <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg>). Puedes tomar el volante en cualquier momento.</p>'+
+  '<p><b>Atajos:</b> Ctrl+L dirección · Ctrl+T nueva pestaña · Ctrl+W cerrar · Ctrl+R recargar · Ctrl+F buscar · Alt+←/→ atrás/adelante.</p>'+
+  '<p><b>Privacidad y seguridad:</b> las webs se abren aisladas (no pueden leer tu sesión ni tus datos) y se bloquean las redes privadas. La <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-camera"/></svg> captura de páginas con mucho JavaScript usa un proveedor headless si lo tienes configurado; el resto no lo necesita.</p>';
+  $('#readerSheet').classList.add('on'); }
+
+/* ---------- botones chrome ---------- */
+$('#bBack').onclick=goBack; $('#bFwd').onclick=goFwd; $('#bReload').onclick=reload;
+$('#bHome').onclick=()=>{ if(active){ active.url=''; active.stack=[]; active.hi=-1; active.ifr.removeAttribute('src'); reflectTab(); } };
+$('#newtab').onclick=()=>{ newTab(''); $('#url').focus(); };
+$('#bStar').onclick=toggleBm;
+$('#url').addEventListener('keydown',e=>{ if(e.key==='Enter') navigate($('#url').value); });
+$('#url').addEventListener('focus',()=>$('#url').select());
+$('#bigInput').addEventListener('keydown',e=>{ if(e.key==='Enter') navigate($('#bigInput').value); });
+$('#bigGo').onclick=()=>navigate($('#bigInput').value);
+$('#tFind').onclick=()=>{ $('#findbar').classList.contains('hidden')?openFind():closeFind(); };
+$('#tReader').onclick=()=>{ if(active?.url) rpc('reader'); else toast('Abre una página'); };
+$('#tDark').onclick=()=>{ $('#tDark').classList.toggle('on'); rpc('dark',{on:$('#tDark').classList.contains('on')}); };
+$('#tShot').onclick=doShot;
+$('#tMenu').onclick=toggleMenu;
+$('#tRail').onclick=()=>{ $('#main').classList.toggle('rail'); $('#tRail').classList.toggle('on', $('#main').classList.contains('rail')); if($('#main').classList.contains('rail')) renderRail(); };
+$('#tAgent').onclick=()=>{ $('#main').classList.toggle('agent'); $('#tAgent').classList.toggle('on', $('#main').classList.contains('agent')); };
+$('#rbBm').onclick=()=>{ railMode='bm'; $('#rbBm').classList.add('on'); $('#rbHi').classList.remove('on'); renderRail(); };
+$('#rbHi').onclick=()=>{ railMode='hi'; $('#rbHi').classList.add('on'); $('#rbBm').classList.remove('on'); renderRail(); };
+
+/* agent tools */
+$('#followTgl').onclick=()=>{ cfg.follow=!cfg.follow; store.set('bw_cfg',cfg); $('#followTgl').classList.toggle('on',cfg.follow); toast(cfg.follow?'🐲 Seguiré al agente en vivo':'Pausado: te avisaré sin cambiar tu página'); };
+$('#agExtract').onclick=()=>{ if(active?.url){ extractMode='text'; rpc('extract'); } else toast('Abre una página'); };
+$('#agLinks').onclick=()=>{ if(active?.url){ extractMode='links'; rpc('extract'); } else toast('Abre una página'); };
+$('#agSave').onclick=()=>{ if(active?.url){ extractMode='save'; rpc('extract'); } else toast('Abre una página'); };
+$('#agShot').onclick=doShot;
+$('#agAdmin').onclick=()=>window.open('/admin.html','_blank','noopener');
+
+/* ---------- atajos ---------- */
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase(); const mod=e.ctrlKey||e.metaKey;
+  if(mod&&k==='l'){ e.preventDefault(); $('#url').focus(); $('#url').select(); }
+  else if(mod&&k==='t'){ e.preventDefault(); newTab(''); $('#url').focus(); }
+  else if(mod&&k==='w'){ e.preventDefault(); if(active) closeTab(active); }
+  else if(mod&&k==='r'){ e.preventDefault(); reload(); }
+  else if(mod&&k==='f'){ e.preventDefault(); openFind(); }
+  else if(mod&&(k==='+'||k==='=')){ e.preventDefault(); setZoom((active?.zoom||1)+.1); }
+  else if(mod&&k==='-'){ e.preventDefault(); setZoom((active?.zoom||1)-.1); }
+  else if(e.altKey&&k==='arrowleft'){ e.preventDefault(); goBack(); }
+  else if(e.altKey&&k==='arrowright'){ e.preventDefault(); goFwd(); }
+  else if(k==='escape'){ closeFind(); menu.classList.remove('on'); $('#readerSheet').classList.remove('on'); $('#shotSheet').classList.remove('on'); }
+});
+
+/* ---------- boot ---------- */
+let booted=false;
+async function boot(){
+  if(booted) return; booted=true;
+  $('#followTgl').classList.toggle('on', cfg.follow);
+  try{ await ensureTicket(); }catch(e){}   // ticket primero → los favicons cargan en el 1er pintado
+  renderStart();
+  newTab('');            // pestaña inicial → start page
+  startQueue();
+  toast('🐲 Bytgon Browser listo');
+}
+</script>
+</body>
+</html>

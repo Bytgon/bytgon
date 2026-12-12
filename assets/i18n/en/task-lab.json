@@ -1,0 +1,1594 @@
+{
+ "_": {
+  "area": "task-lab",
+  "v": 255,
+  "nota": "Task Lab 2 (task-lab.html, assets/tasklab/). Incluye estados, errores, explicaciones, avisos, diario y Salud que manda el servidor (lib/tl-model.js, tl-engine.js, tl-exec.js, tl-diag.js, tl-notify.js, api/tasklab.js). Lo del usuario (nombres de tareas, notas, instrucciones, lo que escribe el agente) va en \"no\". Fuente: logs/dic/task-lab.py del traductor T2.",
+  "no": [
+   "#tlQuickHint .row:first-child > .muted.small",
+   ".tl-item[data-task] .t",
+   "div.tl-item[data-run] .t",
+   ".tl-live",
+   ".tl-item:has(> .ic use[href$=\"#bsi-calendar\"]) .t",
+   ".tl-item:has(> .ic use[href$=\"#bsi-calendar\"]) .d",
+   ".tl-card .t",
+   ".tl-chip",
+   ".tl-ev",
+   ".tl-table td.nm",
+   ".tl-note h4",
+   ".tl-note .bd",
+   ".tl-note .ft > span:not([style])",
+   ".tl-fchip[data-tag]",
+   "#sTz",
+   "#eTz",
+   "#sCalList .ell",
+   ".sk-dialog:has(.tl-sheet-acts) .hd h3",
+   ".sk-dialog:has(#eName) .hd .sub",
+   ".sk-dialog:not(:has(#rHead)) .tl-pill:not(:has(svg))",
+   ".tl-adv .tl-explain",
+   "#rHead .tl-explain[style]",
+   "#rHead a.tl-pill",
+   "#rHead .tl-pill.mono",
+   ".tl-e:has(> svg use[href$=\"#bsi-bot\"]) .tx",
+   "#nChecks .grow"
+  ],
+  "si": [
+   ".tl-table td.nm > span",
+   ".tl-table td.nm > div"
+  ]
+ },
+ "t": {
+  "domingo": "Sunday",
+  "Domingo": "Sunday",
+  "lunes": "Monday",
+  "Lunes": "Monday",
+  "martes": "Tuesday",
+  "Martes": "Tuesday",
+  "miércoles": "Wednesday",
+  "Miércoles": "Wednesday",
+  "jueves": "Thursday",
+  "Jueves": "Thursday",
+  "viernes": "Friday",
+  "Viernes": "Friday",
+  "sábado": "Saturday",
+  "Sábado": "Saturday",
+  "enero": "January",
+  "Enero": "January",
+  "febrero": "February",
+  "Febrero": "February",
+  "marzo": "March",
+  "Marzo": "March",
+  "abril": "April",
+  "Abril": "April",
+  "mayo": "May",
+  "Mayo": "May",
+  "junio": "June",
+  "Junio": "June",
+  "julio": "July",
+  "Julio": "July",
+  "agosto": "August",
+  "Agosto": "August",
+  "septiembre": "September",
+  "Septiembre": "September",
+  "octubre": "October",
+  "Octubre": "October",
+  "noviembre": "November",
+  "Noviembre": "November",
+  "diciembre": "December",
+  "Diciembre": "December",
+  "Bytgon · Task Lab": "Bytgon · Task Lab",
+  "sin canal": "no channel",
+  "Task Lab": "Task Lab",
+  "Tareas del agente, recordatorios, publicaciones y notas. Se ejecutan a su hora en tu servidor, con el navegador cerrado.": "Agent tasks, reminders, posts and notes. They run on time on your server, even with the browser closed.",
+  "Entrar con Google": "Sign in with Google",
+  "El Task Lab necesita JavaScript.": "Task Lab needs JavaScript.",
+  "Secciones": "Sections",
+  "Nueva tarea: «mañana a las 9 publica el resumen», «cada lunes 8:30…»": "New task: “tomorrow at 9 publish the summary”, “every Monday 8:30…”",
+  "Alta rápida": "Quick add",
+  "Avisos": "Notifications",
+  "Nueva": "New",
+  "Hoy": "Today",
+  "Calendario": "Calendar",
+  "Agenda": "Agenda",
+  "Tablero": "Board",
+  "Ejecuciones": "Runs",
+  "Historial": "History",
+  "Notas": "Notes",
+  "Salud": "Health",
+  "Ajustes": "Settings",
+  "Agente": "Agent",
+  "Publicación": "Post",
+  "Recordatorio": "Reminder",
+  "Comprobación": "Check",
+  "Sin conexión": "Offline",
+  "No llegan cambios en vivo: reintentando": "Live updates aren't arriving: retrying",
+  "Planificador parado": "Scheduler stopped",
+  "Este proceso no dirige el planificador. Abre Salud.": "This process isn't running the scheduler. Open Health.",
+  "Planificador activo": "Scheduler active",
+  "Planificador residente activo": "Resident scheduler active",
+  "Activo": "Active",
+  "Tarea del agente": "Agent task",
+  "Intro abre el formulario ya relleno": "Enter opens the form already filled in",
+  "No veo un cuándo en la frase (prueba «mañana a las 9», «cada lunes 8:30», «en 20 minutos»). Intro abre el formulario con este texto.": "I can't see a “when” in that sentence (try “tomorrow at 9”, “every Monday 8:30”, “in 20 minutes”). Enter opens the form with this text.",
+  "Recordatorio creado": "Reminder created",
+  "Falta reiniciar Bytgon": "Bytgon needs a restart",
+  "No se pudo cargar el Task Lab": "Couldn't load Task Lab",
+  "La página ya es la nueva, pero el servidor en marcha sigue siendo el anterior. Reinicia el servicio (sudo systemctl restart bytgon) y recarga.": "The page is already the new one, but the running server is still the old one. Restart the service (sudo systemctl restart bytgon) and reload.",
+  "No se pudo cargar": "Couldn't load it",
+  "El servidor aún no tiene el Task Lab nuevo: falta reiniciar Bytgon.": "The server doesn't have the new Task Lab yet: Bytgon needs a restart.",
+  "Falta reiniciar Bytgon para dejarlo fijo.": "Bytgon needs a restart to make this stick.",
+  "El planificador nuevo se ha puesto en marcha al abrir esta página, pero el servidor todavía no arranca con él: tras un reinicio no despertaría solo. Reinicia el servicio una vez (": "The new scheduler started when you opened this page, but the server doesn't start with it yet: after a restart it wouldn't wake up on its own. Restart the service once (",
+  "No hay ningún proveedor de IA con key en este servidor.": "There's no AI provider with a key on this server.",
+  "No hay ningún proveedor de IA con key en este servidor. Añade una en el panel → Proveedor de IA (la más sencilla: Bytgon API Router).": "There's no AI provider with a key on this server. Add one in the panel → AI provider (the easiest: Bytgon API Router).",
+  "proveedor desconocido": "unknown provider",
+  "falta el modelo": "model missing",
+  "no está en el catálogo del proveedor": "not in the provider's catalog",
+  "ChatGPT · tu plan": "ChatGPT · your plan",
+  "Las tareas del agente quedarán bloqueadas hasta que añadas una en el panel → Proveedor de IA (la más sencilla: Bytgon API Router). Los recordatorios y las comprobaciones funcionan igual.": "Agent tasks will stay blocked until you add a key in the panel → AI provider (the easiest: Bytgon API Router). Reminders and checks work as usual.",
+  "Abrir el panel": "Open the panel",
+  "Se han traído": "Imported",
+  "tarea(s) del planificador anterior, con su historial y sin las API keys que llevaban copiadas (ya no hacen falta: las pone el servidor).": "task(s) from the previous scheduler, with their history and without the API keys they had copied (they aren't needed anymore: the server provides them).",
+  "En marcha": "Started",
+  "Continúa desde donde lo dejó": "Picks up where it left off",
+  "Reintentando": "Retrying",
+  "En pausa": "Paused",
+  "Reanudada": "Resumed",
+  "Cancelar la ejecución": "Cancel the run",
+  "Se detiene lo que está haciendo ahora. Lo ya hecho no se deshace.": "Whatever it's doing now stops. What's already done isn't undone.",
+  "Cancelar ejecución": "Cancel run",
+  "Seguir": "Keep going",
+  "Ejecución cancelada": "Run cancelled",
+  "Aprobada": "Approved",
+  "Rechazada": "Rejected",
+  "Se salta la próxima": "The next one will be skipped",
+  "Copia creada (en pausa)": "Copy created (paused)",
+  "Tarea eliminada": "Task deleted",
+  "Reintentar ya": "Retry now",
+  "Aprobar": "Approve",
+  "Rechazar": "Reject",
+  "Pendientes hoy": "Due today",
+  "nada más por hoy": "nothing else today",
+  "Completadas hoy": "Completed today",
+  "Gasto de hoy": "Today's spending",
+  "Puntualidad": "Punctuality",
+  "retraso del 95 % de los arranques": "95th-percentile start delay",
+  "Necesitan tu atención": "Need your attention",
+  "En curso": "In progress",
+  "Lo que queda de hoy": "Rest of today",
+  "Evento": "Event",
+  "Nada más por hoy": "Nothing else today",
+  "Escribe arriba «mañana a las 9…» o pulsa": "Type “tomorrow at 9…” above or tap",
+  "Ya ejecutado hoy": "Already run today",
+  "Próximos 7 días": "Next 7 days",
+  "trabajando…": "working…",
+  "Mes": "Month",
+  "Semana": "Week",
+  "Día": "Day",
+  "Publicaciones": "Posts",
+  "Recordatorios": "Reminders",
+  "Comprobaciones": "Checks",
+  "Calendarios externos": "External calendars",
+  "Lun": "Mon",
+  "Mar": "Tue",
+  "Mié": "Wed",
+  "Jue": "Thu",
+  "Vie": "Fri",
+  "Sáb": "Sat",
+  "Dom": "Sun",
+  "mié": "Wed",
+  "sáb": "Sat",
+  "ene": "Jan",
+  "feb": "Feb",
+  "mar": "Mar",
+  "abr": "Apr",
+  "may": "May",
+  "jun": "Jun",
+  "jul": "Jul",
+  "ago": "Aug",
+  "sept": "Sep",
+  "sep": "Sep",
+  "oct": "Oct",
+  "nov": "Nov",
+  "dic": "Dec",
+  "Ese momento ya ha pasado": "That time has already passed",
+  "Programadas": "Scheduled",
+  "Requieren atención": "Need attention",
+  "Terminadas": "Finished",
+  "cada tarea, en su estado real": "each task, in its real state",
+  "Arrastra a «En pausa» para pausar, a «Programadas» para reanudar o a «En curso» para ejecutar ya": "Drag to “Paused” to pause, to “Scheduled” to resume or to “In progress” to run it now",
+  "Ese cambio no aplica a esta tarea: ábrela para ver sus opciones": "That change doesn't apply to this task: open it to see its options",
+  "cada intento, con su diario, su coste y su resultado": "every attempt, with its log, its cost and its result",
+  "Completadas": "Completed",
+  "Con problema": "With problems",
+  "Buscar por tarea o modelo": "Search by task or model",
+  "Tarea": "Task",
+  "Cuándo": "When",
+  "Duración": "Duration",
+  "Coste": "Cost",
+  "puntual": "on time",
+  "en curso": "in progress",
+  "sin IA": "no AI",
+  "Sin ejecuciones": "No runs",
+  "Aquí verás cada intento de tus tareas: cuándo arrancó, qué hizo paso a paso, cuánto costó y si de verdad cumplió.": "Here you'll see every attempt of your tasks: when it started, what it did step by step, what it cost and whether it really got the job done.",
+  "se guardan en tu servidor: las mismas en todos tus dispositivos": "saved on your server: the same on all your devices",
+  "Nota": "Note",
+  "Buscar en las notas": "Search notes",
+  "Ninguna nota coincide": "No notes match",
+  "Aún no hay notas": "No notes yet",
+  "Ideas, enlaces, listas con casillas (": "Ideas, links, checklists (",
+  ")… y de una nota a una tarea programada en un toque.": ")… and from a note to a scheduled task in one tap.",
+  "- [ ] así": "- [ ] like this",
+  "Nota recuperada": "Note restored",
+  "nota": "note",
+  "el planificador vive en tu servidor: no depende de que haya un navegador abierto": "the scheduler lives on your server: it doesn't need a browser to be open",
+  "Planificador": "Scheduler",
+  "Parado": "Stopped",
+  "Próximo despertar": "Next wake-up",
+  "no hay nada programado": "nothing is scheduled",
+  "En curso / en cola": "In progress / queued",
+  "Retraso típico": "Typical delay",
+  "aún sin datos": "no data yet",
+  "Probar el sistema, de menos a más": "Test the system, step by step",
+  "Probar todo lo gratuito": "Test everything that's free",
+  "Proveedores de IA": "AI providers",
+  "con key": "with key",
+  "sin key": "no key",
+  "En «automático» se usará:": "In “automatic” it will use:",
+  "Servidor": "Server",
+  "El agente se llama por": "The agent is called via",
+  "Secreto interno": "Internal secret",
+  "presente": "present",
+  "falta": "missing",
+  "Disco libre": "Free disk",
+  "Ejecuciones guardadas": "Saved runs",
+  "con coste": "costs money",
+  "Probando…": "Testing…",
+  "Esta prueba hace una llamada real al modelo con todo el contexto del agente: cuesta lo que una respuesta corta del chat.": "This test makes a real call to the model with the agent's full context: it costs as much as a short chat reply.",
+  "Ahora no": "Not now",
+  "valen para todas las tareas; cada una puede afinar los suyos": "they apply to every task; each one can fine-tune its own",
+  "IA de las tareas": "AI for tasks",
+  "Proveedor por defecto": "Default provider",
+  "Automático (el último que usaste en el chat)": "Automatic (the last one you used in the chat)",
+  "Modelo por defecto": "Default model",
+  "el del chat": "the chat's",
+  "Ahora mismo, una tarea en «automático» usaría:": "Right now, a task set to “automatic” would use:",
+  "Intentos por ejecución": "Attempts per run",
+  "Tareas a la vez": "Tasks at once",
+  "Tiempo máximo (min)": "Time limit (min)",
+  "Tope de gasto por ejecución ($)": "Spending cap per run ($)",
+  "sin tope": "no cap",
+  "Si el servidor estaba parado a su hora": "If the server was down at its time",
+  "Ejecutar una vez al volver": "Run once when it's back",
+  "Omitir y esperar a la siguiente": "Skip and wait for the next one",
+  "Cuando una tarea falla del todo": "When a task fails completely",
+  "Cuando se bloquea": "When it gets blocked",
+  "sin saldo, sin key, modelo retirado, necesita tu aprobación": "no balance, no key, model retired, needs your approval",
+  "Cuando queda incompleta": "When it's left incomplete",
+  "Cuando se completa": "When it completes",
+  "Cuando empieza": "When it starts",
+  "Recordatorios a su hora": "Reminders on time",
+  "En este dispositivo (push del navegador)": "On this device (browser push)",
+  "llega con la pestaña cerrada": "arrives with the tab closed",
+  "Activar aquí": "Turn on here",
+  "Falta configurar el correo": "Email isn't set up yet",
+  "correo de destino": "destination email",
+  "Empareja el bot en el panel": "Pair the bot in the panel",
+  "ntfy": "ntfy",
+  "Escribe un tema": "Type a topic",
+  "tema (topic) de ntfy": "ntfy topic",
+  "Webhook (Discord, Slack u otro)": "Webhook (Discord, Slack or other)",
+  "Pega la URL": "Paste the URL",
+  "listo": "ready",
+  "Zona horaria y calendarios": "Time zone and calendars",
+  "Tu zona horaria": "Your time zone",
+  "Las tareas nuevas nacen en esta zona: «cada día a las 08:00» sigue siendo las 08:00 cuando cambia la hora.": "New tasks are created in this zone: “every day at 08:00” stays at 08:00 when the clocks change.",
+  "Ver tus tareas en Google / Apple / Outlook": "See your tasks in Google / Apple / Outlook",
+  "cargando…": "loading…",
+  "Suscríbete a este enlace. Es propio del calendario: no da acceso a nada más.": "Subscribe to this link. It belongs to the calendar only: it gives access to nothing else.",
+  "Cambiar el enlace": "Change the link",
+  "(el anterior deja de valer).": "(the old one stops working).",
+  "Ver tus calendarios aquí": "See your calendars here",
+  "dirección .ics de tu calendario": "your calendar's .ics address",
+  "Ninguno todavía.": "None yet.",
+  "Datos": "Data",
+  "Exportar tareas, notas y ejecuciones": "Export tasks, notes and runs",
+  "un archivo JSON, sin ninguna API key (las tareas no las guardan)": "a JSON file, without any API key (tasks don't store them)",
+  "Papelera de tareas": "Task trash",
+  "Recuperar…": "Restore…",
+  "Aviso de prueba enviado": "Test notification sent",
+  "no disponible": "not available",
+  "Enlace copiado": "Link copied",
+  "Cambiar el enlace del calendario": "Change the calendar link",
+  "El enlace actual dejará de funcionar en las aplicaciones donde lo tengas puesto.": "The current link will stop working in the apps where you've added it.",
+  "Cambiar": "Change",
+  "Enlace nuevo generado": "New link generated",
+  "Mi calendario": "My calendar",
+  "Calendario añadido": "Calendar added",
+  "Recuperada (en pausa)": "Restored (paused)",
+  "Este navegador no admite avisos push": "This browser doesn't support push notifications",
+  "Has bloqueado los avisos de este sitio en el navegador": "You've blocked notifications from this site in your browser",
+  "Avisos activados en este dispositivo": "Notifications enabled on this device",
+  "El agente hace el trabajo a esa hora": "The agent does the work at that time",
+  "Solo te avisa; sin IA y sin coste": "Just reminds you; no AI and no cost",
+  "Publicación en redes": "Social media post",
+  "Publica directamente, sin IA": "Posts directly, without AI",
+  "Comprobación web": "Web check",
+  "Vigila que una dirección responde; sin IA": "Watches that an address responds; no AI",
+  "Flujo: investigar → redactar → revisar → publicar": "Flow: research → draft → review → publish",
+  "cuatro pasos encadenados, con comprobación final": "four chained steps, with a final check",
+  "lo último que ha pasado con tus tareas": "the latest on your tasks",
+  "Sin avisos": "No notifications",
+  "Aquí aparecerá lo que falle, se bloquee o necesite tu aprobación.": "Anything that fails, gets blocked or needs your approval will show up here.",
+  "Esa tarea ya no existe": "That task no longer exists",
+  "Ejecutar ahora": "Run now",
+  "Saltar la próxima": "Skip the next one",
+  "Horario": "Schedule",
+  "Próxima": "Next",
+  "Hechas / intentos": "Done / attempts",
+  "Gasto acumulado": "Total spent",
+  "Tope por ejecución": "Cap per run",
+  "modelo por defecto": "default model",
+  "sin proveedor": "no provider",
+  "Ya hecho en esta ejecución (no se repetirá)": "Already done in this run (it won't be repeated)",
+  "Instrucción": "Instruction",
+  "Todavía no se ha ejecutado.": "It hasn't run yet.",
+  "usuario": "user",
+  "migración": "migration",
+  "Qué quieres programar": "What do you want to schedule",
+  "Llamar al gestor": "Call the accountant",
+  "La web responde": "The website responds",
+  "Informe diario de ventas": "Daily sales report",
+  "Instrucción para el agente": "Instruction for the agent",
+  "Escríbela como se la pedirías en el chat, con el resultado que esperas. Ejemplo: «Investiga las novedades de hoy sobre X, escribe una noticia de 600 palabras con fuentes y publícala en el blog».": "Write it as you'd ask in the chat, with the result you expect. Example: “Research today's news about X, write a 600-word article with sources and publish it on the blog”.",
+  "Se ejecuta en una conversación nueva: di todo lo que necesita saber.": "It runs in a new conversation: say everything it needs to know.",
+  "Notas (opcional)": "Notes (optional)",
+  "Dirección que hay que comprobar": "Address to check",
+  "Debe contener (opcional)": "Must contain (optional)",
+  "Respuesta esperada": "Expected response",
+  "Correcta (2xx)": "Success (2xx)",
+  "200 exacto": "Exactly 200",
+  "Redirección (3xx)": "Redirect (3xx)",
+  "Redes": "Networks",
+  "Conecta cada red en el panel → Redes sociales.": "Connect each network in the panel → Social networks.",
+  "Tipo": "Type",
+  "Reel / Short": "Reel / Short",
+  "Solo texto": "Text only",
+  "Privacidad": "Privacy",
+  "Pública": "Public",
+  "No listada": "Unlisted",
+  "Privada": "Private",
+  "Solo yo (TikTok)": "Only me (TikTok)",
+  "Dirección del vídeo o la imagen": "Video or image address",
+  "https://… o un archivo del proyecto: assets/…": "https://… or a project file: assets/…",
+  "Título": "Title",
+  "Una vez": "Once",
+  "Se repite": "Repeats",
+  "Cada cierto tiempo": "Every so often",
+  "Cron": "Cron",
+  "Hora": "Time",
+  "Frecuencia": "Frequency",
+  "Cada día": "Every day",
+  "De lunes a viernes": "Monday to Friday",
+  "Ciertos días de la semana": "Certain days of the week",
+  "Un día de cada mes": "One day each month",
+  "Cada hora": "Every hour",
+  "En el minuto": "At minute",
+  "Día del mes": "Day of the month",
+  "Cada": "Every",
+  "Unidad": "Unit",
+  "minutos": "minutes",
+  "horas": "hours",
+  "días": "days",
+  "Expresión cron (minuto hora día mes día-de-la-semana)": "Cron expression (minute hour day month day-of-week)",
+  "En la zona horaria de abajo. Ejemplos:": "In the time zone below. Examples:",
+  "cada 15 min ·": "every 15 min ·",
+  "laborables a las 14:30.": "weekdays at 14:30.",
+  "Zona horaria": "Time zone",
+  "Con qué IA": "Which AI",
+  "Automático": "Automatic",
+  "el modelo por defecto del proveedor": "the provider's default model",
+  "Si mi modelo deja de existir, usar el modelo por defecto del proveedor en vez de bloquearse": "If my model stops existing, use the provider's default model instead of getting blocked",
+  "Cómo se sabe que ha salido bien": "How we know it went well",
+  "Me fío del agente (sin comprobación)": "I trust the agent (no check)",
+  "La dirección que devuelva tiene que responder": "The address it returns must respond",
+  "Esta dirección tiene que responder": "This address must respond",
+  "Este archivo tiene que existir": "This file must exist",
+  "El resultado tiene que contener un texto": "The result must contain a text",
+  "y debe contener este texto (opcional)": "and must contain this text (optional)",
+  "ruta dentro del proyecto, p. ej. tmp/informe.md": "path inside the project, e.g. tmp/report.md",
+  "texto que debe aparecer en el resultado": "text that must appear in the result",
+  "Para todo lo que publique o envíe algo, elige una comprobación: «completada» significará que el resultado existe de verdad.": "For anything that publishes or sends something, choose a check: “completed” will mean the result really exists.",
+  "Pasos siguientes (flujo)": "Next steps (flow)",
+  "Plantilla": "Template",
+  "Quitar paso": "Remove step",
+  "Qué hace este paso (recibe el resultado del anterior)": "What this step does (it receives the previous one's result)",
+  "Esperar mi aprobación antes": "Wait for my approval first",
+  "esperar": "wait",
+  "min": "min",
+  "Añadir paso": "Add step",
+  "Límites, reintentos y más": "Limits, retries and more",
+  "Intentos si falla": "Attempts if it fails",
+  "Tope de gasto ($)": "Spending cap ($)",
+  "Máximo de ejecuciones": "Maximum runs",
+  "sin límite": "no limit",
+  "Hasta": "Until",
+  "Ejecutar al volver": "Run when it's back",
+  "Omitir": "Skip",
+  "Pedir mi aprobación antes de cada ejecución": "Ask for my approval before each run",
+  "Etiquetas": "Tags",
+  "blog, ventas": "blog, sales",
+  "— sin key": "— no key",
+  "(comprobado en el catálogo)": "(checked in the catalog)",
+  "— en «automático» se decide en cada ejecución": "— in “automatic” it's decided on each run",
+  "Se ejecutará con": "It will run with",
+  "Disponibles:": "Available:",
+  "Redactar → revisar → publicar y verificar": "Draft → review → publish and verify",
+  "tres pasos tras tu instrucción (que hace de investigación)": "three steps after your instruction (which works as the research)",
+  "Quitar todos los pasos": "Remove all steps",
+  "Redactar": "Draft",
+  "Revisar": "Review",
+  "Publicar y verificar": "Publish and verify",
+  "Con las fuentes y los datos del paso anterior, redacta el texto completo. Empieza por una respuesta directa, cita las fuentes con su enlace y no inventes cifras. Déjalo guardado como BORRADOR (no publiques todavía) y devuelve su identificador.": "Using the sources and data from the previous step, write the full text. Start with a direct answer, cite the sources with their links and don't make up figures. Leave it saved as a DRAFT (don't publish yet) and return its identifier.",
+  "Revisa el borrador del paso anterior: comprueba cada dato contra su fuente, corrige estilo y ortografía, y confirma que no falta nada de lo pedido. Devuelve el identificador del borrador ya corregido y un resumen de los cambios.": "Review the draft from the previous step: check every fact against its source, fix style and spelling, and confirm nothing that was asked for is missing. Return the identifier of the corrected draft and a summary of the changes.",
+  "Publica el borrador revisado del paso anterior. Después abre su dirección pública y comprueba que responde y muestra el contenido. Devuelve la dirección pública como artefacto de tipo \"url\".": "Publish the reviewed draft from the previous step. Then open its public address and check that it responds and shows the content. Return the public address as an artifact of type \"url\".",
+  "Investiga el tema: [escribe aquí el tema]. Reúne fuentes fiables y recientes con su enlace, los datos clave y las fechas. Devuelve un informe breve con todo ello para el paso de redacción.": "Research the topic: [write the topic here]. Gather reliable, recent sources with their links, the key facts and the dates. Return a short report with all of it for the drafting step.",
+  "Ponle un nombre": "Give it a name",
+  "Nueva tarea": "New task",
+  "Editar tarea": "Edit task",
+  "Guardada": "Saved",
+  "Empieza": "Starts",
+  "Modelo:": "Model:",
+  "(elegido en automático)": "(chosen automatically)",
+  "Lo que pidió": "What it asked for",
+  "Lo que devolvió": "What it returned",
+  "Lo que devolvió (recortado)": "What it returned (trimmed)",
+  "Tanda cortada por límite de pasos o de tiempo: sigue en la siguiente": "Batch cut short by the step or time limit: it continues in the next one",
+  "Esa ejecución ya no existe": "That run no longer exists",
+  "lanzada a mano": "started manually",
+  "reintento": "retry",
+  "continuación": "continuation",
+  "retomada tras reinicio": "resumed after a restart",
+  "desbloqueada": "unblocked",
+  "reintento a mano": "manual retry",
+  "Trabajando…": "Working…",
+  "El agente dio el trabajo por hecho; esta tarea no tiene comprobación automática.": "The agent considered the work done; this task has no automatic check.",
+  "Prevista": "Scheduled for",
+  "Empezó": "Started",
+  "Tokens": "Tokens",
+  "Abrir la tarea": "Open the task",
+  "Paso a paso": "Step by step",
+  "Sin eventos registrados.": "No events recorded.",
+  "Ejecución": "Run",
+  "una herramienta": "a tool",
+  "Título (opcional)": "Title (optional)",
+  "Escribe aquí. Una lista con casillas: «- [ ] comprar dominio».": "Write here. A checklist: “- [ ] buy domain”.",
+  "Fijar arriba": "Pin to top",
+  "etiquetas, separadas por comas": "tags, separated by commas",
+  "Otro dispositivo había cambiado esta nota: su versión se ha guardado como copia": "Another device had changed this note: its version was saved as a copy",
+  "Nota eliminada": "Note deleted",
+  "Convertir en tarea": "Turn into a task",
+  "Nueva nota": "New note",
+  "Programada": "Scheduled",
+  "En cola": "Queued",
+  "Ejecutándose": "Running",
+  "Esperando aprobación": "Awaiting approval",
+  "Bloqueada": "Blocked",
+  "Incompleta": "Incomplete",
+  "Pausada": "Paused",
+  "Completada": "Completed",
+  "Fallida": "Failed",
+  "Cancelada": "Cancelled",
+  "Caducada": "Expired",
+  "Interrumpida": "Interrupted",
+  "Omitida": "Skipped",
+  "El intento anterior falló": "The previous attempt failed",
+  "En cola: empieza en cuanto haya un hueco.": "Queued: it starts as soon as there's a free slot.",
+  "Esperando tu aprobación para ejecutarse.": "Waiting for your approval to run.",
+  "En pausa.": "Paused.",
+  "Completada.": "Completed.",
+  "Falló": "Failed",
+  "Cancelada.": "Cancelled.",
+  "Se pasó su hora sin llegar a ejecutarse.": "Its time passed without it running.",
+  "Marca al menos una red social": "Tick at least one social network",
+  "Falta la URL del vídeo o de la imagen": "The video or image URL is missing",
+  "El medio tiene que ser una dirección http(s) o un archivo del proyecto (assets/…)": "The media has to be an http(s) address or a project file (assets/…)",
+  "Falta la URL que hay que comprobar": "The URL to check is missing",
+  "La URL a comprobar tiene que empezar por http:// o https://": "The URL to check has to start with http:// or https://",
+  "Comprobación del resultado: falta una URL válida": "Result check: a valid URL is missing",
+  "Comprobación del resultado: ruta de archivo no válida": "Result check: invalid file path",
+  "Comprobación del resultado: falta el texto esperado": "Result check: the expected text is missing",
+  "Un flujo admite como máximo 12 pasos": "A flow allows 12 steps at most",
+  "Falta qué publicar y en qué redes": "What to post and on which networks is missing",
+  "Escribe la instrucción para el agente": "Write the instruction for the agent",
+  "La fecha de «hasta» no es válida": "The “until” date isn't valid",
+  "La fecha de «hasta» ya ha pasado": "The “until” date has already passed",
+  "La primera ejecución cae después de la fecha de «hasta»: no llegará a ejecutarse": "The first run falls after the “until” date: it will never run",
+  "creada en pausa": "created paused",
+  "El proveedor tardó demasiado en responder": "The provider took too long to respond",
+  "Se reintenta solo. Si se repite, prueba otro modelo o proveedor.": "It retries on its own. If it happens again, try another model or provider.",
+  "La ejecución se quedó sin dar señales de vida": "The run stopped giving signs of life",
+  "Se reintenta solo desde el último punto guardado.": "It retries on its own from the last saved point.",
+  "Se cortó la conexión con el agente a mitad de trabajo": "The connection to the agent dropped mid-work",
+  "Fallo de red o del servidor del proveedor": "Network or provider server failure",
+  "Se reintenta solo con espera creciente.": "It retries on its own with increasing waits.",
+  "El proveedor devolvió un error temporal": "The provider returned a temporary error",
+  "El proveedor pide ir más despacio (límite de peticiones)": "The provider is asking to slow down (rate limit)",
+  "Se reintenta solo más tarde.": "It retries on its own later.",
+  "Saldo insuficiente en el proveedor": "Insufficient balance with the provider",
+  "Recarga saldo (o elige otro proveedor) y pulsa Reintentar. No se reintenta sola para no insistir en vano.": "Top up (or choose another provider) and press Retry. It won't retry on its own, so it doesn't keep trying in vain.",
+  "Falta la key del proveedor en el servidor": "The provider's key is missing on the server",
+  "Añade la key en el panel → Proveedor de IA. La tarea se reanuda sola al detectarla.": "Add the key in the panel → AI provider. The task resumes on its own once it's detected.",
+  "El proveedor rechazó la key": "The provider rejected the key",
+  "Revisa o cambia la key en el panel → Proveedor de IA y pulsa Reintentar.": "Check or change the key in the panel → AI provider and press Retry.",
+  "No hay ningún proveedor de IA configurado": "No AI provider is set up",
+  "Añade una key en el panel → Proveedor de IA (la más sencilla: Bytgon API Router).": "Add a key in the panel → AI provider (the easiest: Bytgon API Router).",
+  "El proveedor de esta tarea no existe": "This task's provider doesn't exist",
+  "Edita la tarea y elige un proveedor de la lista.": "Edit the task and choose a provider from the list.",
+  "La tarea no tiene modelo y no se pudo deducir uno": "The task has no model and none could be worked out",
+  "Edita la tarea y elige un modelo.": "Edit the task and choose a model.",
+  "El modelo elegido ya no está disponible en el proveedor": "The chosen model is no longer available from the provider",
+  "Edita la tarea y elige otro modelo (o activa «usar el modelo por defecto si el mío falla»).": "Edit the task and choose another model (or turn on “use the default model if mine fails”).",
+  "Se alcanzó el presupuesto máximo de la ejecución": "The run's maximum budget was reached",
+  "Sube el presupuesto de la tarea o pulsa Continuar para darle otra tanda.": "Raise the task's budget or press Continue to give it another batch.",
+  "El agente necesita algo de ti para seguir": "The agent needs something from you to continue",
+  "Lee su mensaje, dale lo que pide en la instrucción y pulsa Continuar.": "Read its message, give it what it asks for in the instruction and press Continue.",
+  "Esperando tu aprobación": "Waiting for your approval",
+  "Aprueba o rechaza la ejecución.": "Approve or reject the run.",
+  "Se acabó el tiempo máximo de la ejecución": "The run's time limit ran out",
+  "El progreso está guardado: pulsa Continuar para seguir donde lo dejó.": "Progress is saved: press Continue to pick up where it left off.",
+  "El agente agotó sus pasos sin terminar": "The agent ran out of steps without finishing",
+  "El progreso está guardado: pulsa Continuar.": "Progress is saved: press Continue.",
+  "El progreso está guardado.": "Progress is saved.",
+  "Crear": "Create",
+  "Bytgon API Router": "Bytgon API Router",
+  "Ollama / local": "Ollama / local",
+  "Threads": "Threads",
+  "Discord": "Discord",
+  "Bluesky": "Bluesky",
+  "Mastodon": "Mastodon",
+  "yellow": "Yellow",
+  "green": "Green",
+  "blue": "Blue",
+  "pink": "Pink",
+  "violet": "Violet",
+  "gray": "Gray",
+  "El agente dio el trabajo por incompleto": "The agent marked the work as incomplete",
+  "Lee el resumen y pulsa Continuar.": "Read the summary and press Continue.",
+  "El resultado no superó la comprobación": "The result didn't pass the check",
+  "Se reintenta solo para completar lo que falta.": "It retries on its own to finish what's missing.",
+  "El trabajo no cabe en la ventana de contexto del modelo": "The work doesn't fit in the model's context window",
+  "Divide la tarea en pasos (flujo) o elige un modelo con más contexto.": "Split the task into steps (flow) or choose a model with more context.",
+  "El agente dio el trabajo por fallido": "The agent marked the work as failed",
+  "Lee su resumen: suele indicar qué falta.": "Read its summary: it usually says what's missing.",
+  "La comprobación no obtuvo la respuesta esperada": "The check didn't get the expected response",
+  "Se reintenta solo.": "It retries on its own.",
+  "Alguna red social rechazó la publicación": "A social network rejected the post",
+  "Se reintenta solo, y solo en las redes que fallaron.": "It retries on its own, and only on the networks that failed.",
+  "El planificador no pudo autenticarse contra el agente": "The scheduler couldn't authenticate with the agent",
+  "Falta CRON_SECRET en el .env del servidor o no coincide. Abre Salud → Probar el sistema.": "CRON_SECRET is missing from the server's .env or doesn't match. Open Health → Test the system.",
+  "El servidor se reinició durante la ejecución": "The server restarted during the run",
+  "Se retoma sola desde el último punto guardado.": "It resumes on its own from the last saved point.",
+  "Llegó la siguiente cita antes de resolver esta": "The next occurrence arrived before this one was resolved",
+  "Se cerró para dejar paso a la nueva.": "It was closed to make way for the new one.",
+  "Cancelada por ti": "Cancelled by you",
+  "Se pasó su hora": "Its time passed",
+  "Reprográmala si aún te interesa.": "Reschedule it if you still want it.",
+  "Error interno del Task Lab": "Task Lab internal error",
+  "Se reintenta solo. Si se repite, abre Salud → Probar el sistema.": "It retries on its own. If it happens again, open Health → Test the system.",
+  "el servidor se está reiniciando": "the server is restarting",
+  "la ejecución anterior sigue en curso": "the previous run is still in progress",
+  "el servidor no estaba disponible a su hora": "the server wasn't available at its time",
+  "se pone al día con una sola ejecución": "it catches up with a single run",
+  "el ejecutor no devolvió resultado": "the executor returned no result",
+  "Resultado descartado: este proceso ya no dirige el planificador (otro tomó el relevo).": "Result discarded: this process no longer runs the scheduler (another one took over).",
+  "Ábrela en el Task Lab para aprobarla o rechazarla.": "Open it in Task Lab to approve or reject it.",
+  "Se pasó su hora sin llegar a ejecutarse (el servidor no estaba disponible y la tarea tiene «omitir si llega tarde»).": "Its time passed without it running (the server wasn't available and the task is set to “skip if late”).",
+  "El servidor se reinició durante la ejecución.": "The server restarted during the run.",
+  "Se interrumpió tres veces seguidas: no se reanuda sola para no entrar en un bucle. Pulsa Continuar cuando quieras.": "It was interrupted three times in a row: it doesn't resume on its own so it doesn't get stuck in a loop. Press Continue whenever you like.",
+  "El servidor se reinició durante la ejecución. Se retoma desde el último punto guardado.": "The server restarted during the run. It resumes from the last saved point.",
+  "migrada desde una tarea programada": "migrated from a scheduled task",
+  "Esa tarea ya terminó: no hay nada que pausar": "That task has already finished: there's nothing to pause",
+  "pausada por ti": "paused by you",
+  "pausada y detenida por ti": "paused and stopped by you",
+  "Esa tarea ya terminó. Usa «Reintentar» o «Reprogramar».": "That task has already finished. Use “Retry” or “Reschedule”.",
+  "Su fecha de «hasta» ya pasó: edítala antes de reanudar.": "Its “until” date has passed: edit it before resuming.",
+  "Ya se está ejecutando": "It's already running",
+  "No hay ninguna ejecución fallida que reintentar. Usa «Ejecutar ahora».": "There's no failed run to retry. Use “Run now”.",
+  "Esa tarea no está esperando aprobación": "That task isn't waiting for approval",
+  "rechazada por ti": "rejected by you",
+  "cancelada por ti": "cancelled by you",
+  "Fecha no válida": "Invalid date",
+  "Esa fecha ya ha pasado": "That date has already passed",
+  "Espera a que termine la ejecución en curso (o cancélala) antes de reprogramar": "Wait for the current run to finish (or cancel it) before rescheduling",
+  "Esa serie ya terminó: edita su horario o sus límites.": "That series has already ended: edit its schedule or its limits.",
+  "No hay una próxima cita que saltar": "There's no next occurrence to skip",
+  "No está en la papelera": "It's not in the trash",
+  "recuperada de la papelera: revísala y reanúdala": "restored from the trash: check it and resume it",
+  "sin comprobación configurada": "no check set up",
+  "el agente no devolvió ninguna URL que comprobar": "the agent didn't return any URL to check",
+  "sin respuesta": "no response",
+  "Sin resultado registrado en el intento anterior: comprueba si llegó a hacerse antes de repetirla.": "No result recorded in the previous attempt: check whether it was done before repeating it.",
+  "El servidor no tiene CRON_SECRET: el planificador no puede identificarse ante el agente.": "The server has no CRON_SECRET: the scheduler can't identify itself to the agent.",
+  "(falló)": "(failed)",
+  "El intento anterior usó otro modelo: continúo con un resumen de lo que ya hizo.": "The previous attempt used another model: I'm continuing with a summary of what it already did.",
+  "La tarea intentó usar herramientas del PC (pc_* / sys_*), que solo funcionan con el panel abierto en ese equipo. Reescribe la instrucción para que trabaje en el servidor.": "The task tried to use PC tools (pc_* / sys_*), which only work with the panel open on that computer. Rewrite the instruction so it works on the server.",
+  "(sin texto final)": "(no final text)",
+  "El servidor no tiene CRON_SECRET.": "The server has no CRON_SECRET.",
+  "error de red": "network error",
+  "resultado no serializable": "result can't be serialized",
+  "Gestoría · prueba de aviso": "Paperwork · test notification",
+  "Programa una tarea sin IA para dentro de 2 segundos y mide cuándo se ejecuta.": "Schedules a task without AI for 2 seconds from now and measures when it runs.",
+  "Almacén y disco": "Storage and disk",
+  "Escribe, lee y borra un archivo de prueba; mira el espacio libre.": "Writes, reads and deletes a test file; checks the free space.",
+  "Conexión interna con el agente": "Internal connection to the agent",
+  "Llama al agente por 127.0.0.1 con el secreto interno y ejecuta una herramienta de solo lectura.": "Calls the agent via 127.0.0.1 with the internal secret and runs a read-only tool.",
+  "Proveedor y modelo por defecto": "Default provider and model",
+  "Una llamada mínima («responde OK») al proveedor que usarían las tareas.": "A minimal call (“reply OK”) to the provider tasks would use.",
+  "Turno completo del agente": "Full agent turn",
+  "El agente usa una herramienta sin efectos y responde. Es una llamada real al modelo con todo su contexto.": "The agent uses a side-effect-free tool and replies. It's a real call to the model with its full context.",
+  "Crear un borrador y verificarlo": "Create a draft and verify it",
+  "El agente escribe un archivo de prueba y el Task Lab comprueba por su cuenta que existe. Luego lo borra.": "The agent writes a test file and Task Lab checks on its own that it exists. Then it deletes it.",
+  "El modelo de este proveedor se escribe como «URL|modelo».": "This provider's model is written as “URL|model”.",
+  "diagnóstico": "diagnostics",
+  "El planificador no está en marcha en este proceso.": "The scheduler isn't running in this process.",
+  "Reinicia el servicio de Bytgon: arranca con el servidor.": "Restart the Bytgon service: it starts with the server.",
+  "Otro proceso tiene el planificador (este está en reserva).": "Another process has the scheduler (this one is on standby).",
+  "Si no debería haber otro proceso de Bytgon en esta máquina, reinicia el servicio.": "If there shouldn't be another Bytgon process on this machine, restart the service.",
+  "Prueba del planificador": "Scheduler test",
+  "La tarea de prueba no se ejecutó en 15 segundos.": "The test task didn't run within 15 seconds.",
+  "El planificador no está despertando: mira el registro del servicio (journalctl -u bytgon).": "The scheduler isn't waking up: check the service log (journalctl -u bytgon).",
+  "El servidor va muy cargado: el retraso debería ser de milisegundos.": "The server is under heavy load: the delay should be milliseconds.",
+  "El archivo de prueba no se leyó igual que se escribió.": "The test file didn't read back the same as it was written.",
+  "Libera espacio: con el disco lleno las tareas no pueden guardar su progreso.": "Free up space: with a full disk, tasks can't save their progress.",
+  "El servidor no escucha en ese puerto. Si usas otro, define BYTGON_INTERNAL_URL en el .env.": "The server isn't listening on that port. If you use another one, set BYTGON_INTERNAL_URL in the .env.",
+  "El CRON_SECRET del proceso no coincide con el del .env: reinicia el servicio.": "The process's CRON_SECRET doesn't match the one in the .env: restart the service.",
+  "Añade CRON_SECRET=<una cadena larga al azar> al .env del servidor y reinicia.": "Add CRON_SECRET=<a long random string> to the server's .env and restart.",
+  "Mira el registro del servicio.": "Check the service log.",
+  "Elige otro modelo en Ajustes.": "Choose another model in Settings.",
+  "elegido en Ajustes": "chosen in Settings",
+  "el último que funcionó en tu chat": "the last one that worked in your chat",
+  "el primero con key": "the first one with a key",
+  "el mejor del catálogo": "the best in the catalog",
+  "el de la casa": "the built-in one",
+  "Prueba del agente": "Agent test",
+  "Prueba de borrador": "Draft test",
+  "Abre la ejecución para ver su diario.": "Open the run to see its log.",
+  "El modelo respondió sin usar la herramienta: puede que no admita herramientas. Elige otro modelo.": "The model replied without using the tool: it may not support tools. Choose another model.",
+  "El agente dijo haber terminado, pero el archivo no contiene lo esperado.": "The agent said it was done, but the file doesn't contain what was expected.",
+  "El modelo no siguió la instrucción al pie de la letra: prueba con otro modelo.": "The model didn't follow the instruction to the letter: try another model.",
+  "Suscripción no válida": "Invalid subscription",
+  "ningún dispositivo suscrito": "no device subscribed",
+  "el servicio push rechazó el envío": "the push service rejected the message",
+  "sin correo de destino": "no destination email",
+  "correo no configurado (RESEND_API_KEY)": "email not set up (RESEND_API_KEY)",
+  "no se pudo enviar": "couldn't send it",
+  "falta el tema (topic) de ntfy": "the ntfy topic is missing",
+  "URL de webhook no válida": "Invalid webhook URL",
+  "Falta RESEND_API_KEY en el servidor": "RESEND_API_KEY is missing on the server",
+  "Empareja tu chat con el bot": "Pair your chat with the bot",
+  "Falta TELEGRAM_BOT_TOKEN en el servidor": "TELEGRAM_BOT_TOKEN is missing on the server",
+  "horas de calma": "quiet hours",
+  "Prueba de avisos del Task Lab": "Task Lab notification test",
+  "Esa nota está en la papelera": "That note is in the trash",
+  "Demasiadas notas (máx. 5.000): archiva o borra alguna": "Too many notes (5,000 max): archive or delete some",
+  "Esa nota ya no existe": "That note no longer exists",
+  "Petición demasiado grande": "Request too large",
+  "JSON no válido": "Invalid JSON",
+  "No existe": "It doesn't exist",
+  "Esa acción necesita POST": "That action needs POST",
+  "Zona horaria no válida": "Invalid time zone",
+  "No se pudo": "Couldn't do it",
+  "Elige cuándo: una vez, cada cierto tiempo o un horario que se repite": "Choose when: once, every so often or a repeating schedule",
+  "Falta la fecha y la hora": "The date and time are missing",
+  "La fecha queda a más de cinco años": "The date is more than five years away",
+  "Indica cada cuánto se repite": "Say how often it repeats",
+  "El intervalo mínimo es de 1 minuto": "The minimum interval is 1 minute",
+  "El intervalo máximo es de un año": "The maximum interval is one year",
+  "Un intervalo tan corto con el agente puede gastar mucho: revisa el presupuesto": "Such a short interval with the agent can spend a lot: check the budget",
+  "Ese cron no vuelve a ocurrir": "That cron never happens again",
+  "Se ejecutará con mucha frecuencia (menos de 5 minutos entre ejecuciones)": "It will run very often (less than 5 minutes between runs)",
+  "Cron no válido": "Invalid cron",
+  "El cron está vacío": "The cron is empty",
+  "El cron es demasiado largo": "The cron is too long",
+  "Esa combinación de día y mes no ocurre nunca (por ejemplo, un 31 en un mes de 30 días)": "That day and month combination never happens (for example, the 31st in a 30-day month)",
+  "minuto": "minute",
+  "hora": "hour",
+  "día": "day",
+  "mes": "month",
+  "día del mes": "day of the month",
+  "día de la semana": "day of the week"
+ },
+ "p": [
+  [
+   "(\\d{1,2}) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{2}:\\d{2}) ×(\\d+)",
+   "$2 $1 $3 ×$4"
+  ],
+  [
+   "(\\d{1,2}) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{2}:\\d{2})",
+   "$2 $1 $3"
+  ],
+  [
+   "(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "$1 $2 $3 ×$4"
+  ],
+  [
+   "(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2}) (\\d{2}:\\d{2})",
+   "$1 $2 $3"
+  ],
+  [
+   "(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2})",
+   "$1 $2"
+  ],
+  [
+   "((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}) – ((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}, \\d{4})",
+   "$1 – $2"
+  ],
+  [
+   "(\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)) – (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{4})",
+   "$1 – $2"
+  ],
+  [
+   "dom (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Sun $1 $2 ×$3"
+  ],
+  [
+   "dom (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Sun $1 $2"
+  ],
+  [
+   "lun (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Mon $1 $2 ×$3"
+  ],
+  [
+   "lun (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Mon $1 $2"
+  ],
+  [
+   "mar (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Tue $1 $2 ×$3"
+  ],
+  [
+   "mar (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Tue $1 $2"
+  ],
+  [
+   "mié (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Wed $1 $2 ×$3"
+  ],
+  [
+   "mié (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Wed $1 $2"
+  ],
+  [
+   "jue (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Thu $1 $2 ×$3"
+  ],
+  [
+   "jue (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Thu $1 $2"
+  ],
+  [
+   "vie (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Fri $1 $2 ×$3"
+  ],
+  [
+   "vie (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Fri $1 $2"
+  ],
+  [
+   "sáb (\\d{1,2}) (\\d{2}:\\d{2}) ×(\\d+)",
+   "Sat $1 $2 ×$3"
+  ],
+  [
+   "sáb (\\d{1,2}) (\\d{2}:\\d{2})",
+   "Sat $1 $2"
+  ],
+  [
+   "(.+) — sin key",
+   "$t1 — no key"
+  ],
+  [
+   "El proveedor «(.+)» no existe en esta instalación\\.",
+   "The provider “$1” doesn't exist on this installation."
+  ],
+  [
+   "(.+) no tiene una cuenta conectada \\(o su sesión caducó\\)\\. Conéctala en Proveedores → Cuentas\\.",
+   "$t1 has no connected account (or its session expired). Connect it in Providers → Accounts."
+  ],
+  [
+   "Falta la key de (.+) en el servidor\\. Añádela en el panel → Proveedor de IA\\.",
+   "The key for $t1 is missing on the server. Add it in the panel → AI provider."
+  ],
+  [
+   "(.+) necesita el modelo escrito como «URL\\|modelo»\\.",
+   "$t1 needs the model written as “URL|model”."
+  ],
+  [
+   "No he podido deducir un modelo para (.+): elígelo en la tarea\\.",
+   "I couldn't work out a model for $t1: choose it in the task."
+  ],
+  [
+   "(\\d+\\.\\d+) GB",
+   "$1 GB"
+  ],
+  [
+   "· (\\d+) ms",
+   "· $1 ms"
+  ],
+  [
+   "Pulsa un hueco para crear ahí · arrastra una tarea única a otro día para reprogramarla · las horas se muestran en (.+)\\.",
+   "Tap an empty slot to create a task there · drag a one-time task to another day to reschedule it · times are shown in $1."
+  ],
+  [
+   "Planificador residente activo · próxima: (.+)",
+   "Resident scheduler active · next: $1"
+  ],
+  [
+   "1 dispositivo\\(s\\) suscrito\\(s\\) · llega con la pestaña cerrada",
+   "1 device subscribed · arrives with the tab closed"
+  ],
+  [
+   "(\\d+) dispositivo\\(s\\) suscrito\\(s\\) · llega con la pestaña cerrada",
+   "$1 devices subscribed · arrives with the tab closed"
+  ],
+  [
+   "(\\d+) · se vacía sola a los 30 días",
+   "$1 · empties itself after 30 days"
+  ],
+  [
+   "Task Lab (\\S+) · motor (\\S+) · (.*)",
+   "Task Lab $1 · engine $2 · $3"
+  ],
+  [
+   "creada (.+) · (.*)",
+   "created $t1 · $t2"
+  ],
+  [
+   "Una vez · (.+)",
+   "Once · $t1"
+  ],
+  [
+   "Papelera · (\\d+)",
+   "Trash · $1"
+  ],
+  [
+   "Contexto: (\\S+) mensajes · (\\S+) herramientas · ventana de (\\d+)k",
+   "Context: $t1 messages · $t2 tools · $3k window"
+  ],
+  [
+   "Contexto: (\\S+) mensajes · (\\S+) herramientas",
+   "Context: $t1 messages · $t2 tools"
+  ],
+  [
+   "Automático · ahora (.+)",
+   "Automatic · now $1"
+  ],
+  [
+   "(\\d+) / (\\d+) · (\\d+) omitidas",
+   "$1 / $2 · $3 skipped"
+  ],
+  [
+   "(Todas|En curso|Completadas|Con problema) · (\\d+)",
+   "$t1 · $2"
+  ],
+  [
+   "(.+) · (.+) respondió «(.+)» en (\\d+) ms\\.",
+   "$1 · $2 replied “$3” in $4 ms."
+  ],
+  [
+   "(.+) · (.+) completó el turno con 1 herramienta\\(s\\) en (\\S+ s) · (\\S+) tokens de entrada · (\\S+ \\$)\\.",
+   "$1 · $2 completed the turn with 1 tool in $3 · $t4 input tokens · $5."
+  ],
+  [
+   "(.+) · (.+) completó el turno con (\\d+) herramienta\\(s\\) en (\\S+ s) · (\\S+) tokens de entrada · (\\S+ \\$)\\.",
+   "$1 · $2 completed the turn with $3 tools in $4 · $t5 input tokens · $6."
+  ],
+  [
+   "blog · crear «(.+)»",
+   "blog · create “$1”"
+  ],
+  [
+   "Drive · subir (.+)",
+   "Drive · upload $1"
+  ],
+  [
+   "· 1 ejecución\\(es\\) interrumpida\\(s\\) se retoman",
+   "· 1 interrupted run resumes"
+  ],
+  [
+   "· (\\d+) ejecución\\(es\\) interrumpida\\(s\\) se retoman",
+   "· $1 interrupted runs resume"
+  ],
+  [
+   "· (\\S+ \\$) / (\\S+ \\$) por millón de tokens",
+   "· $1 / $2 per million tokens"
+  ],
+  [
+   "· NO contiene «(.+)»",
+   "· does NOT contain “$1”"
+  ],
+  [
+   "Borrador creado y verificado desde fuera del modelo \\((.+)\\) · (\\S+ \\$)\\. Archivo de prueba borrado\\.",
+   "Draft created and verified from outside the model ($1) · $2. Test file deleted."
+  ],
+  [
+   "(lunes|martes|miércoles|jueves|viernes|sábado|domingo|Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo), (\\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) · (.+)",
+   "$t1, $t3 $2 · $4"
+  ],
+  [
+   "(.+) · intento (\\d+) · (puntual|con .+ de retraso)",
+   "$1 · attempt $2 · $t3"
+  ],
+  [
+   "(.+) · intento (\\d+)",
+   "$1 · attempt $2"
+  ],
+  [
+   "(\\d+),(\\d+) \\$",
+   "$$1.$2"
+  ],
+  [
+   "<(0),(01) \\$",
+   "<$$1.$2"
+  ],
+  [
+   "(\\d+) \\$",
+   "$$1"
+  ],
+  [
+   "(\\S+ \\$) aprox\\.",
+   "$t1 approx."
+  ],
+  [
+   "en (\\d+) (min|h|d)",
+   "in $1 $2"
+  ],
+  [
+   "la próxima en (\\d+) (min|h|d)",
+   "next one in $1 $2"
+  ],
+  [
+   "la próxima hace (\\d+) (min|h|d)",
+   "next one $1 $2 ago"
+  ],
+  [
+   "la próxima ahora",
+   "next one now"
+  ],
+  [
+   "desde ((?:dom|lun|mar|mié|jue|vie|sáb) \\d{1,2} .+|\\d{1,2} .+)",
+   "since $t1"
+  ],
+  [
+   "\\+(\\d+) más",
+   "+$1 more"
+  ],
+  [
+   "dom (\\d{1,2})",
+   "Sun $1"
+  ],
+  [
+   "lun (\\d{1,2})",
+   "Mon $1"
+  ],
+  [
+   "mar (\\d{1,2})",
+   "Tue $1"
+  ],
+  [
+   "mié (\\d{1,2})",
+   "Wed $1"
+  ],
+  [
+   "jue (\\d{1,2})",
+   "Thu $1"
+  ],
+  [
+   "vie (\\d{1,2})",
+   "Fri $1"
+  ],
+  [
+   "sáb (\\d{1,2})",
+   "Sat $1"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1, $t3 $2, $4"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo)",
+   "$t1, $t3 $2"
+  ],
+  [
+   "(Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1 $2"
+  ],
+  [
+   "dom (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Sun $t1, $2$3"
+  ],
+  [
+   "lun (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Mon $t1, $2$3"
+  ],
+  [
+   "mar (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Tue $t1, $2$3"
+  ],
+  [
+   "mié (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Wed $t1, $2$3"
+  ],
+  [
+   "jue (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Thu $t1, $2$3"
+  ],
+  [
+   "vie (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Fri $t1, $2$3"
+  ],
+  [
+   "sáb (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "Sat $t1, $2$3"
+  ],
+  [
+   "(\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)(?: \\d{4})?), (\\d{2}:\\d{2}(?::\\d{2})?)( \\([^()]+\\))?",
+   "$t1, $2$3"
+  ],
+  [
+   "(\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)) – (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic) \\d{4})",
+   "$t1 – $t2"
+  ],
+  [
+   "Cada día a las (\\d{2}:\\d{2})( \\([^()]+\\))?",
+   "Every day at $1$2"
+  ],
+  [
+   "De lunes a viernes a las (\\d{2}:\\d{2})( \\([^()]+\\))?",
+   "Monday to Friday at $1$2"
+  ],
+  [
+   "Cada hora, en el minuto (\\d{2})",
+   "Every hour, at minute $1"
+  ],
+  [
+   "El día (\\d{1,2}) de cada mes a las (\\d{2}:\\d{2})( \\([^()]+\\))?",
+   "On day $1 of every month at $2$3"
+  ],
+  [
+   "Cada ((?:domingo|lunes|martes|miércoles|jueves|viernes|sábado)(?:(?:, | y )(?:domingo|lunes|martes|miércoles|jueves|viernes|sábado))*) a las (\\d{2}:\\d{2})( \\([^()]+\\))?",
+   "Every $t1 at $2$3"
+  ],
+  [
+   "(domingo|lunes|martes|miércoles|jueves|viernes|sábado), (.+)",
+   "$t1, $t2"
+  ],
+  [
+   "(domingo|lunes|martes|miércoles|jueves|viernes|sábado) y (domingo|lunes|martes|miércoles|jueves|viernes|sábado)",
+   "$t1 and $t2"
+  ],
+  [
+   "Cada (\\d+) días",
+   "Every $1 days"
+  ],
+  [
+   "Cada (\\d+) horas",
+   "Every $1 hours"
+  ],
+  [
+   "Cada (\\d+) minutos",
+   "Every $1 minutes"
+  ],
+  [
+   "Cada (\\d+) s",
+   "Every $1 s"
+  ],
+  [
+   "Cada minuto",
+   "Every minute"
+  ],
+  [
+   "Cron (.+)",
+   "Cron $1"
+  ],
+  [
+   "Programada: (.+)",
+   "Scheduled: $t1"
+  ],
+  [
+   "Reprogramada para (.+)",
+   "Rescheduled for $t1"
+  ],
+  [
+   "\\((\\d{2}:\\d{2}) aquí\\)",
+   "($1 here)"
+  ],
+  [
+   "(\\d+) en curso",
+   "$1 in progress"
+  ],
+  [
+   "(\\d+) sin completar",
+   "$1 not completed"
+  ],
+  [
+   "de (\\d+) ejecuciones",
+   "of $1 runs"
+  ],
+  [
+   "en 1 llamadas al modelo",
+   "in 1 model call"
+  ],
+  [
+   "en (\\d+) llamadas al modelo",
+   "in $1 model calls"
+  ],
+  [
+   "hasta (\\d+) a la vez",
+   "up to $1 at once"
+  ],
+  [
+   "máximo (.+) en 1 arranques",
+   "max $1 in 1 start"
+  ],
+  [
+   "máximo (.+) en (\\d+) arranques",
+   "max $1 in $2 starts"
+  ],
+  [
+   "intento (\\d+)",
+   "attempt $1"
+  ],
+  [
+   "Intento (\\d+)",
+   "Attempt $1"
+  ],
+  [
+   "Intento (\\d+) \\(planificador anterior\\)",
+   "Attempt $1 (previous scheduler)"
+  ],
+  [
+   "reintento ((?:dom|lun|mar|mié|jue|vie|sáb) \\d{1,2} .+|\\d{1,2} .+)",
+   "retry $t1"
+  ],
+  [
+   "Próximo reintento: (.+)",
+   "Next retry: $t1"
+  ],
+  [
+   "con (.+) de retraso",
+   "$1 late"
+  ],
+  [
+   "automático \\((.+)\\)",
+   "automatic ($t1)"
+  ],
+  [
+   "(.+) \\(por defecto\\)",
+   "$1 (default)"
+  ],
+  [
+   "Nombre del paso (\\d+)",
+   "Step $1 name"
+  ],
+  [
+   "paso (\\d+)",
+   "step $1"
+  ],
+  [
+   "Flujo: después vienen 1 paso\\(s\\): (.+)",
+   "Flow: 1 more step comes next: $1"
+  ],
+  [
+   "Flujo: después vienen (\\d+) paso\\(s\\): (.+)",
+   "Flow: $1 more steps come next: $2"
+  ],
+  [
+   "Tanda (\\d+): continúa donde lo dejó",
+   "Batch $1: picks up where it left off"
+  ],
+  [
+   "Comprobación superada",
+   "Check passed"
+  ],
+  [
+   "Comprobación NO superada",
+   "Check FAILED"
+  ],
+  [
+   "Comprobación superada: (.+)",
+   "Check passed: $t1"
+  ],
+  [
+   "Comprobación no superada: (.+)",
+   "Check failed: $t1"
+  ],
+  [
+   "(\\S+) → HTTP (\\d+) \\(no contiene «(.+)»\\)",
+   "$1 → HTTP $2 (doesn't contain “$3”)"
+  ],
+  [
+   "(\\S+) → HTTP (\\d+) en (\\d+) ms",
+   "$1 → HTTP $2 in $3 ms"
+  ],
+  [
+   "(\\S+) → sin respuesta",
+   "$1 → no response"
+  ],
+  [
+   "1 URL comprobada \\((.+)\\)",
+   "1 URL checked ($1)"
+  ],
+  [
+   "(\\d+) URL comprobadas \\((.+)\\)",
+   "$1 URLs checked ($2)"
+  ],
+  [
+   "contiene «(.+)»",
+   "contains “$1”"
+  ],
+  [
+   "NO contiene «(.+)»",
+   "does NOT contain “$1”"
+  ],
+  [
+   "Atajo desconocido «(.+)» \\(valen @hourly, @daily, @weekly, @monthly, @yearly\\)",
+   "Unknown shortcut “$1” (valid ones: @hourly, @daily, @weekly, @monthly, @yearly)"
+  ],
+  [
+   "El cron necesita 5 campos \\(minuto hora día mes día-de-la-semana\\) y tiene (\\d+)",
+   "A cron needs 5 fields (minute hour day month day-of-week) and this one has $1"
+  ],
+  [
+   "usando (.+)…",
+   "using $t1…"
+  ],
+  [
+   "pensando \\(paso (\\S+) de (\\S+)\\)…",
+   "thinking (step $1 of $2)…"
+  ],
+  [
+   "Se da por hecha solo si la dirección que devuelva el agente responde y contiene «(.+)»\\.",
+   "It counts as done only if the address the agent returns responds and contains “$1”."
+  ],
+  [
+   "Se da por hecha solo si la dirección que devuelva el agente responde\\.",
+   "It counts as done only if the address the agent returns responds."
+  ],
+  [
+   "Se da por hecha solo si (\\S+) responde y contiene «(.+)»\\.",
+   "It counts as done only if $1 responds and contains “$2”."
+  ],
+  [
+   "Se da por hecha solo si (\\S+) responde\\.",
+   "It counts as done only if $1 responds."
+  ],
+  [
+   "Se da por hecha solo si existe el archivo (.+)\\.",
+   "It counts as done only if the file $1 exists."
+  ],
+  [
+   "Se da por hecha solo si el resultado contiene «(.+)»\\.",
+   "It counts as done only if the result contains “$1”."
+  ],
+  [
+   "Recuperar «(.+)»",
+   "Restore “$1”"
+  ],
+  [
+   "Enlazada a la tarea «(.+)»",
+   "Linked to the task “$1”"
+  ],
+  [
+   "Traídos de este navegador: 1 recordatorio\\(s\\) y 1 nota\\(s\\)",
+   "Imported from this browser: 1 reminder and 1 note"
+  ],
+  [
+   "Traídos de este navegador: 1 recordatorio\\(s\\) y (\\d+) nota\\(s\\)",
+   "Imported from this browser: 1 reminder and $1 notes"
+  ],
+  [
+   "Traídos de este navegador: (\\d+) recordatorio\\(s\\) y 1 nota\\(s\\)",
+   "Imported from this browser: $1 reminders and 1 note"
+  ],
+  [
+   "Traídos de este navegador: (\\d+) recordatorio\\(s\\) y (\\d+) nota\\(s\\)",
+   "Imported from this browser: $1 reminders and $2 notes"
+  ],
+  [
+   "No se pudo: (.+)",
+   "Couldn't do it: $t1"
+  ],
+  [
+   "No se pudo activar: (.+)",
+   "Couldn't turn it on: $t1"
+  ],
+  [
+   "«(.+)» no está en el catálogo de (.+)\\.",
+   "“$1” isn't in $2's catalog."
+  ],
+  [
+   "Acción desconocida: (.+)",
+   "Unknown action: $1"
+  ],
+  [
+   "Publicar en redes: (.+)",
+   "Post on social media: $1"
+  ],
+  [
+   "Empieza: (.+)",
+   "Starting: $1"
+  ],
+  [
+   "Completada: (.+)",
+   "Completed: $1"
+  ],
+  [
+   "Falló: (.+)",
+   "Failed: $1"
+  ],
+  [
+   "Bloqueada: (.+)",
+   "Blocked: $1"
+  ],
+  [
+   "Incompleta: (.+)",
+   "Incomplete: $1"
+  ],
+  [
+   "Necesita tu aprobación: (.+)",
+   "Needs your approval: $1"
+  ],
+  [
+   "Caducó: (.+)",
+   "Expired: $1"
+  ],
+  [
+   "Intento (\\d+)\\.",
+   "Attempt $1."
+  ],
+  [
+   "Cancelación pedida: (.+)",
+   "Cancellation requested: $t1"
+  ],
+  [
+   "Si lees esto, los avisos llegan bien por (.+)\\.",
+   "If you're reading this, notifications are arriving fine via $1."
+  ],
+  [
+   "ntfy respondió (\\d+)",
+   "ntfy replied $1"
+  ],
+  [
+   "el webhook respondió (\\d+)",
+   "the webhook replied $1"
+  ],
+  [
+   "(.+) \\(copia en conflicto\\)",
+   "$1 (conflicting copy)"
+  ],
+  [
+   "Ejecutándose desde las (\\d{2}:\\d{2}) \\(intento (\\d+) de (\\d+)\\)\\.",
+   "Running since $1 (attempt $2 of $3)."
+  ],
+  [
+   "Ejecutándose desde las (\\d{2}:\\d{2})\\.",
+   "Running since $1."
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)(?:: .+?)?)\\. Intento (\\d+) de (\\d+)\\. Próximo reintento ((?:a las \\d{2}:\\d{2}|el .+?))\\.",
+   "$t1. Attempt $2 of $3. Next retry $t4."
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)(?:: .+?)?)\\. ((?:Recarga saldo \\(o elige otro proveedor\\) y pulsa Reintentar\\. No se reintenta sola para no insistir en vano\\.|Edita la tarea y elige otro modelo \\(o activa «usar el modelo por defecto si el mío falla»\\)\\.|Falta CRON_SECRET en el \\.env del servidor o no coincide\\. Abre Salud → Probar el sistema\\.|Añade la key en el panel → Proveedor de IA\\. La tarea se reanuda sola al detectarla\\.|Añade una key en el panel → Proveedor de IA \\(la más sencilla: Bytgon API Router\\)\\.|Revisa o cambia la key en el panel → Proveedor de IA y pulsa Reintentar\\.|Sube el presupuesto de la tarea o pulsa Continuar para darle otra tanda\\.|Lee su mensaje, dale lo que pide en la instrucción y pulsa Continuar\\.|El progreso está guardado: pulsa Continuar para seguir donde lo dejó\\.|Divide la tarea en pasos \\(flujo\\) o elige un modelo con más contexto\\.|Se reintenta solo\\. Si se repite, prueba otro modelo o proveedor\\.|Se reintenta solo\\. Si se repite, abre Salud → Probar el sistema\\.|Se reintenta solo, y solo en las redes que fallaron\\.|Se reintenta solo desde el último punto guardado\\.|Edita la tarea y elige un proveedor de la lista\\.|Se retoma sola desde el último punto guardado\\.|Se reintenta solo para completar lo que falta\\.|El progreso está guardado: pulsa Continuar\\.|Lee su resumen: suele indicar qué falta\\.|Se reintenta solo con espera creciente\\.|Se cerró para dejar paso a la nueva\\.|Lee el resumen y pulsa Continuar\\.|Edita la tarea y elige un modelo\\.|Reprográmala si aún te interesa\\.|Aprueba o rechaza la ejecución\\.|Se reintenta solo más tarde\\.|El progreso está guardado\\.|Se reintenta solo\\.))",
+   "$t1. $t2"
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)(?:: .+?)?) tras 1 intento\\. Puedes reintentarla o reprogramarla\\.",
+   "$t1 after 1 attempt. You can retry it or reschedule it."
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)(?:: .+?)?) tras (\\d+) intentos\\. Puedes reintentarla o reprogramarla\\.",
+   "$t1 after $2 attempts. You can retry it or reschedule it."
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)(?:: .+?)?)\\. Puedes reintentarla o reprogramarla\\.",
+   "$t1. You can retry it or reschedule it."
+  ],
+  [
+   "((?:El proveedor pide ir más despacio \\(límite de peticiones\\)|El trabajo no cabe en la ventana de contexto del modelo|El modelo elegido ya no está disponible en el proveedor|El planificador no pudo autenticarse contra el agente|Se cortó la conexión con el agente a mitad de trabajo|La tarea no tiene modelo y no se pudo deducir uno|Se alcanzó el presupuesto máximo de la ejecución|La comprobación no obtuvo la respuesta esperada|Llegó la siguiente cita antes de resolver esta|La ejecución se quedó sin dar señales de vida|El servidor se reinició durante la ejecución|El proveedor tardó demasiado en responder|No hay ningún proveedor de IA configurado|Se acabó el tiempo máximo de la ejecución|Falta la key del proveedor en el servidor|El agente necesita algo de ti para seguir|Fallo de red o del servidor del proveedor|Alguna red social rechazó la publicación|El agente dio el trabajo por incompleto|El proveedor devolvió un error temporal|El resultado no superó la comprobación|El agente agotó sus pasos sin terminar|El proveedor de esta tarea no existe|El agente dio el trabajo por fallido|Saldo insuficiente en el proveedor|El proveedor rechazó la key|Error interno del Task Lab|El intento anterior falló|Esperando tu aprobación|Cancelada por ti|Se pasó su hora|Incompleta|Bloqueada|Falló|Error)): (.+)",
+   "$t1: $t2"
+  ],
+  [
+   "En pausa: (.+)\\.",
+   "Paused: $t1."
+  ],
+  [
+   "Completada ((?:a las \\d{2}:\\d{2}|el .+?))\\.",
+   "Completed $t1."
+  ],
+  [
+   "Próxima ejecución ((?:a las \\d{2}:\\d{2}|el .+?))\\.",
+   "Next run $t1."
+  ],
+  [
+   "a las (\\d{2}:\\d{2})",
+   "at $1"
+  ],
+  [
+   "el ((?:dom|lun|mar|mié|jue|vie|sáb) \\d{1,2} .+|\\d{1,2} .+)",
+   "on $t1"
+  ],
+  [
+   "el resultado contiene «(.+)»",
+   "the result contains “$1”"
+  ],
+  [
+   "el resultado no contiene «(.+)»",
+   "the result doesn't contain “$1”"
+  ],
+  [
+   "(.+) existe pero está vacío",
+   "$1 exists but is empty"
+  ],
+  [
+   "(.+) existe \\((\\d+) bytes\\)",
+   "$1 exists ($2 bytes)"
+  ],
+  [
+   "(.+) existe pero no se ha tocado en esta ejecución",
+   "$1 exists but wasn't touched in this run"
+  ],
+  [
+   "no existe (.+)",
+   "$1 doesn't exist"
+  ],
+  [
+   "\\(no contiene «(.+)»\\)",
+   "(doesn't contain “$1”)"
+  ],
+  [
+   "El modelo «(.+)» ya no está en el catálogo de (.+): uso «(.+)» \\(modelo por defecto comprobado\\)\\.",
+   "The model “$1” is no longer in $2's catalog: using “$3” (checked default model)."
+  ],
+  [
+   "Reanudo desde el punto guardado del intento anterior \\((\\d+) resultados de herramientas recuperados\\)\\.",
+   "Resuming from the previous attempt's saved point ($1 tool results recovered)."
+  ],
+  [
+   "Gastado (\\S+ \\$) de un tope de (\\S+ \\$) por ejecución\\.",
+   "Spent $t1 of a $t2 cap per run."
+  ],
+  [
+   "Se alcanzaron los (\\d+) minutos máximos de la ejecución\\.",
+   "The run's $1-minute limit was reached."
+  ],
+  [
+   "Tras (\\d+) tandas el agente seguía sin terminar\\.",
+   "After $1 batches the agent still hadn't finished."
+  ],
+  [
+   "✓ (.+): ya publicado en un intento anterior \\((.+)\\)",
+   "✓ $1: already posted in a previous attempt ($2)"
+  ],
+  [
+   "(.+): ya estaba publicado, no se repite",
+   "$1: it was already posted, not repeated"
+  ],
+  [
+   "Publicación en (.+)",
+   "Post on $1"
+  ],
+  [
+   "Publicación \\((.+)\\)",
+   "Post ($1)"
+  ],
+  [
+   "(.+) → sin respuesta \\((.+)\\)",
+   "$1 → no response ($t2)"
+  ],
+  [
+   "El servidor no tiene /api/admin-ai \\((.+)\\)",
+   "The server doesn't have /api/admin-ai ($1)"
+  ],
+  [
+   "key de (.+): (.+)",
+   "key for $1: $2"
+  ],
+  [
+   "Esta acción \\((.+)\\) ya se completó a las (\\d{2}:\\d{2}) en un intento anterior de esta misma ejecución\\. No se ha repetido: este es su resultado\\.",
+   "This action ($1) was already completed at $2 in an earlier attempt of this same run. It wasn't repeated: this is its result."
+  ],
+  [
+   "Falta la key de (.+) en el servidor\\.",
+   "The key for $1 is missing on the server."
+  ],
+  [
+   "Se ejecutó (\\d+) ms después de su hora\\.",
+   "It ran $1 ms after its time."
+  ],
+  [
+   "Solo quedan (\\S+ GB) libres en el disco de datos\\.",
+   "Only $1 free left on the data disk."
+  ],
+  [
+   "Escritura y lectura correctas en (.+)\\.",
+   "Write and read OK in $1."
+  ],
+  [
+   "No se pudo conectar con (.+?): (.+)",
+   "Couldn't connect to $1: $2"
+  ],
+  [
+   "El agente rechazó el secreto interno \\(HTTP (\\d+)\\)\\.",
+   "The agent rejected the internal secret (HTTP $1)."
+  ],
+  [
+   "Respuesta inesperada del agente \\(HTTP (\\d+)\\): (.+)",
+   "Unexpected response from the agent (HTTP $1): $2"
+  ],
+  [
+   "El agente responde por (.+) \\(sin pasar por el dominio público\\)\\.",
+   "The agent responds via $1 (without going through the public domain)."
+  ],
+  [
+   "Disponibles parecidos: (.+)",
+   "Similar ones available: $1"
+  ],
+  [
+   "Es el que usarán las tareas en «automático» \\((.+)\\)\\.",
+   "It's the one tasks will use in “automatic” ($t1)."
+  ],
+  [
+   "La prueba terminó como «(.+)»\\.",
+   "The test ended as “$t1”."
+  ],
+  [
+   "La prueba lanzó un error: (.+)",
+   "The test threw an error: $1"
+  ],
+  [
+   "La zona horaria «(.+)» no existe",
+   "The time zone “$1” doesn't exist"
+  ],
+  [
+   "Campo «(.+?)»: «(.+?)» no es un valor válido",
+   "Field “$t1”: “$2” isn't a valid value"
+  ],
+  [
+   "Campo «(.+?)»: sobra una coma en «(.+?)»",
+   "Field “$t1”: there's an extra comma in “$2”"
+  ],
+  [
+   "Campo «(.+?)»: «(.+?)» tiene más de una barra",
+   "Field “$t1”: “$2” has more than one slash"
+  ],
+  [
+   "Campo «(.+?)»: el paso «(.+?)» no es un número",
+   "Field “$t1”: the step “$2” isn't a number"
+  ],
+  [
+   "Campo «(.+?)»: el paso tiene que ser 1 o mayor \\(has puesto (.+)\\)",
+   "Field “$t1”: the step has to be 1 or more (you entered $2)"
+  ],
+  [
+   "Campo «(.+?)»: falta el valor antes de la barra en «(.+?)»",
+   "Field “$t1”: the value before the slash is missing in “$2”"
+  ],
+  [
+   "Campo «(.+?)»: el rango «(.+?)» no es válido",
+   "Field “$t1”: the range “$2” isn't valid"
+  ],
+  [
+   "Campo «(.+?)»: fuera de rango \\(admite de (\\d+) a (\\d+)\\)",
+   "Field “$t1”: out of range (allows $2 to $3)"
+  ],
+  [
+   "Campo «(.+?)»: el rango «(.+?)» va al revés",
+   "Field “$t1”: the range “$2” is backwards"
+  ],
+  [
+   "Campo «(.+?)»: no selecciona ningún valor",
+   "Field “$t1”: it doesn't select any value"
+  ]
+ ]
+}

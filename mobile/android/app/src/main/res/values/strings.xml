@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bytgon</string>
+
+    <string name="nav_panel">Chat</string>
+    <string name="nav_brain">Cerebro</string>
+    <string name="nav_video">Vídeo</string>
+    <string name="nav_image">Imagen</string>
+    <string name="nav_more">Más</string>
+
+    <string name="next">Continuar</string>
+    <string name="back">Atrás</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="settings">Ajustes</string>
+    <string name="connection">Conexión</string>
+    <string name="loading">Cargando…</string>
+
+    <string name="ob_title">🐉 Bienvenido a Bytgon</string>
+    <string name="ob_sub">Conecta tu móvil a tu Bytgon (VPS, Desktop o web) en un minuto.</string>
+    <string name="ob_step1">1 · ¿Dónde está tu Bytgon?</string>
+    <string name="ob_url_hint">URL de tu Bytgon (https://tudominio.com)</string>
+    <string name="ob_test">Probar</string>
+    <string name="testing">Probando conexión…</string>
+    <string name="url_ok">✔ Conectado — Bytgon vivo</string>
+    <string name="url_invalid">La URL debe empezar por http:// o https://</string>
+    <string name="url_fail">✖ No responde: %1$s</string>
+
+    <string name="ob_step2">2 · Emparejar este móvil</string>
+    <string name="ob_step2_help">En el panel de tu Bytgon abre «Emparejar móvil», genera un código y pégalo aquí (o pulsa el botón para abrir esa página).</string>
+    <string name="ob_open_pair">Abrir página de emparejamiento</string>
+    <string name="ob_code_hint">Código de emparejamiento</string>
+    <string name="ob_pair">Emparejar</string>
+    <string name="pairing">Emparejando…</string>
+    <string name="pair_ok">✔ Emparejado con %1$s</string>
+    <string name="pair_fail">✖ %1$s</string>
+    <string name="pair_need_code">Introduce la URL y el código.</string>
+
+    <string name="ob_step3">3 · ¿Cuál es tu Bytgon principal?</string>
+    <string name="ob_step3_help">El principal está protegido: nada lo sobreescribe sin tu OK. Puedes dejarlo en automático.</string>
+    <string name="ob_finish">🚀 Terminar</string>
+    <string name="primary_auto">🤖 Automático</string>
+    <string name="primary_this_phone">📱 Este móvil</string>
+    <string name="primary_title">Bytgon principal</string>
+    <string name="primary_pick">Elegir principal…</string>
+    <string name="primary_saved">Principal actualizado</string>
+
+    <string name="st_status">Estado</string>
+    <string name="st_node">Nodo: %1$s</string>
+    <string name="st_primary">Principal: %1$s (%2$s)</string>
+    <string name="st_pending">Pendientes: %1$d</string>
+    <string name="st_error">No se pudo cargar: %1$s</string>
+
+    <string name="sync_now">🔄 Sincronizar</string>
+    <string name="notify_pending">Avisarme de cambios pendientes</string>
+
+    <string name="pending_title">Cambios pendientes</string>
+    <string name="pending_sub">Retenidos por la protección del principal</string>
+    <string name="pending_empty">No hay nada pendiente ✔</string>
+    <string name="approve">Aplicar</string>
+    <string name="reject">Rechazar</string>
+
+    <string name="repair_title">Reconfigurar / desemparejar</string>
+    <string name="repair_msg">Se borrará la conexión y el emparejamiento de este móvil. Tendrás que volver a emparejarlo. ¿Continuar?</string>
+
+    <string name="conn_error">No se pudo conectar con tu Bytgon. Desliza para recargar o revisa Ajustes.</string>
+    <string name="mic_denied">Sin permiso de micrófono no se puede dictar. Actívalo en Ajustes de Android.</string>
+
+    <string name="notif_pending_title">Bytgon · cambios pendientes</string>
+    <string name="notif_pending_text">Tienes %1$d cambio(s) esperando tu aprobación en el principal.</string>
+</resources>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1122" media="(prefers-color-scheme: dark)">
+<title>Files Lab · Bytgon</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=216">
+<script>
+/* Files Lab 2 (v218) · tema de la casa (atributo data-bytheme; la cookie manda) */
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/studio-kit/kit.css?v=2011">
+<link rel="stylesheet" href="/assets/files/files.css?v=218">
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body class="fl">
+<header class="fl-top">
+  <a class="fl-brand" id="flBrand" href="/home.html" title="Inicio de Bytgon"><img src="/assets/bytgon-mark.svg?v=216" alt="" width="28" height="28"><b>Files</b></a>
+  <nav class="fl-crumbs" id="flCrumbs" aria-label="Dónde estás"></nav>
+  <span class="sp"></span>
+  <form class="fl-search" id="flSearch" role="search" autocomplete="off">
+    <svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-search"/></svg>
+    <input id="flQ" type="search" name="q" placeholder="Buscar por nombre…" aria-label="Buscar archivos y carpetas por nombre" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+  </form>
+  <button class="fl-ib only-wide" id="flUp" type="button" title="Subir archivos" aria-label="Subir archivos"></button>
+  <button class="fl-ib" id="flNew" type="button" title="Nuevo" aria-label="Nuevo: carpeta, archivo de texto" aria-haspopup="menu"></button>
+  <button class="fl-ib only-wide" id="flTheme" type="button" title="Día / noche" aria-label="Cambiar entre día y noche"></button>
+  <button class="fl-ib" id="flMore" type="button" title="Más" aria-label="Más opciones" aria-haspopup="menu"></button>
+</header>
+<div class="fl-body">
+  <aside class="fl-side" id="flSide" aria-label="Ubicaciones"></aside>
+  <main class="fl-main" id="flMain" tabindex="-1"><div class="fl-load"><span class="sk-spin"></span> Abriendo tus archivos…</div></main>
+</div>
+<nav class="fl-tabs" id="flTabs" aria-label="Secciones"></nav>
+<input type="file" id="flFile" multiple hidden>
+<input type="file" id="flDir" webkitdirectory multiple hidden>
+<noscript><div style="padding:30px;text-align:center">Files Lab necesita JavaScript. <a href="/files-lab-classic.html">Abrir la versión clásica</a></div></noscript>
+<script src="/assets/files-upload.js?v=170"></script>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+'use strict';
+/* Files Lab 2 · sesión de la casa: el Pase de casa o la sesión local bastan (no se carga nada más); si no, Firebase (la copia de la
+   propia central, solo en ese caso). Sin sesión se va al panel, que es quien sabe pedirla. */
+(function () {
+  var started = false;
+  function start(tokenFn) { if (started) return; if (typeof window.FilesLabBoot !== 'function') { setTimeout(function () { start(tokenFn); }, 30); return; } started = true; window.FilesLabBoot({ token: tokenFn }); }
+  function toPanel() { if (!started) location.replace('/admin.html?chat=1'); }
+  if (window.BYTGON_LOCAL_SESSION && window.BYTGON_LOCAL_SESSION.token) { start(function () { return Promise.resolve(window.BYTGON_LOCAL_SESSION.token); }); return; }
+  var cfg = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  if (!cfg || !cfg.apiKey) { toPanel(); return; }
+  function load(src, next) { var s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = toPanel; document.head.appendChild(s); }
+  load('/assets/firebase/firebase-app-compat.js', function () { load('/assets/firebase/firebase-auth-compat.js', function () {
+    try { if (!firebase.apps.length) firebase.initializeApp(cfg); var auth = firebase.auth(); var t = setTimeout(toPanel, 9000);
+      auth.onAuthStateChanged(function (u) { clearTimeout(t); if (!u) { toPanel(); return; } start(function () { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('sin sesión')); }); });
+    } catch (e) { toPanel(); }
+  }); });
+})();
+</script>
+<script type="module" src="/assets/files/app.js?v=255"></script>
+</body>
+</html>

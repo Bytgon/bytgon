@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="@string/settings" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/st_status" />
+                <TextView android:id="@+id/txtStatus"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/ink" android:textSize="14sp"
+                    android:fontFamily="monospace" android:lineSpacingExtra="3dp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSync"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="@string/sync_now" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPending" style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" android:text="@string/pending_title" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/primary_title" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSetPrimary" style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/primary_pick" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swNotify"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/notify_pending" android:textColor="@color/ink" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card" android:orientation="vertical">
+                <TextView style="@style/CardH" android:text="@string/connection" />
+                <TextView android:id="@+id/txtBase"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/dim" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRepair" style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="@string/repair_title"
+                    app:iconGravity="textStart" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

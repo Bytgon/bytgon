@@ -1,0 +1,1048 @@
+{
+ "_": {
+  "area": "seed-lab",
+  "v": 255,
+  "nota": "Semilla Lab 2 (/seed-lab.html, assets/semilla/app.js) + lo que enseña del servidor (api/replica.js, lib/replica-engine.js, lib/plantar.js, api/retirados.js, lib/retirados.js, lib/sm-scan.js) y los grupos de assets/bytgon-manifest.js. T3 (labs de sistema). Los registros en vivo (.sm-log) no se traducen: son el registro técnico del servidor.",
+  "no": [
+   ".sm-log",
+   ".sm-files",
+   ".sm-copy",
+   ".sm-item .notes",
+   ".sm-inst dd.mono",
+   "#sdList .sm-item .b > b",
+   "#sdResult .sm-item .b > b"
+  ]
+ },
+ "t": {
+  "Semilla Lab · Bytgon": "Seed Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Semilla": "Seed",
+  "Secciones": "Sections",
+  "Abriendo el Semilla Lab…": "Opening the Seed Lab…",
+  "Semillas": "Seeds",
+  "Plantar": "Plant",
+  "Instalaciones": "Installations",
+  "Qué viaja": "What travels",
+  "Guía": "Guide",
+  "Actualizar": "Update",
+  "No he podido copiar: selecciona el texto y cópialo a mano.": "I couldn't copy it: select the text and copy it manually.",
+  "arrancando…": "starting…",
+  "El servidor se ha reiniciado y el trabajo se ha perdido: vuelve a lanzarlo.": "The server restarted and the job was lost: launch it again.",
+  "no se pudo seguir el trabajo": "couldn't keep track of the job",
+  "Reinicia Bytgon antes de construir: el servidor en marcha es anterior a lo instalado.": "Restart Bytgon before building: the running server is older than what's installed.",
+  "Reinicia Bytgon antes de crear una semilla o lanzar una actualización.": "Restart Bytgon before creating a seed or launching an update.",
+  "Anotado. Volviendo a construir…": "Noted. Building again…",
+  "Lo normal es que lo sean: quita el valor del archivo (o saca el archivo de lo que viaja) y vuelve a construir. Si esa clave llegó a salir en una semilla o actualización anterior,": "They usually are: remove the value from the file (or take the file out of what travels) and build again. If that key ever went out in an earlier seed or update,",
+  "cámbiala en el servicio que la emitió": "change it at the service that issued it",
+  ". Marca «no es un secreto» solo si es un ejemplo o un valor público. Aquí nunca se enseña el valor entero.": ". Mark “not a secret” only if it's an example or a public value. The full value is never shown here.",
+  "Permitir los marcados y volver a construir": "Allow the marked ones and build again",
+  "Lanzar una actualización": "Launch an update",
+  "Construye una versión con lo que hay en esta central —sin tus datos, tus claves ni tus conversaciones—, la verifica y la publica para todas las instalaciones. Cada dueño ve el aviso en su panel y decide cuándo aplicarla; nunca se pisan sus datos.": "Builds a version from what's on this server (without your data, your keys or your conversations), verifies it and publishes it for every installation. Each owner sees the notice in their panel and decides when to apply it; their data is never overwritten.",
+  "Dónde estamos": "Where things stand",
+  "Nueva versión": "New version",
+  "Número de versión": "Version number",
+  "Contraseña (opcional)": "Password (optional)",
+  "sin contraseña": "no password",
+  "Si la pones, cada instalación la pedirá antes de actualizarse.": "If you set one, every installation will ask for it before updating.",
+  "Notas de la versión (lo que verá cada dueño en su aviso)": "Release notes (what each owner will see in their notice)",
+  "Qué mejora, qué arregla…": "What it improves, what it fixes…",
+  "Proponer notas": "Suggest notes",
+  "Qué viaja además del sistema (el sistema va siempre)": "What travels besides the system (the system is always included)",
+  "Construir y verificar": "Build and verify",
+  "Publicar…": "Publish…",
+  "Primero se construye y se verifica; publicar es otro paso.": "First it's built and verified; publishing is a separate step.",
+  "Registro de la construcción": "Build log",
+  "Versiones construidas": "Built versions",
+  "Liberar espacio": "Free up space",
+  "Viven en esta central (fuera de la web y de GitHub). Lo publicado sigue disponible en el Bytgon Cloud aunque borres aquí su copia.": "They live on this server (outside the website and GitHub). What's published stays available on the Bytgon Cloud even if you delete its copy here.",
+  "Cargando…": "Loading…",
+  "No se pudo leer": "Couldn't read it",
+  "Esta central": "This server",
+  "lo que hay instalado aquí": "what's installed here",
+  "Última publicada": "Last published",
+  "Próxima": "Next",
+  "lo que tienen las instalaciones al día": "what up-to-date installations have",
+  "todavía no has publicado ninguna": "you haven't published any yet",
+  "el número que se propone": "the number being suggested",
+  "Lista para publicar.": "Ready to publish.",
+  "Falta la clave de publicación.": "The publishing key is missing.",
+  "Se puede construir y verificar, pero no publicar: añade": "You can build and verify, but not publish: add",
+  "(la misma clave que tiene el Bytgon Cloud) al": "(the same key the Bytgon Cloud has) to the",
+  "de la central y reinicia el servicio.": "file on your server and restart the service.",
+  "«Proponer notas» y «qué cambia» llegan al reiniciar Bytgon.": "“Suggest notes” and “what changes” become available when Bytgon restarts.",
+  "Junta los títulos de lo instalado desde la última publicada; revísalas antes de publicar.": "Gathers the titles of what's been installed since the last published version; review them before publishing.",
+  "Ojo: es tu portada personal; pisaría la de cada instalación.": "Careful: it's your personal homepage; it would overwrite every installation's.",
+  "Sin grupos opcionales.": "No optional groups.",
+  "Versión no válida: usa un número como 226 o 226.1": "Invalid version: use a number like 226 or 226.1",
+  "Construida y verificada: revisa qué cambia y publica.": "Built and verified: check what changes and publish.",
+  "No se ha construido.": "It wasn't built.",
+  "falló": "failed",
+  "la construcción falló": "the build failed",
+  "Qué cambia respecto a la versión anterior se verá aquí al reiniciar Bytgon.": "What changes compared with the previous version will show up here once Bytgon restarts.",
+  "Comparando con la versión publicada anterior…": "Comparing with the previous published version…",
+  "No hay una versión publicada anterior con la que comparar.": "There's no previous published version to compare with.",
+  "nuevos": "new",
+  "cambiados": "changed",
+  "dejan de viajar": "no longer travel",
+  "iguales": "unchanged",
+  "Lo que deja de viajar no se borra en las instalaciones: se queda como está (o se guarda aparte, si está en la lista de retirados).": "What no longer travels isn't deleted from installations: it stays as it is (or is set aside, if it's on the retired list).",
+  "Nuevos": "New",
+  "Cambiados": "Changed",
+  "Dejan de viajar": "No longer travel",
+  "Falta la clave de publicación en el .env de la central (y reiniciar el servicio).": "The publishing key is missing from the server's .env (and the service needs a restart).",
+  "Con contraseña: cada instalación la pedirá antes de actualizarse.": "With a password: every installation will ask for it before updating.",
+  "Sin contraseña: cualquier instalación podrá actualizarse al pulsar.": "Without a password: any installation will be able to update with one click.",
+  "Cada dueño verá el aviso en su panel y decide cuándo aplicarla. Una versión publicada no se retira con un clic.": "Each owner will see the notice in their panel and decide when to apply it. A published version can't be withdrawn with one click.",
+  "Todavía no": "Not yet",
+  "con contraseña": "with a password",
+  "sin respuesta": "no response",
+  "recibido": "received",
+  "No se ha publicado.": "It wasn't published.",
+  "no se pudo publicar": "couldn't publish",
+  "Todavía no hay ninguna. Construye la primera arriba.": "None yet. Build the first one above.",
+  "Qué cambió respecto a la anterior": "What changed compared with the previous one",
+  "Descargar el zip": "Download the zip",
+  "Borrar de esta central": "Delete from this server",
+  "contraseña": "password",
+  "sin publicar": "not published",
+  "Página pública (notas y descarga manual):": "Public page (notes and manual download):",
+  "Copiar el enlace público": "Copy the public link",
+  "Volver a publicar": "Publish again",
+  "Publicar": "Publish",
+  "Enlace copiado": "Link copied",
+  "Comparando…": "Comparing…",
+  "Lo publicado en el Bytgon Cloud sigue disponible.": "What's published on the Bytgon Cloud is still available.",
+  "No está publicada: si la borras habrá que construirla otra vez.": "It isn't published: if you delete it, it'll have to be built again.",
+  "Borrada de esta central.": "Deleted from this server.",
+  "Marcar todas menos las 3 últimas": "Mark all except the last 3",
+  "Desmarcar": "Unmark",
+  "Se borra el zip de esta central. Lo publicado sigue en el Bytgon Cloud, y de cada versión se conserva la lista de archivos para poder comparar.": "The zip is deleted from this server. What's published stays on the Bytgon Cloud, and each version's file list is kept so it can still be compared.",
+  "Se borra el zip de la semilla de esta central. Los enlaces de siembra que apunten a ella dejarán de funcionar.": "The seed's zip is deleted from this server. Seeding links pointing to it will stop working.",
+  "Nada marcado": "Nothing marked",
+  "Versiones construidas en esta central": "Versions built on this server",
+  "Semillas guardadas en esta central": "Seeds saved on this server",
+  "Borrar las marcadas": "Delete the marked ones",
+  "No hay nada marcado.": "Nothing is marked.",
+  "No se ha borrado nada.": "Nothing was deleted.",
+  "No hay nada instalado después de la última versión publicada.": "Nothing has been installed since the last published version.",
+  "¿Sustituir las notas que has escrito?": "Replace the notes you've written?",
+  "versión instalada": "installed version",
+  "Sustituir": "Replace",
+  "Dejar las mías": "Keep mine",
+  "Notas propuestas: revísalas antes de publicar.": "Notes suggested: review them before publishing.",
+  "Oficial limpia": "Official (clean)",
+  "La versión para el mundo: sistema, documentación y registros de cambios, saneada (sin tus correos ni tu Firebase), con su manual de bienvenida y su portada genérica.": "The version for the world: system, documentation and changelogs, sanitized (without your emails or your Firebase), with its welcome guide and its generic homepage.",
+  "Para un amigo": "For a friend",
+  "Igual de limpia, pensada para regalar: tu amigo la planta y en minutos tiene SU Bytgon con todas tus mejoras.": "Just as clean, made to give away: your friend plants it and in minutes has THEIR own Bytgon with all your improvements.",
+  "Respaldo completo": "Full backup",
+  "TU copia de seguridad: el sistema, todo lo opcional y tus datos (chats, memoria, medios). Sin sanear. Los secretos (.env, claves) nunca viajan en un zip: cópialos aparte.": "YOUR backup: the system, everything optional and your data (chats, memory, media). Not sanitized. Secrets (.env, keys) never travel in a zip: copy them separately.",
+  "Una semilla es tu Bytgon listo para nacer en otro sitio: el sistema entero con tus mejoras y sin tus cosas. Antes de empaquetarse pasa el escáner de secretos, la comprobación de todo su código y un ensayo de arranque real.": "A seed is your Bytgon ready to be born somewhere else: the whole system with your improvements and without your stuff. Before it's packed it goes through the secret scanner, a check of all its code and a real start-up test.",
+  "Crear una semilla": "Create a seed",
+  "Tipo de semilla": "Seed type",
+  "Grupos opcionales": "Optional groups",
+  "Inventariando el árbol… (la primera vez puede tardar un poco)": "Scanning the file tree… (the first time may take a moment)",
+  "Licencia": "License",
+  "Sin licencia (por ahora)": "No license (for now)",
+  "MIT": "MIT",
+  "Apache 2.0": "Apache 2.0",
+  "Créditos": "Credits",
+  "Crear mi semilla": "Create my seed",
+  "Registro de la creación": "Creation log",
+  "Semillas guardadas": "Saved seeds",
+  "Viven en esta central (fuera de la web y de GitHub). Descárgalas por aquí y compártelas como quieras.": "They live on this server (outside the website and GitHub). Download them here and share them however you like.",
+  "Sanear datos personales del código": "Sanitize personal data in the code",
+  "Retira lo tuyo incrustado en el código (correos, dominio, configuración propia) y lo cuenta en SANEADO.md": "Removes your own details embedded in the code (emails, domain, personal settings) and lists them in SANEADO.md",
+  "Ensayo de arranque real": "Real start-up test",
+  "Monta la semilla en una carpeta temporal, arranca su servidor de verdad y comprueba que responde": "Sets up the seed in a temporary folder, actually starts its server and checks that it responds",
+  "Las semillas nacen en tu central (un servidor o tu ordenador): abre este laboratorio desde ella.": "Seeds are born on your server (a server or your computer): open this lab from there.",
+  "Aún no hay semillas. Crea la primera arriba.": "No seeds yet. Create the first one above.",
+  "Semilla creada y verificada": "Seed created and verified",
+  "la creación falló": "the creation failed",
+  "¿Borrar esta semilla?": "Delete this seed?",
+  "Que una semilla nazca en un servidor nuevo. Los tres caminos acaban igual: el servidor instala lo que hace falta, queda vivo en": "Get a seed born on a new server. All three ways end the same: the server installs what it needs, stays live at",
+  "y enseña": "and shows",
+  "un enlace con el pase de instalación": "a link with the installation pass",
+  "; quien lo abre escribe su correo y ya está dentro.": "; whoever opens it types their email and they're in.",
+  "Qué se planta": "What gets planted",
+  "— crea una semilla primero —": "— create a seed first —",
+  "Dominio (opcional)": "Domain (optional)",
+  "El enlace vale (días)": "The link is valid for (days)",
+  "Usos": "Uses",
+  "Tres caminos": "Three ways",
+  "A · Una sola línea": "A · One line",
+  "Para quien tiene la consola web del proveedor o un SSH abierto: pegar, Intro y esperar. Al final el propio servidor escribe su dirección.": "For anyone with the provider's web console or an open SSH session: paste, press Enter and wait. At the end the server itself prints its address.",
+  "Crear enlace de siembra": "Create a seeding link",
+  "Copiar el comando": "Copy the command",
+  "B · Sin terminal: cloud-init": "B · No terminal: cloud-init",
+  "Al CREAR el servidor, pega este texto en el campo «user data / cloud-init» del proveedor. Cuando encienda, Bytgon ya vive. Necesita el enlace de siembra (camino A).": "When you CREATE the server, paste this text into the provider's “user data / cloud-init” field. When it boots, Bytgon is already alive. It needs the seeding link (way A).",
+  "crea primero el enlace de siembra (A)": "create the seeding link first (A)",
+  "Copiar cloud-init": "Copy cloud-init",
+  "C · Lo planto yo por SSH": "C · I'll plant it over SSH",
+  "Escribe la dirección, el usuario y la contraseña (o la clave privada) del servidor nuevo: la central sube la semilla y ejecuta el instalador allí, con el registro en vivo. La contraseña no se guarda.": "Type the new server's address, user and password (or private key): your server uploads the seed and runs the installer there, with a live log. The password isn't saved.",
+  "Dirección del servidor": "Server address",
+  "IP o nombre": "IP or name",
+  "Puerto": "Port",
+  "…o la clave privada SSH (sin frase de paso)": "…or the SSH private key (without a passphrase)",
+  "Carpeta de destino": "Destination folder",
+  "Probar conexión": "Test connection",
+  "Plantar ahora": "Plant now",
+  "Registro de la siembra": "Seeding log",
+  "Enlaces de siembra creados": "Seeding links created",
+  "Cada enlace: su semilla, cuándo caduca, cuántas veces se ha usado y los servidores que avisaron al nacer.": "Each link: its seed, when it expires, how many times it's been used and the servers that reported in when they were born.",
+  "Días de validez": "Days valid",
+  "Número de usos": "Number of uses",
+  "la central puede plantar por SSH": "your server can plant over SSH",
+  "la central no tiene ssh/scp": "your server doesn't have ssh/scp",
+  "activo": "active",
+  "caducado": "expired",
+  "agotado": "used up",
+  "Borrar el enlace": "Delete the link",
+  "Aún no hay enlaces. Crea uno con el camino A.": "No links yet. Create one with way A.",
+  "Crea (o elige) una semilla primero.": "Create (or choose) a seed first.",
+  "Enlace de siembra creado: cópialo y pégalo en la consola del servidor.": "Seeding link created: copy it and paste it into the server's console.",
+  "Comando copiado": "Command copied",
+  "cloud-init copiado": "cloud-init copied",
+  "Crea primero el enlace de siembra (camino A).": "Create the seeding link first (way A).",
+  "Escribe la dirección del servidor.": "Type the server's address.",
+  "Probando…": "Testing…",
+  "No se pudo probar.": "Couldn't test it.",
+  "· a la central le falta ssh/scp": "· your server is missing ssh/scp",
+  "Hace falta la contraseña o la clave privada de ese servidor.": "You need that server's password or private key.",
+  "Bytgon vive en": "Bytgon is alive at",
+  "Dale a su dueño ESTE enlace: lleva su pase de instalación, y solo con él se crea el acceso. Lo abre, escribe su correo y entra.": "Give its owner THIS link: it carries their installation pass, and only with it can the access be created. They open it, type their email and they're in.",
+  "Su dueño abre esa dirección, escribe su correo y entra.": "Its owner opens that address, types their email and they're in.",
+  "No se ha plantado.": "It wasn't planted.",
+  "la siembra falló": "planting failed",
+  "¿Borrar este enlace de siembra?": "Delete this seeding link?",
+  "Dejará de funcionar para quien lo tenga.": "It'll stop working for whoever has it.",
+  "Enlace borrado.": "Link deleted.",
+  "Semilla borrada.": "Seed deleted.",
+  "No se ha creado.": "It wasn't created.",
+  "Cada Bytgon plantado se apunta en el Bytgon Cloud con un identificador anónimo y avisa cuando reclama una versión. Sin credenciales ni datos personales.": "Every planted Bytgon registers on the Bytgon Cloud with an anonymous ID and reports when it claims a version. No credentials or personal data.",
+  "Quién reclama tus actualizaciones": "Who's claiming your updates",
+  "Consultando el Cloud…": "Checking the Cloud…",
+  "Sin clave de publicación el Cloud no contesta: configura": "Without the publishing key the Cloud doesn't answer: set",
+  "en el": "in the",
+  "de la central para ver tus instalaciones.": "file on your server to see your installations.",
+  "instalación": "installation",
+  "reclamación": "claim",
+  "Identificador": "ID",
+  "Última reclamación": "Last claim",
+  "Último aviso": "Last notice",
+  "Latido": "Heartbeat",
+  "Esta misma central: se apunta en el Cloud como cualquier instalación, pero nunca se actualiza sola": "This very server: it registers on the Cloud like any other installation, but it never updates automatically",
+  "esta central": "this server",
+  "Todavía ninguna instalación se ha apuntado en el Cloud. Cuando una abra su panel, aparecerá aquí.": "No installation has registered on the Cloud yet. When one opens its panel, it'll show up here.",
+  "Solo aparecen las instalaciones que hablan con el Bytgon Cloud (nacidas de una semilla v170 o posterior y con salida a internet).": "Only installations that talk to the Bytgon Cloud show up here (born from a v170 seed or later, with internet access).",
+  "Sistema Bytgon": "Bytgon system",
+  "va siempre, en toda semilla y en toda actualización": "always included, in every seed and every update",
+  "los eliges tú al crear o al publicar": "you choose them when you create or publish",
+  "Tus datos": "Your data",
+  "solo en el respaldo completo": "only in the full backup",
+  "Secretos": "Secrets",
+  "no viajan jamás": "never travel",
+  "Peso muerto": "Dead weight",
+  "nunca hace falta": "never needed",
+  "Sin clasificar": "Unclassified",
+  "no viajan: revísalos": "they don't travel: check them",
+  "Todo el árbol de esta central, clasificado por el manifiesto: qué es sistema, qué son tus datos y qué no sale nunca. Y lo que ya no es parte de Bytgon: se guarda aparte, no se borra.": "The whole tree on this server, classified by the manifest: what's system, what's your data and what never goes out. And whatever is no longer part of Bytgon: it's set aside, not deleted.",
+  "Inventario": "Inventory",
+  "Inventariando el árbol…": "Scanning the file tree…",
+  "Sin clasificar (": "Unclassified (",
+  "Guardado aparte": "Set aside",
+  "Cuando una herramienta antigua se sustituye por otra mejor, la antigua no se borra: deja de viajar y cada instalación la mueve a": "When an old tool is replaced by a better one, the old one isn't deleted: it no longer travels and every installation moves it to",
+  "(una carpeta que ni se sirve ni viaja), con un índice para devolverla a su sitio. Solo se aparta lo que está exactamente como se repartió.": "(a folder that's neither served nor shipped), with an index to put it back where it was. Only what's exactly as it was shipped gets set aside.",
+  "— nada: todo clasificado —": "— nothing: everything is classified —",
+  "Esta parte llega al reiniciar Bytgon.": "This part becomes available when Bytgon restarts.",
+  "ya no viaja": "no longer travels",
+  "en semillas ni actualizaciones.": "in seeds or updates.",
+  "Pendientes de guardar aparte": "Waiting to be set aside",
+  "Se hace solo unos minutos después de arrancar; o ahora.": "It happens automatically a few minutes after start-up, or you can do it now.",
+  "Guardar aparte ahora": "Set aside now",
+  "Para apartarlos igualmente:": "To set them aside anyway:",
+  "· su INDICE.md dice qué es cada cosa y de dónde venía": "· its INDICE.md says what each thing is and where it came from",
+  "Devolver a su sitio": "Put back",
+  "Aquí no hay nada guardado aparte todavía.": "Nothing has been set aside here yet.",
+  "No había nada que guardar aparte.": "There was nothing to set aside.",
+  "No se pisa nada: si en el sitio ya hay otro archivo, ese se queda. Lo que devuelvas no se volverá a retirar.": "Nothing gets overwritten: if there's already another file in that spot, that one stays. Whatever you put back won't be retired again.",
+  "Devolver": "Put back",
+  "Plantar un Bytgon nuevo, sin terminal:": "Planting a new Bytgon, no terminal:",
+  "en": "in",
+  "creas un enlace de siembra (una línea para la consola del proveedor), o el texto de cloud-init para pegarlo al crear el servidor, o lo plantas tú por SSH desde aquí.": "you create a seeding link (one line for the provider's console), or the cloud-init text to paste when you create the server, or you plant it yourself over SSH from here.",
+  "Con el zip a mano:": "With the zip in hand:",
+  "— instala Node 22 y npm si faltan, las dependencias, el servicio, nginx en el puerto 80 y el cortafuegos.": "— installs Node 22 and npm if they're missing, the dependencies, the service, nginx on port 80 and the firewall.",
+  "Abre el enlace que enseña al terminar (": "Open the link it shows at the end (",
+  ": lleva el pase de instalación), escribe tu correo y «Crear mi acceso y entrar». La IA se conecta después, desde el panel.": ": it carries the installation pass), type your email and press “Create my access and sign in”. The AI gets connected afterwards, from the panel.",
+  "¿Perdiste el enlace?": "Lost the link?",
+  "¿Dirección, dominio, HTTPS?": "Address, domain, HTTPS?",
+  "Con la IP basta: queda en": "The IP is enough: it lives at",
+  ". Para micrófono y cámara,": ". For microphone and camera,",
+  "(certificado propio: acepta el aviso una vez). Y si un día le apuntas un dominio, Bytgon crea el HTTPS de verdad él solo.": "(self-signed certificate: accept the warning once). And if one day you point a domain at it, Bytgon sets up real HTTPS automatically.",
+  "Cada semilla lleva dentro": "Every seed includes",
+  "con todo esto,": "with all of this,",
+  ".env.example": ".env.example",
+  ". En Windows o Mac:": ". On Windows or Mac:",
+  "Actualizar las que ya existen:": "Updating the ones that already exist:",
+  "construyes la versión, miras qué cambia y la publicas. Cada instalación ve «Nueva versión disponible» en su panel; al aceptar descarga, verifica, guarda una copia, aplica, reinicia y comprueba — y vuelve atrás sola si algo falla. Nunca se pisan": "you build the version, check what changes and publish it. Each installation sees “New version available” in its panel; once accepted, it downloads, verifies, saves a copy, applies, restarts and checks — and rolls back automatically if anything fails. It never overwrites",
+  ", memoria, historial ni datos de su dueño.": ", memory, history or its owner's data.",
+  "Lo que nunca viaja:": "What never travels:",
+  "tus claves y tu": "your keys and your",
+  ", tus conversaciones, tu memoria y tus archivos. Antes de construir, un escáner repasa todo lo que va a salir y para la construcción si ve algo con pinta de clave.": ", your conversations, your memory and your files. Before building, a scanner goes over everything that's about to go out and stops the build if it sees anything that looks like a key.",
+  "y": "and",
+  "Recargar los datos": "Reload the data",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Versión clásica del Semilla Lab": "Classic Seed Lab",
+  "Ir al panel": "Go to the panel",
+  "Instal.": "Installs",
+  "Reinicia Bytgon antes de construir: el servidor en marcha es anterior a lo instalado": "Restart Bytgon before building: the running server is older than what's installed",
+  "— se hace solo unos minutos después de arrancar; o ahora:": "— it happens automatically a few minutes after start-up, or now:",
+  "Solo se aparta lo que está exactamente como se repartió. Para apartarlos igualmente:": "Only what's exactly as it was shipped gets set aside. To set them aside anyway:",
+  "· su": "· its",
+  "dice qué es cada cosa y de dónde venía": "says what each thing is and where it came from",
+  "No había nada que guardar aparte": "There was nothing to set aside",
+  "Cuerpo demasiado grande.": "Request body too large.",
+  "JSON inválido.": "Invalid JSON.",
+  "demasiadas peticiones; espera un minuto": "too many requests; wait a minute",
+  "la semilla de este enlace ya no existe en la central": "the seed for this link no longer exists on the server",
+  "url no válida": "invalid URL",
+  "trabajo no encontrado (¿reinició el servidor?)": "job not found (did the server restart?)",
+  "semilla no encontrada": "seed not found",
+  "release no encontrado": "version not found",
+  "El servidor que está en marcha arrancó ANTES de instalar la versión que hay en el disco y decide qué viaja con la lista anterior: construiría una semilla o una actualización incompleta. Reinicia Bytgon y vuelve a esta página.": "The running server started BEFORE the version on disk was installed, and decides what travels using the old list: it would build an incomplete seed or update. Restart Bytgon and come back to this page.",
+  "Esta es la central que publica las actualizaciones: aquí lo retirado lo mueve el instalador de cada versión, no este botón.": "This is the server that publishes the updates: here, retired items are moved by each version's installer, not by this button.",
+  "Faltan las huellas (ids) de lo que quieres permitir.": "The fingerprints (ids) of what you want to allow are missing.",
+  "Aquí no hay disco propio: nada que guardar aparte.": "There's no local disk here: nothing to set aside.",
+  "nada que guardar aparte": "nothing to set aside",
+  "Lote no válido.": "Invalid batch.",
+  "Ese lote no tiene índice (lo guardó una versión anterior a mano): mueve los archivos tú, su INDICE.md dice de dónde venían.": "That batch has no index (an earlier version set it aside manually): move the files yourself; its INDICE.md says where they came from.",
+  "ruta no permitida": "path not allowed",
+  "ya no está en el lote": "it's no longer in the batch",
+  "el sitio de destino sale de la instalación": "the destination is outside the installation",
+  "bloque de clave privada": "private key block",
+  "clave de Anthropic": "Anthropic key",
+  "clave de OpenRouter": "OpenRouter key",
+  "clave de OpenAI": "OpenAI key",
+  "clave de API de Google": "Google API key",
+  "testigo de GitHub": "GitHub token",
+  "testigo de Slack": "Slack token",
+  "clave de acceso de AWS": "AWS access key",
+  "clave de Stripe": "Stripe key",
+  "clave de Groq": "Groq key",
+  "testigo de Replicate": "Replicate token",
+  "testigo de Hugging Face": "Hugging Face token",
+  "clave de Resend": "Resend key",
+  "clave de Composio": "Composio key",
+  "testigo de un bot de Telegram": "Telegram bot token",
+  "clave de SendGrid": "SendGrid key",
+  "testigo de npm": "npm token",
+  "clave de xAI": "xAI key",
+  "testigo de Vercel": "Vercel token",
+  "contraseña de aplicación escrita en el archivo": "app password written in the file",
+  "sesión guardada de una cuenta (cookies)": "saved account session (cookies)",
+  "valor asignado a algo que se llama clave, testigo o secreto": "value assigned to something called key, token or secret",
+  "ruta de una carpeta personal": "path to a personal folder",
+  "assets/bytgon-manifest.js no cargó bien": "assets/bytgon-manifest.js didn't load properly",
+  "correo del dominio": "domain email",
+  "apiKey de Firebase propia (pública por diseño, pero tuya)": "your own Firebase apiKey (public by design, but yours)",
+  "authDomain de Firebase propio": "your own Firebase authDomain",
+  "projectId de Firebase propio": "your own Firebase projectId",
+  "no encontrada": "not found",
+  "el ensayo de arranque falló": "the start-up test failed",
+  "versión no válida": "invalid version",
+  "no encontrado": "not found",
+  "esa versión no está construida en esta central": "that version isn't built on this server",
+  "versión de referencia no válida": "invalid reference version",
+  "No hay ninguna versión publicada anterior guardada en esta central con la que comparar.": "There's no earlier published version saved on this server to compare with.",
+  "falta BYTGON_CLOUD_PUBLISH_TOKEN en el .env de la central (la misma clave que tiene el Bytgon Cloud); ponla y reinicia el servicio": "BYTGON_CLOUD_PUBLISH_TOKEN is missing from the server's .env (the same key the Bytgon Cloud has); add it and restart the service",
+  "el release falló": "the release failed",
+  "host/IP no válido": "invalid host/IP",
+  "puerto SSH no válido": "invalid SSH port",
+  "usuario no válido": "invalid user",
+  "carpeta de destino no válida (ejemplo: /opt/bytgon)": "invalid destination folder (example: /opt/bytgon)",
+  "dominio no válido": "invalid domain",
+  "puerto de Bytgon no válido": "invalid Bytgon port",
+  "ticket no encontrado": "link not found",
+  "la central no tiene ssh/scp instalados (apt install openssh-client)": "your server doesn't have ssh/scp installed (apt install openssh-client)",
+  "hace falta la contraseña o la clave privada del VPS": "you need the VPS's password or private key",
+  "el VPS rechazó la contraseña/clave (Permission denied)": "the VPS rejected the password/key (Permission denied)",
+  "la siembra tardó demasiado (30 min) — mira el VPS: journalctl -u bytgon": "planting took too long (30 min) — check the VPS: journalctl -u bytgon",
+  "Extensión Companion (Chrome)": "Companion extension (Chrome)",
+  "Bytgon en cualquier pestaña del navegador.": "Bytgon in any browser tab.",
+  "Documentación y guías": "Documentation and guides",
+  "Mapa maestro, guías de usuario, READMEs.": "Master map, user guides, READMEs.",
+  "Changelogs (la historia)": "Changelogs (the history)",
+  "Todos los CHANGELOG_v… — el diario del proyecto.": "Every CHANGELOG_v… — the project's diary.",
+  "Web pública propia": "Your own public website",
+  "index.html, main.js y media del sitio (marca personal). Sin ella, la semilla genera una portada genérica de Bytgon.": "index.html, main.js and the site's media (personal brand). Without it, the seed generates a generic Bytgon homepage.",
+  "Bytgon Desktop (shell)": "Bytgon Desktop (shell)",
+  "El escritorio .exe/.app (sin node_modules ni dist).": "The .exe/.app desktop (without node_modules or dist).",
+  "Plantillas móvil": "Mobile templates",
+  "Plantillas Android/iOS y emparejamiento.": "Android/iOS templates and pairing.",
+  "Motor de vídeo opcional (experimentos)": "Optional video engine (experiments)",
+  "Los laboratorios del motor de vídeo opcional (carpetas de la raíz).": "The optional video engine labs (root folders).",
+  "Modelos Génesis entrenados": "Trained Genesis models",
+  "Los .bytgon con lo aprendido (tu linaje es personal; las SEMILLAS de saberes .md siempre van).": "The .bytgon files with what was learned (your lineage is personal; the .md knowledge SEEDS are always included).",
+  "Skills aprendidas": "Learned skills",
+  "Recetas que TU agente destiló de tus tareas.": "Recipes YOUR agent distilled from your tasks.",
+  "Proyectos creativos propios": "Your own creative projects",
+  "Juego, dragón azul, guiones, blog, ideas, pruebas…": "Game, blue dragon, scripts, blog, ideas, tests…",
+  "ahora": "just now",
+  "1 días": "1 day",
+  "1 usos": "1 use"
+ },
+ "p": [
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "Descargando (.+)…",
+   "Downloading $1…"
+  ],
+  [
+   "el servidor contestó (.+)",
+   "the server returned $1"
+  ],
+  [
+   "No se pudo descargar: (.+)",
+   "Couldn't download: $t1"
+  ],
+  [
+   "Descargado: (.+) \\((.+)\\)",
+   "Downloaded: $1 ($2)"
+  ],
+  [
+   "\\(el servidor arrancó el (.+?); en el disco hay archivos más nuevos: (.+)\\)",
+   "(the server started on $t1; there are newer files on disk: $2)"
+  ],
+  [
+   "\\(el servidor arrancó el (.+)\\)",
+   "(the server started on $t1)"
+  ],
+  [
+   "(.+?) (\\S*) · marcar: no es un secreto",
+   "$t1 $2 · mark: not a secret"
+  ],
+  [
+   "No se pudo: (.+)",
+   "Something went wrong: $t1"
+  ],
+  [
+   "central · v(\\S+)",
+   "server · v$1"
+  ],
+  [
+   "lleva dentro todo lo instalado desde la v(.+)",
+   "includes everything installed since v$1"
+  ],
+  [
+   "Clave de publicación configurada · (.+)",
+   "Publishing key set up · $1"
+  ],
+  [
+   "Se propone la v(.+)\\.",
+   "v$1 is suggested."
+  ],
+  [
+   "No se pudo empezar: (.+)",
+   "Couldn't start: $t1"
+  ],
+  [
+   "v(.+) construida y verificada",
+   "v$1 built and verified"
+  ],
+  [
+   "v(.+) lista y verificada",
+   "v$1 ready and verified"
+  ],
+  [
+   "(.+?) · 1 archivo · (.+)",
+   "$1 · 1 file · $2"
+  ],
+  [
+   "(.+?) · (\\S+) archivos · construida (.+) · sha256",
+   "$1 · $2 files · built $t3 · sha256"
+  ],
+  [
+   "(.+?) · (\\d[\\d.,]*) archivos · ([\\d.,]+ [KMG]?B) · sha256",
+   "$1 · $2 files · $3 · sha256"
+  ],
+  [
+   "· (\\d+) guiones comprobados( · \\d+ saneados)?( · notas en .+)?",
+   "· $1 scripts checked$t2$t3"
+  ],
+  [
+   "· (\\d+) saneados",
+   "· $1 sanitized"
+  ],
+  [
+   "· notas en (.+)",
+   "· notes in $1"
+  ],
+  [
+   "Ver los (.+) archivos",
+   "See the $1 files"
+  ],
+  [
+   "No se ha podido comparar: (.+)",
+   "Couldn't compare: $t1"
+  ],
+  [
+   "… y (.+) más",
+   "… and $1 more"
+  ],
+  [
+   "Respecto a la v(\\S+), la versión publicada anterior\\. Lo nuevo y lo cambiado suman (.+?)\\.( Lo que deja de viajar no se borra en las instalaciones: se queda como está \\(o se guarda aparte, si está en la lista de retirados\\)\\.)?",
+   "Compared with v$1, the previous published version. New and changed files add up to $2.$t3"
+  ],
+  [
+   "(Nuevos|Cambiados|Dejan de viajar) \\((\\d+)\\)",
+   "$t1 ($2)"
+  ],
+  [
+   "¿Publicar la v(.+) para todas las instalaciones\\?",
+   "Publish v$1 for every installation?"
+  ],
+  [
+   "Publicar la v(.+)",
+   "Publish v$1"
+  ],
+  [
+   "No se pudo publicar: (.+)",
+   "Couldn't publish: $t1"
+  ],
+  [
+   "v(.+) publicada para todas las instalaciones",
+   "v$1 published for every installation"
+  ],
+  [
+   "(.+?) en (.+) partes · sha256",
+   "$1 in $2 parts · sha256"
+  ],
+  [
+   "Aviso enviado al momento \\(solo el aviso: cada dueño decide si actualiza y cuándo\\): (\\d+) de (\\d+) instalaciones( \\((\\d+) sin responder aún\\))?\\. Las que no lo reciban lo verán al abrir su panel\\.",
+   "Notice sent right away (only the notice: each owner decides whether and when to update): $1 of $2 installations$t3. Those that don't get it will see it when they open their panel."
+  ],
+  [
+   "\\((\\d+) sin responder aún\\)",
+   "($1 haven't responded yet)"
+  ],
+  [
+   "(.+) · (recibido|sin respuesta)",
+   "$1 · $t2"
+  ],
+  [
+   "v(\\S+) publicada",
+   "v$1 published"
+  ],
+  [
+   "Qué cambió en la v(.+)",
+   "What changed in v$1"
+  ],
+  [
+   "Descargar la v(.+)",
+   "Download v$1"
+  ],
+  [
+   "Borrar la v(.+) de esta central",
+   "Delete v$1 from this server"
+  ],
+  [
+   "publicada (.+)",
+   "published $t1"
+  ],
+  [
+   "Copiar el enlace público de la v(.+)",
+   "Copy the public link for v$1"
+  ],
+  [
+   "¿Borrar la v(.+) de esta central\\?",
+   "Delete v$1 from this server?"
+  ],
+  [
+   "Se borra el zip \\((.+?)\\)\\.(?: (.+))?",
+   "The zip is deleted ($1). $t2"
+  ],
+  [
+   "No se pudo borrar: (.+)",
+   "Couldn't delete it: $t1"
+  ],
+  [
+   "sin publicar · construida (.+)",
+   "not published · built $t1"
+  ],
+  [
+   "1 marcada · (.+)",
+   "1 marked · $1"
+  ],
+  [
+   "(\\d+) marcadas · (.+)",
+   "$1 marked · $2"
+  ],
+  [
+   "Borradas (.+?) · liberados (.+)",
+   "Deleted $1 · freed $2"
+  ],
+  [
+   "Se pondrán los títulos de 1 versión instalada desde la v(.+)\\.",
+   "The titles of 1 version installed since v$1 will be used."
+  ],
+  [
+   "Se pondrán los títulos de (\\d+) versiones instaladas desde la v(.+)\\.",
+   "The titles of $1 versions installed since v$2 will be used."
+  ],
+  [
+   "Saldrán (.+?) archivos \\((.+?)\\) \\+ (.+?) generados \\((.+)\\)",
+   "It will include $1 files ($2) + $3 generated ($4)"
+  ],
+  [
+   "No se pudo leer el inventario: (.+)",
+   "Couldn't read the inventory: $t1"
+  ],
+  [
+   "Borrar (.+)",
+   "Delete $1"
+  ],
+  [
+   "(\\d[\\d.,]*) archivos · ([\\d.,]+ [KMG]?B) · (.+?)( · arranca en (\\d+) s)?( · (\\d+) archivos saneados)?",
+   "$1 files · $2 · $t3$t4$t6"
+  ],
+  [
+   "· arranca en (\\d+) s",
+   "· starts in $1 s"
+  ],
+  [
+   "· (\\d+) archivos saneados",
+   "· $1 files sanitized"
+  ],
+  [
+   "(.+?)\\. El zip se elimina de la central; los enlaces de siembra que apunten a ella dejarán de funcionar\\.",
+   "$1. The zip is removed from the server; seeding links pointing to it will stop working."
+  ],
+  [
+   "enlace · (.+)",
+   "link · $1"
+  ],
+  [
+   "(.+?) · (\\d+)/(\\d+) usos · caduca (.+)",
+   "$1 · $2/$3 uses · expires $t4"
+  ],
+  [
+   "(.+?) · (\\d{1,2} \\S+ \\d{4}, \\d{1,2}:\\d{2}) · Node (.+)",
+   "$1 · $t2 · Node $3"
+  ],
+  [
+   "No se pudo crear: (.+)",
+   "Couldn't create it: $t1"
+  ],
+  [
+   "Vale (\\d+ días) y (\\d+ usos) · central: (.+)",
+   "Valid for $t1 and $t2 · server: $3"
+  ],
+  [
+   "(.+?):(.+?) responde \\((.+) ms\\)",
+   "$1:$2 responds ($3 ms)"
+  ],
+  [
+   "(.+?):(.+) no responde",
+   "$1:$2 isn't responding"
+  ],
+  [
+   "(.+) — ¿la dirección es correcta\\?, ¿tiene el SSH abierto\\?",
+   "$t1 — is the address right? Does it have SSH open?"
+  ],
+  [
+   "¿Plantar en (.+?)@(.+)\\?",
+   "Plant on $1@$2?"
+  ],
+  [
+   "Se subirá «(.+?)» a (.+) y en ese servidor se instalarán Node, el servicio, nginx y el cortafuegos\\.",
+   "“$1” will be uploaded to $2, and Node, the service, nginx and the firewall will be installed on that server."
+  ],
+  [
+   "Con micrófono: (.+) \\(acepta el aviso una vez\\)\\.",
+   "For the microphone: $1 (accept the warning once)."
+  ],
+  [
+   "(Dale a su dueño ESTE enlace: lleva su pase de instalación, y solo con él se crea el acceso\\. Lo abre, escribe su correo y entra\\.|Su dueño abre esa dirección, escribe su correo y entra\\.) Con micrófono: (.+) \\(acepta el aviso una vez\\)\\.",
+   "$t1 For the microphone: $2 (accept the warning once)."
+  ],
+  [
+   "Plantado: Bytgon ya vive en (.+)",
+   "Planted: Bytgon is now alive at $1"
+  ],
+  [
+   "No se pudo consultar: (.+)",
+   "Couldn't check: $t1"
+  ],
+  [
+   "· 1 instalación · 1 reclamación(.*)",
+   "· 1 installation · 1 claim$t1"
+  ],
+  [
+   "· 1 instalación · (\\d+) reclamaciones(.*)",
+   "· 1 installation · $1 claims$t2"
+  ],
+  [
+   "· (\\d+) instalaciones · 1 reclamación(.*)",
+   "· $1 installations · 1 claim$t2"
+  ],
+  [
+   "· (\\d+) instalaciones · (\\d+) reclamaciones(.*)",
+   "· $1 installations · $2 claims$t3"
+  ],
+  [
+   "· avisos: (.+)",
+   "· notices: $1"
+  ],
+  [
+   "v(\\S+) · (ahora|hace \\d+ (?:min|h|d))",
+   "v$1 · $t2"
+  ],
+  [
+   "v(\\S+) · (recibido|sin respuesta(?: \\(.+\\))?) · (ahora|hace \\d+ (?:min|h|d))",
+   "v$1 · $t2 · $t3"
+  ],
+  [
+   "sin respuesta \\((.+)\\)",
+   "no response ($1)"
+  ],
+  [
+   "Intentos fallidos y descargas manuales \\((.+)\\)",
+   "Failed attempts and manual downloads ($1)"
+  ],
+  [
+   "· (\\d+) archivos",
+   "· $1 files"
+  ],
+  [
+   "(\\d+) · (\\d.*)",
+   "$1 · $2"
+  ],
+  [
+   "No se pudo leer: (.+)",
+   "Couldn't read it: $t1"
+  ],
+  [
+   "(.+) en la lista de retirados",
+   "$1 on the retired list"
+  ],
+  [
+   "(.+) guardados aparte aquí",
+   "$1 set aside here"
+  ],
+  [
+   "(.+) pendientes",
+   "$1 pending"
+  ],
+  [
+   "(.+) se quedan \\(los cambiaste\\)",
+   "$1 staying (you changed them)"
+  ],
+  [
+   "(.+) devueltos por ti",
+   "$1 returned by you"
+  ],
+  [
+   "Esta es la central que publica: aquí lo retirado lo mueve el instalador de cada versión\\. Lo que se queda en su sitio porque es tuyo \\((.+)\\)",
+   "This is the server that publishes: here, retired items are moved by each version's installer. What stays in place because it's yours ($1)"
+  ],
+  [
+   "Lo que se queda en su sitio en esta central \\((.+)\\)",
+   "What stays in place on this server ($1)"
+  ],
+  [
+   "Se quedan porque los has cambiado \\((.+)\\)",
+   "Staying because you changed them ($1)"
+  ],
+  [
+   "Los devolviste a su sitio: no se vuelven a retirar \\((.+)\\)",
+   "You put them back: they won't be retired again ($1)"
+  ],
+  [
+   "Guardado a mano por una versión anterior( · su INDICE\\.md dice qué es cada cosa y de dónde venía)?",
+   "Set aside manually by an earlier version$t1"
+  ],
+  [
+   "1 archivo · al llegar a la v(\\S+) · (.+)",
+   "1 file · when updating to v$1 · $t2"
+  ],
+  [
+   "1 archivo · al llegar a la v(\\S+)",
+   "1 file · when updating to v$1"
+  ],
+  [
+   "(\\d+) archivos · al llegar a la v(\\S+) · (.+)",
+   "$1 files · when updating to v$2 · $t3"
+  ],
+  [
+   "(\\d+) archivos · al llegar a la v(\\S+)",
+   "$1 files · when updating to v$2"
+  ],
+  [
+   "El escáner tiene 1 hallazgo marcado por ti como «no es un secreto» \\(",
+   "The scanner has 1 finding you marked as “not a secret” ("
+  ],
+  [
+   "El escáner tiene (\\d+) hallazgos marcados por ti como «no es un secreto» \\(",
+   "The scanner has $1 findings you marked as “not a secret” ("
+  ],
+  [
+   "Guardados aparte (.+) archivos \\(nada se ha borrado\\)\\.",
+   "Set aside $1 files (nothing was deleted)."
+  ],
+  [
+   "¿Devolver a su sitio los archivos de (.+)\\?",
+   "Put the files from $1 back where they were?"
+  ],
+  [
+   "Devueltos (\\d+) archivos( · (\\d+) se quedan en el lote \\(su sitio está ocupado\\))?",
+   "Put back $1 files$t2"
+  ],
+  [
+   "· (\\d+) se quedan en el lote \\(su sitio está ocupado\\)",
+   "· $1 stay in the batch (their spot is taken)"
+  ],
+  [
+   "(Actualizar|Semillas|Plantar|Instalaciones|Qué viaja|Guía) · Semilla Lab · Bytgon",
+   "$t1 · Seed Lab · Bytgon"
+  ],
+  [
+   "ver lo que se queda en su sitio en esta central \\((.+)\\)",
+   "see what stays in place on this server ($1)"
+  ],
+  [
+   "se quedan porque los has cambiado \\((.+)\\)",
+   "staying because you changed them ($1)"
+  ],
+  [
+   "los devolviste a su sitio: no se vuelven a retirar \\((.+)\\)",
+   "you put them back: they won't be retired again ($1)"
+  ],
+  [
+   "guardado a mano por una versión anterior(.*)",
+   "set aside manually by an earlier version$1"
+  ],
+  [
+   "(\\d+) archivos · al llegar a la v(\\S+)(.*)",
+   "$1 files · when updating to v$2$3"
+  ],
+  [
+   "ver los (.+) archivos",
+   "see the $1 files"
+  ],
+  [
+   "El escáner de semillas tiene 1 hallazgo marcado por ti como «no es un secreto» \\(",
+   "The seed scanner has 1 finding you marked as “not a secret” ("
+  ],
+  [
+   "El escáner de semillas tiene (\\d+) hallazgos marcados por ti como «no es un secreto» \\(",
+   "The seed scanner has $1 findings you marked as “not a secret” ("
+  ],
+  [
+   "Guardados aparte (.+) archivos \\(nada se ha borrado\\)",
+   "Set aside $1 files (nothing was deleted)"
+  ],
+  [
+   "¿Devolver a su sitio los archivos de (.+)\\? No se pisa nada: si en el sitio ya hay otro archivo, ese se queda\\. Lo que devuelvas no se volverá a retirar\\.",
+   "Put the files from $1 back where they were? Nothing gets overwritten: if there's already another file in that spot, that one stays. Whatever you put back won't be retired again."
+  ],
+  [
+   "El escáner ha parado la construcción: 1 posible secreto en lo que iba a viajar\\.",
+   "The scanner stopped the build: 1 possible secret in what was going to travel."
+  ],
+  [
+   "El escáner ha parado la construcción: (\\d+) posibles secretos en lo que iba a viajar\\.",
+   "The scanner stopped the build: $1 possible secrets in what was going to travel."
+  ],
+  [
+   "enlace de siembra (.+)",
+   "seeding link $1"
+  ],
+  [
+   "No pude crear (.+?)/(.+?): (.+)",
+   "Couldn't create $1/$2: $3"
+  ],
+  [
+   "guardados aparte (.+?) archivos que ya no son parte de Bytgon → (.+?)/(.+)/ \\(nada se ha borrado\\)",
+   "set aside $1 files that are no longer part of Bytgon → $2/$3/ (nothing was deleted)"
+  ],
+  [
+   "no se pudieron mover (.+):",
+   "couldn't move $1:"
+  ],
+  [
+   "devueltos a su sitio (.+?) archivos del lote (.+)",
+   "put back $1 files from batch $2"
+  ],
+  [
+   "el valor de (.+) de tu \\.env",
+   "the value of $1 from your .env"
+  ],
+  [
+   "(.+) \\(escondido en base64\\)",
+   "$t1 (hidden in base64)"
+  ],
+  [
+   "archivo demasiado grande para este zip: (.+)",
+   "file too large for this zip: $1"
+  ],
+  [
+   "verificación fallida: (.+?)(.*)",
+   "verification failed: $1$2"
+  ],
+  [
+   "la versión (.+) ya no está guardada en esta central",
+   "version $1 is no longer saved on this server"
+  ],
+  [
+   "no existe el release v(.+): constrúyelo primero",
+   "v$1 hasn't been built: build it first"
+  ],
+  [
+   "no se publica: (.+) — vuelve a construir la actualización",
+   "not published: $1 — build the update again"
+  ],
+  [
+   "subida fallida en la parte (.+?)/(.+?): (.+)",
+   "upload failed on part $1/$2: $3"
+  ],
+  [
+   "el cloud no publicó: (.+)",
+   "the cloud didn't publish: $1"
+  ],
+  [
+   "semilla no encontrada: (.+)",
+   "seed not found: $1"
+  ],
+  [
+   "el puerto (.+?) de (.+?) no responde \\((.+)\\)\\. ¿IP correcta\\? ¿SSH abierto\\?",
+   "port $1 on $2 isn't responding ($3). Right IP? SSH open?"
+  ],
+  [
+   "no pude entrar por SSH: (.+)",
+   "couldn't connect over SSH: $1"
+  ],
+  [
+   "(.+) no es root y el VPS no tiene sudo: entra como root",
+   "$1 isn't root and the VPS doesn't have sudo: sign in as root"
+  ],
+  [
+   "la subida falló(.+)",
+   "the upload failed$1"
+  ],
+  [
+   "el instalador terminó con error \\(código (.+)\\)\\. Revisa el registro de arriba\\.",
+   "the installer ended with an error (code $1). Check the log above."
+  ],
+  [
+   "(\\d+) guiones comprobados",
+   "$1 scripts checked"
+  ],
+  [
+   "(.+?) · (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)\\.? \\d{4},? \\d{1,2}:\\d{2})",
+   "$1 · $t2"
+  ],
+  [
+   "(\\d{1,2}) ene\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) feb\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) mar\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) abr\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) may\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "May $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) jun\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) jul\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) ago\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) oct\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) nov\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) dic\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2, $3"
+  ],
+  [
+   "(\\d+) días",
+   "$1 days"
+  ],
+  [
+   "(\\d+) usos",
+   "$1 uses"
+  ],
+  [
+   "(.+?) · ((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?) · Node (.+)",
+   "$1 · $2 · Node $3"
+  ],
+  [
+   "· ((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?) · Node (.+)",
+   "· $1 · Node $2"
+  ],
+  [
+   "(.+?) · ((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?)",
+   "$t1 · $2"
+  ],
+  [
+   "(\\d[\\d.,]* ?(?:B|KB|MB|GB|TB))",
+   "$1"
+  ],
+  [
+   "🥚 Las semillas nacen en tu CENTRAL \\(VPS/Desktop\\) — \"(.+?)\" llegó a (.+?) \\(serverless\\)\\. Abre el Semilla Lab desde el dominio de tu VPS\\.",
+   "🥚 Seeds are born on your SERVER (VPS/Desktop) — “$t1” reached $2 (serverless). Open the Seed Lab from your VPS's domain."
+  ],
+  [
+   "🌱 La siembra sale de tu CENTRAL \\(VPS/Desktop\\) — \"(.+?)\" llegó a (.+?) \\(serverless\\)\\.",
+   "🌱 Planting starts from your SERVER (VPS/Desktop) — “$t1” reached $2 (serverless)."
+  ],
+  [
+   "destino ocupado: (.+)",
+   "destination already taken: $1"
+  ],
+  [
+   "(.{0,4})…\\((\\d+) caracteres\\)",
+   "$1…($2 characters)"
+  ],
+  [
+   "\\((\\d+) caracteres\\)",
+   "($1 characters)"
+  ],
+  [
+   "Las semillas nacen en tu CENTRAL \\(VPS/Desktop\\) — \"(.+?)\" llegó a (.+?) \\(serverless\\)\\. Abre el Semilla Lab desde el dominio de tu VPS\\.",
+   "Seeds are born on your SERVER (VPS/Desktop) — “$t1” reached $2 (serverless). Open the Seed Lab from your VPS's domain."
+  ],
+  [
+   "La siembra sale de tu CENTRAL \\(VPS/Desktop\\) — \"(.+?)\" llegó a (.+?) \\(serverless\\)\\.",
+   "Planting starts from your SERVER (VPS/Desktop) — “$t1” reached $2 (serverless)."
+  ]
+ ]
+}

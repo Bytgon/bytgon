@@ -1,0 +1,2055 @@
+{
+ "_": {
+  "area": "nexus",
+  "v": 255,
+  "nota": "Bytgon Nexus · Proveedores (/nexus.html, assets/nexus/) + lo que enseña del servidor (api/nexus.js, lib/pv-*.js, catálogo de api/admin-providers.js, lib/image-gen.js, lib/provider-keys.js). T3 (labs de sistema).",
+  "no": [
+   ".pv-acct .who",
+   ".pv-key .p",
+   ".pv-model .id b",
+   ".pv-model .id small",
+   ".pv-table .pv-mono"
+  ]
+ },
+ "t": {
+  "Sin conexión con tu Bytgon. Comprueba la red e inténtalo de nuevo.": "No connection to your Bytgon. Check your network and try again.",
+  "El servidor aún no tiene el panel nuevo de Proveedores: falta reiniciar Bytgon.": "The server doesn't have the new Providers panel yet: Bytgon needs a restart.",
+  "Bytgon · Nexus — Proveedores": "Bytgon · Nexus — Providers",
+  "Bytgon · Nexus": "Bytgon · Nexus",
+  "Los proveedores de IA de tu Bytgon: cuentas y suscripciones, claves, modelos, enrutado, gasto y salud.": "Your Bytgon's AI providers: accounts and subscriptions, keys, models, routing, spending and health.",
+  "Entrar con Google": "Sign in with Google",
+  "Secciones": "Sections",
+  "ahora": "just now",
+  "Plan de ChatGPT: límite": "ChatGPT plan: limit reached",
+  "Plan: límite": "Plan: limit reached",
+  "Plan de ChatGPT": "ChatGPT plan",
+  "Plan": "Plan",
+  "Plan de ChatGPT: reconectar": "ChatGPT plan: reconnect",
+  "Plan: reconectar": "Plan: reconnect",
+  "Bytgon API Router: el principal": "Bytgon API Router: your main provider",
+  "Router conectado": "Router connected",
+  "Router": "Router",
+  "Conecta el Bytgon API Router: una cuenta y un saldo para todo": "Connect the Bytgon API Router: one account and one balance for everything",
+  "Conectar el Router": "Connect the Router",
+  "Nexus": "Nexus",
+  "Comprueba que cada proveedor conectado responde (no gasta nada)": "Checks that every connected provider responds (costs nothing)",
+  "Ningún proveedor conectado": "No providers connected",
+  "Sin conectar": "Not connected",
+  "Comprobar todo": "Check all",
+  "Comprobando…": "Checking…",
+  "Abrir en su propia ventana": "Open in its own window",
+  "Abrir Proveedores en su propia ventana": "Open Providers in its own window",
+  "Volver al panel de Bytgon": "Back to the Bytgon panel",
+  "Panel": "Panel",
+  "Actualizar": "Refresh",
+  "Falta reiniciar Bytgon.": "Bytgon needs a restart.",
+  "Se instaló la versión nueva de Proveedores, pero el servicio sigue con la anterior en memoria. Reinícialo (": "The new version of Providers is installed, but the service is still running the old one in memory. Restart it (",
+  ") y vuelve a abrir esta ventana.": ") and open this window again.",
+  "Abrir el panel anterior": "Open the previous panel",
+  "No se pudo cargar.": "Couldn't load.",
+  "Falta reiniciar Bytgon para estrenar lo nuevo.": "Restart Bytgon to start using what's new.",
+  "El panel ya es el de esta versión, pero el agente que está en memoria es el anterior: la norma de «lo seleccionado manda», las vías nuevas de imagen y vídeo y las correcciones entran cuando se reinicie el servicio (": "The panel is already this version, but the agent in memory is the old one: the “your selection comes first” rule, the new image and video routes and the fixes take effect when the service restarts (",
+  "Tu plan de ChatGPT necesita atención.": "Your ChatGPT plan needs attention.",
+  "Ir a Cuentas": "Go to Accounts",
+  "Puede ser el límite de tu plan o el tope semanal que le pusiste a Bytgon.": "It could be your plan's limit or the weekly cap you set for Bytgon.",
+  "Gestionar uso en ChatGPT": "Manage usage in ChatGPT",
+  "Activar un respaldo": "Turn on a fallback",
+  "Ver salud": "View health",
+  "Todavía no hay ningún proveedor de IA conectado.": "No AI provider is connected yet.",
+  "El agente no puede responder hasta que conectes uno. Lo más sencillo es el Bytgon API Router (un clic, arriba); también vale una suscripción que ya pagues o una key de cualquier proveedor.": "The agent can't reply until you connect one. The easiest is the Bytgon API Router (one click, above); a subscription you already pay for or a key from any provider also works.",
+  "Cuentas y suscripciones": "Accounts and subscriptions",
+  "Añadir una key": "Add a key",
+  "Se elige en el selector del chat": "Chosen in the chat picker",
+  "Sin proveedor": "No provider",
+  "Proveedores de IA": "AI providers",
+  "Con qué piensa tu Bytgon, cuánto gasta y cómo está de salud": "What your Bytgon thinks with, what it spends and how healthy it is",
+  "Conectados": "Connected",
+  "Gasto de API · 30 días": "API spending · 30 days",
+  "Con suscripciones · 30 días": "With subscriptions · 30 days",
+  "Enrutado": "Routing",
+  "Ahora mismo": "Right now",
+  "El chat responde con": "The chat replies with",
+  "Lo eliges en el selector de la barra lateral del chat; aquí puedes cambiarlo con «Usar en el chat».": "You pick it in the chat sidebar's picker; you can also change it here with “Use in chat”.",
+  "Las tareas en «automático» usan": "Tasks on “automatic” use",
+  "Proveedores conectados": "Connected providers",
+  "Atajos": "Shortcuts",
+  "Buscar un modelo": "Find a model",
+  "Imágenes y vídeo: gratis y barato": "Images and video: free and cheap",
+  "El agente mira qué tienes conectado y en qué gastas, y te propone el enrutado": "The agent looks at what you have connected and what you spend on, and suggests the routing",
+  "Que el agente diseñe el enrutado": "Let the agent design the routing",
+  "ninguno todavía": "none yet",
+  "llamadas sin gastar saldo de API": "calls without spending API balance",
+  "usa lo que ya pagas: ver Cuentas": "use what you already pay for: see Accounts",
+  "tipo de tarea con modelo fijo": "task type with a fixed model",
+  "tipos de tarea con modelo fijo": "task types with a fixed model",
+  "Lo último que funcionó en el chat.": "The last one that worked in the chat.",
+  "Lo fijado en los ajustes del Task Lab.": "What's set in the Task Lab settings.",
+  "El primer proveedor conectado, por orden de preferencia.": "The first connected provider, in order of preference.",
+  "Conecta un proveedor para que las tareas puedan ejecutarse.": "Connect a provider so tasks can run.",
+  "Tu cuenta, sin saldo de API": "Your account, no API balance needed",
+  "Aquí aparecerán los proveedores que conectes.": "Providers you connect will show up here.",
+  "te preguntaré": "I'll ask you",
+  "sin gastar": "no cost",
+  "Medios con lo seleccionado": "Media with your selection",
+  "Cambiar": "Change",
+  "Con": "With",
+  "en el chat, esto es lo que hará cada cosa y de qué bolsillo sale.": "in the chat, here's who will do each thing and what pays for it.",
+  "Identificador de cuenta": "Account ID",
+  "Workspace (keys de organización)": "Workspace (organization keys)",
+  "Dirección del servidor (por ejemplo http://127.0.0.1:8080/v1)": "Server address (for example http://127.0.0.1:8080/v1)",
+  "Modelo (opcional)": "Model (optional)",
+  "Dirección del servidor": "Server address",
+  "Workspace": "Workspace",
+  "visión": "vision",
+  "imágenes": "images",
+  "caché": "cache",
+  "búsqueda web": "web search",
+  "chat": "chat",
+  "herramientas": "tools",
+  "razonamiento": "reasoning",
+  "Solo se muestra el principio y el final": "Only the beginning and the end are shown",
+  "Probarla ahora contra el proveedor": "Test it against the provider now",
+  "Verificar": "Verify",
+  "Borrar esta key": "Delete this key",
+  "cuenta conectada": "connected account",
+  "rechazada": "rejected",
+  "principal": "main",
+  "endpoint propio": "own endpoint",
+  "Hacerla la principal": "Make it the main one",
+  "Hacer principal": "Make main",
+  "Gestionar la cuenta": "Manage the account",
+  "Conectar mi cuenta": "Connect my account",
+  "Las keys se guardan en el archivo": "Keys are stored in the",
+  "Pega aquí la key": "Paste the key here",
+  "Añadir y verificar": "Add and verify",
+  "sin poner": "not set",
+  "Poner": "Set",
+  "Conseguir una key": "Get a key",
+  "tu plan, sin saldo de API": "your plan, no API balance",
+  "usa tu suscripción": "uses your subscription",
+  "tiene opción gratis": "has a free option",
+  "se conecta con tu cuenta": "connects with your account",
+  "Tu cuenta": "Your account",
+  "Cuenta": "Account",
+  "Keys": "Keys",
+  "Usar en el chat": "Use in chat",
+  "Conectar con mi cuenta": "Connect with my account",
+  "Conectar con un clic": "Connect in one click",
+  "Claves y cuentas con las que tu agente llama a los modelos": "Keys and accounts your agent uses to call models",
+  "Buscar proveedor…": "Search providers…",
+  "Buscar proveedor": "Search providers",
+  "Servicios auxiliares": "Auxiliary services",
+  "Buscadores, imagen, vídeo y voz que el agente usa como herramientas. Son opcionales; cuáles salen gratis o baratos, en": "Search engines, image, video and voice services the agent uses as tools. They're optional; which ones are free or cheap is shown in",
+  "configurado": "set up",
+  "Disponibles": "Available",
+  "Ningún proveedor coincide con la búsqueda.": "No provider matches your search.",
+  "Tu propio servidor de modelos": "Your own model server",
+  "Ollama, LM Studio, vLLM o cualquier pasarela compatible con OpenAI. El «modelo» lleva la dirección dentro:": "Ollama, LM Studio, vLLM or any OpenAI-compatible gateway. The “model” carries the address inside it:",
+  "Dirección del servidor de modelos": "Model server address",
+  "key (si la pide)": "key (if it asks for one)",
+  "Key del servidor": "Server key",
+  "Si la dirección es": "For",
+  "se usa el formato nativo de Claude. La key, si la pones, se guarda en el servidor como «Custom».": "the native Claude format is used. The key, if you add one, is saved on the server as “Custom”.",
+  "Medios": "Media",
+  "sin dirección": "no address",
+  "sin key": "no key",
+  "Sin configurar": "Not set up",
+  "Sin key": "No key",
+  "Aquí no hace falta key: basta la dirección del servidor. Bytgon le habla con el formato de imágenes de OpenAI (/images/generations).": "No key needed here: the server address is enough. Bytgon talks to it using OpenAI's image format (/images/generations).",
+  "Configurar": "Set up",
+  "Retirados": "Retired",
+  "Fuente": "Source",
+  "Herramientas": "Tools",
+  "Visión": "Vision",
+  "Razonamiento": "Reasoning",
+  "Entiende imágenes": "Understands images",
+  "Usa herramientas": "Uses tools",
+  "Genera imágenes": "Generates images",
+  "Búsqueda web": "Web search",
+  "Caché de prompt": "Prompt caching",
+  "Incluido en tu plan": "Included in your plan",
+  "tu plan": "your plan",
+  "por millón": "per million",
+  "por uso": "per use",
+  "contexto": "context",
+  "Favorito": "Favorite",
+  "Copiar el identificador": "Copy the ID",
+  "Más acciones": "More actions",
+  "Usar": "Use",
+  "en el chat": "in chat",
+  "sin comprobar": "unverified",
+  "Quitar del selector del chat": "Remove from the chat picker",
+  "Añadir al selector del chat": "Add to the chat picker",
+  "El catálogo vivo de cada proveedor, con la credencial de tu servidor": "Each provider's live catalog, using your server's credentials",
+  "Filtrar… (flash, sonnet, :free)": "Filter… (flash, sonnet, :free)",
+  "Filtrar modelos": "Filter models",
+  "Se muestran los primeros 250: afina el filtro para ver el resto.": "Showing the first 250: narrow the filter to see the rest.",
+  "Ningún modelo coincide con el filtro.": "No model matches the filter.",
+  "Este proveedor no ha devuelto modelos.": "This provider didn't return any models.",
+  "Esa key es ahora la principal": "That key is now the main one",
+  "sin respuesta": "no response",
+  "Se quita del archivo .env del servidor. El agente dejará de usarla al momento.": "It's removed from the server's .env file. The agent stops using it right away.",
+  "Key borrada": "Key deleted",
+  "Identificador de tu cuenta en el proveedor": "Your account ID at the provider",
+  "Dirección http(s) de tu servidor, hasta /v1": "Your server's http(s) address, up to /v1",
+  "Nombre del modelo que debe usar tu servidor": "Name of the model your server should use",
+  "Identificador del workspace": "Workspace ID",
+  "déjalo vacío para quitarlo": "leave it empty to remove it",
+  "Fijarlo para un tipo de tarea…": "Pin it to a task type…",
+  "Probar con una pregunta mínima": "Test with a tiny question",
+  "Se hace una pregunta de una palabra con tu plan de ChatGPT: cuenta como una petición mínima de tu plan.": "A one-word question is sent through your ChatGPT plan: it counts as one minimal request on your plan.",
+  "Pega la key primero.": "Paste the key first.",
+  "No se pudo guardar": "Couldn't save",
+  "Key guardada": "Key saved",
+  "Hacen falta la dirección (http…) y el nombre del modelo.": "The address (http…) and the model name are required.",
+  "No se pudo guardar la key": "Couldn't save the key",
+  "Cuentas": "Accounts",
+  "Rutas": "Routes",
+  "Uso": "Usage",
+  "Gasto": "Spending",
+  "Salud": "Health",
+  "No se pudo cargar": "Couldn't load",
+  "No se pudo": "Something went wrong",
+  "No se pudo leer la lista": "Couldn't read the list",
+  "Enviado al chat del panel de Bytgon que tienes abierto.": "Sent to the chat in the Bytgon panel you have open.",
+  "Petición copiada: pégala en el chat de Bytgon.": "Request copied: paste it into the Bytgon chat.",
+  "Los favoritos del selector se guardan desde el panel de Bytgon: ábrelo en otra pestaña.": "Picker favorites are saved from the Bytgon panel: open it in another tab.",
+  "No responde": "Not responding",
+  "Key rechazada": "Key rejected",
+  "Conectada": "Connected",
+  "Continue with ChatGPT": "Continue with ChatGPT",
+  "Conectado con una key.": "Connected with a key.",
+  "Una cuenta y un saldo para todo: los mejores modelos de texto, imágenes, vídeo, voz, música y 3D, sin dar de alta nada más.": "One account and one balance for everything: the best models for text, images, video, voice, music and 3D, without signing up for anything else.",
+  "Saldo y recargas": "Balance and top-ups",
+  "Enlazar mi cuenta": "Link my account",
+  "Tengo una key": "I have a key",
+  "Bytgon API Router": "Bytgon API Router",
+  "conectado": "connected",
+  "Texto y agente": "Text and agent",
+  "Leer imágenes": "Read images",
+  "Voz": "Voice",
+  "Música": "Music",
+  "Tu plan de ChatGPT en tu Bytgon": "Your ChatGPT plan in your Bytgon",
+  "Si ya pagas ChatGPT (Plus, Pro…), tu agente puede responder con los modelos de tu plan,": "If you already pay for ChatGPT (Plus, Pro…), your agent can reply with your plan's models,",
+  "sin gastar saldo de API": "without spending API balance",
+  ". Es la vía oficial de OpenAI para aplicaciones de código abierto que cada uno aloja: no se copia ninguna clave y lo controlas desde ChatGPT.": ". It's OpenAI's official route for self-hosted open-source apps: no key is copied and you control it from ChatGPT.",
+  "Tu Bytgon no ve tus conversaciones ni tus memorias de ChatGPT.": "Your Bytgon can't see your ChatGPT conversations or memories.",
+  "Qué sale por tu plan:": "What goes through your plan:",
+  "conversar y usar herramientas, leer imágenes y buscar en la web.": "chatting and using tools, reading images and searching the web.",
+  "Qué no:": "What doesn't:",
+  "crear imágenes, vídeo ni voz. OpenAI no lo permite por esta vía; para eso decides tú en": "creating images, video or voice. OpenAI doesn't allow it this way; for those, you decide in",
+  "Tú mandas.": "You're in charge.",
+  "En ChatGPT → Ajustes → Uso ves lo que gasta Bytgon y le pones un tope semanal.": "In ChatGPT → Settings → Usage you can see what Bytgon spends and give it a weekly cap.",
+  "Cómo funciona, según OpenAI": "How it works, according to OpenAI",
+  "Conectada · en uso": "Connected · in use",
+  "Sin permiso para usar el plan": "No permission to use the plan",
+  "Hay que volver a conectarla": "Needs reconnecting",
+  "· credenciales importadas": "· imported credentials",
+  "Más acciones de la cuenta": "More account actions",
+  "Cuenta de ChatGPT": "ChatGPT account",
+  "Límite de uso alcanzado.": "Usage limit reached.",
+  "Puede ser el de tu plan o el tope semanal que le pusiste a Bytgon; OpenAI no indica cuándo se restablece.": "It could be your plan's limit or the weekly cap you set for Bytgon; OpenAI doesn't say when it resets.",
+  "Gestionar uso": "Manage usage",
+  "Configurar un respaldo": "Set up a fallback",
+  "Iniciaste sesión, pero sin aceptar «Usar tu plan de ChatGPT». Vuelve a conectar y acepta ese permiso, o usa OpenAI con una key de API.": "You signed in, but without accepting “Use your ChatGPT plan”. Reconnect and accept that permission, or use OpenAI with an API key.",
+  "Modelo por defecto": "Default model",
+  "Modelo por defecto del plan": "Plan's default model",
+  "Así se indica en el chat cuando responde tu plan": "This is how the chat shows that your plan is replying",
+  "Usando tu plan de ChatGPT": "Using your ChatGPT plan",
+  "Hace una pregunta de una palabra: cuenta como una petición mínima de tu plan": "Asks a one-word question: counts as one minimal request on your plan",
+  "Usar esta cuenta": "Use this account",
+  "ChatGPT (Plus, Pro, Business…)": "ChatGPT (Plus, Pro, Business…)",
+  "Conversar, leer imágenes y buscar en la web con los modelos de tu plan. No crea imágenes ni vídeo por esta vía.": "Chat, read images and search the web with your plan's models. It doesn't create images or video this way.",
+  "Poe": "Poe",
+  "Su API gasta los puntos de tu suscripción, sin coste aparte.": "Its API spends your subscription points, at no extra cost.",
+  "Mistral (Le Chat)": "Mistral (Le Chat)",
+  "El uso mensual incluido en tu plan es compartido con su API.": "The monthly usage included in your plan is shared with its API.",
+  "Claude Max, Ultra o Team": "Claude Max, Ultra or Team",
+  "Tu plan incluye créditos mensuales para la API; tu key de Anthropic de siempre los gasta primero.": "Your plan includes monthly API credits; your usual Anthropic key spends them first.",
+  "Con tu cuenta, una key da acceso a sus modelos abiertos en la nube.": "With your account, a key gives access to its open models in the cloud.",
+  "Iniciar sesión con tu cuenta de Claude (Pro, Max…)": "Signing in with your Claude account (Pro, Max…)",
+  "Anthropic no permite que aplicaciones de terceros ofrezcan el inicio de sesión de Claude.ai ni que usen las credenciales de sus planes. Por eso Claude va en Bytgon solo por API.": "Anthropic doesn't allow third-party apps to offer Claude.ai sign-in or to use its plans' credentials. That's why Claude works in Bytgon only through the API.",
+  "Iniciar sesión con Gemini CLI o Antigravity": "Signing in with Gemini CLI or Antigravity",
+  "Google considera una infracción de sus condiciones usar ese inicio de sesión desde herramientas de terceros.": "Google considers using that sign-in from third-party tools a breach of its terms.",
+  "leer imágenes": "read images",
+  "edición": "editing",
+  "vídeo": "video",
+  "música": "music",
+  "voz": "voice",
+  "texto y agente": "text and agent",
+  "hay que reconectar": "needs reconnecting",
+  "conectada": "connected",
+  "Mi cuenta": "My account",
+  "Ver cómo se conecta": "See how to connect",
+  "Volver a conectar": "Reconnect",
+  "Ver sus keys": "See its keys",
+  "Añadir mi key": "Add my key",
+  "en el chat ahora": "in chat now",
+  "Fuente oficial": "Official source",
+  "Qué hace y con qué modelos mientras esté seleccionado": "What it does and with which models while it's selected",
+  "Ver en Medios": "View in Media",
+  "Avanzado: traer las credenciales de ChatGPT desde otro equipo": "Advanced: bring your ChatGPT credentials from another computer",
+  "Se envía solo a tu propio servidor y no se guarda en el navegador.": "It's only sent to your own server and isn't stored in the browser.",
+  "Añadir otra cuenta": "Add another account",
+  "Conexión oficial «Sign in with ChatGPT». El uso cuenta para los límites de tu plan; lo ves y lo limitas en": "Official “Sign in with ChatGPT” connection. Usage counts toward your plan's limits; you can see and cap it in",
+  "Registro de credenciales en JSON": "Credentials record in JSON",
+  "Importar": "Import",
+  "ChatGPT → Ajustes → Uso": "ChatGPT → Settings → Usage",
+  "El Bytgon Router para todo, y lo que ya pagas en otras compañías sin gastar saldo de API": "The Bytgon Router for everything, plus what you already pay for elsewhere, without spending API balance",
+  "Suscripciones y cuentas que también valen aquí": "Subscriptions and accounts that also work here",
+  "Si ya pagas alguna de estas, tu Bytgon puede usar lo que incluye. Mientras la tengas seleccionada en el chat, todo lo que esa suscripción sepa hacer sale por ella; lo que no, lo decides tú en": "If you already pay for any of these, your Bytgon can use what it includes. While it's selected in the chat, everything that subscription can do goes through it; for the rest, you decide in",
+  "Lo que no se puede, y por qué": "What isn't possible, and why",
+  "Solo se conecta lo que cada compañía permite por escrito. Así tu cuenta no corre riesgos.": "Bytgon only connects what each company allows in writing. That way your account isn't at risk.",
+  "Conectado con una key que pegaste. Si enlazas tu cuenta verás aquí el saldo y no tendrás que copiar claves.": "Connected with a key you pasted. If you link your account you'll see your balance here and won't have to copy keys.",
+  "Una cuenta y un saldo para todos los modelos (GPT, Claude, Gemini, DeepSeek, Kimi…).": "One account and one balance for every model (GPT, Claude, Gemini, DeepSeek, Kimi…).",
+  "tu cuenta": "your account",
+  "Conectado como": "Connected as",
+  "· no se pudo leer el saldo ahora": "· couldn't read the balance right now",
+  "Llamadas con tu plan · 30 días": "Calls with your plan · 30 days",
+  "Tokens": "Tokens",
+  "sin avisos de límite": "no limit warnings",
+  "Por API habría costado": "Through the API it would have cost",
+  "No se pudo empezar": "Couldn't start",
+  "Inicia sesión con la cuenta de tu plan, revisa los permisos (verás «Usar tu plan de ChatGPT») y pulsa": "Sign in with your plan's account, review the permissions (you'll see “Use your ChatGPT plan”) and press",
+  "Se ha abierto ChatGPT en otra pestaña": "ChatGPT opened in another tab",
+  "Abre la página de ChatGPT": "Open the ChatGPT page",
+  "¿No se abrió? Ábrela aquí": "Didn't open? Open it here",
+  "Abrir la página de ChatGPT": "Open the ChatGPT page",
+  "Vuelve a esta ventana": "Come back to this window",
+  "Al terminar verás «Cuenta de ChatGPT conectada» en la otra pestaña y aquí se actualizará sola.": "When you're done you'll see “ChatGPT account connected” in the other tab, and this page will update automatically.",
+  "Verás una página que no carga. Es lo esperado": "You'll see a page that doesn't load. That's expected",
+  "ChatGPT te devuelve a una dirección de tu propio equipo (127.0.0.1) y tu Bytgon está en un servidor, así que esa pestaña dirá «No se puede acceder a este sitio». Lo que importa es su": "ChatGPT sends you back to an address on your own computer (127.0.0.1), and your Bytgon is on a server, so that tab will say “This site can't be reached”. What matters is its",
+  "dirección": "address",
+  "Copia esa dirección entera y pégala aquí": "Copy that whole address and paste it here",
+  "Pegar del portapapeles": "Paste from clipboard",
+  "Dirección de la pestaña que no cargó": "Address of the tab that didn't load",
+  "Pega aquí la dirección de la otra pestaña": "Paste the other tab's address here",
+  "La dirección vale una sola vez y caduca en unos minutos.": "The address works only once and expires in a few minutes.",
+  "¿No se actualiza sola?": "Not updating automatically?",
+  "Esperando…": "Waiting…",
+  "Conectando…": "Connecting…",
+  "Sesión iniciada, pero sin permiso para usar el plan. Vuelve a conectar y acepta «Usar tu plan de ChatGPT».": "Signed in, but without permission to use the plan. Reconnect and accept “Use your ChatGPT plan”.",
+  "Pega primero la dirección de la otra pestaña.": "Paste the other tab's address first.",
+  "No se pudo conectar.": "Couldn't connect.",
+  "Volver a conectar tu cuenta de ChatGPT": "Reconnect your ChatGPT account",
+  "Conectar tu plan de ChatGPT": "Connect your ChatGPT plan",
+  "Un clic: se completa sola": "One click: it completes automatically",
+  "Tres pasos, un minuto": "Three steps, one minute",
+  "El navegador no deja leer el portapapeles: pega con Ctrl+V (o mantén pulsado → Pegar).": "The browser won't let us read the clipboard: paste with Ctrl+V (or long-press → Paste).",
+  "Estás usando tu plan de ChatGPT": "You're using your ChatGPT plan",
+  "Cuando elijas": "When you choose",
+  "ChatGPT · tu plan": "ChatGPT · your plan",
+  "Proponer enrutado con mi plan": "Suggest routing with my plan",
+  "Autoriza en la pestaña de OpenRouter; al terminar se conectará sola.": "Authorize in the OpenRouter tab; it'll connect automatically when you're done.",
+  "Abre OpenRouter para autorizar.": "Open OpenRouter to authorize.",
+  "OpenRouter conectado con tu cuenta": "OpenRouter connected with your account",
+  "No se pudo conectar con OpenRouter": "Couldn't connect to OpenRouter",
+  "OpenRouter no devolvió el código de autorización (¿cancelaste?).": "OpenRouter didn't return the authorization code (did you cancel?).",
+  "No se pudo conectar OpenRouter": "Couldn't connect OpenRouter",
+  "OpenRouter conectado": "OpenRouter connected",
+  "OpenRouter ha creado una key de tu cuenta para este Bytgon (": "OpenRouter has created a key from your account for this Bytgon (",
+  ") y ya está guardada en tu servidor. Puedes cerrar esta pestaña y volver a Bytgon.": ") and it's already saved on your server. You can close this tab and go back to Bytgon.",
+  "Cerrar esta pestaña": "Close this tab",
+  "No se pudo empezar la conexión": "Couldn't start the connection",
+  "Acepta la conexión en la pestaña de api.bytgon.com; al volver, pulsa Actualizar.": "Accept the connection in the api.bytgon.com tab; when you're back, press Refresh.",
+  "api.bytgon.com conectado": "api.bytgon.com connected",
+  "Desconectar api.bytgon.com": "Disconnect api.bytgon.com",
+  "Esta cuenta es ahora la que se usa": "This account is now the one in use",
+  "Preguntando a tu plan…": "Asking your plan…",
+  "Ponerle un nombre": "Give it a name",
+  "Nombre de la cuenta": "Account name",
+  "Para distinguirla (por ejemplo «Personal» o «Trabajo»)": "To tell it apart (for example “Personal” or “Work”)",
+  "Volver a autorizar": "Authorize again",
+  "Olvidar esta cuenta": "Forget this account",
+  "Cerrar la sesión de ChatGPT": "Sign out of ChatGPT",
+  "Se revoca la sesión en OpenAI y se borra de este Bytgon todo lo de esta cuenta.": "The session is revoked at OpenAI and everything about this account is deleted from this Bytgon.",
+  "Se revoca la sesión en OpenAI y se borran sus credenciales de este servidor. El registro se conserva para volver a entrar con un clic.": "The session is revoked at OpenAI and its credentials are deleted from this server. The record is kept so you can sign back in with one click.",
+  "El chat, los ayudantes y las tareas que usen «ChatGPT · tu plan» dejarán de poder responder hasta que conectes otra vez.": "The chat, helpers and tasks that use “ChatGPT · your plan” won't be able to reply until you connect again.",
+  "Olvidar": "Forget",
+  "Sesión cerrada aquí": "Signed out here",
+  "Las credenciales ya no están en este servidor, pero OpenAI no ha confirmado la revocación (puede ser un fallo de red).": "The credentials are no longer on this server, but OpenAI hasn't confirmed the revocation (it may be a network error).",
+  "Para cortar el acceso del todo, hazlo desde ChatGPT:": "To cut off access completely, do it from ChatGPT:",
+  "Ajustes → Seguridad e inicio de sesión → Sign in with ChatGPT": "Settings → Security and login → Sign in with ChatGPT",
+  "→ Bytgon → Desconectar.": "→ Bytgon → Disconnect.",
+  "Cuenta olvidada": "Account forgotten",
+  "Sesión cerrada y revocada en OpenAI": "Signed out and revoked at OpenAI",
+  "Pega el registro de credenciales.": "Paste the credentials record.",
+  "No se pudieron importar": "Couldn't import them",
+  "Abrir mi panel de api.bytgon.com": "Open my api.bytgon.com dashboard",
+  "Conectar otra cuenta": "Connect another account",
+  "Se retira de este servidor la key de la cuenta conectada y se revoca en el router.": "The connected account's key is removed from this server and revoked on the router.",
+  "Cuenta desconectada": "Account disconnected",
+  "Te preguntaré antes": "I'll ask you first",
+  "Sin vía": "No route",
+  "sin gastar hasta que elijas": "nothing spent until you choose",
+  "lo seleccionado": "your selection",
+  "ruta fija": "fixed route",
+  "otra key": "another key",
+  "el modelo del chat": "the chat's model",
+  "el mejor disponible": "the best available",
+  "Activada · tu cuenta no la admitió": "On · your account didn't accept it",
+  "sin probar con cuenta real": "not tested with a real account",
+  "Puedo hacerlo con:": "I can do it with:",
+  "Fijar otro proveedor o un modelo concreto para esto": "Pin another provider or a specific model for this",
+  "Cambiar en Enrutado": "Change in Routing",
+  "Elegir proveedor y modelo en Enrutado": "Choose provider and model in Routing",
+  "— en el chat ahora": "— in chat now",
+  "Con lo que tienes seleccionado": "With what you have selected",
+  "Lo que eliges en el selector del chat manda: si ese proveedor sabe hacer algo, lo hace él. Aquí ves quién hará cada cosa y de qué bolsillo sale.": "What you pick in the chat picker comes first: if that provider can do something, it does it. Here you can see who will do each thing and what pays for it.",
+  "Proveedor seleccionado": "Selected provider",
+  "Conectarlo": "Connect it",
+  "No se pudo calcular.": "Couldn't calculate it.",
+  "Recomendado. Con una suscripción seleccionada nunca gasto saldo de otra API sin preguntarte; con un proveedor de pago por uso, todo sigue como siempre.": "Recommended. With a subscription selected I never spend another API's balance without asking you; with a pay-as-you-go provider, everything stays as usual.",
+  "Siempre te lo pregunto en el chat, con las opciones y lo que cuesta cada una. No se gasta nada hasta que eliges.": "I always ask you in the chat, with the options and what each one costs. Nothing is spent until you choose.",
+  "Sin preguntar: el Bytgon Router si tiene saldo y, si no, una vía gratuita. Ninguna otra key de pago.": "Without asking: the Bytgon Router if it has balance and, if not, a free route. No other paid key.",
+  "Nunca se gasta saldo: solo vías gratuitas (calidad y límites más modestos).": "Balance is never spent: free routes only (more modest quality and limits).",
+  "Como antes de esta versión: Router primero y, si falla, cualquier otro proveedor con key.": "Like before this version: Router first and, if it fails, any other provider with a key.",
+  "Si lo seleccionado no puede": "If your selection can't do it",
+  "Qué hago cuando pides algo que el proveedor seleccionado no sabe hacer.": "What I do when you ask for something the selected provider can't do.",
+  "Norma de gasto": "Spending rule",
+  "Lo que fijes en": "Whatever you pin in",
+  "para un tipo de medio se respeta siempre: es una elección tuya, no un gasto por sorpresa.": "for a media type is always respected: it's your choice, not a surprise expense.",
+  "Todo": "All",
+  "Con suscripción": "With a subscription",
+  "Barato": "Cheap",
+  "con tu suscripción": "with your subscription",
+  "barato": "cheap",
+  "todavía no integrado en Bytgon": "not yet built into Bytgon",
+  "Pedírselo al agente": "Ask the agent",
+  "instalado en este servidor": "installed on this server",
+  "Cómo se instala": "How to install it",
+  "El agente te enseña el comando oficial y espera tu visto bueno antes de ejecutar nada": "The agent shows you the official command and waits for your go-ahead before running anything",
+  "Que me guíe el agente": "Let the agent guide me",
+  "Usar para…": "Use for…",
+  "Poner mi clave": "Add my key",
+  "Poner su dirección": "Set its address",
+  "Añadir su key": "Add its key",
+  "Gratis y barato": "Free and cheap",
+  "Ninguna vía coincide con ese filtro.": "No route matches that filter.",
+  "Imágenes, vídeo, voz y lo demás: quién lo hace, de qué bolsillo sale y cómo gastar menos": "Images, video, voice and the rest: who does it, what pays for it and how to spend less",
+  "Falta reiniciar Bytgon para estrenar esta parte.": "Restart Bytgon to start using this part.",
+  "La versión nueva está instalada, pero el servicio sigue con la anterior en memoria (": "The new version is installed, but the service is still running the old one in memory (",
+  "). El resto de Proveedores funciona como siempre.": "). The rest of Providers works as usual.",
+  "Lo que elijas aquí se aplicará cuando se reinicie Bytgon.": "What you choose here will apply once Bytgon restarts.",
+  "El agente que está en memoria es el de la versión anterior y todavía no mira esta norma.": "The agent in memory is from the previous version and doesn't follow this rule yet.",
+  "Se usará el modelo por defecto": "The default model will be used",
+  "Norma guardada": "Rule saved",
+  "Se fija en Enrutado. A partir de ahora no se te preguntará para esto y saldrá por ese proveedor, sea cual sea el que tengas seleccionado en el chat.": "It's pinned in Routing. From now on you won't be asked for this and it'll go through that provider, whatever you have selected in the chat.",
+  "Lo puedes quitar cuando quieras en Enrutado → Papeles.": "You can remove it any time in Routing → Roles.",
+  "Fijarlo": "Pin it",
+  "Quiero usar mi suscripción de Dreamina: lee las instrucciones del CLI oficial que está instalado en este servidor, dime cuántos créditos tengo y qué modelos de imagen y de vídeo puedo usar. No generes nada todavía.": "I want to use my Dreamina subscription: read the instructions of the official CLI installed on this server, tell me how many credits I have and which image and video models I can use. Don't generate anything yet.",
+  "Usarlo siempre para imágenes": "Always use it for images",
+  "Usarlo siempre para vídeo": "Always use it for video",
+  "Usarlo en el chat": "Use it in chat",
+  "Ver sus modelos": "See its models",
+  "Esta vía se usa pidiéndola por su nombre al agente.": "You use this route by asking the agent for it by name.",
+  "Papeles": "Roles",
+  "Consejo": "Council",
+  "Respaldo": "Fallback",
+  "Replicate (vídeo)": "Replicate (video)",
+  "fal.ai (vídeo)": "fal.ai (video)",
+  "Pollinations (gratis, último recurso)": "Pollinations (free, last resort)",
+  "automático — el mejor del proveedor": "automatic — the provider's best",
+  "cargando modelos…": "loading models…",
+  "— elige el modelo —": "— choose the model —",
+  "— primero el proveedor —": "— provider first —",
+  "Escribir a mano…": "Enter manually…",
+  "Identificador del modelo": "Model ID",
+  "Escríbelo tal como lo publica el proveedor": "Type it exactly as the provider publishes it",
+  "por ejemplo gpt-6.1-sol": "for example gpt-6.1-sol",
+  "Ahora tienes": "Right now you have",
+  "Cambiarlo en Medios": "Change it in Media",
+  "Usa el proveedor y el modelo que tenga el chat": "Uses the chat's provider and model",
+  "Usa siempre este proveedor y este modelo": "Always uses this provider and this model",
+  "Fijo": "Fixed",
+  "Lo decide el resolutor de imágenes (abajo)": "Decided by the image resolver (below)",
+  "Lo elige el agente entre lo que tengas conectado": "The agent picks from what you have connected",
+  "Con el modelo que tengas en el chat": "With whatever model the chat is using",
+  "Opciones fijas de este modelo (calidad, formato, duración…): se aplican siempre que tu orden no diga otra cosa": "Fixed options for this model (quality, format, duration…): they apply unless your request says otherwise",
+  "Volver a General": "Back to General",
+  "= ese tipo de trabajo lo hace el modelo que tengas en el chat.": "= that kind of work is done by whatever model you have in the chat.",
+  "= lo hace siempre el proveedor y el modelo que elijas aquí (ayudantes del agente, visión, imágenes, vídeo…). Se guarda en tu servidor y lo respetan el chat y las tareas programadas.": "= it's always done by the provider and model you pick here (agent helpers, vision, images, video…). It's saved on your server and both the chat and scheduled tasks follow it.",
+  "Que lo diseñe el agente": "Let the agent design it",
+  "Texto y agentes": "Text and agents",
+  "Todos los trabajos de texto con los modelos de tu plan de ChatGPT": "All text work with your ChatGPT plan's models",
+  "Todo con mi plan": "All with my plan",
+  "Programar, razonar e investigar con tu plan; el resto como esté": "Coding, reasoning and research with your plan; the rest as it is",
+  "Mi plan para pensar": "My plan for thinking",
+  "Quitar todo": "Remove all",
+  "· con lo elegido en esta fila (guarda para aplicarlo)": "· with what's chosen in this row (save to apply it)",
+  "Lo que fijes aquí se aplica": "What you set here is applied",
+  "siempre": "every time",
+  "que tu orden en el chat no diga otra cosa.": "unless your request in the chat says otherwise.",
+  "Leyendo las opciones del modelo…": "Reading the model's options…",
+  "por defecto": "default",
+  "sí": "yes",
+  "no": "no",
+  "lista separada por comas": "comma-separated list",
+  "Otras opciones": "Other options",
+  "clave=valor, una por línea": "key=value, one per line",
+  "Con «automático» solo valen las opciones comunes (resolution, aspect_ratio, quality, duration…). Elige un modelo concreto para ver todas sus variables.": "With “automatic” only the common options apply (resolution, aspect_ratio, quality, duration…). Choose a specific model to see all its variables.",
+  "Este modelo no publica sus opciones: escríbelas a mano abajo.": "This model doesn't publish its options: enter them manually below.",
+  "automático": "automatic",
+  "Quitar todas": "Remove all",
+  "Sin opciones fijas": "No fixed options",
+  "general": "general",
+  "No se pudo preparar": "Couldn't prepare it",
+  "El enrutado ya está así.": "Routing is already set like that.",
+  "General (el modelo del chat)": "General (the chat's model)",
+  "Quitar todo el enrutado": "Remove all routing",
+  "Propuesta de enrutado": "Proposed routing",
+  "Trabajo": "Job",
+  "Quedaría": "Would become",
+  "Los trabajos que no aparecen se quedan como están. Puedes retocar cada fila después.": "Jobs that aren't listed stay as they are. You can tweak each row afterwards.",
+  "Aplicar y guardar": "Apply and save",
+  "A un miembro del consejo le falta el proveedor o el modelo.": "A council member is missing its provider or model.",
+  "Al presidente del consejo le falta el proveedor o el modelo.": "The council chair is missing its provider or model.",
+  "No se pudo guardar el enrutado": "Couldn't save the routing",
+  "Enrutado guardado: ya lo usan el chat y las tareas": "Routing saved: the chat and tasks are already using it",
+  "papel (opcional): crítico, creativo…": "role (optional): critic, creative…",
+  "Papel del miembro": "Member's role",
+  "Quitar miembro": "Remove member",
+  "Hasta cinco modelos responden": "Up to five models respond",
+  "a la vez": "at once",
+  "a la misma pregunta y un presidente decide. El agente lo convoca cuando la tarea lo merece o cuando se lo pides («pregúntale al consejo…»). Cuesta una llamada por miembro más la del presidente.": "to the same question, and a chair decides. The agent calls on it when the task is worth it or when you ask (“ask the council…”). It costs one call per member plus the chair's.",
+  "Miembros": "Members",
+  "Añadir miembro": "Add member",
+  "Presidente": "Chair",
+  "Proveedor del presidente": "Chair's provider",
+  "Cómo decide": "How it decides",
+  "Guardar y probar el consejo": "Save and test the council",
+  "Todavía no hay miembros. Hacen falta al menos dos.": "No members yet. You need at least two.",
+  "Síntesis": "Synthesis",
+  "Funde lo mejor de cada respuesta": "Merges the best of each answer",
+  "Debate": "Debate",
+  "Una ronda de crítica cruzada antes de decidir": "A round of cross-critique before deciding",
+  "Voto": "Vote",
+  "Elige la mejor respuesta tal cual": "Picks the best answer as is",
+  "El consejo está activo.": "The council is on.",
+  "Con menos de dos miembros completos el consejo está apagado.": "With fewer than two complete members the council is off.",
+  "Sin credencial: se saltará": "No credential: it'll be skipped",
+  "Si el proveedor que tienes en el chat": "If the provider you have in the chat",
+  "llega a su límite, rechaza la credencial o se cae": "hits its limit, rejects the credential or goes down",
+  ", el agente puede seguir con otro en vez de pararse. Es útil con el plan de ChatGPT (los planes tienen ventanas de uso). Cada cambio se avisa en el chat y queda en el libro de uso a nombre de quien respondió.": ", the agent can carry on with another one instead of stopping. It's useful with the ChatGPT plan (plans have usage windows). Every switch is announced in the chat and recorded in the usage log under whoever replied.",
+  "Activar el respaldo": "Turn on the fallback",
+  "A quién se pasa, en orden": "Who it passes to, in order",
+  "El proveedor que haya fallado se salta él solo, igual que los que no tengan credencial. Nunca se cambia a mitad de una respuesta que ya se estaba escribiendo, ni por un error que otro proveedor no arreglaría (modelo inexistente, contexto demasiado largo).": "The provider that failed is skipped automatically, as are those without credentials. It never switches in the middle of a reply that's already being written, nor for an error another provider wouldn't fix (the model doesn't exist, the context is too long).",
+  "Cuándo": "When",
+  "Respaldo activo": "Fallback on",
+  "Respaldo apagado": "Fallback off",
+  "Al fallar el elegido se prueba esta lista, de arriba abajo.": "When the chosen one fails, this list is tried from top to bottom.",
+  "Viene apagado: pasar a otra forma de pago es una decisión tuya.": "It's off by default: switching to another way of paying is your decision.",
+  "Añade al menos un proveedor con su modelo.": "Add at least one provider with its model.",
+  "Límite de uso o saldo agotado": "Usage limit or balance used up",
+  "Credencial rechazada o sesión caducada": "Credential rejected or session expired",
+  "Proveedor caído o sin red": "Provider down or no network",
+  "Para activar el respaldo añade al menos un proveedor con su modelo.": "To turn on the fallback, add at least one provider with its model.",
+  "Respaldo guardado y activo": "Fallback saved and on",
+  "Respaldo guardado (apagado)": "Fallback saved (off)",
+  "Qué modelo hace cada trabajo": "Which model does each job",
+  "Hay cambios sin guardar": "There are unsaved changes",
+  "Descartar": "Discard",
+  "Convoca al consejo con council_deliberate para responder: «¿Cuál es la mejor mejora que podríamos hacer a este proyecto ahora mismo y por qué?». Enséñame el veredicto final y un resumen de lo que aportó cada miembro.": "Call the council with council_deliberate to answer: “What is the best improvement we could make to this project right now, and why?”. Show me the final verdict and a summary of what each member contributed.",
+  "Diseña el enrutado óptimo de modelos: 1) usa provider_status para ver qué proveedores y cuentas tengo; 2) usage_report(30) para ver en qué gasto; 3) list_provider_models de los 2 o 3 proveedores más potentes para elegir modelos exactos (mira precio y contexto; el Bytgon Router es el principal y, si tengo conectada una suscripción, úsala donde convenga porque no gasta saldo de API); 4) aplica set_routing_config asignando a cada tipo de tarea el mejor modelo calidad/precio; 5) explícame el diseño, por qué cada elección y el impacto estimado en coste.": "Design the best model routing: 1) use provider_status to see which providers and accounts I have; 2) usage_report(30) to see what I spend on; 3) list_provider_models for the 2 or 3 most capable providers to pick exact models (look at price and context; the Bytgon Router is the main one and, if I have a subscription connected, use it where it makes sense because it doesn't spend API balance); 4) apply set_routing_config giving each task type the best model for quality/price; 5) explain the design, why each choice was made and the estimated impact on cost.",
+  "Chat y agentes": "Chat and agents",
+  "Transcripción": "Transcription",
+  "Utilidades": "Utilities",
+  "Embeddings": "Embeddings",
+  "Moderación": "Moderation",
+  "Otros": "Other",
+  "No se pudo leer el libro de uso": "Couldn't read the usage log",
+  "Lo que ha consumido tu Bytgon, según el libro de tu servidor": "What your Bytgon has used, according to your server's log",
+  "Volver a leer el libro": "Read the log again",
+  "Descargar las llamadas del periodo": "Download the calls for this period",
+  "Llamadas": "Calls",
+  "Latencia media": "Average latency",
+  "por llamada": "per call",
+  "sin errores": "no errors",
+  "Con tu plan de ChatGPT": "With your ChatGPT plan",
+  "Llamadas sin saldo de API": "Calls without API balance",
+  "El uso real frente a los límites de tu plan solo lo conoce OpenAI:": "Only OpenAI knows your real usage against your plan's limits:",
+  "Coste": "Cost",
+  "incluido en tu plan": "included in your plan",
+  "ver y gestionar mi uso en ChatGPT": "see and manage my usage in ChatGPT",
+  "La comparación con la API usa el precio público de esos mismos modelos; es orientativa.": "The API comparison uses the public price of those same models; it's only a guide.",
+  "Gasto diario por proveedor": "Daily spending by provider",
+  "Reparto por proveedor": "Breakdown by provider",
+  "Sin llamadas en este periodo.": "No calls in this period.",
+  "Tipo": "Type",
+  "Exacto": "Exact",
+  "Latencia": "Latency",
+  "Errores": "Errors",
+  "Proveedor · modelo": "Provider · model",
+  "Para qué": "Purpose",
+  "error": "error",
+  "exacto": "exact",
+  "estimado": "estimated",
+  "sin precio": "no price",
+  "Por tipo": "By type",
+  "Por proveedor": "By provider",
+  "Sin datos": "No data",
+  "Por modelo": "By model",
+  "Por propósito": "By purpose",
+  "Conversaciones que más gastan": "Conversations that spend the most",
+  "Últimas llamadas": "Latest calls",
+  "Todavía no hay llamadas en este periodo.": "No calls in this period yet.",
+  "Llamadas por día (sin coste de API en el periodo)": "Calls per day (no API cost in this period)",
+  "Comprobar con prueba de respuesta": "Check with a reply test",
+  "Además de validar cada credencial, se hace una pregunta de una palabra al modelo por defecto de cada proveedor conectado.": "Besides validating each credential, a one-word question is sent to the default model of every connected provider.",
+  "Gasta unos pocos tokens en cada proveedor de pago y una petición mínima de tu plan de ChatGPT si está conectado.": "It uses a few tokens on each paid provider and one minimal request on your ChatGPT plan if it's connected.",
+  "Comprobar": "Check",
+  "No se pudo comprobar": "Couldn't check",
+  "Credencial válida": "Valid credential",
+  "Sin comprobar todavía": "Not checked yet",
+  "Además hace una pregunta mínima a cada uno: gasta unos tokens": "Also asks each one a tiny question: uses a few tokens",
+  "Con prueba de respuesta": "With a reply test",
+  "«Comprobar todo» pide a cada proveedor su lista de modelos con tu credencial: valida la key o la sesión y mide la latencia sin generar nada, así que no gasta.": "“Check all” asks each provider for its model list using your credential: it validates the key or session and measures latency without generating anything, so it costs nothing.",
+  "Equipos del enjambre": "Devices in the swarm",
+  "Versión cargada": "Loaded version",
+  "Panel de proveedores": "Providers panel",
+  "API del servidor": "Server API",
+  "Orden de preferencia en «automático»": "Preference order on “automatic”",
+  "Todavía no se ha comprobado": "Not checked yet",
+  "El agente aún no lleva los cambios de esta versión.": "The agent doesn't have this version's changes yet.",
+  "Reinicia el servicio de Bytgon para que el chat y las tareas usen el plan de ChatGPT, el respaldo y las correcciones.": "Restart the Bytgon service so the chat and tasks use the ChatGPT plan, the fallback and the fixes.",
+  "No hay proveedores conectados que comprobar.": "There are no connected providers to check.",
+  "Conectar una cuenta": "Connect an account",
+  "anterior a la 207 (falta reiniciar)": "older than 207 (needs a restart)",
+  "sin datos": "no data",
+  "Memoria sumada": "Combined memory",
+  "para repartir trabajos entre tus equipos": "to share work across your devices",
+  "Techo de un equipo": "Single-device ceiling",
+  "un modelo local corre entero en uno": "a local model runs entirely on one",
+  "Compartiendo": "Sharing",
+  "ninguno generando": "none generating",
+  "generando": "generating",
+  "compartiendo": "sharing",
+  "presente": "present",
+  "Equipo": "Device",
+  "Motor": "Engine",
+  "Sin equipos conectados ahora. Los modelos locales y el reparto entre tus dispositivos se gestionan en «Modelos locales» del panel.": "No devices connected right now. Local models and sharing work across your devices are managed in the panel's “Local models”.",
+  "No hay llamadas en este periodo.": "There are no calls in this period.",
+  "Petición demasiado grande": "Request too large",
+  "JSON no válido": "Invalid JSON",
+  "No hay ningún proveedor listo para esto.": "No provider is ready for this.",
+  "No hay ninguna vía de vídeo lista: conecta el Bytgon Router.": "No video route is ready: connect the Bytgon Router.",
+  "La herramienta de búsqueda del agente": "The agent's search tool",
+  "La búsqueda hecha por el modelo con tu plan está apagada: el agente busca con su propia herramienta (DuckDuckGo, o Tavily y Brave si pones su key).": "Search by the model through your plan is off: the agent searches with its own tool (DuckDuckGo, or Tavily and Brave if you add their key).",
+  "El agente busca con su propia herramienta (DuckDuckGo, o Tavily y Brave si pones su key): no depende del proveedor.": "The agent searches with its own tool (DuckDuckGo, or Tavily and Brave if you add their key): it doesn't depend on the provider.",
+  "el modelo con visión más económico": "the cheapest model with vision",
+  "Solo cuando el modelo del chat no ve imágenes: si las ve, las lee él.": "Only when the chat's model can't see images: if it can, it reads them itself.",
+  "Sin proveedor con visión: el modelo del chat tendrá que verlas por sí mismo.": "No provider with vision: the chat's model will have to handle them itself.",
+  "Necesita el Bytgon Router (o un proveedor fijado en Enrutado).": "Needs the Bytgon Router (or a provider pinned in Routing).",
+  "Proveedor desconocido": "Unknown provider",
+  "Programar": "Coding",
+  "Escribir, revisar y depurar código": "Write, review and debug code",
+  "Razonar": "Reasoning",
+  "Análisis difíciles, planes, matemáticas": "Hard analysis, plans, math",
+  "Investigar": "Research",
+  "Buscar, contrastar y resumir fuentes": "Search, cross-check and summarize sources",
+  "Redactar": "Writing",
+  "Textos largos, correos, artículos": "Long texts, emails, articles",
+  "Crear": "Creative",
+  "Ideas, guiones, nombres, estilo": "Ideas, scripts, names, style",
+  "Traducir": "Translation",
+  "Traducción y localización": "Translation and localization",
+  "Rápido": "Fast",
+  "Respuestas inmediatas y tareas cortas": "Instant replies and short tasks",
+  "Económico": "Budget",
+  "Trabajo por lotes y resúmenes baratos": "Batch work and cheap summaries",
+  "Entender imágenes y capturas": "Understand images and screenshots",
+  "Juego": "Game",
+  "El cerebro de Bytgon en el juego": "Bytgon's brain in the game",
+  "Generar y editar imágenes": "Generate and edit images",
+  "Generar vídeo": "Generate video",
+  "Modelos tridimensionales": "3D models",
+  "Canciones e instrumentales": "Songs and instrumentals",
+  "Texto a voz": "Text to speech",
+  "Moderación y otras piezas": "Moderation and other bits",
+  "Este proveedor lleva la dirección dentro del modelo («URL|modelo»): no tiene catálogo.": "This provider carries the address inside the model (“URL|model”): it has no catalog.",
+  "Lista orientativa: conecta tu cuenta para ver los modelos reales de tu plan.": "Approximate list: connect your account to see your plan's actual models.",
+  "No hay modelos del plan que proponer.": "There are no plan models to suggest.",
+  "Propuesta desconocida": "Unknown proposal",
+  "Bytgon se actualizó pero el servicio aún no se ha reiniciado. Reinícialo para estrenar el panel nuevo de Proveedores; mientras tanto puedes usar el panel clásico.": "Bytgon was updated but the service hasn't restarted yet. Restart it to start using the new Providers panel; meanwhile you can use the classic panel.",
+  "Método no admitido": "Method not allowed",
+  "Esta acción la tiene que hacer una persona con sesión en el panel (no el agente ni una tarea).": "This action has to be done by a person signed in to the panel (not the agent or a task).",
+  "Indica el modelo que quieres probar.": "Say which model you want to test.",
+  "Cloudflare Workers AI": "Cloudflare Workers AI",
+  "10.000 «neurons» gratis al día: unas 170 imágenes de 1024 px con FLUX schnell (o texto y voz con el mismo cupo). Se renueva cada día.": "10,000 free “neurons” a day: about 170 images at 1024 px with FLUX schnell (or text and voice from the same quota). It resets every day.",
+  "Hace falta una cuenta de Cloudflare, su identificador de cuenta y un token con permiso de Workers AI.": "You need a Cloudflare account, its account ID and a token with Workers AI permission.",
+  "AI Horde": "AI Horde",
+  "Una red de voluntarios que genera imágenes gratis, sin registro (Z-Image Turbo, FLUX schnell, SDXL…). También edita a partir de una imagen.": "A volunteer network that generates images for free, no sign-up (Z-Image Turbo, FLUX schnell, SDXL…). It also edits from an image.",
+  "Hay cola: de unos segundos a varios minutos. Sin «kudos» el tamaño queda en torno a 576–768 px.": "There's a queue: from a few seconds to several minutes. Without “kudos” the size stays around 576–768 px.",
+  "Con la clave anónima, tus imágenes se comparten con el conjunto abierto LAION. Con una clave gratuita propia (aihorde.net/register) no se comparten y tienes más prioridad.": "With the anonymous key, your images are shared with the open LAION dataset. With your own free key (aihorde.net/register) they aren't shared and you get higher priority.",
+  "Pollinations (sin clave)": "Pollinations (no key)",
+  "Imágenes sin registro ni clave. Es el último recurso de Bytgon cuando no hay nada más conectado.": "Images with no sign-up or key. It's Bytgon's last resort when nothing else is connected.",
+  "Un solo modelo, 768×768 como máximo, un pequeño logotipo y una imagen cada 45 segundos por instalación.": "A single model, 768×768 at most, a small logo and one image every 45 seconds per installation.",
+  "BigModel (Zhipu)": "BigModel (Zhipu)",
+  "Sus modelos cogview-3-flash (imagen) y cogvideox-flash (vídeo) son gratuitos por API. Es el único modelo de vídeo con precio «gratis» en una tarifa oficial.": "Its cogview-3-flash (image) and cogvideox-flash (video) models are free through the API. It's the only video model priced “free” on an official price list.",
+  "Límites de concurrencia por cuenta (solo se ven en su consola: sin comprobar).": "Concurrency limits per account (only visible in its console: unverified).",
+  "Es la plataforma china de Zhipu: puede pedir un teléfono chino al darse de alta (sin comprobar) y las imágenes llevan marca de agua por defecto.": "It's Zhipu's Chinese platform: it may ask for a Chinese phone number to sign up (unverified) and images carry a watermark by default.",
+  "GLM-4.7-Flash, GLM-4.5-Flash y GLM-4.6V-Flash (este con visión) son gratuitos por API: sirven para el agente, con herramientas.": "GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash (this one with vision) are free through the API: they work for the agent, with tools.",
+  "Los límites de ritmo solo se ven en su consola (sin comprobar).": "Rate limits are only visible in its console (unverified).",
+  "Plan gratuito con modelos de texto muy rápidos y Whisper para transcribir audio.": "Free plan with very fast text models and Whisper to transcribe audio.",
+  "Límites diarios por modelo (por ejemplo, 1.000 peticiones al día en los modelos grandes y unas 8 horas de audio al día en Whisper).": "Daily limits per model (for example, 1,000 requests a day on the large models and about 8 hours of audio a day on Whisper).",
+  "OpenRouter (modelos «:free»)": "OpenRouter (“:free” models)",
+  "Una docena larga de modelos de texto gratuitos, todos con herramientas. Se eligen en Modelos filtrando por «Gratis».": "Well over a dozen free text models, all with tools. Pick them in Models by filtering for “Free”.",
+  "50 peticiones al día (1.000 si alguna vez compraste 10 créditos) y 20 por minuto.": "50 requests a day (1,000 if you've ever bought 10 credits) and 20 per minute.",
+  "Google Gemini (capa gratuita)": "Google Gemini (free tier)",
+  "Texto y voz gratis con límites diarios, con una key de Google AI Studio.": "Free text and voice with daily limits, using a Google AI Studio key.",
+  "Tu propio equipo": "Your own computer",
+  "Si tienes tarjeta gráfica, LocalAI o stable-diffusion.cpp (sd-server) generan imágenes sin coste por uso. Bytgon les habla con el formato de imágenes de OpenAI.": "If you have a graphics card, LocalAI or stable-diffusion.cpp (sd-server) generate images at no per-use cost. Bytgon talks to them using OpenAI's image format.",
+  "Lo que dé tu equipo.": "Whatever your computer can handle.",
+  "Se activa poniendo la dirección del servidor (BYTGON_IMAGE_BASE_URL) en Proveedores → Servicios auxiliares.": "Turn it on by setting the server address (BYTGON_IMAGE_BASE_URL) in Providers → Auxiliary services.",
+  "Su API gasta los puntos de tu suscripción, sin coste aparte: texto, imágenes (GPT Image 2, Nano Banana, FLUX 2, Ideogram y los Seedream y Dreamina de ByteDance) y vídeo (Veo 3.1, Kling 3, Runway Gen-4.5, Grok Imagine).": "Its API spends your subscription points at no extra cost: text, images (GPT Image 2, Nano Banana, FLUX 2, Ideogram and ByteDance's Seedream and Dreamina) and video (Veo 3.1, Kling 3, Runway Gen-4.5, Grok Imagine).",
+  "10.000 puntos al día en el plan básico; de 660.000 a 8,25 millones al mes en los de pago. 500 peticiones por minuto.": "10,000 points a day on the basic plan; from 660,000 to 8.25 million a month on the paid plans. 500 requests per minute.",
+  "El vídeo va por su API documentada; las imágenes, por sus bots de chat (sin probar con una cuenta real).": "Video goes through its documented API; images, through its chat bots (not tested with a real account).",
+  "MiniMax (M Plan)": "MiniMax (M Plan)",
+  "Tarifa plana en tres planes (Go, Explore y Build: 22, 55 y 132 $ al mes con la oferta vigente): texto, imágenes y voz en todos, y vídeo en Explore y Build. Todo comparte una cuota semanal.": "Flat rate on three plans (Go, Explore and Build: $22, $55 and $132 a month with the current offer): text, images and voice on all of them, and video on Explore and Build. Everything shares a weekly quota.",
+  "Imagen y vídeo solo cuentan para la cuota semanal; el texto, además, para una ventana de 5 horas.": "Image and video count only toward the weekly quota; text also counts toward a 5-hour window.",
+  "Su documentación lo admite en cualquier herramienta compatible con OpenAI, para uso individual e interactivo (para producción recomienda el pago por uso).": "Its documentation allows it in any OpenAI-compatible tool, for individual, interactive use (for production it recommends pay-as-you-go).",
+  "Suscripción de 12 $ al mes: 60 millones de tokens de entrada a la semana en modelos abiertos y hasta 100 imágenes al día en sus modelos incluidos.": "$12-a-month subscription: 60 million input tokens a week on open models and up to 100 images a day on its included models.",
+  "Para uso personal, no comercial (lo dicen sus condiciones).": "For personal, non-commercial use (per its terms).",
+  "Google AI Pro y Ultra": "Google AI Pro and Ultra",
+  "Tu suscripción de Google trae créditos mensuales para la API de Gemini (10 $ en AI Pro; 40 $ y 100 $ en los Ultra): valen para imágenes (Nano Banana) y vídeo con tu key de siempre.": "Your Google subscription includes monthly Gemini API credits ($10 on AI Pro; $40 and $100 on the Ultra plans): they work for images (Nano Banana) and video with your usual key.",
+  "Hay que activar la facturación de la API con un prepago mínimo de 5 $, y reclamar los créditos en el Google Developer Program.": "You have to turn on API billing with a minimum $5 prepayment, and claim the credits in the Google Developer Program.",
+  "Dreamina (tu suscripción)": "Dreamina (your subscription)",
+  "ByteDance ofrece un CLI oficial pensado para agentes: tu Bytgon genera imágenes (Seedream) y vídeo (Seedance) con los créditos de tu cuenta de Dreamina. Se instala en el servidor y se inicia sesión una vez con un código.": "ByteDance offers an official CLI built for agents: your Bytgon generates images (Seedream) and video (Seedance) with the credits in your Dreamina account. It's installed on the server and you sign in once with a code.",
+  "Gasta los créditos de tu cuenta, igual que su web.": "It spends your account's credits, just like its website.",
+  "No hay API ni otra forma permitida de usar la suscripción desde fuera: solo este CLI. El nuevo «Canvas CLI» está en beta privada para suscriptores Advanced.": "There's no API or other permitted way to use the subscription from outside: only this CLI. The new “Canvas CLI” is in private beta for Advanced subscribers.",
+  "Sigue los pasos de su página oficial para instalarlo e iniciar sesión; después pídele al agente «hazlo con Dreamina». El agente lee las instrucciones que instala el propio CLI.": "Follow the steps on its official page to install it and sign in; then ask the agent “do it with Dreamina”. The agent reads the instructions the CLI itself installs.",
+  "Runway": "Runway",
+  "Con su conector oficial, el agente genera vídeo e imagen con los créditos de tu plan de Runway (Gen-4.5, Seedance 2.5, Kling, Veo, GPT Image 2…).": "With its official connector, the agent generates video and images with your Runway plan's credits (Gen-4.5, Seedance 2.5, Kling, Veo, GPT Image 2…).",
+  "Se conecta en el Centro de conexiones con tu cuenta de Runway.": "Connect it in the Connections Hub with your Runway account.",
+  "Luma (Dream Machine)": "Luma (Dream Machine)",
+  "Conector oficial: imágenes y vídeo con lo incluido en tu plan de Luma.": "Official connector: images and video with what's included in your Luma plan.",
+  "Se conecta en el Centro de conexiones con tu cuenta de Luma.": "Connect it in the Connections Hub with your Luma account.",
+  "Pika": "Pika",
+  "Conector oficial: vídeo con los créditos de tu cuenta de Pika.": "Official connector: video with your Pika account's credits.",
+  "Se conecta en el Centro de conexiones con tu cuenta de Pika.": "Connect it in the Connections Hub with your Pika account.",
+  "Krea": "Krea",
+  "Conector oficial: imágenes y vídeo con las unidades de cómputo de tu plan de Krea.": "Official connector: images and video with your Krea plan's compute units.",
+  "Se conecta en el Centro de conexiones con tu cuenta de Krea.": "Connect it in the Connections Hub with your Krea account.",
+  "Magnific (antes Freepik)": "Magnific (formerly Freepik)",
+  "Conector oficial: comparte el mismo saldo de créditos que su aplicación (imágenes, vídeo y mejora de resolución).": "Official connector: it shares the same credit balance as its app (images, video and upscaling).",
+  "Se conecta en el Centro de conexiones con tu cuenta de Magnific.": "Connect it in the Connections Hub with your Magnific account.",
+  "Suno": "Suno",
+  "Conector oficial: canciones con los créditos de tu cuenta de Suno (también con el plan gratuito). Quedan guardadas en tu biblioteca.": "Official connector: songs with your Suno account's credits (also on the free plan). They're saved in your library.",
+  "Se conecta en el Centro de conexiones con tu cuenta de Suno.": "Connect it in the Connections Hub with your Suno account.",
+  "Pollinations (con clave)": "Pollinations (with a key)",
+  "De lo más barato que hay: 0,002 $ por imagen con FLUX schnell y 0,004 $ con Z-Image Turbo, sin logotipo y con edición a partir de imágenes.": "About as cheap as it gets: $0.002 per image with FLUX schnell and $0.004 with Z-Image Turbo, no logo, and editing from images.",
+  "Mil imágenes salen por unos 2–4 $.": "A thousand images cost about $2–4.",
+  "Al darte de alta regalan un saldo inicial por completar unas misiones (una sola vez). El vídeo solo va con saldo de pago.": "When you sign up they give you starting credit for completing a few quests (once only). Video only works with paid credit.",
+  "BytePlus · Seedream y Seedance (ByteDance)": "BytePlus · Seedream and Seedance (ByteDance)",
+  "La API oficial de ByteDance fuera de China. Imágenes con Seedream 5 desde 0,018 $ y vídeo con Seedance desde 0,10 $ por 5 s en 720p (Seedance 2.0, con audio, desde 0,38 $).": "ByteDance's official API outside China. Images with Seedream 5 from $0.018 and video with Seedance from $0.10 per 5 s at 720p (Seedance 2.0, with audio, from $0.38).",
+  "Mil imágenes, unos 18–20 $. Cien vídeos de 5 s, desde 10 $.": "A thousand images, about $18–20. A hundred 5-second videos, from $10.",
+  "España está entre los países admitidos. Los Seedance 2.x piden tener más de 30 $ de saldo.": "Spain is among the supported countries. Seedance 2.x requires a balance of more than $30.",
+  "Vídeo desde 0,02 $ por segundo con grok-imagine-video-1.5-lite: 0,10 $ por un vídeo de 5 s.": "Video from $0.02 per second with grok-imagine-video-1.5-lite: $0.10 for a 5-second video.",
+  "Cien vídeos de 5 s, unos 10 $.": "A hundred 5-second videos, about $10.",
+  "FLUX schnell a unos 0,003 $ por imagen (mil imágenes, 3 $) y un catálogo enorme de modelos de vídeo de pago por uso.": "FLUX schnell at about $0.003 per image (a thousand images, $3) and a huge catalog of pay-as-you-go video models.",
+  "OpenRouter (imagen y vídeo)": "OpenRouter (image and video)",
+  "Con la misma cuenta del chat: 68 modelos de imagen y 32 de vídeo (Seedance, Veo, Wan…) al precio de cada proveedor más un 5,5 %.": "With the same account as the chat: 68 image models and 32 video models (Seedance, Veo, Wan…) at each provider's price plus 5.5%.",
+  "Conversar y usar herramientas, leer imágenes y buscar en la web con los modelos de tu plan, sin saldo de API. No crea imágenes, vídeo ni voz por esta vía.": "Chat and use tools, read images and search the web with your plan's models, without API balance. It doesn't create images, video or voice this way.",
+  "Su API gasta los puntos de tu suscripción: texto, imágenes (incluidos Seedream y Dreamina de ByteDance) y vídeo (Veo, Kling, Runway).": "Its API spends your subscription points: text, images (including ByteDance's Seedream and Dreamina) and video (Veo, Kling, Runway).",
+  "Suscripción con modelos abiertos de texto y hasta 100 imágenes al día. Para uso personal.": "Subscription with open text models and up to 100 images a day. For personal use.",
+  "Tu suscripción trae créditos mensuales para la API de Gemini (10, 40 o 100 $): texto, imágenes y vídeo con tu key de siempre.": "Your subscription includes monthly Gemini API credits ($10, $40 or $100): text, images and video with your usual key.",
+  "Tu plan incluye créditos mensuales para la API (100 $ en Max, 200 $ en Ultra, hasta 500 $ en Team). Se reclaman una vez en claude.ai → Ajustes → Facturación; después tu key de Anthropic de siempre los gasta primero.": "Your plan includes monthly API credits ($100 on Max, $200 on Ultra, up to $500 on Team). You claim them once at claude.ai → Settings → Billing; after that your usual Anthropic key spends them first.",
+  "El uso mensual incluido en tu plan de Mistral es compartido con su API: con una key de su consola lo usas desde aquí.": "The monthly usage included in your Mistral plan is shared with its API: with a key from its console you use it from here.",
+  "Entras con tu cuenta y OpenRouter crea una key tuya para este Bytgon. Texto, imágenes y vídeo con tus créditos; tiene modelos de texto gratuitos.": "You sign in with your account and OpenRouter creates a key of yours for this Bytgon. Text, images and video with your credits; it has free text models.",
+  "Con tu cuenta de Ollama, una key da acceso a sus modelos abiertos en la nube (los planes de pago incluyen uso mensual).": "With your Ollama account, a key gives access to its open models in the cloud (paid plans include monthly usage).",
+  "Crear imágenes o vídeo con el plan de ChatGPT": "Creating images or video with the ChatGPT plan",
+  "OpenAI no lo admite en la vía para aplicaciones de terceros: su documentación lista la generación de imágenes entre las herramientas no admitidas (solo hay texto, lectura de imágenes y búsqueda web). Y su API de vídeo (Sora) se cerró el 24 de septiembre de 2026.": "OpenAI doesn't allow it on the route for third-party apps: its documentation lists image generation among the unsupported tools (there's only text, image reading and web search). And its video API (Sora) shut down on September 24, 2026.",
+  "Conectar la suscripción de Dreamina o CapCut por API": "Connecting a Dreamina or CapCut subscription through an API",
+  "No existe una API ni un inicio de sesión para aplicaciones de terceros, y sus condiciones prohíben automatizar el servicio salvo por las vías que ellos ofrecen. La vía permitida es su CLI oficial para agentes (arriba); y los mismos modelos, de pago por uso, están en BytePlus y en Poe.": "There's no API or sign-in for third-party apps, and their terms forbid automating the service except through the routes they offer. The permitted route is their official CLI for agents (above); and the same models, pay-as-you-go, are on BytePlus and Poe.",
+  "Imágenes o vídeo gratis con Gemini": "Free images or video with Gemini",
+  "La capa gratuita de la API de Gemini ya no incluye ningún modelo de imagen ni de vídeo (figuran como «no disponible»). Sí valen los créditos mensuales de Google AI Pro y Ultra.": "The Gemini API's free tier no longer includes any image or video model (they're listed as “not available”). Google AI Pro and Ultra monthly credits do work.",
+  "Planes «de programación» de Z.ai, Kimi o Alibaba": "“Coding” plans from Z.ai, Kimi or Alibaba",
+  "Sus condiciones los limitan a sus herramientas o a uso interactivo: Z.ai prohíbe usar su Coding Plan como API general y Alibaba, para el servidor de una aplicación propia. Por eso no se ofrecen aquí (sí los modelos gratuitos de Z.ai).": "Their terms limit them to their own tools or to interactive use: Z.ai forbids using its Coding Plan as a general API, and Alibaba forbids using it for your own app's server. That's why they aren't offered here (Z.ai's free models are).",
+  "Anthropic no permite que aplicaciones de terceros ofrezcan el inicio de sesión de Claude.ai ni que usen las credenciales de sus planes. Por eso Claude va en Bytgon solo por API (que es lo que Anthropic indica); arriba tienes cómo aprovechar los créditos de tu plan.": "Anthropic doesn't allow third-party apps to offer Claude.ai sign-in or to use its plans' credentials. That's why Claude works in Bytgon only through the API (as Anthropic indicates); above you'll find how to make use of your plan's credits.",
+  "Google considera una infracción de sus condiciones usar ese inicio de sesión desde herramientas de terceros y avisa de que puede suspender la cuenta.": "Google considers using that sign-in from third-party tools a breach of its terms and warns that it may suspend the account.",
+  "La suscripción de Dreamina o CapCut por API": "A Dreamina or CapCut subscription through an API",
+  "No tiene API ni inicio de sesión para terceros. La vía permitida es su CLI oficial para agentes (está en Medios → Gratis y barato → Con suscripción).": "It has no API or sign-in for third parties. The permitted route is its official CLI for agents (it's in Media → Free and cheap → With a subscription).",
+  "GitHub Copilot": "GitHub Copilot",
+  "GitHub cerró GitHub Models el 30 de julio de 2026. Para usar una suscripción de Copilot ofrece su SDK, que trae su propio motor de agente: todavía no está integrado en Bytgon.": "GitHub shut down GitHub Models on July 30, 2026. To use a Copilot subscription it offers its SDK, which brings its own agent engine: it isn't built into Bytgon yet.",
+  "Ver": "Vision",
+  "Entender fotos, capturas y documentos escaneados": "Understand photos, screenshots and scanned documents",
+  "Buscar en la web": "Search the web",
+  "Web": "Web",
+  "Búsqueda hecha por el propio modelo": "Search done by the model itself",
+  "Crear imágenes": "Create images",
+  "Texto a imagen": "Text to image",
+  "Editar imágenes": "Edit images",
+  "Edición": "Editing",
+  "Cambiar una imagen o crear a partir de referencias": "Change an image or create from references",
+  "Crear vídeo": "Create video",
+  "Texto o imagen a vídeo": "Text or image to video",
+  "Canciones, bucles y efectos": "Songs, loops and effects",
+  "buscar en la web": "search the web",
+  "crear imágenes": "create images",
+  "editar imágenes": "edit images",
+  "crear vídeo": "create video",
+  "crear música": "create music",
+  "crear modelos 3D": "create 3D models",
+  "generar voz": "generate voice",
+  "tu suscripción": "your subscription",
+  "Sale de tu suscripción: no gasta saldo de API (cuenta para los límites de tu plan).": "It comes out of your subscription: no API balance is spent (it counts toward your plan's limits).",
+  "los puntos de tu suscripción": "your subscription points",
+  "Gasta los puntos incluidos en tu suscripción, no saldo de API.": "It spends the points included in your subscription, not API balance.",
+  "los créditos de tu cuenta": "your account's credits",
+  "Gasta primero los créditos mensuales incluidos en tu cuenta; después, lo que tengas de pago por uso.": "It spends the monthly credits included in your account first; then whatever pay-as-you-go balance you have.",
+  "tu tarifa plana": "your flat rate",
+  "Incluido en tu tarifa plana mensual, dentro de sus límites.": "Included in your monthly flat rate, within its limits.",
+  "tu cuenta de ese servicio": "your account with that service",
+  "Sale de lo que tengas en esa cuenta: si tienes suscripción, de su cuota; si no, de su saldo.": "It comes out of whatever you have in that account: its quota if you have a subscription, otherwise its balance.",
+  "Gratis, dentro de los límites del servicio.": "Free, within the service's limits.",
+  "tu saldo": "your balance",
+  "Pago por uso: gasta el saldo de esa cuenta.": "Pay-as-you-go: it spends that account's balance.",
+  "tu equipo": "your computer",
+  "Corre en tu propio equipo: sin coste por uso.": "It runs on your own computer: no per-use cost.",
+  "Búsqueda hecha por el modelo con tu plan. Depende del modelo y de la política de tu cuenta; viene apagada hasta que la pruebes.": "Search done by the model through your plan. It depends on the model and your account's policy; it's off until you try it.",
+  "crear 3D": "create 3D",
+  "Los modelos de imagen de Poe (GPT Image, Nano Banana, Seedream y Dreamina de ByteDance, FLUX, Ideogram…) con los puntos de tu suscripción.": "Poe's image models (GPT Image, Nano Banana, ByteDance's Seedream and Dreamina, FLUX, Ideogram…) with your subscription points.",
+  "Veo 3.1, Kling 3, Runway Gen-4.5 y Grok Imagine con los puntos de tu suscripción.": "Veo 3.1, Kling 3, Runway Gen-4.5 and Grok Imagine with your subscription points.",
+  "En el M Plan, el vídeo entra en los planes Explore y Build.": "On the M Plan, video is included in the Explore and Build plans.",
+  "Hasta 100 imágenes al día con la suscripción, en sus modelos incluidos.": "Up to 100 images a day with the subscription, on its included models.",
+  "BytePlus (ByteDance)": "BytePlus (ByteDance)",
+  "Pollinations": "Pollinations",
+  "Tu servidor de imágenes": "Your image server",
+  "Replicate": "Replicate",
+  "Preguntarme antes de usar otro proveedor": "Ask me before using another provider",
+  "Usar el ⭐ Bytgon Router y, si no hay, una vía gratis": "Use the ⭐ Bytgon Router and, if there isn't one, a free route",
+  "Solo vías gratis": "Free routes only",
+  "Cualquier proveedor con key (Router primero)": "Any provider with a key (Router first)",
+  "Automático": "Automatic",
+  "Automático: preguntar si lo seleccionado es una suscripción; con un proveedor de pago por uso, seguir como siempre": "Automatic: ask if your selection is a subscription; with a pay-as-you-go provider, carry on as usual",
+  "proveedor o capacidad desconocidos": "unknown provider or capability",
+  "El proveedor seleccionado": "The selected provider",
+  "el servicio no respondió a tiempo": "the service didn't respond in time",
+  "(la key no vale o no tiene permiso)": "(the key isn't valid or lacks permission)",
+  "(sin saldo, puntos o cuota)": "(no balance, points or quota)",
+  "(límite de peticiones o de cuota alcanzado)": "(request or quota limit reached)",
+  "el servicio": "the service",
+  "Poe · tu suscripción": "Poe · your subscription",
+  "puntos de tu suscripción": "your subscription points",
+  "Gasta los puntos de tu suscripción de Poe. Incluye los modelos de ByteDance (Seedream, Dreamina), GPT Image, Nano Banana, FLUX e Ideogram.": "It spends your Poe subscription points. Includes ByteDance's models (Seedream, Dreamina), GPT Image, Nano Banana, FLUX and Ideogram.",
+  "NanoGPT · tu suscripción": "NanoGPT · your subscription",
+  "hasta 100 imágenes al día con la suscripción": "up to 100 images a day with the subscription",
+  "La suscripción incluye hasta 100 imágenes al día en sus modelos incluidos; fuera de ella, pago por imagen.": "The subscription includes up to 100 images a day on its included models; beyond that, pay per image.",
+  "cuota semanal del M Plan, o ~0,02 $": "M Plan weekly quota, or ~$0.02",
+  "Con el M Plan, las imágenes salen de la cuota semanal de tu suscripción; con key de pago por uso, unos 0,02 $ por imagen.": "With the M Plan, images come out of your subscription's weekly quota; with a pay-as-you-go key, about $0.02 per image.",
+  "BytePlus · Seedream (ByteDance)": "BytePlus · Seedream (ByteDance)",
+  "desde 0,018 $ por imagen": "from $0.018 per image",
+  "La API oficial de ByteDance fuera de China. Seedream 5: hasta 10 imágenes de referencia.": "ByteDance's official API outside China. Seedream 5: up to 10 reference images.",
+  "Pollinations · con tu clave": "Pollinations · with your key",
+  "desde 0,002 $ por imagen": "from $0.002 per image",
+  "De lo más barato que hay: 0,002–0,005 $ por imagen, sin logotipo. Al darte de alta regalan un saldo inicial por completar unas misiones.": "About as cheap as it gets: $0.002–0.005 per image, no logo. When you sign up they give you starting credit for completing a few quests.",
+  "AI Horde (gratis)": "AI Horde (free)",
+  "Red de voluntarios: gratis y sin registro, pero con cola (de segundos a minutos) y tamaño contenido. Con una clave gratuita propia tienes más prioridad y tus imágenes no se comparten.": "Volunteer network: free and no sign-up, but with a queue (seconds to minutes) and modest sizes. With your own free key you get more priority and your images aren't shared.",
+  "BigModel · CogView (gratis)": "BigModel · CogView (free)",
+  "gratis con cogview-3-flash": "free with cogview-3-flash",
+  "Plataforma china de Zhipu: su modelo cogview-3-flash es gratuito por API. Las imágenes llevan marca de agua por defecto.": "Zhipu's Chinese platform: its cogview-3-flash model is free through the API. Images carry a watermark by default.",
+  "Tu propio servidor de imágenes": "Your own image server",
+  "LocalAI, stable-diffusion.cpp (sd-server) o cualquier servidor con el formato de imágenes de OpenAI. Pon su dirección en BYTGON_IMAGE_BASE_URL.": "LocalAI, stable-diffusion.cpp (sd-server) or any server using OpenAI's image format. Set its address in BYTGON_IMAGE_BASE_URL.",
+  "cuota del M Plan (planes Explore y Build), o ~0,04 $ por segundo": "M Plan quota (Explore and Build plans), or ~$0.04 per second",
+  "BytePlus · Seedance (ByteDance)": "BytePlus · Seedance (ByteDance)",
+  "desde 0,10 $ por 5 s en 720p": "from $0.10 per 5 s at 720p",
+  "desde 0,02 $ por segundo": "from $0.02 per second",
+  "créditos de tu cuenta de OpenRouter": "your OpenRouter account credits",
+  "saldo de pago de Pollinations": "paid Pollinations credit",
+  "BigModel · CogVideoX (gratis)": "BigModel · CogVideoX (free)",
+  "gratis con cogvideox-flash": "free with cogvideox-flash",
+  "pedido en esta llamada": "requested in this call",
+  "es lo que tienes seleccionado en el chat": "it's what you have selected in the chat",
+  "fijado en Proveedores → Enrutado (vídeo)": "pinned in Providers → Routing (video)",
+  "tu proveedor del chat": "your chat provider",
+  "gratis y sin key": "free and no key",
+  "ChatGPT → Ajustes → Seguridad e inicio de sesión → Sign in with ChatGPT": "ChatGPT → Settings → Security and login → Sign in with ChatGPT",
+  "No encontrado": "Not found",
+  "Cuenta de ChatGPT conectada": "ChatGPT account connected",
+  "Ya puedes cerrar esta pestaña y volver a Bytgon.": "You can close this tab now and go back to Bytgon.",
+  "No se pudo conectar": "Couldn't connect",
+  "Vuelve a Bytgon e inténtalo de nuevo.": "Go back to Bytgon and try again.",
+  "Esa cuenta ya no existe en este Bytgon.": "That account no longer exists in this Bytgon.",
+  "Esa dirección es de otro intento o ya caducó (cada intento vale 15 minutos). Pulsa otra vez «Continue with ChatGPT» y pega la dirección nueva.": "That address belongs to another attempt or has expired (each attempt lasts 15 minutes). Press “Continue with ChatGPT” again and paste the new address.",
+  "Ese intento ya se está procesando o terminó. Si no ves la cuenta conectada, empieza uno nuevo.": "That attempt is already being processed or has finished. If you don't see the account connected, start a new one.",
+  "No se concedió el permiso (cancelaste o tu cuenta no lo permite). No se ha conectado nada.": "Permission wasn't granted (you canceled or your account doesn't allow it). Nothing has been connected.",
+  "A esa dirección le falta «code=»: cópiala entera desde la barra del navegador.": "That address is missing “code=”: copy all of it from the browser's address bar.",
+  "ChatGPT devolvió un cliente distinto del de esta cuenta. No se ha cambiado nada: vuelve a intentarlo o añádela como cuenta nueva.": "ChatGPT returned a different client from this account's. Nothing changed: try again or add it as a new account.",
+  "El registro no se completó: ChatGPT no devolvió el identificador de cliente. Empieza de nuevo.": "Registration didn't complete: ChatGPT didn't return the client ID. Start again.",
+  "ChatGPT devolvió un identificador de cliente con un formato inesperado.": "ChatGPT returned a client ID in an unexpected format.",
+  "Ese código ya se usó o caducó (dura muy poco). Pulsa otra vez «Continue with ChatGPT» y pega la dirección nueva en cuanto aparezca.": "That code has already been used or has expired (it only lasts a moment). Press “Continue with ChatGPT” again and paste the new address as soon as it appears.",
+  "OpenAI no devolvió el token de identidad; no se puede comprobar de quién es la cuenta.": "OpenAI didn't return the identity token; there's no way to check whose account it is.",
+  "OpenAI no devolvió el token de renovación; sin él la conexión duraría una hora. Vuelve a intentarlo.": "OpenAI didn't return the refresh token; without it the connection would only last an hour. Try again.",
+  "conectada con uso del plan": "connected with plan usage",
+  "conectada SIN permiso de uso del plan": "connected WITHOUT permission to use the plan",
+  "ChatGPT (tu plan): no se pudo renovar la sesión por un problema de red (network). Se conservan las credenciales; inténtalo de nuevo.": "ChatGPT (your plan): the session couldn't be renewed because of a network problem. The credentials are kept; try again.",
+  "OpenAI ya no reconoce el registro de esta aplicación en tu cuenta.": "OpenAI no longer recognizes this app's registration on your account.",
+  "La sesión caducó o se desconectó desde ChatGPT.": "The session expired or was disconnected from ChatGPT.",
+  "ChatGPT (tu plan): esa cuenta ya no está en este Bytgon.": "ChatGPT (your plan): that account is no longer in this Bytgon.",
+  "Cerraste la sesión de esta cuenta.": "You signed out of this account.",
+  "La sesión caducó o se desconectó.": "The session expired or was disconnected.",
+  "sin cuenta conectada": "no account connected",
+  "OpenAI devolvió una lista vacía": "OpenAI returned an empty list",
+  "No hay ninguna cuenta de ChatGPT conectada. Conéctala en Proveedores → Cuentas («Continue with ChatGPT»).": "No ChatGPT account is connected. Connect it in Providers → Accounts (“Continue with ChatGPT”).",
+  "Iniciaste sesión en ChatGPT pero sin conceder «Usar tu plan de ChatGPT». Actívalo en Proveedores → Cuentas.": "You signed in to ChatGPT but didn't grant “Use your ChatGPT plan”. Turn it on in Providers → Accounts.",
+  "ChatGPT (tu plan): no se encontró una forma de petición que OpenAI acepte para este modelo. Prueba con otro modelo de tu plan.": "ChatGPT (your plan): no request format that OpenAI accepts was found for this model. Try another model from your plan.",
+  "(revocada en OpenAI)": "(revoked at OpenAI)",
+  "(sin confirmar la revocación remota)": "(remote revocation not confirmed)",
+  "y olvidada": "and forgotten",
+  "Eso no es un JSON válido. Pega el registro de credenciales completo.": "That isn't valid JSON. Paste the complete credentials record.",
+  "Ese archivo trae varias cuentas: pega solo el registro de la que quieres traer.": "That file has several accounts: paste only the record of the one you want to bring over.",
+  "Ese archivo no trae ninguna cuenta de ChatGPT con sesión.": "That file doesn't have any ChatGPT account with a session.",
+  "Falta el registro de credenciales.": "The credentials record is missing.",
+  "Falta el client_id EMITIDO para tu cuenta (empieza por «oaiapp_»); «dynamic_agent_client» no vale.": "The client_id ISSUED for your account is missing (it starts with “oaiapp_”); “dynamic_agent_client” won't do.",
+  "Falta el refresh_token: sin él no se puede mantener la sesión.": "The refresh_token is missing: without it the session can't be kept.",
+  "Esas credenciales no son de auth.openai.com.": "Those credentials aren't from auth.openai.com.",
+  "El token de identidad no corresponde al «subject» indicado.": "The identity token doesn't match the given “subject”.",
+  "Falta la identidad verificada de la cuenta («subject» o «id_token»).": "The account's verified identity is missing (“subject” or “id_token”).",
+  "OpenAI no acepta esas credenciales: el token de renovación caducó, ya se usó en otro equipo o se revocó. Genera unas nuevas iniciando sesión otra vez.": "OpenAI doesn't accept those credentials: the refresh token expired, was already used on another computer or was revoked. Generate new ones by signing in again.",
+  "Esa cuenta ya no existe.": "That account no longer exists.",
+  "No se pudo activar esa cuenta.": "Couldn't activate that account.",
+  "El servidor de inicio de sesión tarda demasiado en responder.": "The sign-in server is taking too long to respond.",
+  "el servidor": "the server",
+  "El token de identidad no tiene el formato esperado.": "The identity token doesn't have the expected format.",
+  "El token de identidad no viene firmado con RS256.": "The identity token isn't signed with RS256.",
+  "El token de identidad viene firmado con una clave que el emisor no publica.": "The identity token is signed with a key the issuer doesn't publish.",
+  "La firma del token de identidad no es válida.": "The identity token's signature isn't valid.",
+  "El token de identidad no lo emite quien debería.": "The identity token wasn't issued by the right party.",
+  "El token de identidad es de otra aplicación (audiencia distinta).": "The identity token belongs to another app (different audience).",
+  "El token de identidad no trae caducidad.": "The identity token has no expiry.",
+  "El token de identidad ya ha caducado.": "The identity token has already expired.",
+  "El token de identidad todavía no es válido (revisa la hora del servidor).": "The identity token isn't valid yet (check the server's clock).",
+  "El token de identidad no corresponde a este intento de inicio de sesión.": "The identity token doesn't match this sign-in attempt.",
+  "El token de identidad no identifica a nadie.": "The identity token doesn't identify anyone.",
+  "Pega aquí la dirección completa de la pestaña que no cargó.": "Paste the full address of the tab that didn't load here.",
+  "Eso no parece la dirección de la pestaña (es demasiado largo).": "That doesn't look like the tab's address (it's too long).",
+  "No consigo leer esa dirección: cópiala entera desde la barra del navegador.": "I can't read that address: copy all of it from the browser's address bar.",
+  "Falta la dirección completa: empieza por http://127.0.0.1… y contiene «code=» y «state=».": "The full address is missing: it starts with http://127.0.0.1… and contains “code=” and “state=”.",
+  "A esa dirección le falta «state=»: cópiala entera, sin recortar.": "That address is missing “state=”: copy all of it, without trimming.",
+  "No sé cuál es la dirección pública de este Bytgon para que OpenRouter vuelva a ella. Abre el panel por su dirección normal e inténtalo de nuevo.": "I don't know this Bytgon's public address for OpenRouter to come back to. Open the panel at its normal address and try again.",
+  "Ese regreso de OpenRouter no corresponde a ningún intento en curso (caducan a los 15 minutos). Pulsa «Conectar con OpenRouter» otra vez.": "That return from OpenRouter doesn't match any attempt in progress (they expire after 15 minutes). Press “Connect with OpenRouter” again.",
+  "Ese intento ya se procesó.": "That attempt has already been processed.",
+  "OpenRouter no devolvió el código de autorización.": "OpenRouter didn't return the authorization code.",
+  "No se pudo contactar con OpenRouter para terminar la conexión. Inténtalo de nuevo.": "Couldn't reach OpenRouter to finish connecting. Try again.",
+  "Cuenta conectada (OAuth)": "Connected account (OAuth)",
+  "llegó a su límite de uso": "hit its usage limit",
+  "rechazó la credencial o la sesión caducó": "rejected the credential or the session expired",
+  "no responde": "isn't responding",
+  "sin credencial": "no credential",
+  "no hay un modelo por defecto que probar": "there's no default model to test",
+  "cuenta sin id o sin proveedor": "account without an ID or provider",
+  "Bytgon API Router (cuenta conectada)": "Bytgon API Router (connected account)",
+  "La conexión caducó o el enlace no es válido: vuelve a pulsar «Conectar».": "The connection expired or the link isn't valid: press “Connect” again.",
+  "El router no devolvió ningún código.": "The router didn't return any code.",
+  "El router no entregó ninguna key para esta app.": "The router didn't hand over any key for this app.",
+  "No sé la dirección pública de este Bytgon (define BYTGON_PUBLIC_URL en el .env).": "I don't know this Bytgon's public address (set BYTGON_PUBLIC_URL in the .env).",
+  "Esa key no existe": "That key doesn't exist",
+  "Custom (endpoint propio)": "Custom (own endpoint)",
+  "Ollama / local": "Ollama / local",
+  "sin catálogo": "no catalog",
+  "catálogo no disponible": "catalog unavailable",
+  "el proveedor tarda en responder": "the provider is slow to respond",
+  "El modelo de este proveedor se escribe como «URL|modelo»": "This provider's model is written as “URL|model”",
+  "falta el modelo": "the model is missing",
+  "catálogo vacío": "empty catalog",
+  "no está en el catálogo del proveedor": "isn't in the provider's catalog",
+  "No hay ningún proveedor de IA con key en este servidor. Añade una en el panel → Proveedor de IA (la más sencilla: Bytgon API Router).": "There's no AI provider with a key on this server. Add one in the panel → AI provider (the easiest: Bytgon API Router).",
+  "ChatGPT · tu plan (sin saldo de API)": "ChatGPT · your plan (no API balance)",
+  "Usa lo que ya pagas: tu plan de ChatGPT (Plus, Pro…). El uso cuenta para los límites de tu plan y lo gestionas en ChatGPT → Ajustes → Uso.": "Use what you already pay for: your ChatGPT plan (Plus, Pro…). Usage counts toward your plan's limits and you manage it in ChatGPT → Settings → Usage.",
+  "PKCE oficial: un clic y OpenRouter te crea la key (acceso a 300+ modelos de OpenAI, Anthropic, Google, Meta, Mistral…).": "Official PKCE: one click and OpenRouter creates the key for you (access to 300+ models from OpenAI, Anthropic, Google, Meta, Mistral…).",
+  "Google Gemini (AI Studio)": "Google Gemini (AI Studio)",
+  "Anthropic Claude": "Anthropic Claude",
+  "Mistral": "Mistral",
+  "Cerebras": "Cerebras",
+  "Perplexity": "Perplexity",
+  "NVIDIA NIM": "NVIDIA NIM",
+  "Hugging Face Router": "Hugging Face Router",
+  "Si tienes suscripción a Poe, su API gasta los puntos de tu suscripción (sin coste aparte). Crea la key en poe.com/api/keys.": "If you have a Poe subscription, its API spends your subscription points (no extra cost). Create the key at poe.com/api/keys.",
+  "Ollama Cloud": "Ollama Cloud",
+  "Modelos abiertos en la nube de Ollama con tu cuenta (los planes de pago incluyen uso mensual). Crea la key en ollama.com/settings/keys.": "Open models in Ollama's cloud with your account (paid plans include monthly usage). Create the key at ollama.com/settings/keys.",
+  "Con el M Plan de MiniMax, el texto, las imágenes, el vídeo y la voz salen de la cuota de tu suscripción (su documentación admite cualquier herramienta compatible con OpenAI, para uso individual e interactivo). También vale una key de pago por uso.": "With MiniMax's M Plan, text, images, video and voice come out of your subscription's quota (its documentation allows any OpenAI-compatible tool, for individual, interactive use). A pay-as-you-go key also works.",
+  "La suscripción de NanoGPT incluye uso semanal de modelos abiertos y hasta 100 imágenes al día (para uso personal). Fuera de lo incluido, pago por uso.": "The NanoGPT subscription includes weekly usage of open models and up to 100 images a day (for personal use). Beyond what's included, pay-as-you-go.",
+  "Sus modelos GLM-4.7-Flash, GLM-4.5-Flash y GLM-4.6V-Flash (con visión) son gratuitos por API.": "Its GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash (with vision) models are free through the API.",
+  "Vercel AI Gateway": "Vercel AI Gateway",
+  "GitHub Models": "GitHub Models",
+  "GitHub cerró GitHub Models el 30 de julio de 2026 (catálogo, API de inferencia y BYOK). Elige otro proveedor; para usar tu suscripción de Copilot, GitHub ofrece el Copilot SDK.": "GitHub shut down GitHub Models on July 30, 2026 (catalog, inference API and BYOK). Choose another provider; to use your Copilot subscription, GitHub offers the Copilot SDK.",
+  "Lovable AI": "Lovable AI",
+  "Lovable AI no ofrece API externa: sus keys solo existen dentro de Lovable Cloud.": "Lovable AI doesn't offer an external API: its keys only exist inside Lovable Cloud.",
+  "Conecta tu cuenta de ChatGPT para ver los modelos de tu plan (Proveedores → Cuentas).": "Connect your ChatGPT account to see your plan's models (Providers → Accounts).",
+  "Se necesita la API key de Gemini para listar modelos": "The Gemini API key is needed to list models",
+  "Se necesita la API key de Anthropic para listar modelos": "The Anthropic API key is needed to list models",
+  "Cloudflare necesita api token + account id": "Cloudflare needs an API token + account ID",
+  "OpenAI no devolvió la lista de modelos de la cuenta": "OpenAI didn't return the account's model list",
+  "Key aceptada (endpoint /models no disponible)": "Key accepted (/models endpoint not available)",
+  "Este proveedor no tiene catálogo: el modelo se escribe como «URL|modelo».": "This provider has no catalog: the model is written as “URL|model”.",
+  "⭐ Principal: una key, un saldo, todos los modelos de imagen (gpt-image-2.5…). Los modelos se cargan solos del catálogo.": "⭐ Main: one key, one balance, every image model (gpt-image-2.5…). Models load automatically from the catalog.",
+  "Google Gemini · Nano Banana": "Google Gemini · Nano Banana",
+  "desde ~0,03 $ por imagen": "from ~$0.03 per image",
+  "Edición conversacional excelente. Desde noviembre de 2026 la capa gratuita de Gemini ya no incluye imágenes: es de pago (los planes Google AI Pro y Ultra traen créditos mensuales para esta API).": "Excellent conversational editing. Since November 2026 Gemini's free tier no longer includes images: it's paid (Google AI Pro and Ultra plans include monthly credits for this API).",
+  "OpenAI Images": "OpenAI Images",
+  "gpt-image-1: máxima calidad + edición con máscara.": "gpt-image-1: top quality + mask editing.",
+  "OpenRouter · imagen": "OpenRouter · image",
+  "Tu key de OpenRouter para los modelos de imagen de Google (imagen a imagen).": "Your OpenRouter key for Google's image models (image to image).",
+  "Rápido y barato; kontext conserva la identidad.": "Fast and cheap; kontext keeps the identity.",
+  "Together AI": "Together AI",
+  "FLUX de pago por uso (Together retiró su modelo gratuito).": "Pay-as-you-go FLUX (Together retired its free model).",
+  "Hugging Face": "Hugging Face",
+  "Stability AI": "Stability AI",
+  "SD3.5 / Ultra (texto a imagen).": "SD3.5 / Ultra (text to image).",
+  "Recraft": "Recraft",
+  "EL mejor para LOGOS y vectores (SVG real).": "THE best for LOGOS and vectors (real SVG).",
+  "Black Forest Labs": "Black Forest Labs",
+  "FLUX oficial; kontext edita con instrucciones.": "Official FLUX; kontext edits from instructions.",
+  "gratis hasta ~170 imágenes al día": "free up to ~170 images a day",
+  "Gratis hasta 10.000 «neurons» al día (unas 170 imágenes de 1024 px con FLUX schnell); se renueva cada día. Necesita también el account id (CF_ACCOUNT_ID).": "Free up to 10,000 “neurons” a day (about 170 images at 1024 px with FLUX schnell); it resets every day. It also needs the account ID (CF_ACCOUNT_ID).",
+  "Pollinations (gratis, sin key)": "Pollinations (free, no key)",
+  "Siempre disponible, como último recurso: un solo modelo, 768×768 como máximo, un pequeño logotipo y una imagen cada 45 segundos. Con una clave de Pollinations desaparecen esos límites (desde 0,002 $ por imagen).": "Always available, as a last resort: a single model, 768×768 at most, a small logo and one image every 45 seconds. With a Pollinations key those limits go away (from $0.002 per image).",
+  "el mejor de imagen del catálogo": "the catalog's best image model",
+  "modelo elegido por ti": "model chosen by you",
+  "el mejor de imagen de su catálogo": "the best image model in its catalog",
+  "modelo por defecto (imagen a imagen)": "default model (image to image)",
+  "modelo por defecto del proveedor": "the provider's default model",
+  "elegido en esta petición": "chosen in this request",
+  "lo elegiste en Dragon Lab": "you chose it in Dragon Lab",
+  "elegido en el Image Studio": "chosen in Image Studio",
+  "fijado en Nexus → Enrutado (imagen)": "pinned in Nexus → Routing (image)",
+  "tu proveedor del chat (Dragon Lab: «mi proveedor del chat»)": "your chat provider (Dragon Lab: “my chat provider”)",
+  "tu proveedor general del panel": "your general panel provider",
+  "proveedor principal ⭐ Bytgon API Router (tiene key)": "main provider ⭐ Bytgon API Router (has a key)",
+  "tiene key (respaldo)": "has a key (fallback)",
+  "sin key — añádela para usarlo": "no key — add it to use it",
+  "gratis y sin key: último recurso": "free and no key: last resort",
+  "sin key en el panel": "no key in the panel",
+  "ese proveedor no genera imágenes": "that provider doesn't generate images",
+  "no hay proveedor de chat seleccionado": "no chat provider selected",
+  "lo que tienes seleccionado": "what you have selected",
+  "Sin proveedor de imagen: añade una key (⭐ Bytgon API Router, recomendado) o elige Pollinations.": "No image provider: add a key (⭐ Bytgon API Router, recommended) or choose Pollinations.",
+  "Has llegado al límite de uso de tu plan de ChatGPT, o al tope semanal que le pusiste a esta aplicación. Puedes verlo y ajustarlo en ChatGPT → Ajustes → Uso (https://chatgpt.com/settings/usage).": "You've reached your ChatGPT plan's usage limit, or the weekly cap you set for this app. You can see and adjust it in ChatGPT → Settings → Usage (https://chatgpt.com/settings/usage).",
+  "Has llegado al límite individual que tu organización permite para usar el plan de ChatGPT en otras aplicaciones. Revísalo en ChatGPT → Ajustes → Uso (https://chatgpt.com/settings/usage).": "You've reached the individual limit your organization allows for using the ChatGPT plan in other apps. Check it in ChatGPT → Settings → Usage (https://chatgpt.com/settings/usage).",
+  "Tu cuenta, tu espacio de trabajo o su política no permiten usar el plan de ChatGPT en aplicaciones externas. No es un fallo de Bytgon: usa otra cuenta o un proveedor por API.": "Your account, your workspace or its policy doesn't allow using the ChatGPT plan in external apps. It isn't a Bytgon error: use another account or an API provider.",
+  "El servicio de OpenAI no admite esta ruta con el plan de ChatGPT.": "OpenAI's service doesn't support this route with the ChatGPT plan.",
+  "OpenAI no ha podido validar tu sesión de ChatGPT. Vuelve a conectar la cuenta.": "OpenAI couldn't validate your ChatGPT session. Reconnect the account.",
+  "OpenAI no puede comprobar ahora mismo el uso disponible de tu plan. Inténtalo en unos minutos.": "OpenAI can't check your plan's available usage right now. Try again in a few minutes.",
+  "OpenAI no puede leer ahora mismo los datos de tu cuenta. Inténtalo en unos minutos.": "OpenAI can't read your account data right now. Try again in a few minutes.",
+  "El permiso concedido no autoriza esta operación. Vuelve a conectar la cuenta y acepta «Usar tu plan de ChatGPT».": "The permission you granted doesn't cover this operation. Reconnect the account and accept “Use your ChatGPT plan”.",
+  "OpenAI ha denegado la petición por una comprobación de permisos o de política (por ejemplo, la región desde la que sale el servidor).": "OpenAI denied the request because of a permission or policy check (for example, the region the server connects from).",
+  "el servicio de OpenAI no está disponible ahora mismo (service unavailable). Inténtalo en unos minutos.": "OpenAI's service isn't available right now (service unavailable). Try again in a few minutes.",
+  "la conversación supera la ventana de contexto del modelo (context length exceeded).": "the conversation is longer than the model's context window (context length exceeded).",
+  "OpenAI dejó de enviar datos y se cortó la espera (network timeout). Vuelve a intentarlo.": "OpenAI stopped sending data and the wait timed out (network timeout). Try again.",
+  "OpenAI no devolvió el flujo de respuesta esperado.": "OpenAI didn't return the expected response stream.",
+  "la conexión con OpenAI se cortó a mitad de la respuesta (network).": "the connection to OpenAI dropped in the middle of the response (network).",
+  "la respuesta terminó sin la señal de final (network). Vuelve a intentarlo.": "the response ended without the end signal (network). Try again.",
+  "Google Gemini": "Google Gemini",
+  "GitHub Models (retirado)": "GitHub Models (retired)",
+  "Manus AI": "Manus AI",
+  "Brave Search": "Brave Search",
+  "Serper": "Serper",
+  "Tavily": "Tavily",
+  "Black Forest Labs (FLUX)": "Black Forest Labs (FLUX)",
+  "BytePlus (Seedream y Seedance de ByteDance)": "BytePlus (ByteDance's Seedream and Seedance)",
+  "AI Horde (clave gratuita propia)": "AI Horde (your own free key)",
+  "BigModel (CogView y CogVideoX gratuitos)": "BigModel (free CogView and CogVideoX)",
+  "Bytgon Chat (tu chat de soporte)": "Bytgon Chat (your support chat)",
+  "Tu propio servidor de imágenes (LocalAI, sd-server…)": "Your own image server (LocalAI, sd-server…)",
+  "Key vacía": "Empty key",
+  "Key demasiado corta": "Key too short",
+  "Key demasiado larga": "Key too long",
+  "La key no puede contener espacios, comas ni punto y coma": "The key can't contain spaces, commas or semicolons",
+  "Eso es un ejemplo, no una key real": "That's an example, not a real key",
+  "Esa key ya no existe": "That key no longer exists",
+  "tu saldo del Router": "your Router balance",
+  "saldo de esa API": "that API's balance",
+  "URL|modelo": "URL|model",
+  "nombre-del-modelo": "model-name",
+  "Es el procedimiento que OpenAI describe para máquinas remotas: completas el inicio de sesión en un ordenador con Bytgon y traes aquí el registro de credenciales de esa cuenta. Este servidor las renueva en el acto y pasa a ser quien lleva la sesión; en el otro equipo dejarán de valer.": "This is the procedure OpenAI describes for remote machines: you complete the sign-in on a computer with Bytgon and bring that account's credentials record here. This server renews them right away and takes over the session; on the other computer they'll stop working.",
+  "— proveedor —": "— provider —",
+  "CSV": "CSV",
+  "llamada": "call",
+  "subagent": "subagent",
+  "studio": "studio",
+  "reveal": "reveal",
+  "compaction": "compaction",
+  "avatar": "avatar",
+  "avatar:test": "avatar:test",
+  "image-studio:generate": "image-studio:generate",
+  "image-studio:upscale": "image-studio:upscale",
+  "image-studio:remove_bg": "image-studio:remove_bg",
+  "image-studio:ai_vector": "image-studio:ai_vector",
+  "video-studio:tts": "video-studio:tts",
+  "video-studio:translate": "video-studio:translate",
+  "video-studio:script": "video-studio:script",
+  "video-studio:keywords": "video-studio:keywords",
+  "anthropic": "anthropic",
+  "openai": "openai",
+  "gemini": "gemini",
+  "openrouter": "openrouter",
+  "deepseek": "deepseek",
+  "mistral": "mistral",
+  "xai": "xai",
+  "groq": "groq",
+  "together": "together",
+  "fireworks": "fireworks",
+  "cerebras": "cerebras",
+  "sambanova": "sambanova",
+  "perplexity": "perplexity",
+  "nvidia": "nvidia",
+  "vercelai": "vercelai",
+  "hf": "hf",
+  "poe": "poe",
+  "minimax": "minimax",
+  "nanogpt": "nanogpt",
+  "zai": "zai",
+  "cloudflare": "cloudflare",
+  "custom": "custom",
+  "ollama": "ollama",
+  "DeepSeek": "DeepSeek",
+  "MiniMax": "MiniMax",
+  "NanoGPT": "NanoGPT",
+  "SambaNova": "SambaNova",
+  "Z.ai (GLM)": "Z.ai (GLM)",
+  "xAI Grok": "xAI Grok",
+  "Ideogram": "Ideogram",
+  "Leonardo": "Leonardo",
+  "ElevenLabs": "ElevenLabs",
+  "Tripo": "Tripo",
+  "Luma": "Luma",
+  "Kling": "Kling",
+  "Magnific": "Magnific",
+  "Dreamina": "Dreamina",
+  "BytePlus": "BytePlus",
+  "BigModel": "BigModel",
+  "Seedream": "Seedream",
+  "Seedance": "Seedance",
+  "Grok": "Grok",
+  "Claude": "Claude",
+  "Llama": "Llama",
+  "Qwen": "Qwen",
+  "Kimi": "Kimi",
+  "GLM": "GLM",
+  "Veo": "Veo",
+  "Sora": "Sora",
+  "Wan": "Wan",
+  "Hailuo": "Hailuo",
+  "Flux": "Flux",
+  "FLUX": "FLUX",
+  "Midjourney": "Midjourney",
+  "Udio": "Udio",
+  "Meshy": "Meshy",
+  "Discord": "Discord",
+  "WhatsApp": "WhatsApp",
+  "Netlify": "Netlify",
+  "Brave": "Brave",
+  "DuckDuckGo": "DuckDuckGo",
+  "Wikipedia": "Wikipedia",
+  "LocalAI": "LocalAI",
+  "LM Studio": "LM Studio",
+  "vLLM": "vLLM",
+  "Whisper": "Whisper",
+  "video": "video",
+  ".env": ".env",
+  "fetch failed": "network request failed",
+  "sana": "sana",
+  "auto": "auto",
+  "Dirección del servidor (por ejemplo http://127.0.0.1:8080/v1):": "Server address (for example http://127.0.0.1:8080/v1):",
+  "Modelo (opcional):": "Model (optional):",
+  "Al agotarlo, las peticiones fallan hasta las 00:00 UTC; no cobra si sigues en el plan gratuito.": "Once it's used up, requests fail until 00:00 UTC; nothing is charged while you stay on the free plan.",
+  "Z.ai (GLM Flash)": "Z.ai (GLM Flash)",
+  "Dos avisos: sus condiciones no permiten la capa gratuita para usuarios del Espacio Económico Europeo (España incluida), ahí solo vale la de pago; y desde 2026 ya no incluye imágenes ni vídeo.": "Two warnings: its terms don't allow the free tier for users in the European Economic Area (Spain included), where only the paid tier applies; and since 2026 it no longer includes images or video.",
+  "xAI · Grok Imagine": "xAI · Grok Imagine",
+  "fal.ai y Replicate": "fal.ai and Replicate",
+  "Tarifa plana: texto, imágenes y voz en todos los planes; vídeo en los planes Explore y Build. Para uso individual e interactivo.": "Flat rate: text, images and voice on every plan; video on the Explore and Build plans. For individual, interactive use.",
+  "{\"email\":\"…\",\"issuer\":\"https://auth.openai.com\",\"subject\":\"…\",\"client_id\":\"oaiapp_…\",\"refresh_token\":\"…\",\"scopes\":[…]}": "{\"email\":\"…\",\"issuer\":\"https://auth.openai.com\",\"subject\":\"…\",\"client_id\":\"oaiapp_…\",\"refresh_token\":\"…\",\"scopes\":[…]}",
+  "Bytgon → Desconectar.": "Bytgon → Disconnect.",
+  "Principal: una key, un saldo, todos los modelos de imagen (gpt-image-2.5…). Los modelos se cargan solos del catálogo.": "Main: one key, one balance, every image model (gpt-image-2.5…). Models load automatically from the catalog."
+ },
+ "p": [
+  [
+   "Tu plan de ChatGPT llegó a su límite (.+)\\.",
+   "Your ChatGPT plan hit its limit $t1."
+  ],
+  [
+   "Tu plan de ChatGPT llegó a su límite (.+)",
+   "Your ChatGPT plan hit its limit $t1"
+  ],
+  [
+   "en (\\d+) min",
+   "in $1 min"
+  ],
+  [
+   "en (\\d+) h",
+   "in $1 h"
+  ],
+  [
+   "en (\\d+) d",
+   "in $1 d"
+  ],
+  [
+   "Router · (.+)",
+   "Router · $1"
+  ],
+  [
+   "1 proveedor conectado",
+   "1 provider connected"
+  ],
+  [
+   "(\\d+) proveedores conectados",
+   "$1 providers connected"
+  ],
+  [
+   "(.+) · (\\d+) con problemas",
+   "$t1 · $2 with issues"
+  ],
+  [
+   "1 conectado",
+   "1 connected"
+  ],
+  [
+   "(\\d+) conectados",
+   "$1 connected"
+  ],
+  [
+   "1 proveedor no responde",
+   "1 provider isn't responding"
+  ],
+  [
+   "(\\d+) proveedores no responden",
+   "$1 providers aren't responding"
+  ],
+  [
+   "1 proveedor no responde de (\\d+)",
+   "1 of $1 providers isn't responding"
+  ],
+  [
+   "(\\d+) proveedores no responden de (\\d+)",
+   "$1 of $2 providers aren't responding"
+  ],
+  [
+   "(.+) no responde",
+   "$t1 isn't responding"
+  ],
+  [
+   "1 llamada",
+   "1 call"
+  ],
+  [
+   "(\\d+) llamadas",
+   "$1 calls"
+  ],
+  [
+   "1 llamada · 1 error",
+   "1 call · 1 error"
+  ],
+  [
+   "(\\d+) llamadas · 1 error",
+   "$1 calls · 1 error"
+  ],
+  [
+   "(\\d+) llamadas · (\\d+) errores",
+   "$1 calls · $2 errors"
+  ],
+  [
+   "(.+) · respaldo activo",
+   "$t1 · fallback on"
+  ],
+  [
+   "(\\d+ keys?)",
+   "$1"
+  ],
+  [
+   "(.+) · sin uso en 30 días",
+   "$t1 · no use in 30 days"
+  ],
+  [
+   "(.+) · 1 llamada · (.+) en 30 días",
+   "$t1 · 1 call · $2 in 30 days"
+  ],
+  [
+   "(.+) · (\\d+) llamadas · (.+) en 30 días",
+   "$t1 · $2 calls · $3 in 30 days"
+  ],
+  [
+   "(.+) · 1 llamada · (.+)",
+   "$t1 · 1 call · $2"
+  ],
+  [
+   "(.+) · (\\d+) llamadas · (.+)",
+   "$t1 · $2 calls · $3"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2 · $t3"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2 · $t3 · $t4"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2 · $t3 · $t4 · $t5"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2 · $t3 · $t4 · $t5 · $t6"
+  ],
+  [
+   "(chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web) · (chat|herramientas|visión|imágenes|razonamiento|caché|búsqueda web)",
+   "$t1 · $t2 · $t3 · $t4 · $t5 · $t6 · $t7"
+  ],
+  [
+   "verificada (.+)",
+   "verified $t1"
+  ],
+  [
+   "de tu servidor \\((.*)\\); con varias, si una falla se prueba la siguiente\\. Nunca vuelven enteras al navegador\\.",
+   "file on your server ($1); if you have several and one fails, the next one is tried. They never go back to the browser in full."
+  ],
+  [
+   "Todavía no hay ninguna key de (.+) en este servidor\\.",
+   "There's no $t1 key on this server yet."
+  ],
+  [
+   "Key nueva de (.+)",
+   "New $t1 key"
+  ],
+  [
+   "(\\d+) de (\\d+)",
+   "$1 of $2"
+  ],
+  [
+   "La key funciona · (.+?) · 1 modelo",
+   "The key works · $1 · 1 model"
+  ],
+  [
+   "La key funciona · (.+?) · (\\d+) modelos",
+   "The key works · $1 · $2 models"
+  ],
+  [
+   "La key funciona · (.+)",
+   "The key works · $1"
+  ],
+  [
+   "La key no funciona: (.+)",
+   "The key doesn't work: $t1"
+  ],
+  [
+   "Conecta primero (.+)\\.",
+   "Connect $t1 first."
+  ],
+  [
+   "Probar (.+)",
+   "Test $t1"
+  ],
+  [
+   "Se hace una pregunta de una palabra al modelo: gasta unos pocos tokens de tu saldo en (.+)\\.",
+   "A one-word question is sent to the model: it uses a few tokens of your $1 balance."
+  ],
+  [
+   "Preguntando a (.+)…",
+   "Asking $1…"
+  ],
+  [
+   "Responde en (.+?): «(.+)»",
+   "Replied in $1: “$2”"
+  ],
+  [
+   "No responde: (.+)",
+   "Not responding: $t1"
+  ],
+  [
+   "Key guardada y verificada · (.+)",
+   "Key saved and verified · $1"
+  ],
+  [
+   "Key guardada, pero el proveedor la rechaza: (.+)",
+   "Key saved, but the provider rejects it: $t1"
+  ],
+  [
+   "Algo ha fallado: (.+)",
+   "Something went wrong: $t1"
+  ],
+  [
+   "El chat usará (.+)",
+   "The chat will use $t1"
+  ],
+  [
+   "No veo ningún panel de Bytgon abierto en otra pestaña\\. Ábrelo y elige (.+) en el selector del chat \\(identificador copiado\\)\\.",
+   "I don't see a Bytgon panel open in another tab. Open it and choose $t1 in the chat picker (ID copied)."
+  ],
+  [
+   "(.+) \\(no disponible\\)",
+   "$1 (unavailable)"
+  ],
+  [
+   "Responde · (.+)",
+   "Responding · $1"
+  ],
+  [
+   "Límite alcanzado (.+)",
+   "Limit reached $t1"
+  ],
+  [
+   "(.+? · )?conectada el (.+?)( · credenciales importadas)?( · última respuesta .+)?",
+   "$1connected on $t2$t3$t4"
+  ],
+  [
+   "· última respuesta (.+)",
+   "· last reply $t1"
+  ],
+  [
+   "Último error \\((.+?)\\): (.+)",
+   "Last error ($t1): $t2"
+  ],
+  [
+   "sale de gratis",
+   "free of charge"
+  ],
+  [
+   "sale de (.+)",
+   "paid with $t1"
+  ],
+  [
+   "\\. Para cortar el acceso desde ChatGPT: (.*)\\. La conexión es personal: es para tu propio uso de este Bytgon\\.",
+   ". To cut off access from ChatGPT: $t1. The connection is personal: it's for your own use of this Bytgon."
+  ],
+  [
+   "· saldo (.+?) · no se pudo leer el saldo ahora",
+   "· balance $1 · couldn't read the balance right now"
+  ],
+  [
+   "· saldo (.+)",
+   "· balance $1"
+  ],
+  [
+   "(.+) de entrada · (.+) de salida",
+   "$1 input · $2 output"
+  ],
+  [
+   "1 aviso de límite",
+   "1 limit warning"
+  ],
+  [
+   "(\\d+) avisos de límite",
+   "$1 limit warnings"
+  ],
+  [
+   "estimación sobre (.+?) de (.+) llamadas",
+   "estimate based on $1 of $2 calls"
+  ],
+  [
+   ", las peticiones de IA de este Bytgon usarán el uso incluido en tu plan( \\(.+\\))?, no saldo de API\\. Puedes ver ese uso y ponerle un tope en los ajustes de ChatGPT\\.",
+   ", this Bytgon's AI requests will use the usage included in your plan$1, not API balance. You can see that usage and cap it in ChatGPT's settings."
+  ],
+  [
+   "Tu plan responde en (.+?) con (.+)",
+   "Your plan replied in $1 with $2"
+  ],
+  [
+   "Modelo por defecto del plan: (.+)",
+   "Plan's default model: $1"
+  ],
+  [
+   "Usar (.+) para esto mientras esté seleccionado",
+   "Use $t1 for this while it's selected"
+  ],
+  [
+   "Por (.+)",
+   "Via $t1"
+  ],
+  [
+   "Modelo para (.+)",
+   "Model for $t1"
+  ],
+  [
+   "Usar siempre (.+) para esto \\(lo fija en Enrutado\\)",
+   "Always use $t1 for this (pins it in Routing)"
+  ],
+  [
+   "Si falla: (.+)",
+   "If it fails: $1"
+  ],
+  [
+   "(.+) — en el chat ahora · (.+)",
+   "$1 — in chat now · $t2"
+  ],
+  [
+   "(.+) — en el chat ahora",
+   "$1 — in chat now"
+  ],
+  [
+   "(.+) todavía no está conectado: esto es lo que haría una vez conectado\\.",
+   "$t1 isn't connected yet: this is what it would do once connected."
+  ],
+  [
+   "Qué hago cuando pides algo que el proveedor seleccionado no sabe hacer \\(ahora, con (.+):",
+   "What I do when you ask for something the selected provider can't do (right now, with $t1:"
+  ],
+  [
+   "Vías para hacer muchas imágenes y vídeos gastando poco o nada\\. Cada dato sale de la documentación oficial del servicio, comprobada el (.+); los precios y los límites cambian, así que cada tarjeta lleva su fuente\\.",
+   "Ways to make lots of images and videos spending little or nothing. Each fact comes from the service's official documentation, checked on $t1; prices and limits change, so every card links its source."
+  ],
+  [
+   "(.+) hará esto mientras esté seleccionado",
+   "$t1 will do this while it's selected"
+  ],
+  [
+   "(.+) ya no se usará para esto",
+   "$t1 won't be used for this anymore"
+  ],
+  [
+   "Modelo guardado: (.+)",
+   "Model saved: $1"
+  ],
+  [
+   "Usar siempre (.+?) para «(.+)»",
+   "Always use $1 for “$t2”"
+  ],
+  [
+   "He abierto el Centro de conexiones en el panel de Bytgon: busca «(.+)» y pulsa Conectar\\.",
+   "I've opened the Connections Hub in the Bytgon panel: search for “$1” and press Connect."
+  ],
+  [
+   "Abre el panel de Bytgon → menú lateral → «Hub de Conexiones», busca «(.+)» y pulsa Conectar\\.",
+   "Open the Bytgon panel → side menu → “Connections Hub”, search for “$1” and press Connect."
+  ],
+  [
+   "Quiero usar mi suscripción de (.+): mira con mcp_list_tools qué puede hacer su conector y explícame en pocas líneas qué modelos tengo y cuánto cuesta cada cosa\\. No generes nada todavía\\.",
+   "I want to use my $1 subscription: use mcp_list_tools to see what its connector can do and explain in a few lines which models I have and what each thing costs. Don't generate anything yet."
+  ],
+  [
+   "Quiero usar mi suscripción de Dreamina con su CLI oficial para agentes\\. Lee su página oficial \\((.+)\\), enséñame el comando de instalación EXACTO que indica y qué hace, y ESPERA mi visto bueno antes de ejecutar nada\\. Después me guías para iniciar sesión \\(te dará un enlace y un código que abro yo\\)\\.",
+   "I want to use my Dreamina subscription with its official CLI for agents. Read its official page ($1), show me the EXACT install command it gives and what it does, and WAIT for my go-ahead before running anything. Then guide me through signing in (it'll give you a link and a code that I'll open myself)."
+  ],
+  [
+   "(.+) · gratis",
+   "$t1 · free"
+  ],
+  [
+   "(.+) \\(no hace imágenes\\)",
+   "$1 (doesn't do images)"
+  ],
+  [
+   "(.+) \\(no hace vídeo\\)",
+   "$1 (doesn't do video)"
+  ],
+  [
+   "(.+) \\(escrito a mano\\)",
+   "$1 (entered manually)"
+  ],
+  [
+   "en el chat: mientras siga seleccionado, esto sale por él \\((.+)\\)\\.",
+   "in the chat: while it stays selected, this goes through it ($t1)."
+  ],
+  [
+   "Modo de (.+)",
+   "Mode for $t1"
+  ],
+  [
+   "Proveedor de (.+)",
+   "Provider for $t1"
+  ],
+  [
+   "(.+) no está conectado: este papel fallará hasta que lo conectes\\.",
+   "$t1 isn't connected: this role will fail until you connect it."
+  ],
+  [
+   "(\\d+) fijos",
+   "$1 fixed"
+  ],
+  [
+   "por defecto (.+)",
+   "default $1"
+  ],
+  [
+   "Variables de (.+) según su ficha\\.",
+   "Variables for $1, from its model card."
+  ],
+  [
+   "Opciones fijas · (.+)",
+   "Fixed options · $t1"
+  ],
+  [
+   "(.+) · automático",
+   "$1 · automatic"
+  ],
+  [
+   "Opciones fijas: (.+) \\(guarda para aplicarlas\\)",
+   "Fixed options: $1 (save to apply them)"
+  ],
+  [
+   "(.+?) → (.+)\\. Pulsa Guardar para aplicarlo\\.",
+   "$t1 → $2. Press Save to apply it."
+  ],
+  [
+   "Fijar (.+) para…",
+   "Pin $t1 to…"
+  ],
+  [
+   "ahora: (.+)",
+   "now: $1"
+  ],
+  [
+   "1 cambio",
+   "1 change"
+  ],
+  [
+   "(\\d+) cambios",
+   "$1 changes"
+  ],
+  [
+   "Elige el proveedor de «(.+)» o vuelve a ponerlo en General\\.",
+   "Choose the provider for “$t1” or set it back to General."
+  ],
+  [
+   "Elige el modelo de «(.+)» o vuelve a ponerlo en General\\.",
+   "Choose the model for “$t1” or set it back to General."
+  ],
+  [
+   "Proveedor del miembro (.+)",
+   "Provider for member $1"
+  ],
+  [
+   "Proveedor del eslabón (.+)",
+   "Provider for step $1"
+  ],
+  [
+   "acaba de dar «límite»: se salta hasta las (.+)\\.",
+   "just hit its “limit”: it's skipped until $1."
+  ],
+  [
+   "(\\d+) días",
+   "$1 days"
+  ],
+  [
+   "Gasto de API · (\\d+) días",
+   "API spending · $1 days"
+  ],
+  [
+   "(.+) · (\\d+) % con coste exacto",
+   "$t1 · $2% with exact cost"
+  ],
+  [
+   "1 con error",
+   "1 with an error"
+  ],
+  [
+   "(\\d+) con error",
+   "$1 with errors"
+  ],
+  [
+   "(.+) entrada \\((\\d+) % de caché\\) · (.+) salida",
+   "$1 input ($2% from cache) · $3 output"
+  ],
+  [
+   "(.+) · 1 otro error",
+   "$t1 · 1 other error"
+  ],
+  [
+   "(.+) · (\\d+) otros errores",
+   "$t1 · $2 other errors"
+  ],
+  [
+   "estimado con (.+?) de (.+) llamadas",
+   "estimated from $1 of $2 calls"
+  ],
+  [
+   "Gasto diario de los últimos (.+) días, apilado por proveedor",
+   "Daily spending over the last $1 days, stacked by provider"
+  ],
+  [
+   "(\\d+) llam\\.",
+   "$1 calls"
+  ],
+  [
+   "Todo responde \\(1 proveedor, (.+)\\)",
+   "Everything responds (1 provider, $1)"
+  ],
+  [
+   "Todo responde \\((\\d+) proveedores, (.+)\\)",
+   "Everything responds ($1 providers, $2)"
+  ],
+  [
+   "Responde a una pregunta en (.+?) con (.+)",
+   "Answered a question in $1 with $2"
+  ],
+  [
+   "La credencial vale, pero la pregunta de prueba falló: (.+)",
+   "The credential is valid, but the test question failed: $t1"
+  ],
+  [
+   "Último error en el uso real \\((.+?)\\): (.+)",
+   "Last error in real use ($t1): $t2"
+  ],
+  [
+   "Credencial válida · (.+)",
+   "Valid credential · $t1"
+  ],
+  [
+   "· 1 llamadas en 30 días, 1 con error",
+   "· 1 call in 30 days, with an error"
+  ],
+  [
+   "· (\\d+) llamadas en 30 días, 1 con error",
+   "· $1 calls in 30 days, 1 with an error"
+  ],
+  [
+   "· (\\d+) llamadas en 30 días, (\\d+) con error",
+   "· $1 calls in 30 days, $2 with errors"
+  ],
+  [
+   "· 1 llamadas en 30 días",
+   "· 1 call in 30 days"
+  ],
+  [
+   "· (\\d+) llamadas en 30 días",
+   "· $1 calls in 30 days"
+  ],
+  [
+   "Última comprobación (.+?) \\(con prueba de respuesta\\)",
+   "Last check $t1 (with reply test)"
+  ],
+  [
+   "Última comprobación (.+)",
+   "Last check $t1"
+  ],
+  [
+   "El enjambre no responde: (.+)",
+   "The swarm isn't responding: $t1"
+  ],
+  [
+   "(.+) generando ahora",
+   "$1 generating now"
+  ],
+  [
+   "(\\d{1,2}) ene\\.?,? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2"
+  ],
+  [
+   "(\\d{1,2}) feb\\.?,? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2"
+  ],
+  [
+   "(\\d{1,2}) mar\\.?,? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2"
+  ],
+  [
+   "(\\d{1,2}) abr\\.?,? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2"
+  ],
+  [
+   "(\\d{1,2}) may\\.?,? (\\d{1,2}:\\d{2})",
+   "May $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jun\\.?,? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2"
+  ],
+  [
+   "(\\d{1,2}) jul\\.?,? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2"
+  ],
+  [
+   "(\\d{1,2}) ago\\.?,? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.?,? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2"
+  ],
+  [
+   "(\\d{1,2}) oct\\.?,? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2"
+  ],
+  [
+   "(\\d{1,2}) nov\\.?,? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2"
+  ],
+  [
+   "(\\d{1,2}) dic\\.?,? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2"
+  ],
+  [
+   "Tu cuenta no admitió la búsqueda hecha por el modelo \\((.+)\\): el agente busca con su propia herramienta\\. Para volver a probarla, apaga y enciende el interruptor\\.",
+   "Your account didn't accept search done by the model ($1): the agent searches with its own tool. To try it again, turn the switch off and on."
+  ],
+  [
+   "Con (.+) tu cuenta no la admitió: con esos modelos busca la herramienta del agente\\.",
+   "With $t1 your account didn't accept it: with those models, the agent's own tool does the searching."
+  ],
+  [
+   "Añade una key de (.+) para ver sus modelos\\.",
+   "Add a $t1 key to see its models."
+  ],
+  [
+   "Acción desconocida: (.+)",
+   "Unknown action: $1"
+  ],
+  [
+   "OpenAI no admite crear imágenes con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow creating images with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "OpenAI no admite editar imágenes con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow editing images with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "OpenAI no admite crear vídeo con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow creating video with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "OpenAI no admite generar voz con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow generating voice with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "OpenAI no admite crear música con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow creating music with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "OpenAI no admite crear 3D con el plan de ChatGPT en las aplicaciones de terceros: por esta vía solo hay texto, lectura de imágenes y búsqueda web \\(documentación de OpenAI, comprobada el 16-nov-2026\\)\\.",
+   "OpenAI doesn't allow creating 3D with the ChatGPT plan in third-party apps: this route only offers text, image reading and web search (OpenAI documentation, checked on Nov 16, 2026)."
+  ],
+  [
+   "Bytgon todavía no usa (.+) para esto\\.",
+   "Bytgon doesn't use $1 for this yet."
+  ],
+  [
+   "Bytgon todavía no usa (.+?) para (.+)\\.",
+   "Bytgon doesn't use $1 to $t2 yet."
+  ],
+  [
+   "Tienes apagado usar (.+?) para (.+)\\.",
+   "You've turned off using $1 to $t2."
+  ],
+  [
+   "(.+?) no ha podido (.+?) ahora \\((.+)\\)\\.",
+   "$1 couldn't $t2 right now ($3)."
+  ],
+  [
+   "(.+?) no puede (.+)\\.",
+   "$1 can't $t2."
+  ],
+  [
+   "No hay un proveedor elegido para (.+)\\.",
+   "No provider is chosen to $t1."
+  ],
+  [
+   "no se pudo conectar con el servicio \\((.+)\\)",
+   "couldn't connect to the service ($1)"
+  ],
+  [
+   "ChatGPT devolvió un error al autorizar: (.+)",
+   "ChatGPT returned an error while authorizing: $1"
+  ],
+  [
+   "OpenAI no aceptó el canje del código \\((.+?)\\)\\.(.*)",
+   "OpenAI didn't accept the code exchange ($1).$2"
+  ],
+  [
+   "Has iniciado sesión con una cuenta de ChatGPT distinta de la que querías renovar(.*)\\. No se ha cambiado nada\\. Para usar otra cuenta, elige «Añadir otra cuenta»\\.",
+   "You signed in with a different ChatGPT account from the one you wanted to renew$1. Nothing changed. To use another account, choose “Add another account”."
+  ],
+  [
+   "ChatGPT \\(tu plan\\) \\[401\\]: (.+?) Vuelve a conectar tu cuenta de ChatGPT en Proveedores → Cuentas(.*)\\.",
+   "ChatGPT (your plan) [401]: $t1 Reconnect your ChatGPT account in Providers → Accounts$2."
+  ],
+  [
+   "ChatGPT \\(tu plan\\) \\[(.+)\\]: OpenAI no pudo renovar la sesión ahora mismo \\(service unavailable\\)\\. Se conservan las credenciales\\.",
+   "ChatGPT (your plan) [$1]: OpenAI couldn't renew the session right now (service unavailable). The credentials are kept."
+  ],
+  [
+   "ChatGPT \\(tu plan\\) \\[(.+?)\\]: OpenAI rechazó la renovación de la sesión(.*?)\\. (.+)",
+   "ChatGPT (your plan) [$1]: OpenAI rejected the session renewal$2. $t3"
+  ],
+  [
+   "La sesión de ChatGPT(.*) caducó o se cerró\\. Vuelve a conectarla en Proveedores → Cuentas\\.",
+   "The ChatGPT session$1 expired or was closed. Reconnect it in Providers → Accounts."
+  ],
+  [
+   "OpenAI no aceptó las credenciales \\((.+)\\)\\.",
+   "OpenAI didn't accept the credentials ($1)."
+  ],
+  [
+   "No se pudo contactar con el servidor de inicio de sesión \\((.+)\\)\\.",
+   "Couldn't reach the sign-in server ($1)."
+  ],
+  [
+   "Sin conexión con (.+)\\.",
+   "No connection to $t1."
+  ],
+  [
+   "No se pudieron leer las claves públicas del emisor \\((.+)\\)\\.",
+   "Couldn't read the issuer's public keys ($1)."
+  ],
+  [
+   "OpenRouter no entregó la key \\((.+?)\\)\\. (.*)El código dura 10 minutos y vale una sola vez: vuelve a pulsar «Conectar»\\.",
+   "OpenRouter didn't hand over the key ($1). $2The code lasts 10 minutes and works only once: press “Connect” again."
+  ],
+  [
+   "(.+?) tarda demasiado \\(más de (.+ s)\\)",
+   "$1 is taking too long (over $2)"
+  ],
+  [
+   "No se pudo hablar con el router: (.+)",
+   "Couldn't talk to the router: $1"
+  ],
+  [
+   "No se pudo guardar la key: (.+)",
+   "Couldn't save the key: $1"
+  ],
+  [
+   "Sin keys guardadas para (.+)",
+   "No keys saved for $1"
+  ],
+  [
+   "(.+) \\(migración\\)",
+   "$1 (migration)"
+  ],
+  [
+   "El proveedor «(.+)» no existe en esta instalación\\.",
+   "The provider “$1” doesn't exist in this installation."
+  ],
+  [
+   "(.+) no tiene una cuenta conectada \\(o su sesión caducó\\)\\. Conéctala en Proveedores → Cuentas\\.",
+   "$t1 doesn't have an account connected (or its session expired). Connect it in Providers → Accounts."
+  ],
+  [
+   "Falta la key de (.+) en el servidor\\. Añádela en el panel → Proveedor de IA\\.",
+   "The $t1 key is missing on the server. Add it in the panel → AI provider."
+  ],
+  [
+   "(.+) necesita el modelo escrito como «URL\\|modelo»\\.",
+   "$t1 needs the model written as “URL|model”."
+  ],
+  [
+   "No he podido deducir un modelo para (.+): elígelo en la tarea\\.",
+   "I couldn't work out a model for $t1: choose it in the task."
+  ],
+  [
+   "Proveedor desconocido: (.+)",
+   "Unknown provider: $1"
+  ],
+  [
+   "Se necesita la API key para listar modelos de (.+)",
+   "An API key is needed to list $t1 models"
+  ],
+  [
+   "el mejor del catálogo que cabe en (.+ \\$)/imagen",
+   "the best in the catalog that fits within $1 per image"
+  ],
+  [
+   "Con (.+) no se pueden crear imágenes y tu norma es preguntar antes de usar otro proveedor: elige uno \\(o fija «Imágenes» en Proveedores → Enrutado\\)\\.",
+   "$t1 can't create images, and your rule is to ask before using another provider: choose one (or pin “Images” in Providers → Routing)."
+  ],
+  [
+   "(elegido en esta petición|lo elegiste en Dragon Lab|elegido en el Image Studio|fijado en Nexus → Enrutado \\(imagen\\)|tu proveedor del chat \\(Dragon Lab: «mi proveedor del chat»\\)|tu proveedor general del panel|proveedor principal ⭐ Bytgon API Router \\(tiene key\\)|tiene key \\(respaldo\\)|sin key — añádela para usarlo|gratis y sin key: último recurso|es lo que tienes seleccionado en el chat) · (.+)",
+   "$t1 · $t2"
+  ],
+  [
+   "Se usará: (.+?) · (\\S+) \\((.+)\\) → respaldo: (.+)",
+   "Will use: $t1 · $2 ($t3) → fallback: $t4"
+  ],
+  [
+   "Se usará: (.+?) · (\\S+) \\((.+)\\)",
+   "Will use: $t1 · $2 ($t3)"
+  ],
+  [
+   "ChatGPT \\(tu plan\\) \\[(\\d+)\\]: Has llegado al límite de uso de tu plan de ChatGPT, o al tope semanal que le pusiste a esta aplicación\\. Puedes verlo y ajustarlo en ChatGPT → Ajustes → Uso \\((\\S+)\\)\\.",
+   "ChatGPT (your plan) [$1]: You've reached your ChatGPT plan's usage limit, or the weekly cap you set for this app. You can see and adjust it in ChatGPT → Settings → Usage ($2)."
+  ],
+  [
+   "ChatGPT \\(tu plan\\) \\[(\\d+)\\]: Has llegado al límite individual que tu organización permite para usar el plan de ChatGPT en otras aplicaciones\\. Revísalo en ChatGPT → Ajustes → Uso \\((\\S+)\\)\\.",
+   "ChatGPT (your plan) [$1]: You've reached the individual limit your organization allows for using the ChatGPT plan in other apps. Check it in ChatGPT → Settings → Usage ($2)."
+  ],
+  [
+   "ChatGPT \\(tu plan\\)( \\[\\d+\\])?: (.+)",
+   "ChatGPT (your plan)$1: $T2"
+  ],
+  [
+   "La petición incluía algo que el uso del plan de ChatGPT todavía no admite\\.( \\(.+\\))?",
+   "The request included something that ChatGPT plan usage doesn't support yet.$1"
+  ],
+  [
+   "OpenAI no ha aceptado la sesión\\. Vuelve a conectar tu cuenta de ChatGPT\\.( \\(.+\\))?",
+   "OpenAI didn't accept the session. Reconnect your ChatGPT account.$1"
+  ],
+  [
+   "OpenAI ha denegado la petición por una comprobación de permisos o de política \\(por ejemplo, la región desde la que sale el servidor\\)\\. Detalle: (.+)",
+   "OpenAI denied the request because of a permission or policy check (for example, the region the server connects from). Details: $1"
+  ],
+  [
+   "demasiadas peticiones o límite de uso alcanzado\\. Revisa tu uso en (\\S+)\\.( \\(.+\\))?",
+   "too many requests or usage limit reached. Check your usage at $1.$2"
+  ],
+  [
+   "ese modelo no está disponible para tu cuenta \\(model not found\\)\\. Elige otro de la lista de tu plan\\.( \\(.+\\))?",
+   "that model isn't available for your account (model not found). Choose another one from your plan's list.$1"
+  ],
+  [
+   "la respuesta falló( \\(\\S+\\))?\\. (.*)",
+   "the response failed$1. $2"
+  ],
+  [
+   "OpenAI rechazó la petición( \\(\\S+\\))?\\. (.*)",
+   "OpenAI rejected the request$1. $2"
+  ],
+  [
+   "no se pudo contactar con OpenAI \\(network error: (.+)\\)\\.",
+   "couldn't reach OpenAI (network error: $1)."
+  ],
+  [
+   "el modelo se detuvo antes de terminar la respuesta \\((.+)\\)\\.",
+   "the model stopped before finishing the response ($1)."
+  ],
+  [
+   "Copiado: (.+)",
+   "Copied: $1"
+  ],
+  [
+   "(\\d[\\d.,]* ?(?:ms|s))",
+   "$1"
+  ],
+  [
+   "(.+?): proveedor retirado\\. (.+)",
+   "$1: provider retired. $t2"
+  ],
+  [
+   "([^→]+) → ([^→]+) → ([^→]+)",
+   "$t1 → $t2 → $t3"
+  ],
+  [
+   "([^→]+) → ([^→]+)",
+   "$t1 → $t2"
+  ],
+  [
+   "Proveedor no válido: (.+)",
+   "Invalid provider: $1"
+  ],
+  [
+   "Variable auxiliar desconocida: (.+)",
+   "Unknown auxiliary variable: $1"
+  ],
+  [
+   "(.+): id no válido",
+   "$1: invalid ID"
+  ],
+  [
+   "(.+) · (tu saldo del Router|gratis|saldo de esa API|tu suscripción|los puntos de tu suscripción|los créditos de tu cuenta|tu tarifa plana|tu cuenta de ese servicio|tu saldo|tu equipo)",
+   "$1 · $t2"
+  ],
+  [
+   "(.+?) exacto · (.+) estimado",
+   "$1 exact · $2 estimated"
+  ],
+  [
+   "(\\d+) (B|KB|MB|GB|TB)",
+   "$1 $2"
+  ],
+  [
+   "(.+?) → (.+)",
+   "$T1 → $T2"
+  ]
+ ]
+}

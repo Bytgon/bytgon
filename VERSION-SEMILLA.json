@@ -1,0 +1,29 @@
+{
+  "semilla": 1,
+  "publica": true,
+  "version": "269",
+  "fecha": "2026-12-12T12:00:00.000Z",
+  "preset": "clean",
+  "sanitize": true,
+  "licencia": "Apache-2.0",
+  "credit": "Bytgon",
+  "capa": "integrado",
+  "base": "269",
+  "grupos": {
+    "companion": true,
+    "docs": true,
+    "changelogs": false,
+    "web": false,
+    "desktop": false,
+    "mobile": true,
+    "videoengine": false,
+    "modelos": false,
+    "aprendidas": false,
+    "creativo": false,
+    "desarrollo": false,
+    "flujos": false
+  },
+  "archivos": 1373,
+  "bytes": 53030944,
+  "manifest": 252
+}

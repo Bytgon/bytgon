@@ -1,0 +1,716 @@
+{
+ "_": {
+  "area": "files-lab",
+  "v": 255,
+  "nota": "Files Lab 2 (files-lab.html, assets/files/). Incluye los mensajes del servidor que enseña (api/files.js, lib/fl-*.js, transporte de subidas). Lo del usuario (nombres de archivos y carpetas, sus fijados y enlaces) va en \"no\". Fuente: logs/dic/files-lab.py del traductor T2.",
+  "no": [
+   ".fl-it .nm",
+   ".fl-mcrumbs ~ .fl-bar .ti",
+   "#flCrumbs a ~ a span",
+   "#flCrumbs a ~ .cur span",
+   ".fl-mcrumbs a ~ a span",
+   ".fl-chip b",
+   "#flMain .fl-row .tx b",
+   ".hm-desk .hm-tile:not([data-id^=\"p_fab\"]):not(.folder):not([href=\"#/c/home\"]):not([href=\"#/c/project\"]) .nm",
+   "#flSide h2 ~ a.fl-nav:not([data-drop-path=\"\"]):not([data-drop-path=\"assets/generated\"]):not([data-drop-path=\"images\"]):not([data-drop-path=\"music\"]):not([data-drop-path=\"3d\"]):not([data-drop-path=\"history\"]):not([data-drop-path=\"memory\"]) span",
+   ".fl-pick .list span",
+   ".fl-pick .path [data-path]:not([data-path=\"\"]) span",
+   ".fl-xfer .nm",
+   ".fl-view .nm b",
+   ".fl-stage .none > b",
+   ".fl-stage .aud > b",
+   ".fl-stage .pic",
+   ".fl-kv dt:first-child + dd",
+   ".fl-it a.go",
+   ".fl-stage iframe"
+  ],
+  "si": [
+   ".fl-it a.go .mt",
+   ".fl-it a.go .mk"
+  ]
+ },
+ "t": {
+  "Files": "Files",
+  "Files Lab · Bytgon": "Files Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Dónde estás": "You are here",
+  "Buscar por nombre…": "Search by name…",
+  "Buscar archivos y carpetas por nombre": "Search files and folders by name",
+  "Subir archivos": "Upload files",
+  "Nuevo: carpeta, archivo de texto": "New: folder, text file",
+  "Ubicaciones": "Locations",
+  "Fijados": "Pinned",
+  "Más usadas": "Most used",
+  "Carpeta nueva": "New folder",
+  "nota.txt": "note.txt",
+  "GET o POST": "GET or POST",
+  "Secciones": "Sections",
+  "Abriendo tus archivos…": "Opening your files…",
+  "Files Lab necesita JavaScript.": "Files Lab needs JavaScript.",
+  "Abrir la versión clásica": "Open the classic version",
+  "Mis archivos": "My files",
+  "Proyecto": "Project",
+  "Privado: solo con tu sesión": "Private: only with your session",
+  "La instalación de Bytgon": "The Bytgon installation",
+  "Tu espacio privado: solo se abre con tu sesión y nada de aquí tiene dirección pública.": "Your private space: it only opens with your session, and nothing in it has a public address.",
+  "La instalación de Bytgon: sus páginas, lo que generan los estudios, la memoria y el historial.": "The Bytgon installation: its pages, what the studios generate, the memory and the history.",
+  "Medios generados": "Generated media",
+  "Música": "Music",
+  "Modelos 3D": "3D models",
+  "la raíz": "the root",
+  "Escritorio": "Desktop",
+  "Papelera": "Trash",
+  "En tu escritorio": "On your desktop",
+  "Archivos": "Files",
+  "Subir": "Upload",
+  "Papelera · Files Lab · Bytgon": "Trash · Files Lab · Bytgon",
+  "Grupo": "Group",
+  "Disco donde vive tu Bytgon": "Disk where your Bytgon lives",
+  "Queda poco sitio: vacía la papelera o borra lo que no uses.": "Running out of space: empty the trash or delete what you don't use.",
+  "Vacía": "Empty",
+  "vacía": "empty",
+  "Tu escritorio": "Your desktop",
+  "Tus carpetas a mano, lo último que has abierto y todo lo que hay en tu Bytgon.": "Your folders at hand, what you opened last and everything in your Bytgon.",
+  "Este es el": "This is the",
+  "Files Lab nuevo": "new Files Lab",
+  ". Fija aquí tus carpetas (menú «⋯» de cualquier carpeta), muévelas y agrúpalas.": ". Pin your folders here (from the “⋯” menu of any folder), move them around and group them.",
+  "es tu espacio privado y": "is your private space and",
+  ", la instalación de Bytgon. Lo que tires va a la papelera. La versión de antes sigue en «⋯» → «Versión clásica».": " is the Bytgon installation. Anything you throw away goes to the trash. The previous version is still under “⋯” → “Classic version”.",
+  "Fijado en tu escritorio": "Pinned to your desktop",
+  "Añadir una carpeta": "Add a folder",
+  "Añadir un enlace": "Add a link",
+  "Lo último que has abierto": "Recently opened",
+  "Tus carpetas más usadas": "Your most-used folders",
+  "1 veces": "1 time",
+  "Aún no has fijado nada. En cualquier carpeta, abre su menú «⋯» y elige «Fijar en mi escritorio».": "You haven't pinned anything yet. In any folder, open its “⋯” menu and choose “Pin to my desktop”.",
+  "Fijar una carpeta en tu escritorio": "Pin a folder to your desktop",
+  "Fijar esta carpeta": "Pin this folder",
+  "Ya está en tu escritorio.": "It's already on your desktop.",
+  "Una dirección web o una página de tu Bytgon (por ejemplo /video-studio.html).": "A web address or a page of your Bytgon (for example /video-studio.html).",
+  "Escribe una dirección que empiece por https:// o por /.": "Type an address that starts with https:// or /.",
+  "Restablecer tu escritorio": "Reset your desktop",
+  "Vuelven las carpetas de fábrica y se quitan tus fijados, grupos y enlaces (los archivos no se tocan).": "The default folders come back and your pins, groups and links are removed (your files aren't touched).",
+  "Nombre del grupo": "Group name",
+  "Deshacer el grupo": "Ungroup",
+  "Organizar": "Organize",
+  "Lleva credenciales": "Contains credentials",
+  "Parte de Bytgon": "Part of Bytgon",
+  "Abriendo…": "Opening…",
+  "Esa carpeta ya no existe": "That folder no longer exists",
+  "No se puede abrir": "Can't open it",
+  "Ir al escritorio": "Go to the desktop",
+  "Subir un nivel": "Up one level",
+  "Quitar de mi escritorio": "Unpin from my desktop",
+  "Fijar en mi escritorio": "Pin to my desktop",
+  "Quitar esta carpeta de mi escritorio": "Unpin this folder from my desktop",
+  "Fijar esta carpeta en mi escritorio": "Pin this folder to my desktop",
+  "Ordenar": "Sort",
+  "Ver en cuadrícula": "Grid view",
+  "Ver en lista": "List view",
+  "Hay 1 elemento oculto (su nombre empieza por punto).": "There's 1 hidden item (its name starts with a dot).",
+  "Enseñarlos": "Show them",
+  "Esta carpeta está vacía": "This folder is empty",
+  "Arrastra archivos aquí, o": "Drag files here, or",
+  "Nueva carpeta": "New folder",
+  "Acciones sobre lo seleccionado": "Actions on the selection",
+  "1 seleccionado": "1 selected",
+  "seleccionado": "selected",
+  "seleccionados": "selected",
+  "Mover a…": "Move to…",
+  "Mover a otra carpeta": "Move to another folder",
+  "Copiar a…": "Copy to…",
+  "Copiar a otra carpeta": "Copy to another folder",
+  "Tirar a la papelera": "Move to trash",
+  "Tirar": "Trash",
+  "Más acciones": "More actions",
+  "Quitar la selección (Esc)": "Clear selection (Esc)",
+  "Quitar la selección": "Clear selection",
+  "Duplicar aquí": "Duplicate here",
+  "Cortar": "Cut",
+  "Información": "Info",
+  "Ver": "View",
+  "Copiar la ruta": "Copy path",
+  "Ordenar por": "Sort by",
+  "Fecha": "Date",
+  "Tamaño": "Size",
+  "Tipo": "Type",
+  "De menor a mayor (A → Z)": "Ascending (A → Z)",
+  "De mayor a menor (Z → A)": "Descending (Z → A)",
+  "Nuevo archivo de texto": "New text file",
+  "Subir una carpeta": "Upload a folder",
+  "Pegar 1 elemento": "Paste 1 item",
+  "Enseñar los ocultos": "Show hidden items",
+  "Actualizar": "Refresh",
+  "Vaciar la papelera": "Empty the trash",
+  "Lo que hay aquí sigue ocupando sitio hasta que lo borres para siempre. Restaurar lo devuelve a su carpeta; si allí ya hay otra cosa con ese nombre, vuelve como «nombre (restaurado)».": "Everything here still takes up space until you delete it forever. Restoring puts it back in its folder; if something with that name is already there, it comes back as “name (restored)”.",
+  "papelera antigua": "old trash",
+  "Restaurar": "Restore",
+  "Borrar para siempre": "Delete forever",
+  "La papelera está vacía": "The trash is empty",
+  "Lo que tires desde Files Lab aparece aquí y se puede restaurar.": "Anything you trash from Files Lab shows up here and can be restored.",
+  "Ir": "Go",
+  "Hay más de 200 resultados: se enseñan los primeros. Afina el texto para acotar.": "There are more than 200 results: only the first ones are shown. Refine your search to narrow it down.",
+  "Se busca en los nombres de archivos y carpetas (sin distinguir tildes ni mayúsculas). Los ocultos no se miran.": "Searches file and folder names (ignoring accents and capitals). Hidden items aren't searched.",
+  "Se busca en los nombres de archivos y carpetas (sin distinguir tildes ni mayúsculas).": "Searches file and folder names (ignoring accents and capitals).",
+  "Escribe al menos dos letras.": "Type at least two letters.",
+  "Subir una carpeta entera": "Upload a whole folder",
+  "Modo día": "Day mode",
+  "Modo noche": "Night mode",
+  "Ir a mi chat": "Go to my chat",
+  "Versión clásica": "Classic version",
+  "subir y fusionar, árbol, terminal…": "upload and merge, tree, terminal…",
+  "Files Lab necesita el disco de tu Bytgon": "Files Lab needs your Bytgon's disk",
+  "Falta una pieza del Files Lab nuevo": "A piece of the new Files Lab is missing",
+  "No se pudo abrir Files Lab": "Couldn't open Files Lab",
+  "El servidor no tiene todavía la API de archivos de esta versión.": "The server doesn't have this version's files API yet.",
+  "Ir al chat": "Go to the chat",
+  "Subidas": "Uploads",
+  "1 subida falló": "1 upload failed",
+  "Subidas terminadas": "Uploads finished",
+  "Cerrar la lista de subidas": "Close the uploads list",
+  "en cola": "queued",
+  "subido": "uploaded",
+  "falló": "failed",
+  "en pausa": "paused",
+  "cancelado": "cancelled",
+  "El transporte de subidas no está cargado.": "The upload transport isn't loaded.",
+  "Solo se suben 500 archivos de una vez: repite con el resto.": "Only 500 files can be uploaded at once: repeat with the rest.",
+  "no pude iniciar la subida": "couldn't start the upload",
+  "no pude finalizar la subida": "couldn't finish the upload",
+  "trozo rechazado (413) incluso al mínimo": "chunk rejected (413) even at the smallest size",
+  "trozo falló": "chunk failed",
+  "red/timeout en el trozo": "network/timeout on a chunk",
+  "Las subidas van DIRECTAS a tu central (VPS/Desktop): abre el panel desde el dominio del VPS. Serverless no tiene disco persistente — y para eso está tu central.": "Uploads go STRAIGHT to your server (VPS/Desktop): open the panel from your VPS's domain. Serverless has no persistent disk — that's what your server is for.",
+  "Es parte de Bytgon": "It's part of Bytgon",
+  "Si lo renombras, lo que dependa de ese nombre dejará de encontrarlo.": "If you rename it, anything that depends on that name won't find it anymore.",
+  "Irá a la papelera (se puede restaurar), pero Bytgon puede dejar de funcionar mientras falte.": "It will go to the trash (it can be restored), but Bytgon may stop working while it's missing.",
+  "Si lo mueves, lo que dependa de esa ruta dejará de encontrarlo.": "If you move it, anything that depends on that path won't find it anymore.",
+  "Sí, seguir": "Yes, continue",
+  "Si no sabes para qué sirve, mejor déjalo como está.": "If you don't know what it's for, better leave it as it is.",
+  "Escribe un nombre.": "Type a name.",
+  "No puede llevar barras ni ser «.» o «..».": "It can't contain slashes or be “.” or “..”.",
+  "Es demasiado largo.": "It's too long.",
+  "Crear": "Create",
+  "Carpeta creada.": "Folder created.",
+  "Crear y abrir": "Create and open",
+  "Es el mismo nombre.": "It's the same name.",
+  "Mover aquí": "Move here",
+  "Copiar aquí": "Copy here",
+  "Elige una carpeta": "Choose a folder",
+  "Carpeta elegida": "Chosen folder",
+  "No hay más carpetas aquí dentro.": "There are no more folders in here.",
+  "No se pudo copiar la ruta.": "Couldn't copy the path.",
+  "Quitado de tu escritorio.": "Unpinned from your desktop.",
+  "Mirando…": "Checking…",
+  "Dónde": "Location",
+  "Contenido": "Contents",
+  "Cambiado": "Modified",
+  "Enlace a": "Link to",
+  "Protegido": "Protected",
+  "Código": "Code",
+  "Comprimido": "Archive",
+  "Tipo de letra": "Font",
+  "Modelo 3D": "3D model",
+  "Documento": "Document",
+  "PDF": "PDF",
+  "Lleva credenciales: Files Lab no lo abre ni lo copia.": "Contains credentials: Files Lab won't open or copy it.",
+  "Pieza de Bytgon: aquí no se mueve ni se tira.": "A core part of Bytgon: it can't be moved or trashed from here.",
+  "Dentro de una carpeta del sistema: pide confirmación.": "Inside a system folder: asks for confirmation.",
+  "Versiones anteriores (al guardar desde aquí)": "Previous versions (saved from here)",
+  "Restaurar esta versión": "Restore this version",
+  "Versión restaurada.": "Version restored.",
+  "Copiar ruta": "Copy path",
+  "Cerrar (Esc)": "Close (Esc)",
+  "Cerrar la vista previa": "Close the preview",
+  "Editar el texto": "Edit the text",
+  "Este archivo lleva credenciales. Files Lab no lo abre ni lo descarga: si necesitas verlo, hazlo desde la terminal.": "This file contains credentials. Files Lab won't open or download it: if you need to see it, use the terminal.",
+  "Es un enlace roto: apunta a algo que ya no existe.": "It's a broken link: it points to something that no longer exists.",
+  "No se puede enseñar esta imagen en el navegador.": "This image can't be shown in the browser.",
+  "El navegador no puede reproducir este vídeo (su formato no es de los que entiende). Descárgalo para verlo.": "The browser can't play this video (it doesn't understand its format). Download it to watch it.",
+  "El navegador no puede reproducir este audio. Descárgalo para oírlo.": "The browser can't play this audio. Download it to listen to it.",
+  "No hay vista previa para este tipo.": "There's no preview for this type.",
+  "Abrir como texto": "Open as text",
+  "No es texto: es un archivo binario.": "It's not text: it's a binary file.",
+  "Cambios sin guardar": "Unsaved changes",
+  "Sin cambios": "No changes",
+  "saltos de Windows (CRLF)": "Windows line breaks (CRLF)",
+  "saltos LF": "LF line breaks",
+  "con marca BOM": "with BOM",
+  "Descartar": "Discard",
+  "Cerrar el editor": "Close the editor",
+  "Guardado. La versión anterior queda en «Información».": "Saved. The previous version stays in “Info”.",
+  "El archivo ha cambiado en el disco mientras lo editabas (otra pestaña, el agente o la terminal).": "The file changed on disk while you were editing it (another tab, the agent or the terminal).",
+  "Guardar lo mío encima": "Save mine over it",
+  "Descartar lo mío y cargar lo del disco": "Discard mine and load the disk version",
+  "Seguir editando": "Keep editing",
+  "El archivo ha cambiado": "The file has changed",
+  "Vas a cambiar un archivo del sistema de Bytgon. Si algo deja de funcionar, la versión anterior queda guardada en «Información».": "You're about to change a Bytgon system file. If something stops working, the previous version is saved in “Info”.",
+  "Hay cambios sin guardar": "There are unsaved changes",
+  "Salir sin guardar": "Leave without saving",
+  "Descartar los cambios": "Discard changes",
+  "Lo que has escrito y no has guardado se pierde.": "Anything you've written and haven't saved will be lost.",
+  "Información y versiones": "Info and versions",
+  "La petición es demasiado grande.": "The request is too large.",
+  "El cuerpo no es JSON.": "The request body isn't JSON.",
+  "Files Lab trabaja sobre el disco de tu Bytgon: ábrelo desde tu servidor o tu ordenador, no desde una función sin disco.": "Files Lab works on your Bytgon's disk: open it from your server or your computer, not from a serverless function.",
+  "Ese archivo lleva credenciales: Files Lab no lo entrega.": "That file contains credentials: Files Lab won't hand it over.",
+  "Ese archivo ya no existe.": "That file no longer exists.",
+  "Eso es una carpeta.": "That's a folder.",
+  "Sin miniatura para este archivo.": "No thumbnail for this file.",
+  "acción desconocida": "unknown action",
+  "ruta no válida": "invalid path",
+  "Falta el archivo.": "The file is missing.",
+  "Esa carpeta ya no existe.": "That folder no longer exists.",
+  "Eso es un archivo, no una carpeta.": "That's a file, not a folder.",
+  "Ya no existe.": "It no longer exists.",
+  "Ese archivo lleva credenciales: Files Lab no lo abre. Si necesitas verlo, hazlo desde la terminal.": "That file contains credentials: Files Lab won't open it. If you need to see it, use the terminal.",
+  "Eso no es un archivo.": "That's not a file.",
+  "Versión no válida.": "Invalid version.",
+  "Esa versión ya no está.": "That version is gone.",
+  "Vas a cambiar un archivo que es parte de Bytgon. Confírmalo para seguir.": "You're about to change a file that's part of Bytgon. Confirm to continue.",
+  "Eso está dentro de una carpeta del sistema de Bytgon. Confírmalo para seguir.": "That's inside a Bytgon system folder. Confirm to continue.",
+  "Ese archivo lleva credenciales: si lo mueves o lo cambias de nombre, lo que lo usa dejará de encontrarlo. Confírmalo para seguir.": "That file contains credentials: if you move or rename it, whatever uses it won't find it anymore. Confirm to continue.",
+  "Ese archivo lleva credenciales: no se edita desde Files Lab.": "That file contains credentials: it can't be edited from Files Lab.",
+  "El texto pasa de 8 MB: súbelo como archivo.": "The text is over 8 MB: upload it as a file.",
+  "Ahí hay una carpeta con ese nombre.": "There's a folder with that name there.",
+  "Ese archivo ya no existe (¿lo han movido?).": "That file no longer exists (was it moved?).",
+  "Ya hay un archivo con ese nombre.": "There's already a file with that name.",
+  "El archivo ha cambiado en el disco desde que lo abriste. No se ha guardado nada.": "The file changed on disk since you opened it. Nothing was saved.",
+  "No encuentro un nombre libre.": "I can't find a free name.",
+  "Una ubicación no se renombra.": "A location can't be renamed.",
+  "No hay nada seleccionado.": "Nothing is selected.",
+  "Demasiados elementos de una vez (máximo 2.000).": "Too many items at once (2,000 max).",
+  "La carpeta de destino no existe.": "The destination folder doesn't exist.",
+  "El destino no es una carpeta.": "The destination isn't a folder.",
+  "Una ubicación entera no se mueve ni se copia.": "A whole location can't be moved or copied.",
+  "Lleva credenciales: no se copia desde aquí.": "Contains credentials: it can't be copied from here.",
+  "No se puede mover una carpeta dentro de sí misma.": "A folder can't be moved into itself.",
+  "No se puede copiar una carpeta dentro de sí misma.": "A folder can't be copied into itself.",
+  "No queda espacio en el disco.": "There's no space left on the disk.",
+  "No hay archivos.": "There are no files.",
+  "Demasiados archivos de una vez (máximo 500).": "Too many files at once (500 max).",
+  "Ahí no se sube desde Files Lab.": "Files Lab can't upload there.",
+  "Falta el nombre.": "The name is missing.",
+  "Ese nombre no vale: no puede llevar barras ni ser «.» o «..».": "That name won't work: it can't contain slashes or be “.” or “..”.",
+  "El nombre es demasiado largo (máximo 255 bytes).": "The name is too long (255 bytes max).",
+  "La ruta es demasiado larga.": "The path is too long.",
+  "Ruta no válida.": "Invalid path.",
+  "Un nombre de la ruta es demasiado largo.": "A name in the path is too long.",
+  "Ubicación desconocida.": "Unknown location.",
+  "Esa carpeta no se abre desde Files Lab.": "That folder can't be opened from Files Lab.",
+  "Esa ruta pasa por un enlace roto.": "That path goes through a broken link.",
+  "Una ubicación entera no se tira.": "A whole location can't be trashed.",
+  "Está dentro de una carpeta del sistema de Bytgon. Confírmalo para tirarlo.": "It's inside a Bytgon system folder. Confirm to trash it.",
+  "Lleva credenciales: si lo tiras, lo que lo usa dejará de funcionar. Confírmalo para tirarlo.": "Contains credentials: if you trash it, whatever uses it will stop working. Confirm to trash it.",
+  "No se pudo restaurar.": "Couldn't restore it.",
+  "Elemento de papelera no válido.": "Invalid trash item.",
+  "Ya no está en la papelera.": "It's no longer in the trash.",
+  "No reconozco de dónde venía.": "I don't recognize where it came from."
+ },
+ "p": [
+  [
+   "(Mis archivos|Proyecto|Papelera) · Files Lab · Bytgon",
+   "$t1 · Files Lab · Bytgon"
+  ],
+  [
+   "(.+) · Files Lab · Bytgon",
+   "$1 · Files Lab · Bytgon"
+  ],
+  [
+   "Subiendo 1 archivo · (\\d+) %",
+   "Uploading 1 file · $1%"
+  ],
+  [
+   "Subiendo (\\d+) archivos · (\\d+) %",
+   "Uploading $1 files · $2%"
+  ],
+  [
+   "(\\d[\\d.]*)(\\+?) archivos en (\\d[\\d.]*) carpetas · (.+) o más \\(no se ha recorrido entera\\)",
+   "$t1$2 files in $t3 folders · $t4 or more (not fully scanned)"
+  ],
+  [
+   "(\\d[\\d.]*)(\\+?) archivos en (\\d[\\d.]*) carpetas · (.+)",
+   "$t1$2 files in $t3 folders · $t4"
+  ],
+  [
+   "No se pudo guardar tu escritorio: (.+)",
+   "Couldn't save your desktop: $t1"
+  ],
+  [
+   "Error (\\d+)",
+   "Error $1"
+  ],
+  [
+   "(.+) · Alt \\+ flechas para moverlo",
+   "$t1 · Alt + arrows to move it"
+  ],
+  [
+   "Quitar (.+)",
+   "Remove $t1"
+  ],
+  [
+   "Mis archivos › (.+)",
+   "My files › $1"
+  ],
+  [
+   "Proyecto › (.+)",
+   "Project › $1"
+  ],
+  [
+   "En (Mis archivos|Proyecto)((?: › .+)?)",
+   "In $t1$2"
+  ],
+  [
+   "(\\d+),(\\d+) (B|KB|MB|GB|TB)",
+   "$1.$2 $3"
+  ],
+  [
+   "hoy, (\\d{1,2}:\\d{2}(?: ?[AP]M)?)",
+   "today, $1"
+  ],
+  [
+   "ayer, (\\d{1,2}:\\d{2}(?: ?[AP]M)?)",
+   "yesterday, $1"
+  ],
+  [
+   "(\\d+) veces",
+   "$1 times"
+  ],
+  [
+   "libres de (\\d[\\d,.]* (?:B|KB|MB|GB|TB))",
+   "free of $t1"
+  ],
+  [
+   "(\\d+) % ocupado",
+   "$1% used"
+  ],
+  [
+   "Enlace a (.+)",
+   "Link to $1"
+  ],
+  [
+   "Seleccionar (.+)",
+   "Select $1"
+  ],
+  [
+   "Acciones de (.+)",
+   "Actions for $1"
+  ],
+  [
+   "Contenido de (.+)",
+   "Contents of $1"
+  ],
+  [
+   "Pegar (\\d+)",
+   "Paste $1"
+  ],
+  [
+   "Pegar (\\d+) elementos",
+   "Paste $1 items"
+  ],
+  [
+   "(\\d+) seleccionados",
+   "$1 selected"
+  ],
+  [
+   "Hay (\\d+) elementos ocultos \\(su nombre empieza por punto\\)\\.",
+   "There are $1 hidden items (their names start with a dot)."
+  ],
+  [
+   "Esta carpeta tiene más de ([\\d.]+) elementos: se enseñan los primeros\\. Usa el buscador para encontrar el resto\\.",
+   "This folder has more than $t1 items: only the first ones are shown. Use search to find the rest."
+  ],
+  [
+   "Buscar en (Mis archivos|Proyecto)",
+   "Search in $t1"
+  ],
+  [
+   "Buscar «(.+)»",
+   "Search “$1”"
+  ],
+  [
+   "Buscando en (Mis archivos|Proyecto)…",
+   "Searching in $t1…"
+  ],
+  [
+   "No dio tiempo a recorrerlo todo \\(([\\d.]+) elementos mirados\\)\\. Afina el texto para acotar\\.",
+   "There wasn't time to go through everything ($t1 items checked). Refine your search to narrow it down."
+  ],
+  [
+   "Nada con ese nombre en (Mis archivos|Proyecto)",
+   "Nothing with that name in $t1"
+  ],
+  [
+   "Borrar (.+) para siempre",
+   "Delete $1 forever"
+  ],
+  [
+   "«(.+)» vuelve a (.+) \\(con otro nombre: ya había uno igual\\)\\.",
+   "“$1” is back in $t2 (under another name: there was already one with that name)."
+  ],
+  [
+   "«(.+)» vuelve a (.+)\\.",
+   "“$1” is back in $t2."
+  ],
+  [
+   "«(.+)» se borrará del disco\\. Esto no se puede deshacer\\.",
+   "“$1” will be deleted from the disk. This can't be undone."
+  ],
+  [
+   "Se borrarán del disco 1 elemento \\((.+)\\)\\. Esto no se puede deshacer\\.",
+   "1 item ($t1) will be deleted from the disk. This can't be undone."
+  ],
+  [
+   "Se borrarán del disco (\\d+) elementos \\((.+)\\)\\. Esto no se puede deshacer\\.",
+   "$1 items ($t2) will be deleted from the disk. This can't be undone."
+  ],
+  [
+   "Papelera vacía: (.+) liberados\\.",
+   "Trash emptied: $t1 freed."
+  ],
+  [
+   "(\\d+) subidas fallaron",
+   "$1 uploads failed"
+  ],
+  [
+   "(\\d+) % de (\\d[\\d,.]* (?:B|KB|MB|GB|TB))",
+   "$1% of $t2"
+  ],
+  [
+   "falló: (.+)",
+   "failed: $t1"
+  ],
+  [
+   "Cancelar la subida de (.+)",
+   "Cancel the upload of $1"
+  ],
+  [
+   "Subiendo 1 archivo a (.+) \\(1 nombre cambiado para no pisar\\)…",
+   "Uploading 1 file to $t1 (1 name changed to avoid overwriting)…"
+  ],
+  [
+   "Subiendo (\\d+) archivos a (.+) \\(1 nombre cambiado para no pisar\\)…",
+   "Uploading $1 files to $t2 (1 name changed to avoid overwriting)…"
+  ],
+  [
+   "Subiendo (\\d+) archivos a (.+) \\((\\d+) nombres cambiados para no pisar\\)…",
+   "Uploading $1 files to $t2 ($3 names changed to avoid overwriting)…"
+  ],
+  [
+   "Subiendo 1 archivo a (.+)…",
+   "Uploading 1 file to $t1…"
+  ],
+  [
+   "Subiendo (\\d+) archivos a (.+)…",
+   "Uploading $1 files to $t2…"
+  ],
+  [
+   "«(.+)» subido\\.",
+   "“$1” uploaded."
+  ],
+  [
+   "(\\d+) archivos subidos\\.",
+   "$1 files uploaded."
+  ],
+  [
+   "No se pudo subir «(.+?)»: (.+)",
+   "Couldn't upload “$1”: $t2"
+  ],
+  [
+   "(\\d+) archivos no se han podido subir\\.",
+   "$1 files couldn't be uploaded."
+  ],
+  [
+   "El archivo \\((\\d+) bytes\\) supera el límite configurado \\(BYTGON_UPLOAD_MAX_BYTES=(\\d+)\\)\\.",
+   "The file ($1 bytes) exceeds the configured limit (BYTGON_UPLOAD_MAX_BYTES=$2)."
+  ],
+  [
+   "«(.+?)» está dentro de una carpeta del sistema de Bytgon\\. (.+)",
+   "“$1” is inside a Bytgon system folder. $t2"
+  ],
+  [
+   "«(.+?)» está dentro de una carpeta del sistema de Bytgon\\.",
+   "“$1” is inside a Bytgon system folder."
+  ],
+  [
+   "1 elemento está dentro de una carpeta del sistema de Bytgon\\. (.+)",
+   "1 item is inside a Bytgon system folder. $t1"
+  ],
+  [
+   "1 elemento está dentro de una carpeta del sistema de Bytgon\\.",
+   "1 item is inside a Bytgon system folder."
+  ],
+  [
+   "(\\d+) elementos están dentro de una carpeta del sistema de Bytgon\\. (.+)",
+   "$1 items are inside a Bytgon system folder. $t2"
+  ],
+  [
+   "(\\d+) elementos están dentro de una carpeta del sistema de Bytgon\\.",
+   "$1 items are inside a Bytgon system folder."
+  ],
+  [
+   "(\\d+) elementos no se han podido: (.+)",
+   "$1 items couldn't be processed: $t2"
+  ],
+  [
+   "Renombrado a «(.+)»\\.",
+   "Renamed to “$1”."
+  ],
+  [
+   "«(.+)» está en la papelera\\.",
+   "“$1” is in the trash."
+  ],
+  [
+   "(\\d+) elementos en la papelera\\.",
+   "$1 items in the trash."
+  ],
+  [
+   "«(.+)» movido a (.+)\\.",
+   "“$1” moved to $t2."
+  ],
+  [
+   "(\\d+) elementos movidos a (.+)\\.",
+   "$1 items moved to $t2."
+  ],
+  [
+   "Copia hecha en (.+?) como «(.+)»\\.",
+   "Copy made in $t1 as “$2”."
+  ],
+  [
+   "Copia hecha en (.+)\\.",
+   "Copy made in $t1."
+  ],
+  [
+   "(\\d+) copias hechas en (.+)\\.",
+   "$1 copies made in $t2."
+  ],
+  [
+   "Mover «(.+)» a…",
+   "Move “$1” to…"
+  ],
+  [
+   "Mover (\\d+) elementos a…",
+   "Move $1 items to…"
+  ],
+  [
+   "Copiar «(.+)» a…",
+   "Copy “$1” to…"
+  ],
+  [
+   "Copiar (\\d+) elementos a…",
+   "Copy $1 items to…"
+  ],
+  [
+   "1 elemento para mover\\. Ve a la carpeta de destino y pulsa «Pegar»\\.",
+   "1 item to move. Go to the destination folder and press “Paste”."
+  ],
+  [
+   "(\\d+) elementos para mover\\. Ve a la carpeta de destino y pulsa «Pegar»\\.",
+   "$1 items to move. Go to the destination folder and press “Paste”."
+  ],
+  [
+   "1 elemento para copiar\\. Ve a la carpeta de destino y pulsa «Pegar»\\.",
+   "1 item to copy. Go to the destination folder and press “Paste”."
+  ],
+  [
+   "(\\d+) elementos para copiar\\. Ve a la carpeta de destino y pulsa «Pegar»\\.",
+   "$1 items to copy. Go to the destination folder and press “Paste”."
+  ],
+  [
+   "Ruta copiada: (.+)",
+   "Path copied: $1"
+  ],
+  [
+   "«(.+)» está en tu escritorio\\.",
+   "“$1” is on your desktop."
+  ],
+  [
+   "(.+) \\((\\d[\\d.]*) bytes\\)",
+   "$t1 ($t2 bytes)"
+  ],
+  [
+   "(.+) \\(roto\\)",
+   "$1 (broken)"
+  ],
+  [
+   "El archivo volverá a como estaba el (.+)\\. Lo que hay ahora se guarda también como versión\\.",
+   "The file will go back to how it was on $1. What's there now is also saved as a version."
+  ],
+  [
+   "«(.+?)»: (.+)",
+   "“$1”: $t2"
+  ],
+  [
+   "Vista previa de (.+)",
+   "Preview of $1"
+  ],
+  [
+   "Se enseña el primer megabyte de (.+)\\. Para verlo entero, descárgalo\\.",
+   "Only the first megabyte of $t1 is shown. To see all of it, download it."
+  ],
+  [
+   "Texto de (.+)",
+   "Text of $1"
+  ],
+  [
+   "Si sales ahora, lo que has escrito en «(.+)» se pierde\\.",
+   "If you leave now, what you've written in “$1” will be lost."
+  ],
+  [
+   "No se puede leer esa carpeta \\((.+)\\)\\.",
+   "That folder can't be read ($1)."
+  ],
+  [
+   "«(.+)» es una pieza de Bytgon: desde aquí no se mueve, no se renombra y no se tira\\.",
+   "“$t1” is a core part of Bytgon: it can't be moved, renamed or trashed from here."
+  ],
+  [
+   "«(.+)» es una pieza de Bytgon: no se sustituye desde aquí\\.",
+   "“$1” is a core part of Bytgon: it can't be replaced from here."
+  ],
+  [
+   "«(.+)» es una pieza de Bytgon: no se tira desde aquí\\.",
+   "“$1” is a core part of Bytgon: it can't be trashed from here."
+  ],
+  [
+   "No se pudo guardar \\((.+)\\)\\.",
+   "Couldn't save ($1)."
+  ],
+  [
+   "Ya existe «(.+)» aquí\\.",
+   "“$1” already exists here."
+  ],
+  [
+   "No se pudo crear la carpeta \\((.+)\\)\\.",
+   "Couldn't create the folder ($1)."
+  ],
+  [
+   "Ya hay algo que se llama «(.+)» aquí\\.",
+   "There's already something called “$1” here."
+  ],
+  [
+   "No se pudo renombrar \\((.+)\\)\\.",
+   "Couldn't rename it ($1)."
+  ],
+  [
+   "1 archivo\\(s\\) con credenciales no se han copiado",
+   "1 file with credentials wasn't copied"
+  ],
+  [
+   "(\\d+) archivo\\(s\\) con credenciales no se han copiado",
+   "$1 files with credentials weren't copied"
+  ],
+  [
+   "No hay sitio: hacen falta (\\d+) MB y quedan (\\d+) MB libres\\.",
+   "Not enough space: $1 MB needed and only $2 MB free."
+  ],
+  [
+   "Esa ruta pasa por un enlace que sale de «(.+)»: desde aquí no se escribe a través de él\\.",
+   "That path goes through a link that leads outside “$t1”: you can't write through it from here."
+  ],
+  [
+   "No se pudo restaurar \\((.+)\\)\\.",
+   "Couldn't restore it ($1)."
+  ]
+ ]
+}

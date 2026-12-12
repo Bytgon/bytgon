@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/assets/bytgon-emoji.js?v=200"></script>
+<meta charset="utf-8" />
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<script src="/assets/api-base.js?v=185"></script>
+<script src="/assets/bytgon-manifest.js?v=255"></script><!-- v164: 🐲 manifiesto del sistema (etiquetas en el árbol) -->
+<title>Memoria viva · Bytgon SuperAgent v40.2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<!-- Editors: CodeMirror (Sublime-like) + EasyMDE (Word-like for Markdown/Text) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/easymde/2.18.0/easymde.min.css" />
+
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f0f2f5; --border:#e2e5ea;
+    --ink:#0c0d0d; --muted:#5a6170;
+    --accent:#FFDA40; --accent-2:#FFE875;
+    --ok:#4ade80; --err:#ef4444; --warn:#f59e0b;
+    --r:12px; --r-sm:8px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  a{color:#1d3557}
+
+  .app{display:grid;grid-template-columns:260px 1fr 360px;grid-template-rows:56px 1fr;height:100vh;gap:0}
+  header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--border);background:var(--panel)}
+  header h1{font-size:15px;font-weight:700;margin:0}
+  header .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+  .tabs button{background:transparent;border:0;color:var(--muted);padding:7px 12px;border-radius:var(--r-sm);cursor:pointer;font-size:13px}
+  .tabs button:hover{background:var(--panel-2);color:var(--ink)}
+  .tabs button.active{background:var(--accent);color:#0c0d0d;font-weight:700}
+
+  aside.left{border-right:1px solid var(--border);padding:14px;overflow:auto;background:var(--panel)}
+  aside.right{border-left:1px solid var(--border);padding:14px;overflow:auto;background:var(--panel)}
+  main{position:relative;overflow:hidden;background:
+        radial-gradient(800px 600px at 30% 0%, #fff8d6 0%, transparent 60%),
+        radial-gradient(700px 500px at 100% 100%, #fff3a8 0%, transparent 60%),
+        var(--bg)}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:12px}
+  .card h3{margin:0 0 8px 0;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:3px 0}
+  .stat b{color:var(--ink);font-weight:700}
+  input,textarea,select{width:100%;background:var(--panel-2);border:1px solid var(--border);color:var(--ink);padding:8px 10px;border-radius:var(--r-sm);font:inherit}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  textarea{resize:vertical;min-height:60px;font-family:ui-monospace,Menlo,monospace}
+  label{font-size:11px;color:var(--muted);display:block;margin:8px 0 4px}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#0c0d0d;border:0;padding:9px 14px;border-radius:var(--r-sm);cursor:pointer;font-weight:700;font-size:13px}
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--ink);font-weight:500}
+  .btn.ghost:hover{background:var(--panel-2)}
+  .btn.warn{background:var(--warn);color:#1a1300}
+  .btn.danger{background:var(--err);color:#fff}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Progress bar */
+  .progress{height:6px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin-top:8px}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--accent),#f59e0b);width:0;transition:width .4s ease}
+  .progress-lbl{font-size:11px;color:var(--muted);margin-top:6px}
+
+  /* Graph */
+  svg.graph{width:100%;height:100%;display:block;cursor:grab}
+  svg.graph:active{cursor:grabbing}
+  /* v90 — SINAPSIS AZULES: los enlaces son azul eléctrico; los activos
+     FLUYEN (guiones animados por CSS = GPU, coste casi cero) */
+  .link{stroke:#2563eb;stroke-opacity:.30;stroke-width:.8;pointer-events:none}
+  .link.hl{stroke:#1D4ED8;stroke-opacity:.85;stroke-width:1.8;stroke-dasharray:7 9;animation:synflow 1.1s linear infinite}
+  .link.flow{stroke:#3B82F6;stroke-opacity:.75;stroke-width:1.4;stroke-dasharray:5 11;animation:synflow 1.4s linear infinite}
+  @keyframes synflow{to{stroke-dashoffset:-16}}
+  /* v94 — ETIQUETAS: SIEMPRE visibles, más grandes, CENTRADAS en su
+     círculo, y CRECEN al hover en CSS puro (coste cero, cero JS) */
+  .node text{font-size:13.5px;font-weight:700}
+  .node.big text{font-size:16px;font-weight:800}
+  .node:hover text{font-size:19px;font-weight:900;paint-order:stroke;stroke-width:4px}
+  /* v94 — FOCO por CONTENEDOR (nivel dios): la clase va en el SVG y solo
+     los POCOS vecinos llevan .keep — cero transiciones por elemento
+     (aquello disparaba MILES de transiciones y congelaba todo) */
+  svg.graph.focusing .node{opacity:.07}
+  svg.graph.focusing .node.keep{opacity:1}
+  svg.graph.focusing .link{opacity:.05}
+  svg.graph.focusing .link.keep{opacity:.9}
+  .node.fade{opacity:.06} /* clusters/búsqueda: apagado instantáneo, sin transición */
+  .link.fade{opacity:.04}
+  /* v93 — cristal */
+  header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(255,255,255,.9)}
+  .card{background:rgba(255,255,255,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(30,60,110,.06)}
+  .toolbar input,.toolbar .btn.ghost,.spread-ctl,.live-pill{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.88)}
+  .legend{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.88)}
+  /* v96 — la barra flotante legada de repo-search (v38, Code Search de
+     GitHub + abrir en GitHub) se RETIRA del Cerebro: aquí ya vive una
+     búsqueda superior local-primero (toolbar + Ctrl+O). El asset queda
+     compartido para otras páginas. */
+  #rs-bar{display:none !important}
+  .node circle{cursor:grab;transition:filter .2s}
+  .node circle:hover{filter:brightness(1.05) drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+  .node.pinned circle{stroke:#0c0d0d;stroke-width:1.6;stroke-dasharray:2 2}
+  .node.sel circle{stroke:#0c0d0d;stroke-width:2}
+  .node.live circle{filter:drop-shadow(0 0 14px #ff7e2d);stroke:#ff7e2d;stroke-width:2}
+  .node text{pointer-events:none;fill:#0c0d0d;font:11px system-ui;text-anchor:middle;dominant-baseline:middle;font-weight:600;
+             paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+  .node.big text{font-size:13px;font-weight:800}
+  .legend{position:absolute;bottom:12px;left:12px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 12px;font-size:11.5px;color:var(--muted);box-shadow:0 4px 12px rgba(0,0,0,.04)}
+  .toolbar{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:5}
+  .toolbar input{width:240px;padding:7px 10px;background:var(--panel);border:1px solid var(--border)}
+  .toolbar .btn.ghost{background:var(--panel)}
+  .spread-ctl{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-sm);padding:4px 10px;font-size:12px;color:var(--muted)}
+  .spread-ctl input[type=range]{width:120px;padding:0;background:transparent;border:0}
+  .live-pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:99px;padding:4px 10px;font-size:11px;color:var(--muted)}
+  .live-pill .d{width:6px;height:6px;border-radius:50%;background:#ff7e2d;box-shadow:0 0 6px #ff7e2d;animation:pulse 1.6s infinite}
+
+  /* Occurrences */
+  .occ{border-bottom:1px solid var(--border);padding:8px 0;cursor:pointer;border-radius:6px;padding:8px}
+  .occ:hover{background:var(--panel-2)}
+  .occ:last-child{border-bottom:0}
+  .occ .path{font:11px/1.3 ui-monospace,Menlo,monospace;color:#1d3557;word-break:break-all}
+  .occ .when{font-size:10px;color:var(--muted);margin:2px 0}
+  .occ .snip{font-size:12px;color:var(--ink);background:var(--panel-2);padding:6px 8px;border-radius:6px;border-left:3px solid var(--accent)}
+  .occ .line{display:inline-block;background:var(--accent);color:#0c0d0d;font-weight:700;font-size:10px;border-radius:4px;padding:1px 6px;margin-right:6px}
+  .empty{color:var(--muted);font-size:12px;font-style:italic;text-align:center;padding:20px}
+
+  /* Live activity card */
+  .live-evt{padding:6px 8px;font-size:12px;border-left:3px solid var(--accent);background:var(--panel-2);border-radius:6px;margin-bottom:6px}
+  .live-evt .t{font-size:10px;color:var(--muted)}
+  .live-evt .r{display:inline-block;background:#1d3557;color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-right:6px}
+
+  /* Login */
+  #loginView{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:99}
+  #loginCard{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:32px;width:340px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+
+  .toast{position:fixed;bottom:18px;right:18px;background:var(--panel);border:1px solid var(--border);padding:10px 14px;border-radius:var(--r-sm);font-size:12px;display:none;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.12);color:var(--ink)}
+  .toast.show{display:block}
+  .toast.err{border-color:var(--err);color:var(--err)}
+  .toast.warn{border-color:var(--warn);color:var(--warn)}
+
+  .kn{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--border);font-size:12px;gap:8px}
+  .kn .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kn button{background:transparent;border:0;color:var(--err);cursor:pointer;font-size:14px;padding:2px 6px}
+
+  .guide-pane,.id-pane{padding:18px;max-width:920px;margin:0 auto;overflow:auto;height:calc(100vh - 72px)}
+
+  /* File modal (notas enlazadas + editores) */
+  .modal-bg{position:fixed;inset:0;background:rgba(12,13,13,.45);display:none;align-items:center;justify-content:center;z-index:150}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);width:min(1200px,96vw);height:min(88vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .modal header{position:static;display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--panel)}
+  .modal .body{flex:1;display:grid;grid-template-columns:1fr 280px;min-height:0}
+  .modal .editor{display:flex;flex-direction:column;min-height:0;padding:0;background:#fafafa}
+  .modal .editor .editor-host{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+  .modal .editor .CodeMirror{height:100%;font:13px/1.55 ui-monospace,Menlo,monospace}
+  .modal .editor .EasyMDEContainer{display:flex;flex-direction:column;flex:1;min-height:0}
+  .modal .editor .EasyMDEContainer .CodeMirror{min-height:300px;flex:1}
+  .modal .editor textarea.plain{flex:1;font:13px/1.55 ui-monospace,Menlo,monospace;background:#fffdf4;border:0;outline:0;padding:12px;resize:none}
+  .modal .meta{border-left:1px solid var(--border);padding:12px;overflow:auto;background:var(--panel-2)}
+  .modal .meta h4{margin:8px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .modal .meta .kw{display:inline-block;background:var(--accent);color:#0c0d0d;border-radius:99px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0;cursor:pointer;font-weight:600}
+  .modal .meta .bl{display:block;padding:6px 4px;font:11px ui-monospace,Menlo,monospace;color:#1d3557;cursor:pointer;border-radius:4px}
+  .modal .meta .bl:hover{background:var(--panel)}
+  .modal .closeX{cursor:pointer;background:transparent;border:0;font-size:18px;color:var(--muted)}
+  .mode-tag{display:inline-block;background:#1d3557;color:#fff;font-size:10px;padding:1px 8px;border-radius:99px;margin-left:6px}
+
+  /* Layers (memoria 4 capas) */
+  .lay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .lay-tile{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:12px;cursor:pointer}
+  .lay-tile:hover{border-color:var(--accent)}
+  .lay-tile .num{font-size:22px;font-weight:800}
+  .lay-tile .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .hit{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-bottom:8px}
+  .hit .meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+  .hit .txt{font-size:13px;margin-top:6px;white-space:pre-wrap}
+  .badge{display:inline-block;background:var(--accent);color:#0c0d0d;border-radius:99px;padding:1px 8px;font-size:10px;font-weight:700;margin-right:6px}
+  .badge.semantic{background:#d2e6ff;color:#1d3557}
+  .badge.skill{background:#caf2d3;color:#0a5a23}
+
+  /* ════ v88 · MODO SUBLIME = AZUL ESTÁNDAR DE LA CASA ════
+     El editor de código (CodeMirror) viste el azul medio distintivo
+     (#0F2B52) que ahora es el tono OFICIAL de toda consola/editor de
+     Bytgon (files-lab, deploy-lab, terminal, unity, render…). El editor
+     Word-like de markdown/texto sigue claro: son prosa, no código. */
+  .modal .editor .CodeMirror.cm-s-dracula,.modal .editor .cm-s-dracula.CodeMirror{
+    background:#0F2B52 !important;color:#DCEBFF !important}
+  .cm-s-dracula .CodeMirror-gutters{background:#0d2547 !important;border-right:1px solid #24518F !important}
+  .cm-s-dracula .CodeMirror-linenumber{color:#6E93C9 !important}
+  .cm-s-dracula .CodeMirror-cursor{border-left:2px solid #53D8FF !important}
+  .cm-s-dracula .CodeMirror-selected{background:#2E5C9E66 !important}
+  .cm-s-dracula .CodeMirror-activeline-background{background:#143a6b66 !important}
+  .cm-s-dracula span.cm-comment{color:#86A8D4 !important}
+  .cm-s-dracula span.cm-string,.cm-s-dracula span.cm-string-2{color:#9FE8C4 !important}
+  .cm-s-dracula span.cm-keyword{color:#7FB8FF !important}
+  .cm-s-dracula span.cm-def{color:#FFD479 !important}
+  .cm-s-dracula span.cm-variable-2{color:#B9D2F2 !important}
+  .cm-s-dracula span.cm-number{color:#C9B1FF !important}
+  .cm-s-dracula span.cm-atom{color:#C9B1FF !important}
+  .cm-s-dracula span.cm-property{color:#8FD6FF !important}
+  .cm-s-dracula span.cm-operator{color:#FF9FB0 !important}
+  .cm-s-dracula span.cm-tag{color:#FF9FB0 !important}
+  .cm-s-dracula span.cm-attribute{color:#9FE8C4 !important}
+  .modal .editor{background:#0d2547}
+  /* sello */
+  #brainStamp{display:inline-block;background:#0F2B52;color:#8FD6FF;border:1px solid #24518F;
+    border-radius:99px;padding:2px 10px;font-size:10.5px;font-weight:800;margin-left:8px}
+
+  /* ════ v90 · GRAN UPDATE — notas enlazadas ════ */
+  .clus{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:12px}
+  .clus:hover{background:var(--panel-2)}
+  .clus.on{background:#dbeafe;outline:1px solid #93c5fd}
+  .clus .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  .clus .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .clus .c{color:var(--muted);font-size:10.5px}
+  .pairrow{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;cursor:pointer;font-size:11.5px}
+  .pairrow:hover{background:var(--panel-2)}
+  .pairrow b{color:#1d4ed8}
+  .pairrow .w{margin-left:auto;color:var(--muted);font-size:10px}
+  .recrow{display:flex;gap:6px;align-items:center;padding:4px 6px;border-radius:8px;cursor:pointer;font:11px ui-monospace,Menlo,monospace;color:#1d3557}
+  .recrow:hover{background:var(--panel-2)}
+  .recrow .t{margin-left:auto;color:var(--muted);font-size:9.5px;font-family:system-ui}
+  /* 🌿 Árbol VPS en vivo */
+  .tree-wrap{display:grid;grid-template-columns:320px 1fr;gap:14px;height:calc(100vh - 90px)}
+  .tree-feed{overflow:auto}
+  .tree-main{overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+  .tnode{font:12.5px/1.6 ui-monospace,Menlo,monospace}
+  .tnode .trow{display:flex;align-items:center;gap:6px;padding:1px 6px;border-radius:6px;cursor:pointer;white-space:nowrap}
+  .tnode .trow:hover{background:#dbeafe66}
+  .tnode .trow.hot{background:#fef3c7;outline:1px solid #fbbf24;animation:hotfade 6s forwards}
+  @keyframes hotfade{to{background:transparent;outline-color:transparent}}
+  .tnode .tw{width:14px;color:var(--muted);flex:none;text-align:center}
+  .tnode .nm.dir{color:#1d4ed8;font-weight:700}
+  .tnode .sz{margin-left:auto;color:var(--muted);font-size:10px}
+  .tnode .kids{margin-left:16px;border-left:1px solid #dbeafe}
+  .tv-evt{padding:6px 8px;font-size:11.5px;border-left:3px solid #3B82F6;background:var(--panel-2);border-radius:6px;margin-bottom:6px}
+  .tv-evt .t{font-size:9.5px;color:var(--muted)}
+  .tv-evt.new{border-left-color:#22c55e}
+  .tv-evt.del{border-left-color:#ef4444}
+  /* ⌘O conmutador rápido */
+  #qsw{position:fixed;inset:0;background:rgba(15,43,82,.42);z-index:300;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(5px)}
+  #qsw.on{display:flex}
+  #qswBox{width:min(620px,94vw);background:var(--panel);border:1px solid #93c5fd;border-radius:14px;overflow:hidden;box-shadow:0 42px 110px rgba(15,43,82,.45)}
+  #qswInp{width:100%;padding:13px 16px;background:var(--panel-2);border:0;border-bottom:1px solid var(--border);font-size:14px;outline:none;font-family:ui-monospace,Menlo,monospace}
+  #qswList{max-height:46vh;overflow:auto}
+  #qswList .qi{padding:8px 14px;font:12px ui-monospace,Menlo,monospace;color:#1d3557;cursor:pointer;display:flex;gap:8px;align-items:center}
+  #qswList .qi.on,#qswList .qi:hover{background:#dbeafe}
+  #qswList .qi .src{margin-left:auto;font-size:9.5px;color:var(--muted);font-family:system-ui}
+</style>
+<style id="nb107">
+/* ═══ v107 · NOCHE del Cerebro (horneada) — el brain SE UNE al ◐ de la casa.
+   Día = su identidad neuronal-amarilla intacta (:root). Noche = tinta azul
+   profunda con el MISMO acento amarillo (su marca). El editor sublime azul
+   es fijo en ambos modos, como toda consola de la casa. ═══ */
+html[data-bytheme="night"]{
+  --bg:#0A1122; --panel:#0E1A34; --panel-2:#122344; --border:#22406E;
+  --ink:#EAF2FF; --muted:#8FA6C8;
+}
+html[data-bytheme="night"] body{background:var(--bg)}
+html[data-bytheme="night"] a{color:#7FB8FF}
+html[data-bytheme="night"] main{background:
+  radial-gradient(800px 600px at 30% 0%, #16264A 0%, transparent 60%),
+  radial-gradient(700px 500px at 100% 100%, #101E3C 0%, transparent 60%),
+  var(--bg)}
+html[data-bytheme="night"] header{background:rgba(10,17,34,.88)}
+html[data-bytheme="night"] .card{background:rgba(14,26,52,.86);box-shadow:0 6px 22px rgba(0,6,21,.35)}
+html[data-bytheme="night"] .toolbar input,
+html[data-bytheme="night"] .toolbar .btn.ghost,
+html[data-bytheme="night"] .spread-ctl,
+html[data-bytheme="night"] .live-pill,
+html[data-bytheme="night"] .legend{background:rgba(14,26,52,.9)}
+html[data-bytheme="night"] .node text{fill:#EAF2FF;stroke:#0A1122}
+html[data-bytheme="night"] .node.pinned circle{stroke:#EAF2FF}
+html[data-bytheme="night"] .node.sel circle{stroke:#EAF2FF}
+html[data-bytheme="night"] .occ .path{color:#9CC4FF}
+html[data-bytheme="night"] .occ .snip{color:var(--ink)}
+html[data-bytheme="night"] .live-evt .r{background:#2B4570}
+html[data-bytheme="night"] #qswList .qi{color:#9CC4FF}
+html[data-bytheme="night"] #qswList .qi.on,html[data-bytheme="night"] #qswList .qi:hover{background:#16305C}
+html[data-bytheme="night"] #qswBox{border-color:#2B4570}
+html[data-bytheme="night"] .modal-bg{background:rgba(2,6,16,.6)}
+html[data-bytheme="night"] .EasyMDEContainer .editor-toolbar{background:var(--panel);border-color:var(--border)}
+html[data-bytheme="night"] .EasyMDEContainer .editor-toolbar button{color:var(--ink)}
+html[data-bytheme="night"] .EasyMDEContainer .editor-toolbar button:hover{background:var(--panel-2)}
+html[data-bytheme="night"] ::-webkit-scrollbar-thumb{background:#2B4570}
+</style>
+<script>
+/* ═══ v107 — el Cerebro SE UNE al ◐ (fuera el candado v98) + LATIDO v106 ═══ */
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  el.setAttribute('data-bytheme',next);
+  setTimeout(function(){ try{ document.documentElement.setAttribute('data-bytheme',next); }catch(e){} },80);
+  try{ var b=document.createElement('div'); BytgonEmoji.setText(b,(next==='night'?'🌙 Noche activada':'☀️ Día activado'));
+    b.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;padding:8px 18px;border-radius:999px;font:700 13px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.3);background:'+(next==='night'?'#0D1830':'#ffffff')+';color:'+(next==='night'?'#EAF2FF':'#0F2136')+';border:1px solid '+(next==='night'?'#2B4570':'#BACDE6');
+    document.body.appendChild(b); setTimeout(function(){ try{ b.remove(); }catch(_){} },1600);
+  }catch(e){}
+}catch(e){}};
+(function(){ try{
+  var PK='by_theme:'+((location.pathname||'/').replace(/\/+$/,'')||'/');
+  try{ localStorage.removeItem(PK); }catch(e){}
+  function truth(){ try{
+    var m=document.cookie.match(/(?:^|;\s*)by_theme=(night|day)/); if(m) return m[1];
+    var l=null; try{ l=localStorage.getItem('by_theme_global'); }catch(e){}
+    return (l==='night'||l==='day')?l:'day';
+  }catch(e){ return 'day'; } }
+  function beat(){ try{
+    var t=truth(), el=document.documentElement;
+    if(el.getAttribute('data-bytheme')!==t) el.setAttribute('data-bytheme',t);
+    if(!/(?:^|;\s*)by_theme=/.test(document.cookie)){ try{ document.cookie='by_theme='+t+';path=/;max-age=31536000'; }catch(e){} }
+    var z=document.getElementById('by-theme-css'); if(z&&z.textContent) z.textContent='';
+    var f=document.getElementById('byThemeFab'); if(f) f.remove();
+    var mn=document.getElementById('byThemeMenu'); if(mn) mn.remove();
+  }catch(e){} }
+  beat(); setInterval(beat,1200);
+}catch(e){} })();
+</script>
+<script src="/assets/bytgon-windows.js?v=98"></script><!-- retirado (no-op v87) -->
+<!-- v177: iconos de línea (viste la fuente Bytgon-icon y los emojis del cromo) -->
+<style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
+<link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
+<link rel="stylesheet" href="/assets/bytgon-mobile.css?v=200"><!-- v200: el lab en el teléfono y la tablet (rejilla minmax(0,1fr), barras que envuelven o se deslizan, rejilla escalada) -->
+</head>
+<body>
+
+<div id="loginView">
+  <div id="loginCard">
+    <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-book-open"/></svg> Memoria viva</h2>
+    <p style="color:var(--muted);font-size:13px">Inicia sesión para acceder a la memoria viva de tu agente.</p>
+    <button class="btn" id="loginBtn" style="width:100%;justify-content:center;padding:12px">Continuar con Google</button>
+    <div id="loginErr" style="color:var(--err);font-size:12px;margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="app" id="appView" style="display:none">
+  <header>
+    <span class="dot"></span>
+    <h1>Memoria viva · v40.2 LIVE</h1>
+    <span id="brainStamp" title="v88 — el modo sublime del Cerebro estrena el AZUL estándar de la casa: el mismo tono de todas las consolas y editores de Bytgon"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkle"/></svg>88 · sublime azul</span>
+    <div class="tabs">
+      <button data-tab="brain" class="active"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-book-open"/></svg> Red de ideas</button>
+      <button data-tab="memory"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-dna"/></svg> Memoria 4-capas</button>
+      <button data-tab="identity"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-id-card"/></svg> Identidad</button>
+      <button data-tab="knowledge"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-library"/></svg> Conocimiento</button>
+      <button data-tab="tree"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-leaf"/></svg> Árbol VPS en vivo</button>
+      <button data-tab="guide"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-book-open"/></svg> Guía</button>
+    </div>
+    <div class="spacer"></div>
+    <span class="live-pill" id="livePill" title="Pulsos del agente en vivo"><span class="d"></span> en vivo</span>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" title="Día ⇄ Noche (toda la casa)" onclick="byToggleTheme()"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></button>
+    <a href="/admin.html" class="btn ghost"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-left"/></svg> Admin</a>
+    <button class="btn ghost" id="logoutBtn">Salir</button>
+  </header>
+
+  <!-- BRAIN -->
+  <aside class="left" data-view="brain">
+    <div class="card">
+      <h3>Estado de la memoria</h3>
+      <div class="stat"><span>Archivos totales</span><b id="sTotal">—</b></div>
+      <div class="stat"><span>Archivos analizados</span><b id="sFiles">—</b></div>
+      <div class="stat"><span>Duplicados omitidos</span><b id="sDups">—</b></div>
+      <div class="stat"><span>Palabras únicas</span><b id="sWords">—</b></div>
+      <div class="stat"><span>Conexiones</span><b id="sEdges">—</b></div>
+      <div class="stat"><span>Generado</span><b id="sWhen">—</b></div>
+      <div class="progress"><div id="pgBar"></div></div>
+      <div class="progress-lbl" id="pgLbl">esperando…</div>
+      <div style="margin-top:10px" class="row">
+        <button class="btn ghost" id="reloadBrain"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Recargar todo</button>
+        <button class="btn ghost" id="resetLayout">Reset layout</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ideas más fuertes</h3>
+      <div id="topList" style="max-height:38vh;overflow:auto"></div>
+    </div>
+    <div class="card">
+      <h3>Pulso del agente (vivo)</h3>
+      <div id="liveList" class="empty">esperando actividad…</div>
+    </div>
+    <div class="card">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folders"/></svg> Temas (clusters) <small style="color:var(--muted);font-weight:400">clic = iluminar</small></h3>
+      <div id="clusList" class="empty">calculando…</div>
+    </div>
+    <div class="card">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-link"/></svg> Parejas recurrentes <small style="color:var(--muted);font-weight:400">co-ocurrencias top</small></h3>
+      <div id="pairList" class="empty">—</div>
+    </div>
+    <div class="card">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-audio-lines"/></svg> Recurrentes en tus chats</h3>
+      <div id="chatRecList" class="empty">—</div>
+    </div>
+    <div class="card">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-clock"/></svg> Recientes <small style="color:var(--muted);font-weight:400">Ctrl+O = abrir cualquiera</small></h3>
+      <div id="recentList" class="empty">abre un archivo…</div>
+    </div>
+  </aside>
+
+  <main data-view="brain">
+    <div class="toolbar">
+      <input id="searchKw" placeholder="Buscar en TODO: conversaciones, archivos, memoria, notas… (Enter)" />
+      <button class="btn" id="doSearch" title="Buscar en todo el cerebro">Buscar</button>
+      <label class="spread-ctl" title="Cuántas neuronas mostrar en el grafo">
+        Neuronas
+        <select id="nodeCount" style="width:auto;padding:6px 8px">
+          <option value="160">160</option>
+          <option value="400" selected>400</option>
+          <option value="800">800</option>
+          <option value="1200">1200</option>
+          <option value="1500">1500 (máx)</option>
+        </select>
+      </label>
+      <label class="spread-ctl" title="Más separación entre neuronas">
+        Separación
+        <input type="range" id="spread" min="120" max="700" value="240" /><!-- v93: hasta ×2.7 más aire -->
+      </label>
+      <label class="spread-ctl" title="FOCO: al seleccionar una neurona, solo ella y sus conectadas quedan encendidas (clic en el fondo o Esc = volver). Desactívalo si prefieres ver siempre todo.">
+        <input type="checkbox" id="focusTgl" checked style="width:auto"/> <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-flashlight"/></svg> foco
+      </label>
+      <span id="vpsBadge" style="display:none;margin-left:auto;font-size:11px;padding:3px 8px;border-radius:999px;background:#134e2a;color:#6ee7a0;border:1px solid #1c7a42"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg> VPS</span>
+    </div>
+    <svg class="graph" id="graph"></svg>
+    <div class="legend">
+      Click → ocurrencias · 2·click → editor sublime/Word · <span style="color:#2563eb">━</span> sinapsis azules (las del pulso FLUYEN) · naranja = pensándose ahora · <span style="color:#c084fc"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square"/></svg></span> #tag · <span style="color:#67c9ff"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-square"/></svg></span> [[wikilink]] · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> fijada · <b>Ctrl+O</b> = abrir cualquier archivo · <svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folders"/></svg> clic en un tema = iluminar su constelación.
+    </div>
+  </main>
+
+  <aside class="right" data-view="brain">
+    <div class="card" id="searchCard" style="display:none">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg> Resultados <button class="btn ghost" id="clearSearch" style="float:right;padding:2px 8px;font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></h3>
+      <div id="searchOut" class="empty">—</div>
+    </div>
+    <div class="card">
+      <h3 id="selTitle">Selecciona una idea</h3>
+      <div id="selInfo" class="empty">Pulsa cualquier círculo de la red.</div>
+      <div id="selActions" style="display:none;margin-top:8px;gap:6px;flex-wrap:wrap" class="row">
+        <button class="btn ghost" id="pinKw" style="padding:4px 8px;font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> Fijar</button>
+        <button class="btn ghost" id="banKw" style="padding:4px 8px;font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-ban"/></svg> Ignorar</button>
+        <button class="btn ghost" id="aliasKw" style="padding:4px 8px;font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pencil"/></svg> Alias</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ocurrencias (click → abrir archivo en la línea)</h3>
+      <div id="occList" class="empty">—</div>
+    </div>
+  </aside>
+
+  <!-- MEMORY 4 LAYERS -->
+  <div class="id-pane" data-view="memory" style="display:none;grid-column:1/-1">
+    <h2 style="margin-top:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-dna"/></svg> Memoria 4 capas (vectorial + grafo)</h2>
+    <p style="color:var(--muted)">Working → Episodic (chunks + embeddings) → Semantic (grafo) → Skill (procedimientos). Búsqueda híbrida vector + keywords + grafo.</p>
+    <div class="lay-grid" id="layGrid"></div>
+    <div class="card">
+      <h3>Búsqueda semántica (recall)</h3>
+      <div class="row">
+        <input id="recallQ" placeholder="¿De qué hablamos sobre dragones y avatares?" style="flex:1" />
+        <select id="recallLayer" style="width:150px">
+          <option value="*">Todas las capas</option>
+          <option value="episodic">Episodic</option>
+          <option value="semantic">Semantic</option>
+          <option value="skill">Skill</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap" title="Los recuerdos evocados se refuerzan (como un cerebro humano)"><input type="checkbox" id="recallTouch" style="width:auto" checked/>reforzar</label>
+        <button class="btn" id="recallBtn">Recordar</button>
+      </div>
+      <div id="recallOut" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h3>Guardar nuevo recuerdo</h3>
+      <label>Capa</label>
+      <select id="remLayer">
+        <option value="episodic">Episodic (con embeddings)</option>
+        <option value="working">Working (sesión)</option>
+        <option value="skill">Skill (procedimiento)</option>
+      </select>
+      <label>Texto</label>
+      <textarea id="remText" rows="3" placeholder="Lo que el agente debe recordar…"></textarea>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <label style="font-size:12px;color:var(--muted)">Importancia
+          <select id="remImp" style="width:auto;padding:5px 7px">
+            <option value="1">1 · baja</option>
+            <option value="2" selected>2 · normal</option>
+            <option value="3">3 · media</option>
+            <option value="4">4 · alta</option>
+            <option value="5">5 · crítica</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)" title="Nunca se borra en la consolidación"><input type="checkbox" id="remPin" style="width:auto"/><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg> fijar</label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="remBtn">Guardar</button>
+        <button class="btn warn" id="dreamBtn" title="Consolida episodic → semantic (REM)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-moon"/></svg> Dream/REM</button>
+        <button class="btn" id="reflectBtn" title="Deduplica recuerdos y promueve hechos estables (consolidación cognitiva)" style="background:#4c1d95;border-color:#6d28d9"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-moon"/></svg> Reflexionar</button>
+      </div>
+    </div>
+    <div class="card"><h3>Episodios recientes</h3><div id="epList" class="empty">—</div></div>
+    <div class="card"><h3>Skills</h3><div id="skList" class="empty">—</div></div>
+  </div>
+
+  <!-- IDENTITY -->
+  <div class="id-pane" data-view="identity" style="display:none;grid-column:1/-1">
+    <h2 style="margin-top:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-id-card"/></svg> Identidad y comportamiento</h2>
+    <label>Nombre</label><input id="idName" />
+    <label>Propósito</label><textarea id="idPurpose" rows="3"></textarea>
+    <label>Personalidad</label><textarea id="idPersonality" rows="3"></textarea>
+    <label>Modo por defecto</label><textarea id="idModeDefault" rows="2"></textarea>
+    <label>Modo focus</label><textarea id="idModeFocus" rows="2"></textarea>
+    <label>Modo teach</label><textarea id="idModeTeach" rows="2"></textarea>
+    <label>Reglas de memoria</label><textarea id="idRules" rows="6"></textarea>
+    <div style="margin-top:14px" class="row">
+      <button class="btn" id="saveIdentity">Guardar</button>
+      <button class="btn ghost" id="reloadIdentity">Descartar</button>
+      <span style="flex:1"></span>
+      <span class="who" id="idWho"></span>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE -->
+  <div class="id-pane" data-view="knowledge" style="display:none;grid-column:1/-1">
+    <h2 style="margin-top:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-library"/></svg> Conocimiento</h2>
+    <div class="card">
+      <h3>Subir archivo</h3>
+      <input type="file" id="knFile" />
+      <div class="row" style="margin-top:8px"><button class="btn" id="knUpload">Subir a la memoria</button></div>
+    </div>
+    <div class="card">
+      <h3>Añadir enlace o vídeo</h3>
+      <label>Título</label><input id="knTitle" />
+      <label>URL</label><input id="knUrl" />
+      <label>Nota</label><textarea id="knNote" rows="2"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="knAddLink">Añadir enlace</button>
+        <button class="btn warn" id="knAddVideo">Añadir vídeo</button>
+      </div>
+    </div>
+    <div class="card"><h3>Inventario</h3><div id="knList" class="empty">Cargando…</div></div>
+    <div class="card">
+      <h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-notebook-pen"/></svg> Notas de la memoria <small style="color:var(--muted);font-weight:400">— soporta [[wikilinks]] y #tags como ideas</small></h3>
+      <label>Título</label><input id="noteTitle" placeholder="Ej: Preferencias del proyecto" />
+      <label>Contenido (markdown)</label><textarea id="noteBody" rows="4" placeholder="Escribe aquí. Puedes enlazar otras notas con [[nombre]] y etiquetar con #tema."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="noteSave">Guardar nota</button></div>
+      <div id="noteList" class="empty" style="margin-top:10px">—</div>
+    </div>
+  </div>
+
+  <!-- 🌿 ÁRBOL VPS EN VIVO (v90) -->
+  <div class="id-pane" data-view="tree" style="display:none;grid-column:1/-1;max-width:none">
+    <div class="row" style="align-items:center;margin-bottom:10px">
+      <h2 style="margin:0"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-leaf"/></svg> Árbol VPS en vivo</h2>
+      <span class="live-pill"><span class="d"></span> vigilando cambios</span>
+      <button class="btn ghost" id="treeReload"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-refresh-cw"/></svg> Actualizar ya</button>
+      <input id="treeFilter" placeholder="filtrar rutas…" style="width:220px">
+      <span style="flex:1"></span>
+      <span class="who" id="treeInfo">—</span>
+    </div>
+    <div class="tree-wrap">
+      <div class="tree-feed">
+        <div class="card"><h3><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-zap"/></svg> Cambios en tiempo real</h3><div id="treeFeed" class="empty">vigilando… (cada 20s, coste mínimo)</div></div>
+      </div>
+      <div class="tree-main"><div id="treeRoot" class="empty">Cargando el árbol de tu central…</div></div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div class="guide-pane" data-view="guide" style="display:none;grid-column:1/-1">
+    <h2><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-book-open"/></svg> Cómo funciona tu memoria v40.2</h2>
+    <h3>1. Red de ideas (tab Memoria)</h3>
+    <ul>
+      <li><b>Carga completa por capas:</b> al entrar, la memoria pide el índice del repo y dispara varios shards en paralelo. El grafo se va dibujando y refinando en vivo hasta tener TODO indexado (sin tope de archivos).</li>
+      <li><b>Pulso del agente (naranja):</b> cada pocos segundos consultamos el heartbeat y la última conversación; las keywords que el agente está pensando se iluminan en el grafo y aparecen en el panel "Pulso".</li>
+      <li><b>Doble-click en una neurona → abre archivo:</b> markdown/texto se abre con editor visual con barra de formato (negrita/cursiva/listas), código con su editor (CodeMirror, dracula, line numbers, fold).</li>
+    </ul>
+    <h3>2. Memoria 4 capas</h3>
+    <ul>
+      <li><b>Working / Episodic / Semantic / Skill</b> con búsqueda híbrida vector + keywords + grafo.</li>
+      <li><b>Dream/REM</b>: consolida episodic → semantic.</li>
+    </ul>
+    <h3>3. Endpoints</h3>
+    <ul>
+      <li><code>/api/admin-memory</code>: <code>brain</code> (con <code>?nodes=</code>), <code>search</code> (full-text real), <code>config</code> (pins/ban/alias), <code>note</code>/<code>notes</code>, <code>occurrences</code> (con fallback vivo), <code>activity</code>, <code>file</code> (repo+VPS), <code>backlinks</code> (+wikilinks), <code>keywords_of</code>, <code>files_for</code>, <code>identity</code>, <code>knowledge</code>, <code>ingest</code>, y los shards. <b>v47.0</b>: índice invertido completo, VPS local indexado, capas cognitivas con importancia/pin/refuerzo y <code>reflect</code>.</li>
+      <li><code>/api/admin-memory-layers</code>: layers, remember, recall, graph, link, skill, dream, forget.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Modal de notas + Editor visual -->
+<div class="modal-bg" id="fileModal">
+  <div class="modal">
+    <header>
+      <strong id="fmPath" style="flex:1;font:12px ui-monospace,Menlo,monospace"></strong>
+      <span id="fmMode" class="mode-tag">—</span>
+      <button class="btn ghost" id="fmFind" title="Buscar cualquier palabra o coincidencia dentro del archivo (también Ctrl+F). Enter = siguiente, Shift+Enter = anterior."><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-search"/></svg> Buscar</button>
+      <button class="btn ghost" id="fmGoto">Ir a línea…</button>
+      <button class="btn" id="fmSave">Guardar</button>
+      <button class="closeX" id="fmClose"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button>
+    </header>
+    <div class="body">
+      <div class="editor">
+        <div class="editor-host" id="fmHost"></div>
+      </div>
+      <div class="meta">
+        <h4>Keywords presentes</h4>
+        <div id="fmKws">—</div>
+        <h4>Backlinks</h4>
+        <div id="fmBacklinks">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<!-- v90 · ⌘O conmutador rápido -->
+<div id="qsw"><div id="qswBox"><input id="qswInp" placeholder="Abrir archivo… (repo + VPS, borroso)"><div id="qswList"></div></div></div>
+
+<!-- CodeMirror + modos básicos — v91: DEFER (capa 3: solo hacen falta al
+     abrir el editor; ya no bloquean el primer pintado del cerebro) -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/yaml/yaml.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/searchcursor.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/search/search.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/dialog/dialog.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/easymde/2.18.0/easymde.min.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
+if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) --><!-- v147: el vigía --><!-- v48: sesión local Desktop (no-op en la web) -->
+<script>
+const FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || {
+  apiKey: "TU_FIREBASE_API_KEY",
+  authDomain: "TU-PROYECTO.firebaseapp.com",
+  projectId: "TU-PROYECTO-FIREBASE"
+};
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
+const $ = (s,r=document)=>r.querySelector(s);
+const loginView=$('#loginView'), appView=$('#appView');
+let currentUser=null;
+
+$('#loginBtn').onclick = async () => { try { await auth.signInWithPopup(provider); } catch(e){ BytgonEmoji.setText($('#loginErr'), e.message); } };
+$('#logoutBtn').onclick = () => auth.signOut();
+auth.onAuthStateChanged(u => {
+  currentUser = u;
+  if (u){ loginView.style.display='none'; appView.style.display='grid'; BytgonEmoji.setText($('#who'),u.email); boot(); }
+  else  { loginView.style.display='flex'; appView.style.display='none'; }
+});
+
+async function authedFetch(url, opts={}){
+  const t = await currentUser.getIdToken(false);
+  return fetch(url, { ...opts, headers: { ...(opts.headers||{}), 'Authorization':'Bearer '+t }});
+}
+const toast = (msg, kind='') => {
+  const el = $('#toast'); el.className = 'toast show '+kind; BytgonEmoji.setText(el, msg);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.className='toast', 2800);
+};
+
+/* Tabs */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const tab = b.dataset.tab;
+  document.querySelectorAll('[data-view]').forEach(v => v.style.display = (v.dataset.view===tab) ? '' : 'none');
+  $('.app').style.gridTemplateColumns = tab==='brain' ? '260px 1fr 360px' : '1fr';
+  if (tab==='identity') loadIdentity();
+  if (tab==='knowledge'){ loadKnowledge(); loadNotes(); }
+  if (tab==='memory') loadLayers();
+});
+
+/* ============ BRAIN — progressive sharded loading ============ */
+let brain = null, sim = null, SPREAD = 240; /* v93: aire de serie */
+let _shards = []; // partial results merged in real time
+let _activityTimer = null;
+
+async function boot(){
+  /* v91: nada espera a nada — caché pinta ya; el pulso arranca en capa 4 */
+  checkVpsBadge();
+  loadBrainProgressive(false);
+  setTimeout(startActivityLoop, 2500);
+}
+async function checkVpsBadge(){
+  try { const r = await authedFetch('/api/vps-status'); if (r.ok){ const d = await r.json(); if (d.isVps){ const b=$('#vpsBadge'); if(b){ b.style.display='inline-block'; b.title='Indexando también el disco local del VPS'; } } } } catch {}
+}
+
+function setProgress(done, total, label){
+  const pct = total ? Math.round(done*100/total) : 0;
+  $('#pgBar').style.width = pct+'%';
+  BytgonEmoji.setText($('#pgLbl'), label || (done+' / '+total+' archivos · '+pct+'%'));
+}
+
+/* v91 ⚡ CARGA POR CAPAS — la cura de la lentitud:
+   CAPA 1: la CACHÉ pinta el cerebro AL INSTANTE (1 petición ligera).
+   CAPA 2: UNA sola consulta al índice → si head_sha no cambió, FIN:
+           «al día» con CERO lecturas de archivos (antes: re-escaneaba
+           TODO el repo contra GitHub en cada visita — ese era el hog).
+   CAPA 3: solo si tu central CAMBIÓ → re-índice EN GOTEO DE FONDO
+           (oleadas de 1 con respiro de 650ms): el grafo ya está vivo y
+           usable mientras se refina; nada bloquea lo básico.
+   «🔄 Recargar todo» = fuerza el escaneo completo a toda máquina. */
+const _sleep91 = ms => new Promise(r=>setTimeout(r,ms));
+async function loadBrainProgressive(force){
+  setProgress(0, 1, 'capa 1: caché…');
+  $('#sFiles').textContent='cargando…';
+  let cached = null;
+  try {
+    const r = await authedFetch('/api/admin-memory?action=brain');
+    if (r.ok) { cached = await r.json();
+      if (cached && cached.nodes && cached.nodes.length) { brain = cached;
+        renderStats(brain); renderTopList(); renderGraph();
+        setProgress(1, 1, '⚡ caché pintada al instante · comprobando tu central…'); } }
+  } catch {}
+  let idx;
+  try {
+    const r = await authedFetch('/api/admin-memory?action=brain_index');
+    if (!r.ok) throw new Error(await r.text());
+    idx = await r.json();
+  } catch (e) {
+    if (cached) { setProgress(1,1,'⚡ caché (índice no disponible ahora)'); }
+    else toast('Error índice: '+e.message,'err');
+    return;
+  }
+  BytgonEmoji.setText($('#sTotal'), idx.total);
+  /* CAPA 2 — ¿al día? entonces CERO lecturas más */
+  if (!force && cached && cached.stats && cached.stats.head_sha && cached.stats.head_sha === idx.head_sha) {
+    setProgress(idx.total, idx.total, '✓ al día con tu central · '+idx.total+' archivos · 0 lecturas');
+    return;
+  }
+  /* CAPA 3 — re-índice en goteo de fondo (o a toda máquina si force) */
+  setProgress(0, idx.total, (force?'escaneo completo…':'capa fondo: la central cambió, re-indexando sin molestar…'));
+  const SHARD_SIZE = Math.max(60, Math.ceil(idx.total / 8));
+  const groups = [];
+  for (let i=0; i<idx.targets.length; i+=SHARD_SIZE) groups.push(idx.targets.slice(i, i+SHARD_SIZE));
+  _shards = [];
+  let done = 0;
+  const WAVE = 1;                        /* v93: SIEMPRE de 1 en 1 — un solo
+                                            shard a la vez jamás congela el
+                                            VPS (Node es un solo hilo) */
+  const REST = force ? 220 : 650;        /* respiro entre oleadas */
+  for (let i=0; i<groups.length; i+=WAVE) {
+    const wave = groups.slice(i, i+WAVE);
+    const results = await Promise.all(wave.map(async (g) => {
+      try {
+        const r = await authedFetch('/api/admin-memory?action=brain_shard', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ targets: g })
+        });
+        if (!r.ok) throw new Error(await r.text());
+        return await r.json();
+      } catch (e) { return { __err: e.message, stats:{ processed:0, requested:g.length } }; }
+    }));
+    for (const p of results) { _shards.push(p); done += (p.stats?.processed || 0); }
+    setProgress(done, idx.total, done+' / '+idx.total+(force?'':' · en fondo, el cerebro ya es usable'));
+    mergeAndRender(idx.head_sha);
+    if (REST && i+WAVE<groups.length) await _sleep91(REST);
+  }
+  setProgress(idx.total, idx.total, '✓ cerebro completo · '+idx.total+' archivos');
+  authedFetch('/api/admin-memory?action=brain_finalize', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ shards: _shards, head_sha: idx.head_sha })
+  }).catch(()=>{});
+}
+
+function mergeAndRender(headSha){
+  // Re-finalize client-side using same logic as server (compact)
+  const freq=new Map(), cooc=new Map(), occ=new Map(), files=new Map();
+  let dups=0, processed=0;
+  for (const p of _shards){
+    if (!p || p.__err) continue;
+    for (const [w,c] of Object.entries(p.freq||{})) freq.set(w,(freq.get(w)||0)+c);
+    for (const [k,v] of Object.entries(p.cooc||{})) cooc.set(k,(cooc.get(k)||0)+v);
+    for (const [w,arr] of Object.entries(p.occurrences||{})){
+      let cur=occ.get(w); if(!cur){cur=[];occ.set(w,cur);}
+      for (const h of arr) if (cur.length<120) cur.push(h);
+    }
+    for (const [pth,info] of Object.entries(p.files||{})) files.set(pth,info);
+    dups += (p.duplicates||[]).length;
+    processed += p.stats?.processed||0;
+  }
+  const TOP = parseInt(($('#nodeCount')||{}).value, 10) || 400;
+  // v47.0 — tags y wikilinks recogidos de los shards como neuronas de primera clase
+  const tagMap=new Map(), wlMap=new Map();
+  for (const pt of _shards){ if(!pt||pt.__err)continue;
+    for (const [t,arr] of Object.entries(pt.tags||{})){ let st=tagMap.get(t); if(!st){st=new Set();tagMap.set(t,st);} for(const x of arr) st.add(x); }
+    for (const [n,arr] of Object.entries(pt.wl||{})){ let st=wlMap.get(n); if(!st){st=new Set();wlMap.set(n,st);} for(const x of arr) st.add(x); }
+  }
+  const nodes=[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,TOP).map(([k,v])=>({id:k,value:v}));
+  const set=new Set(nodes.map(n=>n.id));
+  const tagNodes=[...tagMap.entries()].sort((a,b)=>b[1].size-a[1].size).slice(0,40).map(([t,st])=>({id:'#'+t,value:st.size*3,t:'tag'}));
+  const wlNodes=[...wlMap.entries()].sort((a,b)=>b[1].size-a[1].size).slice(0,40).map(([n,st])=>({id:'[['+n+']]',value:st.size*3,t:'wl'}));
+  for (const n of [...tagNodes,...wlNodes]){ if(!set.has(n.id)){ nodes.push(n); set.add(n.id); } }
+  const edges=[];
+  for (const [k,v] of cooc){ if(v<2)continue; const [a,b]=k.split('|'); if(set.has(a)&&set.has(b)) edges.push({a,b,w:v}); }
+  edges.sort((x,y)=>y.w-x.w);
+  const occOut={};
+  for (const n of nodes){ occOut[n.id]=(occ.get(n.id)||[]).sort((a,b)=>(b.count||0)-(a.count||0)).slice(0,60); }
+  const filesOut={};
+  for (const [p,info] of files){ const kws=(info.keywords||[]).filter(k=>set.has(k)); filesOut[p]={keywords:kws,when:info.when,src:info.src}; }
+  brain = { nodes, edges:edges.slice(0,2600), occurrences:occOut, files:filesOut,
+    stats:{ scanned_files:processed, duplicates:dups, unique_words:freq.size, total_edges:edges.length,
+      head_sha:headSha, generated_at:new Date().toISOString() } };
+  renderStats(brain); renderTopList(); renderGraph();
+}
+
+function renderStats(b){
+  BytgonEmoji.setText($('#sFiles'), b.stats.scanned_files);
+  BytgonEmoji.setText($('#sDups'), b.stats.duplicates || 0);
+  BytgonEmoji.setText($('#sWords'), b.stats.unique_words);
+  BytgonEmoji.setText($('#sEdges'), b.stats.total_edges);
+  BytgonEmoji.setText($('#sWhen'), new Date(b.stats.generated_at).toLocaleTimeString());
+}
+$('#reloadBrain').onclick = () => loadBrainProgressive(true);
+$('#resetLayout').onclick = () => { if (brain) renderGraph(); };
+
+function renderTopList(){
+  $('#topList').innerHTML = BytgonEmoji.html(brain.nodes.slice(0,40).map(n =>
+    `<div class="stat" style="cursor:pointer" data-kw="${n.id}"><span>${n.id}</span><b>${n.value}</b></div>`).join(''));
+  $('#topList').querySelectorAll('[data-kw]').forEach(x => x.onclick = () => selectNode(x.dataset.kw));
+}
+// v47.0 — al teclear: resalta neuronas coincidentes en el grafo (filtro visual rápido)
+$('#searchKw').oninput = e => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.node').forEach(g => g.classList.toggle('fade', !(!q || g.dataset.id.includes(q)))); /* v93: .fade unificada */
+};
+// Enter o botón → BÚSQUEDA GLOBAL real (conversaciones, archivos, memoria, notas, VPS)
+$('#searchKw').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); runGlobalSearch(); } });
+$('#doSearch').onclick = () => runGlobalSearch();
+$('#clearSearch').onclick = () => { $('#searchCard').style.display='none'; $('#searchKw').value=''; document.querySelectorAll('.node').forEach(g=>g.style.opacity=1); };
+// v47.0 — cambiar nº de neuronas: pide al server un grafo re-modelado (sin re-escanear)
+$('#nodeCount').onchange = async () => {
+  const n = $('#nodeCount').value;
+  try {
+    const r = await authedFetch('/api/admin-memory?action=brain&nodes='+n);
+    if (r.ok){ const d = await r.json(); if (d.nodes){ brain = d; renderStats(brain); renderTopList(); renderGraph(); toast('Mostrando '+d.nodes.length+' neuronas'); return; } }
+  } catch {}
+  if (_shards.length) mergeAndRender(brain?.stats?.head_sha);   // fallback: re-merge cliente
+};
+$('#spread').oninput = e => { SPREAD = +e.target.value; if (renderGraph._restart) renderGraph._restart(); };
+
+/* ============ v47.0 — BÚSQUEDA GLOBAL (full-text real) ============ */
+let _searchAbort = null;
+async function runGlobalSearch(){
+  const q = $('#searchKw').value.trim();
+  if (!q){ $('#searchCard').style.display='none'; return; }
+  $('#searchCard').style.display='';
+  $('#searchOut').className='empty'; $('#searchOut').textContent='Buscando en todo el cerebro…';
+  try {
+    const r = await authedFetch('/api/admin-memory?action=search&k=30&q='+encodeURIComponent(q));
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    const hits = d.hits||[];
+    if (!hits.length){ $('#searchOut').className='empty'; $('#searchOut').innerHTML=BytgonEmoji.html('Sin resultados para <b>'+escapeHtml(q)+'</b>.'+(d.live_fallback?'<br><small>Búsqueda en vivo (cerebro sin indexar aún).</small>':'')); return; }
+    const icon = k => k==='conversation'?'💬':k==='note'?'📝':k==='memory'?'🧠':k.startsWith('layer:')?'🧬':'📄';
+    $('#searchOut').className='';
+    $('#searchOut').innerHTML =
+      BytgonEmoji.html('<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+hits.length+' resultados · '+(d.took_ms||0)+'ms'+(d.live_fallback?' · en vivo':'')+'</div>' +
+      hits.map((h,i)=>{
+        const isLayer = (h.kind||'').startsWith('layer:');
+        const where = h.path ? escapeHtml(h.path)+(h.line?' <span class="line">L'+h.line+'</span>':'') : (h.kind||'').replace('layer:','capa ');
+        const src = h.src==='vps' ? ' <span style="color:#6ee7a0;font-size:10px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg>VPS</span>' : '';
+        const meta = [h.role?('<b>'+escapeHtml(h.role)+'</b>'):'', h.when?formatWhen(h.when):''].filter(Boolean).join(' · ');
+        const layerBtns = isLayer ? '<div style="margin-top:4px;display:flex;gap:6px"><button class="btn ghost fgt" data-id="'+(h.id||'')+'" data-layer="'+h.kind.replace('layer:','')+'" style="padding:2px 6px;font-size:10px"><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg> olvidar</button></div>' : '';
+        return '<div class="occ" data-i="'+i+'" data-layer="'+(isLayer?1:0)+'">'+
+          '<div class="path">'+icon(h.kind)+' '+where+src+'</div>'+
+          (meta?'<div class="when">'+meta+'</div>':'')+
+          '<div class="snip">…'+escapeHtml(h.snippet||'')+'…</div>'+layerBtns+'</div>';
+      }).join(''));
+    $('#searchOut').querySelectorAll('.occ').forEach((el,i)=>{
+      if (el.dataset.layer==='0' && hits[i].path) el.onclick = (ev)=>{ if(ev.target.closest('.fgt'))return; openFile(hits[i].path, hits[i].line||1); };
+    });
+    $('#searchOut').querySelectorAll('.fgt').forEach(b => b.onclick = async () => {
+      if (!b.dataset.id){ toast('Sin id','err'); return; }
+      if (!confirm('¿Olvidar este recuerdo de la capa '+b.dataset.layer+'?')) return;
+      const rr = await authedFetch('/api/admin-memory-layers?action=forget&layer='+b.dataset.layer+'&id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});
+      if (rr.ok){ toast('Olvidado ✓'); b.closest('.occ').style.opacity=.4; b.disabled=true; } else toast('Error','err');
+    });
+  } catch(e){ $('#searchOut').className='empty'; $('#searchOut').innerHTML=BytgonEmoji.html('<span style="color:var(--err)">Error: '+escapeHtml(e.message)+'</span>'); }
+}
+
+function renderGraph(){
+  const svg = $('#graph'); svg.innerHTML = '';
+  const w = svg.clientWidth, h = svg.clientHeight;
+  const N = brain.nodes, E = brain.edges;
+  if (!N.length) return;
+  const maxV = N[0]?.value || 1, minV = N[N.length-1]?.value || 1;
+  const deg = new Map(); for (const e of E){ deg.set(e.a,(deg.get(e.a)||0)+e.w); deg.set(e.b,(deg.get(e.b)||0)+e.w); }
+  const maxDeg = Math.max(1, ...deg.values());
+  const nodes = N.map((n,i) => {
+    const ring = Math.floor(i/18), angle = (i%18)*(Math.PI*2/18)+ring*0.35, radius = (ring+1)*Math.min(w,h)*0.17; /* v93: nacen YA separadas */
+    return { ...n, x:w/2+Math.cos(angle)*radius+(Math.random()-.5)*70, y:h/2+Math.sin(angle)*radius+(Math.random()-.5)*70,
+             vx:0,vy:0, r:10+34*Math.pow((n.value-minV)/Math.max(1,maxV-minV),0.6), deg:deg.get(n.id)||0, fx:null,fy:null, t:n.t, pin:n.pin };
+  });
+  const idx = new Map(nodes.map((n,i)=>[n.id,i]));
+  const links = E.map(e => ({ s: idx.get(e.a), t: idx.get(e.b), w: e.w })).filter(l => l.s!=null && l.t!=null);
+  let tx=0,ty=0,scale=1;
+  const root = document.createElementNS('http://www.w3.org/2000/svg','g'); svg.appendChild(root);
+  const apply = ()=>root.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
+  svg.onwheel = e => { e.preventDefault(); const k = e.deltaY<0?1.12:1/1.12;
+    const rect=svg.getBoundingClientRect(); const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    tx=mx-(mx-tx)*k; ty=my-(my-ty)*k; scale*=k; apply(); };
+  let pan=null;
+  svg.addEventListener('mousedown', e => { if (e.target===svg||e.target===root) pan={x:e.clientX-tx,y:e.clientY-ty}; });
+  window.addEventListener('mousemove', e => { if (pan){ tx=e.clientX-pan.x; ty=e.clientY-pan.y; apply(); }});
+  window.addEventListener('mouseup', ()=> pan=null);
+  const screen2 = (x,y) => { const r=svg.getBoundingClientRect(); return {x:(x-r.left-tx)/scale, y:(y-r.top-ty)/scale}; };
+  const gLinks = document.createElementNS('http://www.w3.org/2000/svg','g'); root.appendChild(gLinks);
+  const linkEls = links.map(l => { const ln = document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('class','link'); ln.style.strokeWidth=(0.5+Math.min(2.4,l.w*0.4)).toFixed(2); gLinks.appendChild(ln); return ln; });
+  const gNodes = document.createElementNS('http://www.w3.org/2000/svg','g'); root.appendChild(gNodes);
+  let alpha=1;
+  const nodeEls = nodes.map((n) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','node'+(n.r>26?' big':'')); g.dataset.id = n.id;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',n.r);
+    const t = Math.min(1, n.deg/maxDeg);
+    // v47.0 — tipos de neurona: #tag (morado), [[wikilink]] (azul), keyword (amarillo→naranja)
+    let fill = n.t==='tag' ? mix('#c084fc','#7c3aed',t) : n.t==='wl' ? mix('#67c9ff','#2563eb',t) : mix('#FFE875','#f59e0b',t);
+    c.setAttribute('fill', fill);
+    c.setAttribute('stroke', n.pin ? '#fff' : '#0c0d0d'); c.setAttribute('stroke-opacity', n.pin ? .9 : .35); c.setAttribute('stroke-width', n.pin ? 2 : 0.8);
+    if (n.pin) c.setAttribute('stroke-dasharray','3 2');
+    g.appendChild(c);
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    BytgonEmoji.setText(lbl, n.id.length>16?n.id.slice(0,15)+'…':n.id); lbl.setAttribute('y',4); g.appendChild(lbl); /* v94: centrada en su círculo */
+    let moved=false, sx=0, sy=0, d=null;
+    g.addEventListener('mousedown', e => { e.stopPropagation(); const p=screen2(e.clientX,e.clientY); d={ox:p.x-n.x,oy:p.y-n.y}; moved=false; sx=e.clientX; sy=e.clientY; alpha=Math.max(alpha,.6); if (sim)cancelAnimationFrame(sim); sim=requestAnimationFrame(tick); });
+    window.addEventListener('mousemove', e => { if (!d) return; if (Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>3) moved=true; const p=screen2(e.clientX,e.clientY); n.fx=p.x-d.ox; n.fy=p.y-d.oy; n.x=n.fx; n.y=n.fy; n.vx=n.vy=0; });
+    window.addEventListener('mouseup', () => { if (!d) return; d=null; if (n.fx!=null) g.classList.add('pinned'); if (!moved) selectNode(n.id); });
+    g.addEventListener('dblclick', e => { e.stopPropagation();
+      // Si tiene archivos asociados, abrir el primero; si no, soltar pin.
+      const files = filesForKeyword(n.id);
+      if (files.length) { openFile(files[0].path, 1); }
+      else { n.fx=n.fy=null; g.classList.remove('pinned'); alpha=Math.max(alpha,.5); if(sim)cancelAnimationFrame(sim); sim=requestAnimationFrame(tick); }
+    });
+    gNodes.appendChild(g); return g;
+  });
+  if (sim) cancelAnimationFrame(sim);
+  let iter=0;
+  /* ═══ v92 ⚡ EXPERIENCIA ÓPTIMA ═══
+     · Colisión CONSCIENTE DE ETIQUETAS: cada neurona ocupa su círculo +
+       el ancho de su palabra → se acabó el "todas pegadas e ilegibles".
+     · ASENTAMIENTO INSTANTÁNEO: 240 pasos de física ANTES del primer
+       pintado (con la rejilla son milisegundos) → el grafo APARECE ya
+       ordenado; nada de ver el caos moviéndose por todas partes.
+     · MEMORIA DE DISPOSICIÓN: al asentarse se guarda (por head_sha y nº
+       de neuronas) → la próxima visita pinta EXACTAMENTE igual, quieto.
+     · Separación con fuerza real: el slider ahora se nota de verdad. */
+  const layoutKey = () => 'brain_layout:' + (brain?.stats?.head_sha || 'x') + ':' + nodes.length + ':' + SPREAD; /* v93: también por separación */
+  const LKEY = layoutKey();
+  const erOf = n => n.r + 8 + Math.min(64, (n.id.length || 4) * 2.7);
+  let settled = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(LKEY) || 'null');
+    if (saved && saved.pos) {
+      let hit = 0;
+      for (const n of nodes) { const p = saved.pos[n.id]; if (p) { n.x = p[0]; n.y = p[1]; hit++; } }
+      if (hit >= nodes.length * 0.85) settled = true;
+    }
+  } catch {}
+  function saveLayout(){
+    try {
+      const pos = {}; for (const n of nodes) pos[n.id] = [Math.round(n.x), Math.round(n.y)];
+      const payload = JSON.stringify({ pos });
+      /* v102: GUARDA-CUOTA — estas disposiciones llenaron el localStorage
+         del origen (¡y eso rompía el tema en TODA la casa!): tope 120KB y
+         si aún así no cabe, se purgan las viejas y se reintenta una vez */
+      if (payload.length > 120000) return;
+      try { localStorage.setItem(layoutKey(), payload); }
+      catch (e) {
+        try { Object.keys(localStorage).filter(k => k.startsWith('brain_layout:')).forEach(k => localStorage.removeItem(k));
+          localStorage.setItem(layoutKey(), payload); } catch {}
+      }
+      /* poda: solo guardamos las 3 disposiciones más recientes */
+      const keys = Object.keys(localStorage).filter(k => k.startsWith('brain_layout:'));
+      if (keys.length > 3) keys.slice(0, keys.length - 3).forEach(k => localStorage.removeItem(k));
+    } catch {}
+  }
+  function physicsStep(){
+    alpha*=0.994; const REP=46*(SPREAD/140);
+    /* v90 ⚡ ULTRA-RÁPIDO: repulsión por REJILLA ESPACIAL — solo pares
+       vecinos (O(n·k) en vez de O(n²)); mismas fórmulas; la gravedad al
+       centro compensa el largo alcance. 1500 neuronas vuelan. */
+    {
+      const CELL = Math.max(150, SPREAD*0.95), grid = new Map(); /* v93: el alcance crece con la separación */
+      for (let i=0;i<nodes.length;i++){ const n=nodes[i];
+        const key=((n.x/CELL)|0)+'_'+((n.y/CELL)|0);
+        let b=grid.get(key); if(!b){ b=[]; grid.set(key,b); } b.push(i); }
+      for (let i=0;i<nodes.length;i++){
+        const a=nodes[i], cx=(a.x/CELL)|0, cy=(a.y/CELL)|0;
+        for (let gx=cx-1; gx<=cx+1; gx++) for (let gy=cy-1; gy<=cy+1; gy++){
+          const bucket=grid.get(gx+'_'+gy); if(!bucket) continue;
+          for (let bi=0; bi<bucket.length; bi++){
+            const j=bucket[bi]; if (j<=i) continue;
+            const b=nodes[j]; let dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy; if (d2<1)d2=1;
+            if (d2 > CELL*CELL*2.25) continue;
+            /* v92: la distancia mínima respeta el ANCHO DE LA ETIQUETA */
+            const minDist=(erOf(a)+erOf(b))*0.62; const f=((a.r+b.r)*REP)/d2; const d=Math.sqrt(d2); const fx=dx/d*f, fy=dy/d*f;
+            a.vx-=fx; a.vy-=fy; b.vx+=fx; b.vy+=fy;
+            if (d<minDist){ const push=(minDist-d)*0.55; a.vx-=(dx/d)*push; a.vy-=(dy/d)*push; b.vx+=(dx/d)*push; b.vy+=(dy/d)*push; }
+          }
+        }
+      }
+    }
+    for (const l of links){
+      const a=nodes[l.s], b=nodes[l.t]; let dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const desired = SPREAD + 30/Math.max(1,l.w); const f=(d-desired)*0.015*Math.min(2,l.w); const fx=dx/d*f, fy=dy/d*f;
+      a.vx+=fx; a.vy+=fy; b.vx-=fx; b.vy-=fy;
+    }
+    for (const n of nodes){
+      if (n.fx==null){ n.vx+=(w/2-n.x)*0.0015; n.vy+=(h/2-n.y)*0.0015; n.vx*=0.82; n.vy*=0.82; n.x+=n.vx*alpha; n.y+=n.vy*alpha; }
+      else { n.x=n.fx; n.y=n.fy; n.vx=n.vy=0; }
+    }
+  }
+  function paintNow(){
+    for (let i=0;i<nodes.length;i++) nodeEls[i].setAttribute('transform',`translate(${nodes[i].x},${nodes[i].y})`);
+    for (let i=0;i<links.length;i++){ const a=nodes[links[i].s], b=nodes[links[i].t], el=linkEls[i];
+      el.setAttribute('x1',a.x); el.setAttribute('y1',a.y); el.setAttribute('x2',b.x); el.setAttribute('y2',b.y); }
+  }
+  function tick(){
+    iter++; physicsStep(); paintNow();
+    if (alpha>0.015) sim=requestAnimationFrame(tick);
+    else saveLayout(); /* se asentó → memorizar la disposición */
+  }
+  /* arranque v92: o restaurado (quieto) o asentado ANTES de pintar */
+  if (settled) {
+    alpha=0.05; paintNow(); saveLayout._skip=true;
+  } else {
+    for (let k=0;k<240;k++){ physicsStep(); if (alpha<0.12) alpha=0.12; }
+    alpha=0.22; paintNow();
+    sim=requestAnimationFrame(tick);
+  }
+  renderGraph._restart = () => { alpha=0.7; iter=0; if (sim) cancelAnimationFrame(sim); sim=requestAnimationFrame(tick); };
+  renderGraph._idx=idx; renderGraph._links=links; renderGraph._linkEls=linkEls; renderGraph._nodeEls=nodeEls;
+}
+function mix(a,b,t){ const pa=a.match(/\w\w/g).map(x=>parseInt(x,16)); const pb=b.match(/\w\w/g).map(x=>parseInt(x,16));
+  return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join(''); }
+function filesForKeyword(kw){
+  if (!brain?.files) return [];
+  return Object.entries(brain.files).filter(([_,info])=>(info.keywords||[]).includes(kw)).map(([p,info])=>({path:p,when:info.when}));
+}
+
+let _selKw = null;
+async function selectNode(kw){
+  _selKw = kw;
+  document.querySelectorAll('.node').forEach(g => g.classList.toggle('sel', g.dataset.id===kw));
+  const ki = renderGraph._idx?.get(kw);
+  if (renderGraph._linkEls) renderGraph._links.forEach((l,i) => renderGraph._linkEls[i].classList.toggle('hl', l.s===ki || l.t===ki));
+  const node = brain.nodes.find(n=>n.id===kw);
+  const typeLbl = node?.t==='tag' ? ' <small style="color:#c084fc">#tag</small>' : node?.t==='wl' ? ' <small style="color:#67c9ff">[[wikilink]]</small>' : '';
+  $('#selTitle').innerHTML = BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-tag"/></svg> ' + escapeHtml(kw) + typeLbl + (node?.pin?'<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-pin"/></svg>':''));
+  $('#selInfo').innerHTML = BytgonEmoji.html(`<div class="stat"><span>Frecuencia / peso</span><b>${node?.value||0}</b></div>`);
+  $('#selInfo').className = '';
+  // v47.0 — acciones de administración de la neurona (solo keywords normales)
+  const sa = $('#selActions');
+  if (node && !node.t){ sa.style.display='flex'; BytgonEmoji.setText($('#pinKw'), node.pin ? '📌 Quitar' : '📌 Fijar'); }
+  else sa.style.display='none';
+  $('#occList').textContent = 'Cargando…';
+  try{
+    /* v97 ⚡: cada clic ABORTA la petición anterior — clicar varias
+       keywords seguidas ya no apila escaneos en el servidor */
+    if (selectNode._abort) { try { selectNode._abort.abort(); } catch {} }
+    selectNode._abort = new AbortController();
+    const r = await authedFetch('/api/admin-memory?action=occurrences&kw='+encodeURIComponent(kw), { signal: selectNode._abort.signal });
+    const d = await r.json(); const hits = d.hits||[];
+    if (d.partial) { /* presupuesto del servidor agotado: se muestra lo hallado */ }
+    if (!hits.length){ $('#occList').className='empty'; $('#occList').textContent='Sin ocurrencias.'; return; }
+    $('#occList').className='';
+    $('#occList').innerHTML = BytgonEmoji.html(hits.map((h,i) => `
+      <div class="occ" data-i="${i}">
+        <div class="path"><span class="line">L${h.line||1}</span>${escapeHtml(h.path)}</div>
+        <div class="when">${h.when?formatWhen(h.when):''} · ${h.count||1}×</div>
+        <div class="snip">…${escapeHtml(h.snippet)}…</div>
+      </div>`).join(''));
+    if (d.partial) $('#occList').insertAdjacentHTML('beforeend','<div class="empty" style="padding:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-timer"/></svg> búsqueda en vivo recortada (presupuesto de velocidad) — esto es lo hallado a tiempo</div>');
+    $('#occList').querySelectorAll('.occ').forEach((el,i) => el.onclick = () => openFile(hits[i].path, hits[i].line));
+  } catch(e){
+    if (e && e.name === 'AbortError') return; /* v97: clic más nuevo manda */
+    BytgonEmoji.setText($('#occList'),'Error: '+e.message);
+  }
+}
+function escapeHtml(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* v47.0 — operaciones de config del cerebro (pin / ban / alias) */
+async function brainConfigOp(op, word, extra={}){
+  const r = await authedFetch('/api/admin-memory?action=config',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ op, word, ...extra })});
+  if (!r.ok){ toast('Error: '+await r.text(),'err'); return null; }
+  return (await r.json()).config;
+}
+$('#pinKw').onclick = async () => {
+  if (!_selKw) return;
+  const node = brain.nodes.find(n=>n.id===_selKw);
+  const cfg = await brainConfigOp(node?.pin?'unpin':'pin', _selKw);
+  if (cfg){ toast(node?.pin?'Fijado quitado':'📌 Fijada'); await reloadBrainKeepView(); }
+};
+$('#banKw').onclick = async () => {
+  if (!_selKw) return;
+  if (!confirm('¿Ignorar "'+_selKw+'" en el cerebro? (se puede revertir en config)')) return;
+  const cfg = await brainConfigOp('ban', _selKw);
+  if (cfg){ toast('🚫 Ignorada'); await reloadBrainKeepView(); }
+};
+$('#aliasKw').onclick = async () => {
+  if (!_selKw) return;
+  const to = prompt('Fusionar "'+_selKw+'" dentro de la keyword:', '');
+  if (!to) return;
+  const cfg = await brainConfigOp('alias', _selKw, { to: to.trim().toLowerCase() });
+  if (cfg){ toast('✏️ Alias: '+_selKw+' → '+to); await reloadBrainKeepView(); }
+};
+async function reloadBrainKeepView(){
+  const n = ($('#nodeCount')||{}).value || 400;
+  try { const r = await authedFetch('/api/admin-memory?action=brain&nodes='+n); if (r.ok){ const d=await r.json(); if(d.nodes){ brain=d; renderStats(brain); renderTopList(); renderGraph(); } } } catch {}
+}
+function formatWhen(w){ if (typeof w==='number') return new Date(w).toLocaleString();
+  if (/^\d{4}-\d{2}-\d{2}/.test(w)) return new Date(w).toLocaleString(); return w; }
+
+/* ============ LIVE ACTIVITY ============ */
+function startActivityLoop(){
+  if (_activityTimer) clearInterval(_activityTimer);
+  pollActivity();
+  _activityTimer = setInterval(pollActivity, 5000);
+}
+async function pollActivity(){
+  try {
+    const r = await authedFetch('/api/admin-memory?action=activity');
+    if (!r.ok) return;
+    const a = await r.json();
+    // Highlight live keywords on the graph
+    document.querySelectorAll('.node').forEach(g => g.classList.remove('live'));
+    const els = renderGraph._nodeEls || [];
+    const idx = renderGraph._idx;
+    if (idx) for (const k of (a.keywords||[])) { const i = idx.get(k); if (i!=null && els[i]) els[i].classList.add('live'); }
+    // Render the live pulse list
+    const parts = [];
+    if (a.heartbeat) parts.push(`<div class="live-evt"><div class="t">heartbeat</div><b>${new Date(a.heartbeat).toLocaleTimeString()}</b></div>`);
+    for (const t of (a.ticks||[]).slice(0,6)) {
+      parts.push(`<div class="live-evt"><div class="t">${new Date(t.at||t.ts||Date.now()).toLocaleTimeString()}</div>${escapeHtml(t.task||t.name||t.id||'tick')} <small style="color:var(--muted)">${escapeHtml((t.status||'')+'')}</small></div>`);
+    }
+    if (a.last_conv?.last?.length) {
+      const m = a.last_conv.last[a.last_conv.last.length-1];
+      parts.push(`<div class="live-evt"><div class="t">conv · ${escapeHtml(a.last_conv.path)}</div><span class="r">${escapeHtml(m.role)}</span>${escapeHtml(m.text)}</div>`);
+    }
+    if (parts.length) { $('#liveList').className=''; $('#liveList').innerHTML = BytgonEmoji.html(parts.join('')); }
+  } catch {}
+}
+
+/* ============ FILE MODAL (Visual editor: CodeMirror / EasyMDE) ============ */
+let fmSha=null, fmPath=null, fmEditor=null, fmEditorKind=null;
+function pickModeFor(path){
+  const ext = (path.split('.').pop()||'').toLowerCase();
+  if (['md','markdown','txt'].includes(ext)) return { kind:'easymde', label:'Word (Markdown)' };
+  const map = { js:'javascript', mjs:'javascript', ts:'javascript', tsx:'javascript', jsx:'javascript',
+    json:'application/json', html:'htmlmixed', htm:'htmlmixed', xml:'xml', css:'css', yml:'yaml', yaml:'yaml' };
+  return { kind:'codemirror', mode: map[ext] || 'javascript', label:'Sublime ('+(map[ext]||'text')+')' };
+}
+function destroyEditor(){
+  if (fmEditor){
+    try { if (fmEditorKind==='easymde') fmEditor.toTextArea(); else fmEditor.toTextArea?.(); } catch {}
+    fmEditor = null; fmEditorKind = null;
+  }
+  $('#fmHost').innerHTML = '';
+}
+function mountEditor(path, content){
+  destroyEditor();
+  const m = pickModeFor(path);
+  BytgonEmoji.setText($('#fmMode'), m.label);
+  fmEditorKind = m.kind;
+  if (m.kind === 'easymde') {
+    const ta = document.createElement('textarea');
+    $('#fmHost').appendChild(ta);
+    ta.value = content;
+    fmEditor = new EasyMDE({ element: ta, autofocus:true, spellChecker:false,
+      status:['lines','words','cursor'], minHeight:'300px', maxHeight:'100%',
+      toolbar:['bold','italic','heading','|','quote','unordered-list','ordered-list','|','link','image','code','table','|','preview','side-by-side','fullscreen','|','guide'] });
+  } else {
+    const ta = document.createElement('textarea');
+    $('#fmHost').appendChild(ta);
+    ta.value = content;
+    fmEditor = CodeMirror.fromTextArea(ta, {
+      mode: m.mode, theme:'dracula', lineNumbers:true, matchBrackets:true,
+      autoCloseBrackets:true, indentUnit:2, tabSize:2, lineWrapping:true,
+      extraKeys:{ 'Ctrl-S': cm => $('#fmSave').click(), 'Cmd-S': cm => $('#fmSave').click(),
+        'Ctrl-F':'findPersistent','Cmd-F':'findPersistent' }
+    });
+    setTimeout(()=>fmEditor.refresh(), 30);
+  }
+}
+function getEditorValue(){
+  if (!fmEditor) return '';
+  if (fmEditorKind==='easymde') return fmEditor.value();
+  return fmEditor.getValue();
+}
+function scrollEditorToLine(line){
+  if (!fmEditor) return;
+  if (fmEditorKind==='codemirror') {
+    fmEditor.setCursor({ line: Math.max(0,line-1), ch:0 });
+    fmEditor.scrollIntoView({ line: Math.max(0,line-1), ch:0 }, 100);
+    fmEditor.focus();
+  }
+  // For EasyMDE markdown the line concept is fuzzy; just focus.
+}
+
+let fmSrc = 'repo';
+async function openFile(path, line=1){
+  fmPath = path;
+  BytgonEmoji.setText($('#fmPath'), path);
+  $('#fileModal').classList.add('show');
+  $('#fmHost').innerHTML = '<div class="empty" style="padding:30px">Cargando…</div>';
+  const [fr, kr, br] = await Promise.all([
+    authedFetch('/api/admin-memory?action=file&path='+encodeURIComponent(path)),
+    authedFetch('/api/admin-memory?action=keywords_of&path='+encodeURIComponent(path)),
+    authedFetch('/api/admin-memory?action=backlinks&path='+encodeURIComponent(path))
+  ]);
+  const fd = await fr.json(); if (!fr.ok) { toast('Error: '+(fd.error||''),'err'); return; }
+  fmSha = fd.sha; fmSrc = fd.src || 'repo';
+  $('#fmPath').innerHTML = BytgonEmoji.html(escapeHtml(path) + (fmSrc==='vps' ? ' <span style="color:#6ee7a0;font-size:11px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-monitor"/></svg> VPS (disco local)</span>' : ''));
+  mountEditor(path, fd.content || '');
+  setTimeout(()=>scrollEditorToLine(line), 100);
+  const kd = await kr.json();
+  $('#fmKws').innerHTML = BytgonEmoji.html((kd.keywords||[]).map(k => `<span class="kw" data-k="${k}">${k}</span>`).join('') || '<span class="empty">—</span>');
+  $('#fmKws').querySelectorAll('.kw').forEach(el => el.onclick = () => { closeModal(); selectNode(el.dataset.k); });
+  const bd = await br.json();
+  const blHtml = (bd.backlinks||[]).map(b => `<span class="bl" data-p="${b.path}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-corner-down-right"/></svg> ${b.path} <small style="color:var(--muted)">(${b.count})</small></span>`).join('');
+  const wlHtml = (bd.wikilink_refs||[]).map(pth => `<span class="bl" data-p="${pth}" style="border-color:#2563eb">[[↳]] ${pth}</span>`).join('');
+  $('#fmBacklinks').innerHTML = BytgonEmoji.html((blHtml+wlHtml) || '<span class="empty">Sin backlinks</span>');
+  $('#fmBacklinks').querySelectorAll('.bl').forEach(el => el.onclick = () => openFile(el.dataset.p, 1));
+}
+$('#fmClose').onclick = () => closeModal();
+$('#fileModal').onclick = e => { if (e.target.id==='fileModal') closeModal(); };
+function closeModal(){ $('#fileModal').classList.remove('show'); destroyEditor(); fmSha=null; fmPath=null; }
+$('#fmGoto').onclick = () => { const n = parseInt(prompt('Línea:','1'),10); if (n>0) scrollEditorToLine(n); };
+/* v97→v99 — 🔎 buscador de COINCIDENCIAS: el diálogo de CodeMirror no
+   dejaba escribir en tu entorno → ahora es una MINI-BARRA PROPIA con un
+   input real (siempre escribible), contador de coincidencias, ↑/↓,
+   Enter=siguiente, Shift+Enter=anterior, Esc=cerrar. Usa el motor
+   SearchCursor ya cargado y sirve en AMBOS editores. */
+function fmCmInst(){ return fmEditorKind === 'codemirror' ? fmEditor : (fmEditor && fmEditor.codemirror); }
+function fmEnsureFindBar(){
+  let b = document.getElementById('fmFindBar');
+  if (b) return b;
+  const host = document.querySelector('#fileModal .modal');
+  host.style.position = 'relative';
+  b = document.createElement('div'); b.id = 'fmFindBar';
+  b.style.cssText = 'display:none;gap:6px;align-items:center;position:absolute;right:14px;top:50px;z-index:30;background:var(--panel);border:1px solid #93c5fd;border-radius:10px;padding:6px 8px;box-shadow:0 12px 32px rgba(15,43,82,.28)';
+  b.innerHTML = '<input placeholder="Buscar en el archivo…" style="width:210px;padding:6px 8px">'+
+    '<span id="fmFindN" style="font-size:11px;color:var(--muted);min-width:44px;text-align:center">—</span>'+
+    '<button class="btn ghost" data-d="-1" title="Anterior (Shift+Enter)" style="padding:4px 8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-up"/></svg></button>'+
+    '<button class="btn ghost" data-d="1" title="Siguiente (Enter)" style="padding:4px 8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-arrow-down"/></svg></button>'+
+    '<button class="btn ghost" id="fmFindX" title="Cerrar (Esc)" style="padding:4px 8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button>';
+  host.appendChild(b);
+  const inp = b.querySelector('input'), nEl = b.querySelector('#fmFindN');
+  function count(q){
+    try { const cm = fmCmInst(); if (!cm || !q) { nEl.textContent = '—'; return; }
+      let c = 0, cur = cm.getSearchCursor(q, { line: 0, ch: 0 }, true);
+      while (cur.findNext() && c < 999) c++;
+      BytgonEmoji.setText(nEl, c ? ('×' + c) : '0');
+    } catch { nEl.textContent = '—'; }
+  }
+  function go(dir){
+    try {
+      const cm = fmCmInst(), q = inp.value;
+      if (!cm) { toast('El editor aún no está listo', 'warn'); return; }
+      if (!q) return;
+      const from = cm.getCursor(dir > 0 ? 'to' : 'from');
+      let cur = cm.getSearchCursor(q, from, true);
+      let ok = dir > 0 ? cur.findNext() : cur.findPrevious();
+      if (!ok) { /* envolver al principio/final */
+        cur = cm.getSearchCursor(q, dir > 0 ? { line: 0, ch: 0 } : { line: cm.lastLine(), ch: cm.getLine(cm.lastLine()).length }, true);
+        ok = dir > 0 ? cur.findNext() : cur.findPrevious();
+      }
+      if (ok) { cm.setSelection(cur.from(), cur.to()); cm.scrollIntoView({ from: cur.from(), to: cur.to() }, 80); }
+      else nEl.textContent = '0';
+      inp.focus();
+    } catch (e) { toast('Buscar: ' + e.message, 'warn'); }
+  }
+  inp.addEventListener('input', () => { clearTimeout(inp._t); inp._t = setTimeout(() => count(inp.value), 200); });
+  inp.addEventListener('keydown', e => {
+    e.stopPropagation(); /* que ni Esc-foco ni Ctrl+O del cerebro interfieran */
+    if (e.key === 'Enter') { e.preventDefault(); go(e.shiftKey ? -1 : 1); }
+    else if (e.key === 'Escape') { b.style.display = 'none'; }
+  });
+  b.querySelectorAll('[data-d]').forEach(x => x.onclick = () => go(+x.dataset.d));
+  b.querySelector('#fmFindX').onclick = () => { b.style.display = 'none'; };
+  return b;
+}
+$('#fmFind').onclick = () => {
+  try {
+    const b = fmEnsureFindBar();
+    const open = b.style.display === 'none' || !b.style.display;
+    b.style.display = open ? 'flex' : 'none';
+    if (open) { const i = b.querySelector('input'); setTimeout(() => { i.focus(); i.select(); }, 30); }
+  } catch (e) { toast('Buscador: ' + e.message, 'warn'); }
+};
+$('#fmSave').onclick = async () => {
+  if (!fmPath) return;
+  const content = getEditorValue();
+  const payload = fmSrc==='vps' ? { path: fmPath, content, src:'vps' } : { path: fmPath, content, sha: fmSha };
+  const r = await authedFetch('/api/admin-memory?action=file', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+  if (r.ok){ const d = await r.json(); if(d.sha) fmSha = d.sha; toast(fmSrc==='vps'?'Guardado en VPS ✓':'Guardado ✓'); } else { toast('Error: '+await r.text(),'err'); }
+};
+
+/* ============ IDENTITY ============ */
+async function loadIdentity(){
+  const r = await authedFetch('/api/admin-memory?action=identity'); const d = await r.json();
+  const id = d.identity || {};
+  $('#idName').value=id.name||''; $('#idPurpose').value=id.purpose||''; $('#idPersonality').value=id.personality||'';
+  $('#idModeDefault').value=id.modes?.default||''; $('#idModeFocus').value=id.modes?.focus||''; $('#idModeTeach').value=id.modes?.teach||'';
+  $('#idRules').value=(id.memory_rules||[]).join('\n');
+  BytgonEmoji.setText($('#idWho'), id._updatedAt ? ('Actualizado: '+new Date(id._updatedAt).toLocaleString()+' por '+(id._updatedBy||'')) : '');
+}
+$('#reloadIdentity').onclick = loadIdentity;
+$('#saveIdentity').onclick = async () => {
+  const identity = { name:$('#idName').value.trim(), purpose:$('#idPurpose').value.trim(), personality:$('#idPersonality').value.trim(),
+    modes:{ default:$('#idModeDefault').value.trim(), focus:$('#idModeFocus').value.trim(), teach:$('#idModeTeach').value.trim() },
+    memory_rules:$('#idRules').value.split('\n').map(s=>s.trim()).filter(Boolean) };
+  const r = await authedFetch('/api/admin-memory?action=identity',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({identity})});
+  if (r.ok){ toast('Identidad guardada ✓'); loadIdentity(); } else toast('Error: '+await r.text(),'err');
+};
+
+/* ============ KNOWLEDGE ============ */
+async function loadKnowledge(){
+  const r = await authedFetch('/api/admin-memory?action=knowledge'); const d = await r.json();
+  const items = d.items||[];
+  if (!items.length){ $('#knList').className='empty'; $('#knList').textContent='Aún no hay archivos.'; return; }
+  $('#knList').className='';
+  $('#knList').innerHTML = BytgonEmoji.html(items.map(it => `<div class="kn">
+    <span class="n"><a href="${it.url}" target="_blank">${it.name}</a></span>
+    <span style="color:var(--muted);font-size:11px">${it.size||0} B · ${it.type}</span>
+    <button data-p="${it.path}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></div>`).join(''));
+  $('#knList').querySelectorAll('button[data-p]').forEach(b => b.onclick = async () => {
+    if (!confirm('¿Borrar '+b.dataset.p+'?')) return;
+    const rr = await authedFetch('/api/admin-memory?action=knowledge&path='+encodeURIComponent(b.dataset.p),{ method:'DELETE'});
+    if (rr.ok){ toast('Borrado ✓'); loadKnowledge(); } else toast('Error','err');
+  });
+}
+$('#knUpload').onclick = async () => {
+  const f = $('#knFile').files[0]; if (!f){ toast('Selecciona archivo','err'); return; }
+  if (f.size > 2*1024*1024){ toast('Máximo 2MB','err'); return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const r = await authedFetch('/api/admin-memory?action=ingest',{ method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name:f.name, kind:'file', content: reader.result })});
+    if (r.ok){ toast('Subido ✓'); loadKnowledge(); } else toast('Error: '+await r.text(),'err');
+  }; reader.readAsDataURL(f);
+};
+async function addLinkOrVideo(kind){
+  const name=$('#knTitle').value.trim(), url=$('#knUrl').value.trim(), note=$('#knNote').value.trim();
+  if (!name||!url){ toast('Falta título o URL','err'); return; }
+  const r = await authedFetch('/api/admin-memory?action=ingest',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ name:name+'.link', kind, url, note })});
+  if (r.ok){ toast(kind==='video'?'Vídeo ✓':'Enlace ✓'); $('#knTitle').value=$('#knUrl').value=$('#knNote').value=''; loadKnowledge(); }
+  else toast('Error','err');
+}
+$('#knAddLink').onclick = () => addLinkOrVideo('url');
+$('#knAddVideo').onclick = () => addLinkOrVideo('video');
+
+/* ============ v47.0 — NOTAS DEL CEREBRO (memory/notes/*.md) ============ */
+async function loadNotes(){
+  try {
+    const r = await authedFetch('/api/admin-memory?action=notes');
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    const notes = d.notes||[];
+    if (!notes.length){ $('#noteList').className='empty'; $('#noteList').textContent='Aún no hay notas. Crea la primera arriba.'; return; }
+    $('#noteList').className='';
+    $('#noteList').innerHTML = BytgonEmoji.html(notes.map(n => {
+      const short = n.path.replace('memory/notes/','').replace(/\.md$/,'');
+      return `<div class="kn"><span class="n"><a href="#" data-open="${n.path}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-notebook-pen"/></svg> ${escapeHtml(short)}</a></span>
+        <span style="color:var(--muted);font-size:11px">${n.when?formatWhen(n.when):''}</span>
+        <button data-del="${n.path}"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-x"/></svg></button></div>`;
+    }).join(''));
+    $('#noteList').querySelectorAll('a[data-open]').forEach(a => a.onclick = (e)=>{ e.preventDefault(); openFile(a.dataset.open, 1); });
+    $('#noteList').querySelectorAll('button[data-del]').forEach(b => b.onclick = async () => {
+      if (!confirm('¿Borrar la nota '+b.dataset.del+'?')) return;
+      const rr = await authedFetch('/api/admin-memory?action=note&path='+encodeURIComponent(b.dataset.del),{method:'DELETE'});
+      if (rr.ok){ toast('Nota borrada ✓'); loadNotes(); } else toast('Error','err');
+    });
+  } catch(e){ $('#noteList').className='empty'; $('#noteList').innerHTML=BytgonEmoji.html('<span style="color:var(--err)">Error: '+escapeHtml(e.message)+'</span>'); }
+}
+$('#noteSave').onclick = async () => {
+  const title = $('#noteTitle').value.trim();
+  const content = $('#noteBody').value.trim();
+  if (!title){ toast('Ponle un título a la nota','err'); return; }
+  const r = await authedFetch('/api/admin-memory?action=note',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ title, content })});
+  if (r.ok){ toast('Nota guardada ✓ — se indexará en el cerebro'); $('#noteTitle').value=''; $('#noteBody').value=''; loadNotes(); }
+  else toast('Error: '+await r.text(),'err');
+};
+
+/* ============ MEMORY 4 LAYERS ============ */
+async function loadLayers(){
+  $('#layGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">Cargando…</div>';
+  try {
+    const r = await authedFetch('/api/admin-memory-layers?action=layers');
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    const s = d.stats;
+    $('#layGrid').innerHTML = BytgonEmoji.html(`
+      <div class="lay-tile"><div class="num">${s.working}</div><div class="lbl">Working (sesión)</div></div>
+      <div class="lay-tile"><div class="num">${s.episodic}</div><div class="lbl">Episodic (chunks)</div></div>
+      <div class="lay-tile"><div class="num">${s.semantic_nodes}</div><div class="lbl">Semantic (nodos)</div></div>
+      <div class="lay-tile"><div class="num">${s.skills}</div><div class="lbl">Skills</div></div>`);
+    $('#epList').className = d.recent_episodic.length ? '' : 'empty';
+    $('#epList').innerHTML = BytgonEmoji.html(d.recent_episodic.length
+      ? d.recent_episodic.map(e => {
+          const imp = e.imp||e.meta?.importance||2;
+          const stars = '★'.repeat(imp)+'☆'.repeat(5-imp);
+          const badges = `<span title="importancia" style="color:#f59e0b">${stars}</span>${e.pin?' 📌':''}${e.rc?` <span title="veces evocado" style="color:var(--muted)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-rotate-ccw"/></svg>${e.rc}</span>`:''}`;
+          return `<div class="hit"><div class="meta"><span>${e.id} ${badges}</span><span>${new Date(e.ts).toLocaleString()}</span></div><div class="txt">${escapeHtml(e.text)}</div><div style="margin-top:4px"><button class="btn ghost epFgt" data-id="${e.id}" style="padding:2px 6px;font-size:10px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-trash-2"/></svg> olvidar</button></div></div>`;
+        }).join('')
+      : 'Sin episodios aún.');
+    $('#epList').querySelectorAll('.epFgt').forEach(b => b.onclick = async () => {
+      if (!confirm('¿Olvidar este episodio?')) return;
+      const rr = await authedFetch('/api/admin-memory-layers?action=forget&layer=episodic&id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});
+      if (rr.ok){ toast('Olvidado ✓'); loadLayers(); } else toast('Error','err');
+    });
+    $('#skList').className = d.skills.length ? '' : 'empty';
+    $('#skList').innerHTML = BytgonEmoji.html(d.skills.length
+      ? d.skills.map(s => `<div class="hit"><div class="meta"><span>${s.name}</span><span>${new Date(s.ts).toLocaleString()}</span></div><div class="txt">${escapeHtml((s.steps||[]).join('\n'))}</div></div>`).join('')
+      : 'Sin skills aún.');
+  } catch(e){ $('#layGrid').innerHTML = BytgonEmoji.html('<div class="empty" style="grid-column:1/-1;color:var(--err)">Error: '+e.message+'</div>'); }
+}
+$('#remBtn').onclick = async () => {
+  const text = $('#remText').value.trim(); if (!text) return;
+  const layer = $('#remLayer').value;
+  const meta = { importance: parseInt($('#remImp').value,10)||2, pinned: $('#remPin').checked };
+  const r = await authedFetch('/api/admin-memory-layers?action=remember',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ layer, text, meta })});
+  if (r.ok){ toast('Guardado en '+layer+' ✓'); $('#remText').value=''; $('#remPin').checked=false; loadLayers(); } else toast('Error: '+await r.text(),'err');
+};
+$('#dreamBtn').onclick = async () => {
+  const r = await authedFetch('/api/admin-memory-layers?action=dream',{ method:'POST' });
+  if (r.ok){ toast('Consolidación REM ✓'); loadLayers(); } else toast('Error','err');
+};
+$('#reflectBtn').onclick = async () => {
+  $('#reflectBtn').disabled = true; BytgonEmoji.setText($('#reflectBtn'), '🌙 Reflexionando…');
+  try {
+    const r = await authedFetch('/api/admin-memory-layers?action=reflect',{ method:'POST' });
+    if (r.ok){ const d = await r.json(); toast(`🌙 Reflexión: ${d.deduped||0} duplicados fusionados, ${d.promoted_facts||0} hechos aprendidos`); loadLayers(); }
+    else toast('Error: '+await r.text(),'err');
+  } finally { $('#reflectBtn').disabled=false; BytgonEmoji.setText($('#reflectBtn'),'🌙 Reflexionar'); }
+};
+$('#recallBtn').onclick = async () => {
+  const q = $('#recallQ').value.trim(); if (!q) return;
+  const layer = $('#recallLayer').value;
+  const touch = $('#recallTouch').checked ? '&touch=1' : '';
+  $('#recallOut').innerHTML = '<div class="empty">Buscando…</div>';
+  const r = await authedFetch('/api/admin-memory-layers?action=recall&q='+encodeURIComponent(q)+'&layer='+layer+'&k=10'+touch);
+  if (!r.ok){ $('#recallOut').innerHTML = BytgonEmoji.html('<div class="empty" style="color:var(--err)">'+(await r.text())+'</div>'); return; }
+  const d = await r.json();
+  if (!d.hits.length){ $('#recallOut').innerHTML = '<div class="empty">Sin resultados.</div>'; return; }
+  $('#recallOut').innerHTML = BytgonEmoji.html(d.hits.map(h => {
+    const extra = h.layer==='episodic' ? `${h.pin?' 📌':''}${h.imp?` <span style="color:#f59e0b">${'★'.repeat(h.imp)}</span>`:''}${h.rc?` ↺${h.rc}`:''}` : '';
+    return `<div class="hit">
+      <div class="meta"><span><span class="badge ${h.layer}">${h.layer}</span>${(h.score*100).toFixed(1)}%${extra}</span><span>${h.ts?new Date(h.ts).toLocaleString():''}</span></div>
+      <div class="txt">${escapeHtml(h.text)}</div></div>`;
+  }).join(''));
+};
+
+window.addEventListener('resize', () => { if (brain) renderGraph(); });
+</script>
+
+<!-- v38.3 sync+search -->
+<script src="assets/repo-search.js?v=182" defer></script>
+<script id="brain90">
+/* ═══════════════════════════════════════════════════════════════════════
+   ✦ v90 — GRAN UPDATE del Cerebro: notas enlazadas
+   · 🗂 Temas por clusters (union-find sobre las sinapsis) · 🔗 parejas
+     recurrentes · 🗣 recurrentes en chats · 🕘 recientes · ⌘O conmutador
+     borroso repo+VPS · sinapsis vivas azules que FLUYEN en los pulsos
+     del agente · etiquetas ocultas al alejar (vuelo ligero) · 🌿 Árbol
+     VPS en tiempo real con feed de cambios (20s, coste mínimo).
+   Todo por envoltura (renderTopList/pollActivity/openFile) — el motor
+   original intacto. try/catch total.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){ 'use strict';
+try{
+  var esc90 = s => String(s==null?'':s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  var CLUS_COLORS=['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2','#c026d3','#4d7c0f'];
+  var clusSel=-1, nodeClus=new Map();
+
+  /* ---- 🗂 TEMAS (clusters por union-find) + 🔗 parejas + 🗣 chats ---- */
+  function analyze(){
+    try{
+      if(!brain||!brain.nodes||!brain.nodes.length) return;
+      var parent=new Map(); brain.nodes.forEach(function(n){ parent.set(n.id,n.id); });
+      function find(x){ while(parent.get(x)!==x){ parent.set(x,parent.get(parent.get(x))); x=parent.get(x); } return x; }
+      (brain.edges||[]).slice(0,1400).forEach(function(e){ if(!parent.has(e.a)||!parent.has(e.b))return;
+        var ra=find(e.a), rb=find(e.b); if(ra!==rb) parent.set(ra,rb); });
+      var groups=new Map();
+      brain.nodes.forEach(function(n){ var r=find(n.id); var g=groups.get(r); if(!g){ g={members:[],weight:0}; groups.set(r,g); } g.members.push(n); g.weight+=n.value||0; });
+      var clus=[...groups.values()].filter(function(g){ return g.members.length>=3; })
+        .sort(function(a,b){ return b.weight-a.weight; }).slice(0,8);
+      nodeClus=new Map();
+      clus.forEach(function(g,i){ g.members.sort(function(a,b){ return (b.value||0)-(a.value||0); });
+        g.label=g.members[0].id; g.members.forEach(function(n){ nodeClus.set(n.id,i); }); });
+      var el=document.getElementById('clusList');
+      if(el){ el.className='';
+        el.innerHTML=BytgonEmoji.html(clus.map(function(g,i){ return '<div class="clus" data-c="'+i+'"><span class="sw" style="background:'+CLUS_COLORS[i%8]+'"></span><span class="n">'+esc90(g.label)+'</span><span class="c">'+g.members.length+' neuronas</span></div>'; }).join('')||'<div class="empty">aún sin clusters</div>');
+        el.querySelectorAll('.clus').forEach(function(c){ c.onclick=function(){
+          var i=+c.dataset.c; clusSel=(clusSel===i)?-1:i;
+          el.querySelectorAll('.clus').forEach(function(x){ x.classList.toggle('on',+x.dataset.c===clusSel); });
+          document.querySelectorAll('.node').forEach(function(g){
+            g.classList.toggle('fade', !(clusSel<0||nodeClus.get(g.dataset.id)===clusSel)); }); }; }); } /* v93: clase .fade unificada */
+      /* parejas recurrentes = co-ocurrencias top */
+      var pl=document.getElementById('pairList');
+      if(pl){ var pairs=(brain.edges||[]).slice(0,15); pl.className='';
+        pl.innerHTML=BytgonEmoji.html(pairs.map(function(e,i){ return '<div class="pairrow" data-i="'+i+'"><b>'+esc90(e.a)+'</b> + <b>'+esc90(e.b)+'</b><span class="w">'+e.w+'×</span></div>'; }).join('')||'<div class="empty">—</div>');
+        pl.querySelectorAll('.pairrow').forEach(function(r,i){ r.onclick=function(){ try{ selectNode(pairs[i].a); }catch(e){} }; }); }
+      /* recurrentes en chats: neuronas cuyo peso vive en history/ */
+      var cl=document.getElementById('chatRecList');
+      if(cl){ var rows=[];
+        brain.nodes.slice(0,120).forEach(function(n){ var occ=(brain.occurrences||{})[n.id]||[]; if(!occ.length)return;
+          var chat=occ.filter(function(h){ return /^history\//.test(h.path||''); }).length;
+          if(chat>=2 && chat/occ.length>=0.5) rows.push({id:n.id,v:n.value,share:Math.round(chat*100/occ.length)}); });
+        rows=rows.slice(0,10); cl.className='';
+        cl.innerHTML=BytgonEmoji.html(rows.map(function(r){ return '<div class="pairrow" data-k="'+esc90(r.id)+'"><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-message-circle"/></svg> <b>'+esc90(r.id)+'</b><span class="w">'+r.share+'% chats · '+r.v+'</span></div>'; }).join('')||'<div class="empty">aún nada dominante en chats</div>');
+        cl.querySelectorAll('[data-k]').forEach(function(r){ r.onclick=function(){ try{ selectNode(r.dataset.k); }catch(e){} }; }); }
+    }catch(e){}
+  }
+  if(typeof renderTopList==='function'){ var _rtl=renderTopList;
+    renderTopList=function(){ _rtl(); setTimeout(analyze,0); }; }
+
+  /* ---- sinapsis VIVAS: los enlaces de neuronas activas fluyen ---- */
+  if(typeof pollActivity==='function'){ var _pa=pollActivity;
+    pollActivity=async function(){ await _pa();
+      try{
+        var links=renderGraph._links, els=renderGraph._linkEls, idx=renderGraph._idx;
+        if(!links||!els||!idx) return;
+        var liveIdx=new Set();
+        document.querySelectorAll('.node.live').forEach(function(g){ var i=idx.get(g.dataset.id); if(i!=null) liveIdx.add(i); });
+        for(var i=0;i<links.length;i++){ var on=liveIdx.has(links[i].s)||liveIdx.has(links[i].t);
+          if(on!==els[i].classList.contains('flow')) els[i].classList.toggle('flow',on); }
+      }catch(e){} }; }
+
+  /* v94: etiquetas SIEMPRE visibles — el ocultador por zoom se retira */
+
+  /* ---- 🕘 recientes + envoltura de openFile ---- */
+  var RK='brain_recent_v1'; function recs(){ try{ return JSON.parse(localStorage.getItem(RK)||'[]')||[]; }catch(e){ return []; } }
+  function recPaint(){ var el=document.getElementById('recentList'); if(!el)return; var l=recs();
+    el.className=l.length?'':'empty';
+    el.innerHTML=BytgonEmoji.html(l.length? l.map(function(r){ return '<div class="recrow" data-p="'+esc90(r.p)+'">📄 '+esc90(r.p.split('/').pop())+'<span class="t">'+esc90(r.p.split('/').slice(0,-1).join('/'))+'</span></div>'; }).join('') : 'abre un archivo…');
+    el.querySelectorAll('.recrow').forEach(function(x){ x.onclick=function(){ openFile(x.dataset.p,1); }; }); }
+  if(typeof openFile==='function'){ var _of=openFile;
+    openFile=function(path,line){ try{ var l=recs().filter(function(r){ return r.p!==path; }); l.unshift({p:path,t:Date.now()});
+      localStorage.setItem(RK,JSON.stringify(l.slice(0,12))); recPaint(); }catch(e){}
+      return _of(path,line); }; }
+  recPaint();
+
+  /* ---- ⌘O / Ctrl+O conmutador borroso (repo + VPS) ---- */
+  var qsw=document.getElementById('qsw'), qi=document.getElementById('qswInp'), ql=document.getElementById('qswList'), qidx=0, qitems=[];
+  var treePaths=[]; /* lo llena el árbol VPS */
+  function allPaths(){ var s=new Set();
+    try{ Object.keys((brain&&brain.files)||{}).forEach(function(p){ s.add(JSON.stringify([p,'repo'])); }); }catch(e){}
+    treePaths.forEach(function(p){ s.add(JSON.stringify([p,'vps'])); });
+    return [...s].map(function(x){ return JSON.parse(x); }); }
+  function fuzzy(q,p){ q=q.toLowerCase(); p=p.toLowerCase(); var i=0;
+    for(var c of q){ i=p.indexOf(c,i); if(i<0) return -1; i++; }
+    return p.length - q.length + (p.indexOf(q)>=0 ? -50 : 0); }
+  function qpaint(){ var q=qi.value.trim();
+    var all=allPaths(), scored=[];
+    for(var it of all){ if(!q){ scored.push({p:it[0],src:it[1],s:it[0].length}); if(scored.length>200)break; continue; }
+      var s=fuzzy(q,it[0]); if(s>=0) scored.push({p:it[0],src:it[1],s:s}); }
+    scored.sort(function(a,b){ return a.s-b.s; }); qitems=scored.slice(0,14);
+    qidx=Math.max(0,Math.min(qidx,qitems.length-1));
+    ql.innerHTML=BytgonEmoji.html(qitems.map(function(r,i){ return '<div class="qi'+(i===qidx?' on':'')+'" data-i="'+i+'">📄 '+esc90(r.p)+'<span class="src">'+(r.src==='vps'?'🖥️ VPS':'repo')+'</span></div>'; }).join('')||'<div class="qi" style="cursor:default;color:var(--muted)">sin coincidencias…</div>');
+    ql.querySelectorAll('.qi[data-i]').forEach(function(el){ el.onclick=function(){ qgo(+el.dataset.i); };
+      el.onmouseenter=function(){ qidx=+el.dataset.i; qpaint(); }; }); }
+  function qopen(){ qsw.classList.add('on'); qi.value=''; qidx=0; qpaint(); setTimeout(function(){ qi.focus(); },30); }
+  function qclose(){ qsw.classList.remove('on'); }
+  function qgo(i){ var r=qitems[i]; qclose(); if(r) openFile(r.p,1); }
+  qsw.addEventListener('click',function(e){ if(e.target===qsw) qclose(); });
+  qi.addEventListener('input',function(){ qidx=0; qpaint(); });
+  qi.addEventListener('keydown',function(e){ e.stopPropagation();
+    if(e.key==='ArrowDown'){ e.preventDefault(); qidx=Math.min(qidx+1,qitems.length-1); qpaint(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); qidx=Math.max(qidx-1,0); qpaint(); }
+    else if(e.key==='Enter'){ e.preventDefault(); qgo(qidx); }
+    else if(e.key==='Escape'){ qclose(); } });
+  window.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='o'||e.key==='O')){ e.preventDefault(); qsw.classList.contains('on')?qclose():qopen(); } });
+
+  /* ---- 🌿 ÁRBOL VPS EN VIVO (poll 20s solo con la pestaña activa) ---- */
+  var lastTree=null, treeTimer=null, openDirs=new Set(['','api','lib','assets']);
+  function fmtSz(n){ return n>=1048576?(n/1048576).toFixed(1)+'MB':n>=1024?(n/1024).toFixed(1)+'KB':(n||0)+'B'; }
+  function buildTree(list){
+    var root={}; list.forEach(function(f){ if(f.type!=='file') return; /* v93: dirs se derivan de las rutas */
+      var parts=f.path.split('/'); var cur=root;
+      for(var i=0;i<parts.length;i++){ var last=(i===parts.length-1);
+        if(last){ (cur.__f=cur.__f||[]).push({n:parts[i],p:f.path,s:f.size||0,m:f.mtime}); }
+        else { cur=cur[parts[i]]=cur[parts[i]]||{}; } } });
+    return root; }
+  function renderTree(){
+    var el=document.getElementById('treeRoot'); if(!el||!lastTree) return;
+    var q=(document.getElementById('treeFilter').value||'').toLowerCase();
+    function walk(node,prefix){
+      var html='';
+      Object.keys(node).filter(function(k){ return k!=='__f'; }).sort().forEach(function(k){
+        var full=prefix?prefix+'/'+k:k, open=openDirs.has(full)||!!q;
+        html+='<div class="trow" data-d="'+esc90(full)+'"><span class="tw">'+(open?'▾':'▸')+'</span><span class="nm dir"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folder"/></svg> '+esc90(k)+'</span>'+bmBadge(full,true)+'</div>';
+        if(open) html+='<div class="kids">'+walk(node[k],full)+'</div>'; });
+      (node.__f||[]).sort(function(a,b){ return a.n.localeCompare(b.n); }).forEach(function(f){
+        if(q&&f.p.toLowerCase().indexOf(q)<0) return;
+        html+='<div class="trow" data-f="'+esc90(f.p)+'"><span class="tw">·</span><span class="nm">'+esc90(f.n)+'</span>'+bmBadge(f.p,false)+'<span class="sz">'+fmtSz(f.s)+'</span></div>'; });
+      return html; }
+    /* v164 — 🐲 etiqueta del SISTEMA (manifiesto canónico; sin él, nada cambia) */
+    function bmBadge(p,isDir){ try{ if(!window.BytgonManifest) return '';
+      BytgonManifest.injectCss(document);
+      return isDir ? BytgonManifest.badgeForDir(p) : BytgonManifest.badgeHtml(p);
+    }catch(e){ return ''; } }
+    el.className='tnode'; el.innerHTML=BytgonEmoji.html(walk(lastTree.root,'')||'<div class="empty">árbol vacío</div>');
+    el.querySelectorAll('[data-d]').forEach(function(r){ r.onclick=function(){ var d=r.dataset.d;
+      openDirs.has(d)?openDirs.delete(d):openDirs.add(d); renderTree(); }; });
+    el.querySelectorAll('[data-f]').forEach(function(r){ r.onclick=function(){ openFile(r.dataset.f,1); }; });
+    lastTree.hot.forEach(function(p){ var r=el.querySelector('[data-f="'+CSS.escape(p)+'"]'); if(r) r.classList.add('hot'); });
+  }
+  function feedPush(kind,txt){ var f=document.getElementById('treeFeed'); if(!f)return;
+    if(f.classList.contains('empty')){ f.className=''; f.innerHTML=''; }
+    var d=document.createElement('div'); d.className='tv-evt '+kind;
+    d.innerHTML=BytgonEmoji.html('<div class="t">'+new Date().toLocaleTimeString()+'</div>'+esc90(txt));
+    f.insertBefore(d,f.firstChild); while(f.children.length>24) f.removeChild(f.lastChild); }
+  async function loadTree(){
+    var rootEl=document.getElementById('treeRoot');
+    try{
+      var r=await authedFetch('/api/admin-repo?action=local_tree&ref=main&max=8000');
+      var d=await r.json().catch(function(){ return {}; });
+      /* v94: errores VISIBLES — nunca más un árbol vacío sin explicación */
+      if(!r.ok || d.ok===false){
+        if(rootEl){ rootEl.className='empty'; rootEl.innerHTML=BytgonEmoji.html('<svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-triangle-alert"/></svg> El árbol local no respondió: <b>'+esc90(d.error||('HTTP '+r.status))+'</b><br><small>El árbol vive en el VPS (central). Si estás en Vercel/Desktop sin árbol local, esto es normal.</small>'); }
+        return;
+      }
+      /* v93 FIX: local_tree devuelve {items:[{path,type:'dir'|'file'…}]} —
+         antes leíamos d.tree/d.files (vacío) y tratábamos 'dir' como archivo */
+      var list=(d.items||d.tree||d.files||[]).filter(function(f){ return f&&f.path&&!/^(node_modules|\.git)\//.test(f.path); });
+      treePaths=list.filter(function(f){ return f.type==='file'; }).map(function(f){ return f.path; });
+      var byPath=new Map(); list.forEach(function(f){ if(f.type==='file') byPath.set(f.path,{s:f.size||0,m:f.mtime||''}); });
+      var hot=[];
+      if(lastTree&&lastTree.byPath){
+        byPath.forEach(function(v,p){ var old=lastTree.byPath.get(p);
+          if(!old){ hot.push(p); feedPush('new','＋ '+p); }
+          else if(old.m!==v.m||old.s!==v.s){ hot.push(p); feedPush('','✎ '+p+' ('+fmtSz(v.s)+')'); } });
+        lastTree.byPath.forEach(function(v,p){ if(!byPath.has(p)) feedPush('del','🗑 '+p); });
+      }
+      lastTree={ root:buildTree(list), byPath:byPath, hot:hot };
+      var info=document.getElementById('treeInfo');
+      if(info) BytgonEmoji.setText(info,byPath.size+' archivos · '+new Date().toLocaleTimeString());
+      renderTree();
+    }catch(e){}
+  }
+  function treeActive(){ var p=document.querySelector('[data-view="tree"]'); return p&&p.style.display!=='none'; }
+  function treeLoop(){ if(treeTimer) clearInterval(treeTimer);
+    treeTimer=setInterval(function(){ if(treeActive()) loadTree(); },20000); }
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){ if(b.dataset.tab==='tree'&&!lastTree) loadTree(); }); });
+  var tr=document.getElementById('treeReload'); if(tr) tr.onclick=loadTree;
+  var tf=document.getElementById('treeFilter'); if(tf) tf.oninput=function(){ renderTree(); };
+  treeLoop();
+
+  /* sello */
+  try{ var st=document.getElementById('brainStamp');
+    if(st){ BytgonEmoji.setText(st,'✦91 · Notas ⚡');
+      st.title='v91 — CARGA POR CAPAS: caché al instante → «al día» con 0 lecturas si tu central no cambió → re-índice solo en goteo de fondo · editores en defer (no bloquean el pintado) · pulso en capa 4 · + todo v90 (clusters, Ctrl+O, sinapsis azules vivas, física por rejilla, árbol VPS)'; } }catch(e){}
+}catch(e){ try{ console.warn('[brain90]',e); }catch(_){} }
+})();
+</script>
+<script id="brain94">
+/* ═══ v94 — FOCO NEURONAL nivel dios (la cura definitiva) ═══
+   El v93 ponía transición CSS a MILES de nodos/enlaces → tormentas de
+   repintado al hacer foco/zoom (lentitud e incluso cuelgues) y el
+   limpiar-foco saltaba al INICIAR el paneo.
+   Ahora:
+   · La clase 'focusing' va en el CONTENEDOR svg; solo los POCOS vecinos
+     reciben .keep → coste O(grado del nodo), no O(miles). Sin
+     transiciones: apagado instantáneo, cero tormentas.
+   · Zoom y paneo NO rompen el foco (la clase vive en el contenedor).
+   · Limpiar = SOLO clic real en el fondo (mousedown+mouseup sin mover
+     >4px) o Esc — panear jamás lo quita.
+   · Toggle 🔦 en la toolbar: por defecto ON, persistido (brain_focus).
+   try/catch total: si algo falla, el cerebro sigue como si nada. */
+(function(){ 'use strict';
+try{
+  var svg=document.getElementById('graph');
+  var FK='brain_focus_v1';
+  var tgl=document.getElementById('focusTgl');
+  function focusOn(){ return !tgl || tgl.checked; }
+  try{ if(tgl){ var sv=localStorage.getItem(FK); if(sv!==null) tgl.checked = sv==='1';
+    tgl.addEventListener('change',function(){ try{ localStorage.setItem(FK, tgl.checked?'1':''); }catch(e){}
+      if(!tgl.checked) clearFocus(); }); } }catch(e){}
+
+  var kept=[]; /* los pocos elementos con .keep — limpiar es O(pocos) */
+  function clearFocus(){
+    try{ if(svg) svg.classList.remove('focusing');
+      for(var i=0;i<kept.length;i++) kept[i].classList.remove('keep');
+      kept=[]; }catch(e){}
+  }
+  window._brainClearFocus = clearFocus;
+
+  function applyFocus(kw){
+    try{
+      if(!focusOn()||!svg) return;
+      var idx=renderGraph._idx, links=renderGraph._links, lEls=renderGraph._linkEls, nEls=renderGraph._nodeEls;
+      if(!idx||!links||!nEls) return;
+      var ki=idx.get(kw);
+      clearFocus();
+      if(ki==null) return;
+      var keepIdx=new Set([ki]);
+      for(var i=0;i<links.length;i++){ var l=links[i];
+        if(l.s===ki) keepIdx.add(l.t); else if(l.t===ki) keepIdx.add(l.s); }
+      keepIdx.forEach(function(i2){ var g=nEls[i2]; if(g){ g.classList.add('keep'); kept.push(g); } });
+      for(var j=0;j<links.length;j++){ var lj=links[j];
+        if(lj.s===ki||lj.t===ki){ var el=lEls[j]; if(el){ el.classList.add('keep'); kept.push(el); } } }
+      svg.classList.add('focusing');
+    }catch(e){}
+  }
+  if (typeof selectNode === 'function') {
+    var _sel = selectNode;
+    selectNode = async function(kw){ applyFocus(kw); await _sel(kw); };
+  }
+  /* re-pintar el grafo limpia el foco (evita 'focusing' huérfano tras
+     recargas o cambio de nº de neuronas — todo apagado sin .keep) */
+  if (typeof renderGraph === 'function') {
+    var _rg = renderGraph;
+    renderGraph = function(){ clearFocus(); return _rg.apply(this, arguments); };
+  }
+
+  /* limpiar SOLO con clic real en el fondo (no al panear) */
+  if(svg){
+    var down=null;
+    svg.addEventListener('mousedown',function(e){
+      if(e.target===svg || (e.target.tagName==='g' && e.target.parentNode===svg)) down={x:e.clientX,y:e.clientY};
+      else down=null;
+    });
+    window.addEventListener('mouseup',function(e){
+      if(down && Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)<4) clearFocus();
+      down=null;
+    });
+  }
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') clearFocus(); });
+
+  try{
+    var st=document.getElementById('brainStamp');
+    if(st){ BytgonEmoji.setText(st,'✦107 · día/noche');
+      st.title='v107 — el Cerebro SE UNE al ◐ de la casa: Día = identidad neuronal-amarilla, Noche = tinta azul profunda horneada (nb107), latido v106 incluido + todo v94 (foco por contenedor, etiquetas siempre visibles, árbol vivo, respiración)'; }
+  }catch(e){}
+}catch(e){ try{ console.warn('[brain94]',e); }catch(_){} }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "bytgon-browser",
+  "description": "Manual del agente para el 🐲 Bytgon Browser v144 (/browser-lab.html): el navegador propio de la central, del usuario y del agente en armonía. Explica la tool `browser` — op:\"open\" {url,note} navega el navegador del usuario EN VIVO (lo ve abrirse en tiempo real, mismo patrón que el feed de la terminal) y a la vez devuelve el texto/enlaces de la página; op:\"read\" lee en silencio para el agente; op:\"screenshot\" captura con proveedor headless. Motor: api/browser-proxy.js reescribe las páginas con un proxy (funcionan hasta webs que bloquean el embebido), iframe sandbox de origen opaco (la web no ve la sesión del usuario), tickets HMAC y guard anti-SSRF. Aclara la diferencia con el Pixel Companion (navegador REAL con sesiones del usuario) y cuándo usar cada uno frente a web_search/deep_research/http_request. Usar cuando el usuario quiera navegar, ver webs, investigar juntos, mostrar algo de internet o pida abrir/buscar/navegar en su navegador.",
+  "version": "1.0.0",
+  "tags": [
+    "browser",
+    "navegador",
+    "v144",
+    "web",
+    "proxy",
+    "live-mirror",
+    "pestanas",
+    "lector",
+    "captura",
+    "sandbox",
+    "agente-en-armonia",
+    "bytgon"
+  ]
+}

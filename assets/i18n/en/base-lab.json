@@ -1,0 +1,468 @@
+{
+ "_": {
+  "area": "base-lab",
+  "v": 255,
+  "nota": "Base Lab 2 (/base-lab.html, assets/base/app.js) + mensajes de api/base-admin.js y lib/base-core.js. T3 (labs de sistema).",
+  "no": [
+   ".bs-item[data-p] .b > b",
+   "#pjSheet h1",
+   ".bs-item .prev",
+   "#dbList .bs-chips .bs-btn",
+   "#dbCrumbs .bs-btn:not(:first-child)",
+   "#dbCrumbs .bs-pill",
+   ".bs-item[data-f] .b > b"
+  ]
+ },
+ "t": {
+  "Base Lab · Bytgon": "Base Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Base": "Base",
+  "Secciones": "Sections",
+  "Abriendo el Base Lab…": "Opening the Base Lab…",
+  "Proyectos": "Projects",
+  "Guía": "Guide",
+  "Resumen": "Overview",
+  "Usuarios": "Users",
+  "Datos": "Data",
+  "Reglas": "Rules",
+  "Actividad": "Activity",
+  "cualquiera": "anyone",
+  "con sesión": "signed in",
+  "su dueño": "its owner",
+  "uno mismo": "same user",
+  "administradores": "administrators",
+  "nadie": "nobody",
+  "cada uno en su carpeta": "each in their own folder",
+  "No se pudo": "Something went wrong",
+  "No he podido copiar: selecciona el texto y cópialo a mano.": "I couldn't copy it: select the text and copy it manually.",
+  "Tus proyectos": "Your projects",
+  "Cada proyecto es el «backend» de una web: sus usuarios, su base de datos y sus archivos, guardados en este servidor. Tu web se conecta con una línea.": "Each project is a website's “backend”: its users, its database and its files, stored on this server. Your website connects with a single line.",
+  "Leyendo…": "Loading…",
+  "Nuevo proyecto": "New project",
+  "Mi tienda": "My shop",
+  "Identificador (minúsculas, cifras y guiones)": "ID (lowercase letters, digits and hyphens)",
+  "mi-tienda": "my-shop",
+  "Crear proyecto": "Create project",
+  "Todavía no hay ningún proyecto. Crea el primero aquí abajo.": "No projects yet. Create the first one below.",
+  "Bytgon Base vive en tu propio servidor.": "Bytgon Base lives on your own server.",
+  "No se pudo leer.": "Couldn't read it.",
+  "Ponle un nombre.": "Give it a name.",
+  "El identificador: minúsculas, cifras y guiones (de 2 a 48).": "The ID: lowercase letters, digits and hyphens (2 to 48).",
+  "Creando…": "Creating…",
+  "No se pudo crear.": "Couldn't create it.",
+  "Ese proyecto no existe.": "That project doesn't exist.",
+  "registro abierto": "sign-up open",
+  "registro cerrado": "sign-up closed",
+  "Documentos": "Documents",
+  "Conectar tu web": "Connect your website",
+  "Pega esto en tu página. La clave del proyecto es pública (identifica el proyecto, no da permisos): lo que cada visitante puede hacer lo deciden las": "Paste this into your page. The project key is public (it identifies the project, it doesn't grant permissions): what each visitor can do is decided by the",
+  "Copiar solo la clave": "Copy just the key",
+  "Fragmento copiado": "Snippet copied",
+  "Clave copiada": "Key copied",
+  "El correo no está configurado en este Bytgon.": "Email isn't set up on this Bytgon.",
+  "«Entrar con código» no podrá enviar el código por correo: puedes dárselo tú desde Usuarios.": "“Sign in with a code” won't be able to email the code: you can give it to them yourself from Users.",
+  "Nuevo usuario": "New user",
+  "Buscar por correo o nombre": "Search by email or name",
+  "verificado": "verified",
+  "sin verificar": "not verified",
+  "desactivado": "disabled",
+  "Nadie coincide con esa búsqueda.": "Nobody matches that search.",
+  "Todavía no hay usuarios. Se crean solos cuando alguien se registra en tu web, o aquí.": "No users yet. They're created automatically when someone signs up on your website, or here.",
+  "Nombre (opcional)": "Name (optional)",
+  "Contraseña (mínimo 6)": "Password (at least 6 characters)",
+  "Crear": "Create",
+  "No se pudo crear": "Couldn't create it",
+  "Usuario creado.": "User created.",
+  "Quitar «verificado»": "Remove “verified”",
+  "Marcar como verificado": "Mark as verified",
+  "Volver a activar": "Re-enable",
+  "Desactivar (no podrá entrar)": "Disable (they won't be able to sign in)",
+  "Activado.": "Enabled.",
+  "Desactivado: sus sesiones se han cerrado.": "Disabled: their sessions have been closed.",
+  "Cambiar su contraseña…": "Change their password…",
+  "Cambiar": "Change",
+  "Contraseña cambiada.": "Password changed.",
+  "Darle un código de entrada…": "Give them a sign-in code…",
+  "Dale este código a": "Give this code to",
+  "Código de entrada": "Sign-in code",
+  "Código copiado": "Code copied",
+  "Borrar el usuario…": "Delete the user…",
+  "Se borra su cuenta de este proyecto. Los documentos que creó se quedan.": "Their account in this project is deleted. The documents they created stay.",
+  "Usuario borrado.": "User deleted.",
+  "Colecciones": "Collections",
+  "Nuevo documento": "New document",
+  "Nueva colección": "New collection",
+  "La base de datos está vacía. Las colecciones aparecen solas cuando tu web guarda algo, o crea una aquí.": "The database is empty. Collections appear automatically when your website saves something, or you can create one here.",
+  "Esta colección no tiene documentos.": "This collection has no documents.",
+  "Ese documento ya no existe.": "That document no longer exists.",
+  "Identificador (vacío = uno automático)": "ID (leave empty for an automatic one)",
+  "Contenido (JSON)": "Content (JSON)",
+  "El contenido tiene que ser un objeto { … }.": "The content has to be an object { … }.",
+  "No se pudo guardar": "Couldn't save",
+  "Guardado.": "Saved.",
+  "Borrado.": "Deleted.",
+  "Una colección existe cuando tiene al menos un documento: se crea con el primero.": "A collection exists once it has at least one document: it's created with the first one.",
+  "Nombre de la colección": "Collection name",
+  "Seguir": "Continue",
+  "productos": "products",
+  "El nombre: letras, cifras, guion y guion bajo.": "The name: letters, digits, hyphen and underscore.",
+  "Subir a la carpeta (opcional)": "Upload to folder (optional)",
+  "publico/": "public/",
+  "Archivo (hasta 25 MB)": "File (up to 25 MB)",
+  "No hay archivos. Los suben los usuarios de tu web (según las Reglas) o tú desde aquí.": "No files yet. Your website's users upload them (as the Rules allow), or you can upload them here.",
+  "Elige un archivo.": "Choose a file.",
+  "Pasa de 25 MB.": "It's over 25 MB.",
+  "No se pudo leer el archivo.": "Couldn't read the file.",
+  "No se pudo subir": "Couldn't upload",
+  "Subido.": "Uploaded.",
+  "No se pudo descargar.": "Couldn't download it.",
+  "Dejará de estar disponible para tu web. No se puede deshacer.": "It'll no longer be available to your website. This can't be undone.",
+  "coleccion": "collection",
+  "Colección": "Collection",
+  "Quitar esta regla": "Remove this rule",
+  "Quién puede leer, crear, cambiar y borrar.": "Who can read, create, change and delete.",
+  "= sin entrar ·": "= without signing in ·",
+  "= cualquier usuario del proyecto ·": "= any user of the project ·",
+  "= quien creó el documento ·": "= whoever created the document ·",
+  "= el documento que se llama como su usuario ·": "= the document named after their user ·",
+  "= los de Ajustes.": "= the ones in Settings.",
+  "Leer": "Read",
+  "Regla para una colección": "Rule for a collection",
+  "Quién puede ver": "Who can see",
+  "Quién puede subir": "Who can upload",
+  "Tamaño máximo por archivo (MB)": "Maximum size per file (MB)",
+  "Tipos admitidos (separados por comas)": "Allowed types (comma-separated)",
+  "Guardar reglas": "Save rules",
+  "Todas las demás": "All others",
+  "No se pudieron guardar": "Couldn't save them",
+  "Reglas guardadas. Valen desde ya.": "Rules saved. They apply right away.",
+  "guardado": "saved",
+  "creado": "created",
+  "cambiado": "changed",
+  "borrado": "deleted",
+  "Todavía no ha cambiado nada en la base de datos.": "Nothing has changed in the database yet.",
+  "Administradores (identificadores de usuario, separados por comas)": "Administrators (user IDs, comma-separated)",
+  "Guardar ajustes": "Save settings",
+  "Ajustes guardados.": "Settings saved.",
+  "Clave del proyecto": "Project key",
+  "Si la cambias, las webs que usen la anterior dejan de conectar hasta que pongas la nueva.": "If you change it, websites using the old one stop connecting until you give them the new one.",
+  "Cambiar la clave…": "Change the key…",
+  "Exportar todo (JSON)": "Export everything (JSON)",
+  "Borrar el proyecto…": "Delete the project…",
+  "Registro abierto": "Open sign-up",
+  "Cualquiera puede crearse una cuenta en tu web.": "Anyone can create an account on your website.",
+  "Entrar con un código": "Sign in with a code",
+  "Además de con contraseña, con un código de seis cifras.": "Besides a password, users can sign in with a six-digit code.",
+  "Las webs que usen la clave de ahora dejarán de conectar hasta que les pongas la nueva.": "Websites using the current key will stop connecting until you give them the new one.",
+  "Cambiar la clave": "Change the key",
+  "Clave cambiada. Cópiala en Resumen.": "Key changed. Copy it from Overview.",
+  "No se pudo exportar": "Couldn't export",
+  "Identificador": "ID",
+  "Borrar el proyecto": "Delete the project",
+  "El identificador no coincide: no se ha borrado nada.": "The ID doesn't match: nothing was deleted.",
+  "No se pudo borrar": "Couldn't delete it",
+  "Proyecto borrado.": "Project deleted.",
+  "Cómo funciona": "How it works",
+  "Qué es.": "What it is.",
+  "El backend de tus webs, en tu servidor: cuentas de usuario (con contraseña o con un código de seis cifras), una base de datos de documentos organizada en colecciones, y archivos. Cada web tiene su": "The backend for your websites, on your server: user accounts (with a password or a six-digit code), a document database organized in collections, and files. Each website has its own",
+  "proyecto": "project",
+  ", con sus datos aparte.": ", with its data kept separate.",
+  "Conectar una web.": "Connecting a website.",
+  "En el proyecto → Resumen tienes el fragmento para pegar: carga": "In the project → Overview you have the snippet to paste: it loads",
+  "y llama a": "and calls",
+  "con el identificador y la clave del proyecto. La clave es pública: identifica el proyecto, no da permisos.": "with the project's ID and key. The key is public: it identifies the project, it doesn't grant permissions.",
+  "Quién puede qué.": "Who can do what.",
+  "Lo deciden las": "That's decided by each project's",
+  "de cada proyecto, colección a colección. De fábrica: hay que tener sesión para leer y crear, y solo el dueño de un documento lo cambia o lo borra.": ", collection by collection. By default: you need to be signed in to read and create, and only a document's owner can change or delete it.",
+  "Tú lo ves todo.": "You see everything.",
+  "Desde aquí puedes crear, cambiar y borrar usuarios, documentos y archivos sin pasar por las reglas, y exportar el proyecto entero.": "From here you can create, change and delete users, documents and files without going through the rules, and export the whole project.",
+  "Dónde está.": "Where it is.",
+  "En": "In",
+  "de tu Bytgon: no sale de tu servidor y no viaja en semillas ni en actualizaciones.": "on your Bytgon: it doesn't leave your server and doesn't travel in seeds or updates.",
+  "Desplegar una web (Launch Lab)": "Deploy a website (Launch Lab)",
+  "Versión clásica del Base Lab": "Classic Base Lab",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Ir al panel": "Go to the panel",
+  "Actualizar": "Refresh",
+  "Archivos": "Files",
+  "Cuerpo demasiado grande.": "Request body too large.",
+  "JSON inválido.": "Invalid JSON.",
+  "(vacío)": "(empty)",
+  "Mínimo 6 caracteres.": "At least 6 characters.",
+  "Ruta inválida.": "Invalid path.",
+  "base64 inválido.": "Invalid base64.",
+  "crear proyecto": "create project",
+  "ID de proyecto inválido (usa minúsculas, números y guiones, 2-48).": "Invalid project ID (use lowercase letters, numbers and hyphens, 2-48).",
+  "rotar clave": "rotate key",
+  "borrar proyecto": "delete project",
+  "crear usuario": "create user",
+  "Email inválido.": "Invalid email.",
+  "La contraseña debe tener al menos 6 caracteres.": "The password must have at least 6 characters.",
+  "Ese email ya está registrado.": "That email is already registered.",
+  "modificar usuario": "modify user",
+  "borrar usuario": "delete user",
+  "pedir código": "request code",
+  "Espera un momento antes de pedir otro código.": "Wait a moment before requesting another code.",
+  "verificar código": "verify code",
+  "Código caducado o no pedido — pide uno nuevo.": "Code expired or not requested — request a new one.",
+  "Demasiados intentos — pide un código nuevo.": "Too many attempts — request a new code.",
+  "Código incorrecto.": "Wrong code.",
+  "Ruta vacía.": "Empty path.",
+  "Una ruta de documento tiene un número PAR de segmentos (colección/doc).": "A document path has an EVEN number of segments (collection/doc).",
+  "Ruta de documento inválida (colección/doc).": "Invalid document path (collection/doc).",
+  "Los datos del documento deben ser un objeto.": "The document's data must be an object.",
+  "borrar documento": "delete document",
+  "Ruta de documento inválida.": "Invalid document path.",
+  "Una ruta de colección tiene un número IMPAR de segmentos.": "A collection path has an ODD number of segments.",
+  "parent debe ser una ruta de documento.": "parent must be a document path.",
+  "guardar reglas": "save rules",
+  "Las reglas del proyecto no permiten esta operación.": "The project's rules don't allow this operation.",
+  "Necesitas iniciar sesión para esto.": "You need to sign in for this.",
+  "Necesitas iniciar sesión.": "You need to sign in.",
+  "Solo los administradores del proyecto.": "Only the project's administrators.",
+  "El storage está cerrado por reglas.": "Storage is closed by the rules.",
+  "subir archivo": "upload file",
+  "borrar archivo": "delete file",
+  "1 usuarios": "1 user",
+  "1 documentos": "1 document",
+  "1 archivos": "1 file",
+  "1 colecciones": "1 collection",
+  "data/base/": "data/base/",
+  "read": "read",
+  "create": "create",
+  "update": "update",
+  "delete": "delete",
+  "image/, application/pdf": "image/, application/pdf"
+ },
+ "p": [
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "(No se pudo[^:]*): (.+)",
+   "$t1: $t2"
+  ],
+  [
+   "1 proyecto",
+   "1 project"
+  ],
+  [
+   "(\\d+) proyectos",
+   "$1 projects"
+  ],
+  [
+   "(\\d+ usuarios) · (\\d+ documentos) · (\\d+ archivos) \\((.+?)\\) · creado (.+)",
+   "$t1 · $t2 · $t3 ($4) · created $t5"
+  ],
+  [
+   "(.+) colecciones",
+   "$1 collections"
+  ],
+  [
+   "(.+? · )?alta (.+?)( · última entrada .+)?",
+   "$1joined $t2$t3"
+  ],
+  [
+   "Acciones de (.+)",
+   "Actions for $1"
+  ],
+  [
+   "· última entrada (.+)",
+   "· last sign-in $t1"
+  ],
+  [
+   "Contraseña nueva para (.+)",
+   "New password for $1"
+  ],
+  [
+   "\\(vale (.+) minutos\\):",
+   "(valid for $1 minutes):"
+  ],
+  [
+   "¿Borrar a (.+)\\?",
+   "Delete $1?"
+  ],
+  [
+   "Borrar (.+)",
+   "Delete $1"
+  ],
+  [
+   "Se enseñan (.+?) de (.+)\\.",
+   "Showing $1 of $2."
+  ],
+  [
+   "En «(.+)»",
+   "In “$1”"
+  ],
+  [
+   "Ese JSON no es válido: (.+)",
+   "That JSON isn't valid: $1"
+  ],
+  [
+   "¿Borrar el documento (.+)\\?",
+   "Delete the document $1?"
+  ],
+  [
+   "Se borra de «(.+)»\\. No se puede deshacer\\.",
+   "It's deleted from “$1”. This can't be undone."
+  ],
+  [
+   "¿Borrar (.+)\\?",
+   "Delete $1?"
+  ],
+  [
+   "«(.+)» no vale como nombre de colección\\.",
+   "“$1” isn't valid as a collection name."
+  ],
+  [
+   "(guardado|creado|cambiado|borrado|set|create|update|delete) · (.+)",
+   "$t1 · $t2"
+  ],
+  [
+   "¿Cambiar la clave de «(.+)»\\?",
+   "Change the key for “$1”?"
+  ],
+  [
+   "¿Borrar el proyecto «(.+)»\\?",
+   "Delete the project “$1”?"
+  ],
+  [
+   "Se borran sus usuarios, sus datos y sus archivos\\. No se puede deshacer\\. Para confirmar, escribe su identificador: (.+)",
+   "Its users, data and files are deleted. This can't be undone. To confirm, type its ID: $1"
+  ],
+  [
+   "(Proyectos|Guía) · Base Lab · Bytgon",
+   "$t1 · Base Lab · Bytgon"
+  ],
+  [
+   "(.+) · Base Lab · Bytgon",
+   "$1 · Base Lab · Bytgon"
+  ],
+  [
+   "Proyecto no encontrado: (.+)",
+   "Project not found: $1"
+  ],
+  [
+   "Dale este código al usuario: entra en (.+) con \"entrar con código\"\\.",
+   "Give this code to the user: they sign in at $1 with “sign in with a code”."
+  ],
+  [
+   "Ya existe el proyecto \"(.+)\"\\.",
+   "The project “$1” already exists."
+  ],
+  [
+   "Segmento de ruta inválido: (.+)",
+   "Invalid path segment: $1"
+  ],
+  [
+   "Documento demasiado grande \\((.+?) bytes; máximo (.+)\\)\\.",
+   "Document too large ($1 bytes; maximum $2)."
+  ],
+  [
+   "Operador no soportado: (.+)",
+   "Unsupported operator: $1"
+  ],
+  [
+   "El campo \"(.+)\" es inmutable en esta colección\\.",
+   "The field “$1” can't be changed in this collection."
+  ],
+  [
+   "Solo puedes escribir dentro de tu carpeta: users/(.+)/…",
+   "You can only write inside your folder: users/$1/…"
+  ],
+  [
+   "Archivo demasiado grande \\((.+?) bytes; máximo (.+)\\)\\.",
+   "File too large ($1 bytes; maximum $2)."
+  ],
+  [
+   "Tipo no permitido \\((.+?)\\)\\. Permitidos: (.+)",
+   "File type not allowed ($1). Allowed: $2"
+  ],
+  [
+   "(.+?) · (.*?) · (\\d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)\\.? \\d{4},? \\d{1,2}:\\d{2})",
+   "$1 · $2 · $t3"
+  ],
+  [
+   "(\\d{1,2}) ene\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jan $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) feb\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Feb $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) mar\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Mar $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) abr\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Apr $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) may\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "May $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) jun\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jun $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) jul\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Jul $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) ago\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Aug $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) sept?\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Sep $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) oct\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Oct $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) nov\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Nov $1, $2, $3"
+  ],
+  [
+   "(\\d{1,2}) dic\\.? (\\d{4}),? (\\d{1,2}:\\d{2})",
+   "Dec $1, $2, $3"
+  ],
+  [
+   "(\\d+) usuarios",
+   "$1 users"
+  ],
+  [
+   "(\\d+) documentos",
+   "$1 documents"
+  ],
+  [
+   "(\\d+) archivos",
+   "$1 files"
+  ],
+  [
+   "(.+?) · (.*?) · ((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?)",
+   "$1 · $2 · $3"
+  ],
+  [
+   "(.+?) · · ((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) \\d{1,2}(?:, \\d{4})?|\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)(?: \\d{4})?),? (?:at )?\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M)?)",
+   "$1 · · $2"
+  ],
+  [
+   "(\\d[\\d.,]* ?(?:B|KB|MB|GB|TB))",
+   "$1"
+  ],
+  [
+   "🧡 Bytgon Base vive en tu CENTRAL \\(VPS/Desktop\\) y \"(.+?)\" llegó a (.+?) \\(serverless, sin disco persistente\\)\\. Abre esta app/panel desde el dominio de tu VPS\\.",
+   "🧡 Bytgon Base lives on your SERVER (VPS/Desktop), and “$t1” reached $2 (serverless, no persistent disk). Open this app/panel from your VPS's domain."
+  ],
+  [
+   "Bytgon Base vive en tu CENTRAL \\(VPS/Desktop\\) y \"(.+?)\" llegó a (.+?) \\(serverless, sin disco persistente\\)\\. Abre esta app/panel desde el dominio de tu VPS\\.",
+   "Bytgon Base lives on your SERVER (VPS/Desktop), and “$t1” reached $2 (serverless, no persistent disk). Open this app/panel from your VPS's domain."
+  ]
+ ]
+}

@@ -1,0 +1,58 @@
+name: Bug report · Aviso de un fallo
+description: Something does not work as it should · Algo no funciona como debería
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. You can write in English or in Spanish. · Gracias por tu tiempo. Puedes escribir en español o en inglés.
+
+        **Security problems are not issues:** write to contact@bytgon.com (see `SECURITY.md`). · **Los fallos de seguridad no van aquí:** escribe a contact@bytgon.com.
+
+        Do not paste keys, tokens, passwords or personal data. · No pegues claves, testigos, contraseñas ni datos personales.
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: What happens · Qué pasa
+      description: What you did, what you expected and what happened instead. · Qué hiciste, qué esperabas y qué pasó.
+      placeholder: "1. … 2. … 3. …"
+    validations:
+      required: true
+  - type: dropdown
+    id: donde
+    attributes:
+      label: Where does Bytgon live · Dónde vive tu Bytgon
+      options:
+        - Linux (my computer · mi ordenador)
+        - macOS
+        - Windows
+        - Android (Termux)
+        - A server or VPS · Un servidor o VPS
+        - The demo on bytgon.com · La demo de bytgon.com
+        - Other · Otro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Bytgon version · Versión de Bytgon
+      description: It is in the file `VERSION-SEMILLA.json`, and in the panel. · Está en `VERSION-SEMILLA.json` y en el panel.
+      placeholder: "252"
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Browser and device · Navegador y aparato
+      placeholder: "Chrome 142 · Android 15 · phone / teléfono"
+  - type: textarea
+    id: informe
+    attributes:
+      label: Diagnostic report (optional) · Informe de diagnóstico (opcional)
+      description: The page `/diagnostico.html` of your Bytgon makes a report you can paste. Read it first and remove anything personal. · La página `/diagnostico.html` de tu Bytgon hace un informe que puedes pegar. Léelo antes y quita lo personal.
+      render: text
+  - type: textarea
+    id: mas
+    attributes:
+      label: Anything else · Algo más
+      description: Screenshots, the exact message on screen, what you already tried. · Capturas, el mensaje exacto en pantalla, lo que ya has probado.

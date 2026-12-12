@@ -1,0 +1,705 @@
+{
+ "cc": "UA",
+ "name": {
+  "es": "Ucrania",
+  "en": "Ukraine"
+ },
+ "currency": "UAH",
+ "locale": "uk-UA",
+ "tz": "Europe/Kyiv",
+ "lang": "uk",
+ "depth": "base",
+ "version": "2026.1",
+ "verified_at": "2026-06",
+ "verified_note": {
+  "es": "Pack base: tipos, impuestos principales, autoridad, calendario orientativo y fuentes oficiales con conocimiento a junio de 2026. Verifica los plazos exactos y los tramos en la fuente oficial antes de confiar en ellos; puedes editarlos en Ajustes → País.",
+  "en": "Base pack: rates, main taxes, authority, indicative calendar and official sources as of June 2026. Verify exact deadlines and brackets against the official source; editable in Settings → Country."
+ },
+ "tax_authority": {
+  "name": "Державна податкова служба (ДПС) · Електронний кабінет",
+  "short": "Державна",
+  "url": "https://tax.gov.ua",
+  "efile": "https://cabinet.tax.gov.ua",
+  "id_label": "ЄДРПОУ / РНОКПП",
+  "calendar": "https://tax.gov.ua/podatkovy-kalendar/"
+ },
+ "entity_types": [
+  {
+   "id": "individual",
+   "name": {
+    "es": "Persona física / autónomo",
+    "en": "Sole trader / self-employed"
+   },
+   "kind": "individual",
+   "income_tax": "income",
+   "estimator": "generic",
+   "notes": {
+    "es": "ЄСВ 22 % del salario mínimo (ФОП ≈ 1.760 UAH/mes en 2025)",
+    "en": "ЄСВ 22 % del salario mínimo (ФОП ≈ 1.760 UAH/mes en 2025)"
+   }
+  },
+  {
+   "id": "company",
+   "name": {
+    "es": "Sociedad",
+    "en": "Company"
+   },
+   "kind": "company",
+   "income_tax": "corporate",
+   "estimator": "generic_company",
+   "notes": {
+    "es": "Податок на прибуток 18 %",
+    "en": "Податок на прибуток 18 %"
+   }
+  }
+ ],
+ "flags": [
+  {
+   "id": "employees",
+   "name": {
+    "es": "Tengo empleados",
+    "en": "Employees"
+   }
+  },
+  {
+   "id": "intra_eu",
+   "name": {
+    "es": "Comercio internacional / intracomunitario",
+    "en": "Cross-border / intra-EU trade"
+   }
+  }
+ ],
+ "vat": {
+  "name": "ПДВ",
+  "short": "ПДВ",
+  "recoverable": true,
+  "default": "std",
+  "rates": [
+   {
+    "id": "std",
+    "rate": 20,
+    "label": {
+     "es": "General 20 %",
+     "en": "Standard 20%"
+    }
+   },
+   {
+    "id": "red",
+    "rate": 14,
+    "label": {
+     "es": "Reducido 14 %",
+     "en": "Reduced 14%"
+    }
+   },
+   {
+    "id": "red1",
+    "rate": 7,
+    "label": {
+     "es": "Reducido 7 %",
+     "en": "Reduced 7%"
+    }
+   },
+   {
+    "id": "zero",
+    "rate": 0,
+    "label": {
+     "es": "0 % / exento",
+     "en": "0% / exempt"
+    }
+   }
+  ],
+  "periods": [
+   {
+    "id": "m",
+    "name": {
+     "es": "Mensual",
+     "en": "Monthly"
+    }
+   },
+   {
+    "id": "q",
+    "name": {
+     "es": "Trimestral",
+     "en": "Quarterly"
+    }
+   },
+   {
+    "id": "a",
+    "name": {
+     "es": "Anual",
+     "en": "Annual"
+    }
+   }
+  ],
+  "default_period": "m",
+  "registration_threshold": {
+   "amount": 1000000,
+   "currency": "UAH",
+   "note": {
+    "es": "Umbral de registro orientativo: 1.000.000 UAH.",
+    "en": "Indicative registration threshold: 1,000,000 UAH."
+   }
+  },
+  "oss": false,
+  "reverse_charge_intra_eu": true,
+  "exemptions": [
+   {
+    "id": "exempt",
+    "label": {
+     "es": "Exento",
+     "en": "Exempt"
+    }
+   },
+   {
+    "id": "export",
+    "label": {
+     "es": "Exportación",
+     "en": "Export"
+    }
+   },
+   {
+    "id": "rc",
+    "label": {
+     "es": "Inversión del sujeto pasivo",
+     "en": "Reverse charge"
+    }
+   }
+  ]
+ },
+ "taxes": {
+  "income": {
+   "name": "ПДФО 18 % + військовий збір 5 % · ФОП єдиний податок (grupos 1-3: cuota fija o 5 %/3 %)",
+   "short": "ПДФО",
+   "scales": {
+    "2026": {
+     "scale": [
+      [
+       null,
+       18
+      ]
+     ],
+     "note": {
+      "es": "Escala orientativa 2026 (ПДФО 18 % + військовий збір 5 % · ФОП єдиний податок (grupos 1-3: cuota fija o 5 %/3 %)). Verifica tramos, mínimos exentos y deducciones en la fuente oficial.",
+      "en": "Indicative 2026 scale (ПДФО 18 % + військовий збір 5 % · ФОП єдиний податок (grupos 1-3: cuota fija o 5 %/3 %)). Verify brackets and allowances officially."
+     },
+     "verify": true
+    }
+   }
+  },
+  "corporate": {
+   "name": "Податок",
+   "short": "IS",
+   "rate": 18,
+   "notes": {
+    "es": "Податок на прибуток 18 %",
+    "en": "Податок на прибуток 18 %"
+   }
+  }
+ },
+ "social": {
+  "name": "Cotizaciones sociales",
+  "method": "note",
+  "notes": {
+   "es": "ЄСВ 22 % del salario mínimo (ФОП ≈ 1.760 UAH/mes en 2025)",
+   "en": "ЄСВ 22 % del salario mínimo (ФОП ≈ 1.760 UAH/mes en 2025)"
+  }
+ },
+ "withholding": {
+  "notes": {
+   "es": "Consulta las retenciones aplicables en la fuente oficial.",
+   "en": "Check applicable withholdings officially."
+  }
+ },
+ "filings": [
+  {
+   "id": "vat_m",
+   "short": "IVA",
+   "kind": "return",
+   "name": {
+    "es": "Declaración de ПДВ (mensual)",
+    "en": "ПДВ return (monthly)"
+   },
+   "applies": {
+    "vat_period": [
+     "m"
+    ],
+    "vat_registered": true
+   },
+   "schedule": {
+    "kind": "monthly",
+    "from": 1,
+    "to": 20,
+    "month_offset": 1
+   },
+   "link": "https://cabinet.tax.gov.ua",
+   "importance": "high",
+   "notes": {
+    "es": "Fecha típica; confirma la tuya con la autoridad.",
+    "en": "Typical date; confirm with your authority."
+   }
+  },
+  {
+   "id": "vat_q",
+   "short": "IVA",
+   "kind": "return",
+   "name": {
+    "es": "Declaración de ПДВ (trimestral)",
+    "en": "ПДВ return (quarterly)"
+   },
+   "applies": {
+    "vat_period": [
+     "q"
+    ],
+    "vat_registered": true
+   },
+   "schedule": {
+    "kind": "quarterly",
+    "month_offset": 1,
+    "from": 1,
+    "to": 20
+   },
+   "link": "https://cabinet.tax.gov.ua",
+   "importance": "high",
+   "notes": {
+    "es": "Fecha típica; confirma la tuya con la autoridad.",
+    "en": "Typical date; confirm with your authority."
+   }
+  },
+  {
+   "id": "income_annual",
+   "short": "Renta",
+   "kind": "return",
+   "name": {
+    "es": "Declaración anual · ПДФО 18 % + військовий збір 5 % · ФОП єдиний податок",
+    "en": "Annual return · ПДФО 18 % + військовий збір 5 % · ФОП єдиний податок"
+   },
+   "applies": {
+    "entity_types": [
+     "individual"
+    ]
+   },
+   "schedule": {
+    "kind": "annual",
+    "from": "01-01",
+    "to": "03-01",
+    "year_offset": 1
+   },
+   "link": "https://cabinet.tax.gov.ua",
+   "importance": "high",
+   "notes": {
+    "es": "Plazo general de la declaración anual de personas físicas con actividad; verifica el calendario oficial.",
+    "en": "General annual filing window for individuals with business income; verify the official calendar."
+   }
+  },
+  {
+   "id": "corporate_annual",
+   "short": "Sociedades",
+   "kind": "return",
+   "name": {
+    "es": "Declaración anual del impuesto de sociedades",
+    "en": "Annual corporate tax return"
+   },
+   "applies": {
+    "entity_types": [
+     "company"
+    ]
+   },
+   "schedule": {
+    "kind": "fiscal_year_end",
+    "fy_end": "12-31",
+    "months_after": 6
+   },
+   "link": "https://cabinet.tax.gov.ua",
+   "importance": "high",
+   "notes": {
+    "es": "Supuesto: 6 meses tras el cierre; ajusta el cierre y el plazo en Ajustes.",
+    "en": "Assumes 6 months after year-end; adjust in Settings."
+   }
+  }
+ ],
+ "weekend": [
+  6,
+  0
+ ],
+ "deadline_shift": "next_business",
+ "holidays": {
+  "fixed": [
+   "01-01",
+   "03-08",
+   "05-01",
+   "05-08",
+   "06-28",
+   "07-15",
+   "08-24",
+   "10-01",
+   "12-25"
+  ],
+  "easter": [
+   "easter_sunday",
+   "whit_sunday"
+  ],
+  "rules": [],
+  "note": "Festivos suspendidos durante la ley marcial"
+ },
+ "coa": {
+  "name": "Plan de cuentas genérico (IFRS para pymes)",
+  "accounts": [
+   [
+    "1000",
+    "Caja",
+    "asset"
+   ],
+   [
+    "1010",
+    "Bancos",
+    "asset"
+   ],
+   [
+    "1100",
+    "Clientes (cuentas por cobrar)",
+    "asset"
+   ],
+   [
+    "1200",
+    "Impuesto soportado a recuperar",
+    "asset"
+   ],
+   [
+    "1300",
+    "Retenciones y pagos a cuenta",
+    "asset"
+   ],
+   [
+    "1500",
+    "Equipos informáticos",
+    "asset"
+   ],
+   [
+    "1510",
+    "Mobiliario",
+    "asset"
+   ],
+   [
+    "1520",
+    "Vehículos",
+    "asset"
+   ],
+   [
+    "1530",
+    "Software",
+    "asset"
+   ],
+   [
+    "1600",
+    "Depreciación acumulada",
+    "asset"
+   ],
+   [
+    "2000",
+    "Proveedores (cuentas por pagar)",
+    "liability"
+   ],
+   [
+    "2100",
+    "Impuesto repercutido a pagar",
+    "liability"
+   ],
+   [
+    "2200",
+    "Retenciones a ingresar",
+    "liability"
+   ],
+   [
+    "2300",
+    "Seguridad social a pagar",
+    "liability"
+   ],
+   [
+    "2400",
+    "Impuesto sobre beneficios a pagar",
+    "liability"
+   ],
+   [
+    "2500",
+    "Préstamos",
+    "liability"
+   ],
+   [
+    "2600",
+    "Anticipos de clientes",
+    "liability"
+   ],
+   [
+    "3000",
+    "Capital / aportaciones",
+    "equity"
+   ],
+   [
+    "3100",
+    "Retiradas del titular / dividendos",
+    "equity"
+   ],
+   [
+    "3900",
+    "Resultado del ejercicio",
+    "equity"
+   ],
+   [
+    "4000",
+    "Ventas de bienes",
+    "income"
+   ],
+   [
+    "4100",
+    "Prestación de servicios",
+    "income"
+   ],
+   [
+    "4900",
+    "Otros ingresos",
+    "income"
+   ],
+   [
+    "5000",
+    "Compras / coste de ventas",
+    "expense"
+   ],
+   [
+    "5100",
+    "Subcontratas",
+    "expense"
+   ],
+   [
+    "6000",
+    "Publicidad y marketing",
+    "expense"
+   ],
+   [
+    "6100",
+    "Comisiones bancarias",
+    "expense"
+   ],
+   [
+    "6200",
+    "Seguros",
+    "expense"
+   ],
+   [
+    "6300",
+    "Material de oficina",
+    "expense"
+   ],
+   [
+    "6400",
+    "Servicios profesionales",
+    "expense"
+   ],
+   [
+    "6500",
+    "Alquiler",
+    "expense"
+   ],
+   [
+    "6600",
+    "Suministros y telecomunicaciones",
+    "expense"
+   ],
+   [
+    "6650",
+    "Software y suscripciones",
+    "expense"
+   ],
+   [
+    "6700",
+    "Viajes y desplazamientos",
+    "expense"
+   ],
+   [
+    "6750",
+    "Comidas y representación",
+    "expense"
+   ],
+   [
+    "6800",
+    "Vehículos y transporte",
+    "expense"
+   ],
+   [
+    "6900",
+    "Sueldos y salarios",
+    "expense"
+   ],
+   [
+    "6950",
+    "Cotizaciones sociales",
+    "expense"
+   ],
+   [
+    "6960",
+    "Cotización social del titular",
+    "expense"
+   ],
+   [
+    "6980",
+    "Tributos y tasas",
+    "expense"
+   ],
+   [
+    "6990",
+    "Otros gastos",
+    "expense"
+   ],
+   [
+    "7000",
+    "Depreciación",
+    "expense"
+   ],
+   [
+    "7100",
+    "Intereses",
+    "expense"
+   ],
+   [
+    "8000",
+    "Ingresos financieros",
+    "income"
+   ]
+  ],
+  "map": {
+   "receivable": "1100",
+   "payable": "2000",
+   "suppliers": "2000",
+   "sales": "4000",
+   "sales_services": "4100",
+   "purchases": "5000",
+   "expenses": "6990",
+   "vat_output": "2100",
+   "vat_input": "1200",
+   "vat_due": "2100",
+   "withholding_received": "1300",
+   "withholding_paid": "2200",
+   "bank": "1010",
+   "cash": "1000",
+   "equity": "3000",
+   "result": "3900",
+   "owner_draw": "3100",
+   "social_security": "2300",
+   "social_expense": "6960",
+   "tax_payable": "2400",
+   "bank_fees": "6100",
+   "dep_expense": "7000",
+   "depreciation": "1600",
+   "assets_fixed": "1500",
+   "software": "1530",
+   "furniture": "1510",
+   "vehicles": "1520",
+   "interest": "7100",
+   "unearned": "2600"
+  },
+  "groups": {
+   "1": "asset",
+   "2": "liability",
+   "3": "equity",
+   "4": "income",
+   "5": "expense",
+   "6": "expense",
+   "7": "expense",
+   "8": "income"
+  }
+ },
+ "depreciation": [
+  {
+   "id": "it",
+   "name": {
+    "es": "Equipos informáticos (3-5 años)",
+    "en": "IT equipment (3–5 years)"
+   },
+   "pct": 25,
+   "years": 4
+  },
+  {
+   "id": "furniture",
+   "name": {
+    "es": "Mobiliario (10 años)",
+    "en": "Furniture (10 years)"
+   },
+   "pct": 10,
+   "years": 10
+  },
+  {
+   "id": "vehicles",
+   "name": {
+    "es": "Vehículos (5 años)",
+    "en": "Vehicles (5 years)"
+   },
+   "pct": 20,
+   "years": 5
+  },
+  {
+   "id": "software",
+   "name": {
+    "es": "Software (3 años)",
+    "en": "Software (3 years)"
+   },
+   "pct": 33.33,
+   "years": 3
+  }
+ ],
+ "invoice_rules": {
+  "required": [
+   "number",
+   "date",
+   "issuer_tax_id",
+   "issuer_address",
+   "customer_name",
+   "description",
+   "total"
+  ],
+  "simplified_limit": null,
+  "retention_years": 7,
+  "series_reset": "year",
+  "customer_id_required": false,
+  "number_rule": {
+   "es": "Numeración correlativa única; identifica al emisor con su ID fiscal; desglosa el impuesto si estás registrado.",
+   "en": "Unique sequential numbering; issuer tax ID; itemise tax if registered."
+  },
+  "einvoice": {
+   "format": "ubl",
+   "mandatory_b2b": {
+    "es": "Consulta el estado de la factura electrónica obligatoria en tu país (ver notas).",
+    "en": "Check your country's e-invoicing mandate (see notes)."
+   }
+  }
+ },
+ "legal": {
+  "sources": [
+   {
+    "id": "src0",
+    "name": "Законодавство України (Верховна Рада)",
+    "kind": "link",
+    "url": "https://zakon.rada.gov.ua",
+    "search_url": "https://zakon.rada.gov.ua/laws/main?find=1&text={q}"
+   },
+   {
+    "id": "src1",
+    "name": "ДПС · База знань",
+    "kind": "link",
+    "url": "https://zir.tax.gov.ua",
+    "search_url": "https://zir.tax.gov.ua/main/bz/search?q={q}"
+   }
+  ],
+  "key_laws": []
+ },
+ "links": {
+  "register": "https://diia.gov.ua/services/reyestraciya-fop",
+  "efile": "https://cabinet.tax.gov.ua",
+  "calendar": "https://tax.gov.ua/podatkovy-kalendar/"
+ },
+ "estimator": "generic",
+ "notes": [
+  {
+   "es": "ФОП grupo 3: єдиний податок 5 % (3 % con ПДВ) declarado trimestralmente (40 días tras el trimestre); grupos 1-2 cuota fija mensual. Військовий збір 1 % de ingresos para grupo 3 (2025). ЄСВ trimestral/mensual. ПДВ mensual hasta el 20. Declaración anual ПДФО hasta el 1 de mayo (autónomos generales: 1 de marzo).",
+   "en": "ФОП grupo 3: єдиний податок 5 % (3 % con ПДВ) declarado trimestralmente (40 días tras el trimestre); grupos 1-2 cuota fija mensual. Військовий збір 1 % de ingresos para grupo 3 (2025). ЄСВ trimestral/mensual. ПДВ mensual hasta el 20. Declaración anual ПДФО hasta el 1 de mayo (autónomos generales: 1 de marzo)."
+  }
+ ]
+}

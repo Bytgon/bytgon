@@ -1,0 +1,19 @@
+{
+  "name": "bytgon-frontera",
+  "description": "Manual del agente para las 5 capacidades FRONTERA v61 de Bytgon: 🧭 Misiones (un plan que el usuario aprueba) (mission_plan/update/status con aprobación del usuario, pasos ✅ y persistencia en memory/missions/), 🪞 Reflejo (aprendizaje automático post-tarea a la memoria cognitiva + learn_from que destila SKILL.md portables en skills/aprendidas/), 📱 Puente Telegram (api/telegram-bridge.js: texto/voz/fotos desde el móvil + telegram_notify proactivo + receta heartbeat), 🔬 deep_research (informes con citas [n] guardados en research/) y 🛡 Auditor de herramientas (tools_audit + bloqueo automático en register_tool). Usar cuando se trabaje con misiones, aprendizaje del agente, Telegram, investigaciones a fondo o auditorías de seguridad de tools/skills.",
+  "version": "1.0.0",
+  "tags": [
+    "frontera",
+    "v61",
+    "misiones",
+    "plan-mode",
+    "reflejo",
+    "aprendizaje",
+    "learn_from",
+    "telegram",
+    "deep-research",
+    "auditor",
+    "shield",
+    "bytgon"
+  ]
+}

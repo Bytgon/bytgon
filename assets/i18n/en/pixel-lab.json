@@ -1,0 +1,331 @@
+{
+ "_": {
+  "area": "pixel-lab",
+  "v": 255,
+  "nota": "Pixel Lab 2 (pixel-lab.html, assets/pixel/): editor, fotogramas, paleta, mis dibujos, importar y exportar, y los mensajes del servidor (api/pixel.js, lib/px-store.js). Lo del usuario (nombres de los dibujos) va en \"no\". Fuente: logs/dic/pixel-lab.py del traductor T2.",
+  "no": [
+   "#pxNameT",
+   ".px-item div > b"
+  ]
+ },
+ "t": {
+  "Pixel Lab · Bytgon": "Pixel Lab · Bytgon",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Pixel": "Pixel",
+  "Mis dibujos": "My drawings",
+  "Deshacer (Ctrl+Z)": "Undo (Ctrl+Z)",
+  "Rehacer (Ctrl+Mayús+Z)": "Redo (Ctrl+Shift+Z)",
+  "Abriendo tus dibujos…": "Opening your drawings…",
+  "Pixel Lab necesita JavaScript.": "Pixel Lab needs JavaScript.",
+  "Lápiz": "Pencil",
+  "Goma": "Eraser",
+  "Relleno": "Fill",
+  "Cuentagotas": "Eyedropper",
+  "Línea": "Line",
+  "Rectángulo": "Rectangle",
+  "Elipse": "Ellipse",
+  "Seleccionar y mover": "Select and move",
+  "Mover la vista": "Pan the view",
+  "Automática": "Automatic",
+  "Sin guardar": "Unsaved",
+  "Guardado": "Saved",
+  "Guardando…": "Saving…",
+  "Ha cambiado fuera de aquí": "It changed somewhere else",
+  "Este dibujo ha cambiado desde que lo abriste aquí": "This drawing has changed since you opened it here",
+  "Lo has guardado desde otro aparato, o lo ha retocado tu agente. ¿Con cuál te quedas?": "You saved it from another device, or your agent touched it up. Which one do you keep?",
+  "El que no elijas no se pierde: queda en «Versiones anteriores».": "The one you don't choose isn't lost: it stays in “Previous versions”.",
+  "Con lo de aquí": "The one here",
+  "Con lo otro": "The other one",
+  "Sin conexión: guardado en este aparato": "Offline: saved on this device",
+  "No se pudo guardar": "Couldn't save it",
+  "Ahí no hay color (es transparente).": "There's no color there (it's transparent).",
+  "Selección": "Selection",
+  "Voltear a los lados": "Flip horizontally",
+  "Voltear la selección a los lados": "Flip the selection horizontally",
+  "Voltear arriba y abajo": "Flip vertically",
+  "Voltear la selección arriba y abajo": "Flip the selection vertically",
+  "Duplicar la selección": "Duplicate the selection",
+  "Borrar lo seleccionado": "Delete the selection",
+  "Formas rellenas": "Filled shapes",
+  "Rectángulos y elipses rellenos": "Filled rectangles and ellipses",
+  "Espejo": "Mirror",
+  "Espejo: lo que pintas a un lado se pinta en el otro": "Mirror: what you paint on one side is painted on the other",
+  "Rejilla": "Grid",
+  "Colores": "Colors",
+  "Cambiar este color": "Change this color",
+  "Cambiar el color elegido": "Change the chosen color",
+  "Color elegido": "Chosen color",
+  "Opciones de la paleta": "Palette options",
+  "Añadir un color": "Add a color",
+  "Fotogramas": "Frames",
+  "Fotograma nuevo en blanco": "New blank frame",
+  "Duplicar este fotograma": "Duplicate this frame",
+  "Mover antes": "Move earlier",
+  "Mover después": "Move later",
+  "Borrar este fotograma": "Delete this frame",
+  "Ver el fotograma anterior debajo": "Show the previous frame underneath",
+  "Piel de cebolla: ver el fotograma anterior debajo": "Onion skin: show the previous frame underneath",
+  "Este fotograma dura": "This frame lasts",
+  "Ritmo del resto": "Pace of the rest",
+  "Así se ve": "How it looks",
+  "Este dibujo es tu mascota: es el dragón de píxeles que vuela por tu panel.": "This drawing is your mascot: it's the pixel dragon that flies around your panel.",
+  "Puedes poner este dibujo de mascota: será el dragón de píxeles que vuela por tu panel.": "You can make this drawing your mascot: it will be the pixel dragon that flies around your panel.",
+  "Animar": "Animate",
+  "Es tu mascota": "It's your mascot",
+  "Usar de mascota": "Use as mascot",
+  "Tamaño del lienzo": "Canvas size",
+  "En celdas. El dibujo se conserva centrado; lo que no quepa se recorta.": "In cells. The drawing stays centered; whatever doesn't fit is cropped.",
+  "Ancho": "Width",
+  "Alto": "Height",
+  "Cambiar": "Change",
+  "Sacar la paleta de mi avatar": "Get the palette from my avatar",
+  "Quitar los colores que no uso": "Remove the colors I don't use",
+  "Quitar el color elegido": "Remove the chosen color",
+  "lo pintado con él queda transparente": "what's painted with it becomes transparent",
+  "Paleta de la casa": "Bytgon palette",
+  "Todavía no hay una imagen de tu avatar de la que sacar colores.": "There's no avatar image to get colors from yet.",
+  "vacía": "empty",
+  "No he podido leer la imagen de tu avatar.": "I couldn't read your avatar's image.",
+  "No se ha podido abrir.": "Couldn't open it.",
+  "No se ha podido crear.": "Couldn't create it.",
+  "sin fotogramas": "no frames",
+  "Mi dragón": "My dragon",
+  "El dragón de la casa": "The Bytgon dragon",
+  "para retocarlo a tu gusto": "to touch it up however you like",
+  "En blanco · 16 × 16": "Blank · 16 × 16",
+  "iconos y mascotas pequeñas": "icons and small mascots",
+  "En blanco · 24 × 24": "Blank · 24 × 24",
+  "un poco más de detalle": "a bit more detail",
+  "En blanco · 32 × 32": "Blank · 32 × 32",
+  "En blanco · 48 × 48": "Blank · 48 × 48",
+  "escenas pequeñas": "small scenes",
+  "En blanco · 64 × 64": "Blank · 64 × 64",
+  "el más grande": "the biggest",
+  "Tu primer dibujo": "Your first drawing",
+  "Dibujo nuevo": "New drawing",
+  "Elige con qué empezar. Luego puedes cambiar el tamaño.": "Choose what to start with. You can change the size later.",
+  "Mi dibujo": "My drawing",
+  "Mascota": "Mascot",
+  "Cambiar el nombre": "Rename",
+  "Nombre del dibujo": "Drawing name",
+  "es el único": "it's the only one",
+  "Se guardan en tu Bytgon: los tienes en cualquier aparato.": "They're saved in your Bytgon: you have them on any device.",
+  "Hecho: es tu mascota. La verás volar por tu panel.": "Done: it's your mascot. You'll see it fly around your panel.",
+  "Vuelve el dragón de la casa.": "The Bytgon dragon is back.",
+  "Este dibujo ya no está: se borró desde otro sitio.": "This drawing is gone: it was deleted from somewhere else.",
+  "Dibujo puesto al día: había cambiado fuera de aquí.": "Drawing updated: it had changed somewhere else.",
+  "Importado": "Imported",
+  "Importado como dibujo nuevo.": "Imported as a new drawing.",
+  "¿Es una hoja de sprites? Columnas": "Is it a sprite sheet? Columns",
+  "Filas": "Rows",
+  "Lado mayor del dibujo, en celdas (la imagen se reduce)": "Longest side of the drawing, in cells (the image is scaled down)",
+  "Lado mayor del dibujo, en celdas": "Longest side of the drawing, in cells",
+  "Dónde": "Where",
+  "Fotogramas de este dibujo": "Frames of this drawing",
+  "Añadido como fotograma.": "Added as a frame.",
+  "Formato": "Format",
+  "PNG · este fotograma (fondo transparente)": "PNG · this frame (transparent background)",
+  "GIF animado": "Animated GIF",
+  "PNG · hoja de sprites (todos los fotogramas)": "PNG · sprite sheet (all frames)",
+  "CSS · sin imágenes (para una web)": "CSS · no images (for a website)",
+  "Archivo de Pixel Lab (.json), para volver a abrirlo": "Pixel Lab file (.json), to open it again",
+  "Ampliación (cada celda medirá estos píxeles)": "Scale (each cell will measure this many pixels)",
+  "Este dibujo todavía no tiene versiones anteriores guardadas.": "This drawing has no saved previous versions yet.",
+  "Versiones anteriores": "Previous versions",
+  "Al elegir una, el dibujo vuelve a como estaba entonces (se puede deshacer).": "When you choose one, the drawing goes back to how it was then (it can be undone).",
+  "Recuperada. Si no era esta, pulsa Deshacer.": "Restored. If it wasn't this one, press Undo.",
+  "Esa versión no se puede abrir.": "That version can't be opened.",
+  "Ctrl + Z": "Ctrl + Z",
+  "Ctrl + Mayús + Z": "Ctrl + Shift + Z",
+  "Fotograma anterior y siguiente": "Previous and next frame",
+  "Acercar y alejar": "Zoom in and out",
+  "Ajustar a la pantalla": "Fit to screen",
+  "Espacio (mantener)": "Space (hold)",
+  "Flechas, en el lienzo": "Arrows, on the canvas",
+  "Mover el cursor; Intro pinta": "Move the cursor; Enter paints",
+  "Soltar la selección": "Drop the selection",
+  "Importar una imagen, un GIF o un dibujo": "Import an image, a GIF or a drawing",
+  "Girar": "Rotate",
+  "Mover el dibujo": "Move the drawing",
+  "A la izquierda": "Left",
+  "A la derecha": "Right",
+  "Arriba": "Up",
+  "Abajo": "Down",
+  "Vaciar este fotograma": "Clear this frame",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Herramientas": "Tools",
+  "Lienzo. Con las flechas mueves el cursor; con Intro pintas.": "Canvas. Move the cursor with the arrows; paint with Enter.",
+  "Zoom": "Zoom",
+  "Alejar": "Zoom out",
+  "Alejar (−)": "Zoom out (−)",
+  "Ajustar a la pantalla (0)": "Fit to screen (0)",
+  "Acercar": "Zoom in",
+  "Acercar (+)": "Zoom in (+)",
+  "Vista previa y mascota": "Preview and mascot",
+  "Ese color ya está en la paleta.": "That color is already in the palette.",
+  "Mi dragón (de este navegador)": "My dragon (from this browser)",
+  "Tu dibujo de antes está aquí, guardado en tu Bytgon, y sigue siendo tu mascota.": "Your earlier drawing is here, saved in your Bytgon, and it's still your mascot.",
+  "Había un dibujo guardado solo en este navegador: ya está en «Mis dibujos».": "There was a drawing saved only in this browser: it's now in “My drawings”.",
+  "No se ha podido abrir Pixel Lab.": "Couldn't open Pixel Lab.",
+  "fotograma": "frame",
+  "fotogramas": "frames",
+  "no es un dibujo": "it's not a drawing",
+  "no tiene fotogramas": "it has no frames",
+  "la paleta no es válida": "the palette isn't valid",
+  "la paleta lleva algo que no es un color": "the palette contains something that isn't a color",
+  "un fotograma no tiene los datos que tocan": "a frame doesn't have the right data",
+  "no es un GIF": "it's not a GIF",
+  "GIF de tamaño no admitido": "GIF size not supported",
+  "GIF sin paleta": "GIF without a palette",
+  "GIF dañado": "damaged GIF",
+  "el GIF no tiene imágenes": "the GIF has no images",
+  "el cuerpo no es JSON": "the request body isn't JSON",
+  "Hace falta la sesión del dueño.": "The owner's session is required.",
+  "Acción desconocida.": "Unknown action.",
+  "Método no admitido.": "Method not allowed.",
+  "Se espera JSON.": "JSON expected.",
+  "El dibujo es demasiado grande.": "The drawing is too big.",
+  "Falta el dibujo (o no existe).": "The drawing is missing (or doesn't exist).",
+  "Ese dibujo ya no existe.": "That drawing no longer exists.",
+  "Este dibujo ha cambiado fuera de aquí después de abrirlo.": "This drawing changed somewhere else after you opened it.",
+  "Ese dibujo ya no está en la papelera.": "That drawing is no longer in the trash.",
+  "Ese dibujo ya está de vuelta.": "That drawing is already back.",
+  "Esa versión ya no está.": "That version is gone.",
+  "personajes": "characters"
+ },
+ "p": [
+  [
+   "(.+) \\(([A-Z])\\)",
+   "$T1 ($2)"
+  ],
+  [
+   "(#[0-9a-fA-F]{3,8})",
+   "$1"
+  ],
+  [
+   "(\\d+)× → (\\d+) × (\\d+) px",
+   "$1× → $2 × $3 px"
+  ],
+  [
+   "(.+) · Pixel Lab · Bytgon",
+   "$1 · Pixel Lab · Bytgon"
+  ],
+  [
+   "(\\d+) × (\\d+) px",
+   "$1 × $2 px"
+  ],
+  [
+   "(\\d+) fotogramas",
+   "$1 frames"
+  ],
+  [
+   "(\\d+)×(\\d+) · 1 fotograma · (.+)",
+   "$1×$2 · 1 frame · $t3"
+  ],
+  [
+   "(\\d+)×(\\d+) · (\\d+) fotogramas · (.+)",
+   "$1×$2 · $3 frames · $t4"
+  ],
+  [
+   "El servidor no ha contestado bien \\((.+)\\)\\.",
+   "The server didn't answer properly ($1)."
+  ],
+  [
+   "Color (.+)",
+   "Color $1"
+  ],
+  [
+   "(\\d+) de (\\d+)",
+   "$1 of $2"
+  ],
+  [
+   "Fotograma (\\d+)",
+   "Frame $1"
+  ],
+  [
+   "(\\d+) por segundo",
+   "$1 per second"
+  ],
+  [
+   "No caben más de (\\d+) fotogramas\\.",
+   "No more than $1 frames fit."
+  ],
+  [
+   "Entre (\\d+) y (\\d+) celdas de lado\\.",
+   "Between $1 and $2 cells per side."
+  ],
+  [
+   "Añadidos (\\d+) colores de tu avatar\\.",
+   "Added $1 colors from your avatar."
+  ],
+  [
+   "Ese dibujo no se puede abrir: (.+)",
+   "That drawing can't be opened: $t1"
+  ],
+  [
+   "Abrir (.+)",
+   "Open $1"
+  ],
+  [
+   "Opciones de (.+)",
+   "Options for $1"
+  ],
+  [
+   "«(.+)» está en la papelera\\.",
+   "“$1” is in the trash."
+  ],
+  [
+   "Importar «(.+)»",
+   "Import “$1”"
+  ],
+  [
+   "Como viene \\((\\d+) × (\\d+)\\)",
+   "As it is ($1 × $2)"
+  ],
+  [
+   "No caben: el dibujo pasaría de (\\d+) fotogramas\\.",
+   "It doesn't fit: the drawing would go over $1 frames."
+  ],
+  [
+   "Añadidos (\\d+) fotogramas\\.",
+   "Added $1 frames."
+  ],
+  [
+   "No he podido importar ese archivo: (.+)",
+   "I couldn't import that file: $t1"
+  ],
+  [
+   "Exportar «(.+)»",
+   "Export “$1”"
+  ],
+  [
+   "La paleta está llena \\((\\d+) colores\\)\\.",
+   "The palette is full ($1 colors)."
+  ],
+  [
+   "el tamaño tiene que estar entre (\\d+) y (\\d+) de lado",
+   "the size has to be between $1 and $2 per side"
+  ],
+  [
+   "tiene más de (\\d+) fotogramas",
+   "it has more than $1 frames"
+  ],
+  [
+   "un fotograma no tiene (\\d+) celdas",
+   "a frame doesn't have $1 cells"
+  ],
+  [
+   "No se ha podido: (.+)",
+   "It couldn't be done: $t1"
+  ],
+  [
+   "Ese dibujo no vale: (.+)\\.",
+   "That drawing isn't valid: $t1."
+  ],
+  [
+   "Has llegado al máximo de (\\d+) dibujos\\. Borra alguno\\.",
+   "You've reached the maximum of $1 drawings. Delete some."
+  ]
+ ]
+}

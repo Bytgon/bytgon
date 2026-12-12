@@ -1,0 +1,69 @@
+/* assets/bytgon-mobile.css — 🐲 Bytgon · v200 · LOS LABS EN EL TELÉFONO Y LA TABLET
+ * Reglas por página (selectores propios de cada lab; se carga la ÚLTIMA, tras bytgon-skin.css) para que ningún lab se salga de la
+ * pantalla: columnas de rejilla con minmax(0,1fr) (una pista 1fr crece hasta el contenido más ancho y empuja la página), barras que
+ * envuelven o se deslizan, textos largos con elipsis, rejillas escaladas. Medido con scripts/ui-audit-labs.mjs. */
+
+/* ───────── Files Lab ───────── */
+@media (max-width:860px){
+  #app{grid-template-columns:minmax(0,1fr)!important;max-width:100vw;overflow-x:hidden}
+  #app>#top{flex-wrap:wrap;row-gap:6px;padding:6px 8px}
+  #app>#top .pill{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #app #work,#app #browser{min-width:0;max-width:100vw}
+  #app #work.fldesk>#tabs,#app #tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;max-width:100vw}
+  #app #tabs::-webkit-scrollbar{display:none}
+  #app #work.fldesk .tabpane{min-width:0!important;max-width:100%!important}
+  #app #work.fldesk .tabpane.flfloat{position:static!important;width:auto!important;height:auto!important;max-height:none!important;resize:none}
+  #app .toolbar,#app .bar,#app .row{flex-wrap:wrap}
+  #status{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+}
+/* ───────── Memoria viva (brain) ───────── */
+@media (max-width:860px){
+  body:has(> .app > aside.left[data-view]){overflow:auto!important}
+  .app:has(> aside.left[data-view]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;height:auto!important;min-height:100vh}
+  .app:has(> aside.left[data-view])>header{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px}
+  .app:has(> aside.left[data-view])>header .who{width:100%;order:9}
+  .app:has(> aside.left[data-view])>aside.left,.app:has(> aside.left[data-view])>aside.right{border:0!important;max-height:none;overflow:visible}
+  .app:has(> aside.left[data-view])>main{min-height:62vh;height:62vh}
+  .tree-wrap{grid-template-columns:minmax(0,1fr)!important;height:auto!important}
+  .lay-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .modal .body{grid-template-columns:minmax(0,1fr)!important}
+}
+/* ───────── Browser Lab ───────── */
+@media (max-width:860px){
+  #app:has(> #tabstrip){grid-template-columns:minmax(0,1fr)!important;max-width:100vw}
+  #app>#tabstrip,#app>#chrome,#app>#main,#app>#status{min-width:0;max-width:100vw}
+  #app>#status{overflow:hidden;white-space:nowrap}
+  #app>#status #stUrl{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+  /* los paneles laterales (marcadores/historial y agente) pasan a hojas sobre la página SOLO cuando están abiertos */
+  #main.rail,#main.agent,#main.rail.agent{grid-template-columns:0 minmax(0,1fr) 0!important}
+  #main.rail>#rail,#main.agent>#agent{position:fixed;left:0;right:0;top:86px;bottom:25px;z-index:40;width:100%!important;border:0}
+  #main:not(.rail)>#rail,#main:not(.agent)>#agent{display:none}
+  #start h1{font-size:22px}#start .sub{font-size:12px;text-align:center;padding:0 12px}
+  .quick{width:min(760px,94vw)}
+  #omni{min-width:0;flex:1 1 auto;padding:0 8px}
+  #omni input{min-width:0;flex:1 1 auto}
+}
+@media (max-width:700px){
+  #app>#chrome{gap:4px;padding:0 6px}
+  #app>#chrome .nav{width:30px;flex:none}
+  #app>#chrome #bHome,#app>#chrome #tFind,#app>#chrome #tReader,#app>#chrome #tDark{display:none}
+  #app>#chrome .tool{flex:none}
+}
+/* ───────── Pixel Lab ───────── */
+@media (max-width:900px){
+  #app:has(> #top > .brand){grid-template-rows:auto minmax(0,1fr)!important}
+  #top:has(> .brand){height:auto!important;min-height:0;padding:6px 10px;row-gap:6px}
+  #stage{align-items:flex-start;overflow:auto;padding:10px}
+  #gridWrap{zoom:.68;max-width:none}
+  .side{max-height:none}
+}
+@media (max-width:380px){ #gridWrap{zoom:.6} }
+/* ───────── Task Lab ───────── */
+@media (max-width:700px){
+  #calHead>span.dim{display:none!important}
+  #calHead{flex-wrap:wrap}
+}
+/* ───────── común ───────── */
+@media (max-width:700px){
+  .tst,.toast{max-width:92vw}
+}

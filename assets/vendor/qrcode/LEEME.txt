@@ -1,0 +1,7 @@
+qrcode-generator — el generador de códigos QR de «Emparejar» (v222). Licencia MIT (LICENSE.txt). © 2009 Kazuhiko Arase.
+Archivo tomado TAL CUAL del paquete publicado en el registro de npm, con versión fija y huella comprobada el 20-nov-2026:
+  qrcode-generator 1.4.4  → qrcode.js   (sha1 del paquete 63f771224854759329a99048806a53ed278740e7;
+                                          sha256 del archivo 18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780)
+Sin cambios. No pide nada por la red ni toca la página: solo calcula qué cuadros son oscuros; el dibujo lo hace assets/entrada/.
+Se carga solo al abrir «Emparejar» o el pase. «QR Code» es marca registrada de DENSO WAVE INCORPORATED.
+Para actualizar: bajar el paquete nuevo, comprobar su huella y subir el sello ?v=.

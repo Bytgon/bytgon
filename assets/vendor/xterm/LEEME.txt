@@ -1,0 +1,9 @@
+xterm.js — el emulador de terminal de la Terminal de Bytgon (v219). Licencia MIT (LICENSE.txt).
+Archivos tomados TAL CUAL de los paquetes publicados en el registro de npm, con versión fija y huella comprobada el 20-nov-2026:
+  @xterm/xterm 5.5.0             → lib/xterm.js, css/xterm.css   (sha1 del paquete 275fb8f6e14afa6e8a0c05d4ebc94523ff775396)
+  @xterm/addon-fit 0.10.0        → lib/addon-fit.js              (sha1 del paquete bebf87fadd74e3af30fdcdeef47030e2592c6f55)
+  @xterm/addon-web-links 0.11.0  → lib/addon-web-links.js        (sha1 del paquete f283513b8c713757bad8e3bf04b6becc3b4e585f)
+  @xterm/addon-unicode11 0.8.0   → lib/addon-unicode11.js        (sha1 del paquete e3f2098154b292bd07c5e07a494a733b0a4c11ba)
+  @xterm/addon-search 0.15.0     → lib/addon-search.js           (sha1 del paquete 5c772d5f14c26546c4bfbeb0c3d4b3333057411f)
+Único cambio: se quitó la última línea de cada .js (el comentario «sourceMappingURL»), para que el navegador no pida un mapa que no viaja.
+Se cargan solo al abrir la terminal (/terminal.html). Para actualizar: bajar el paquete nuevo, comprobar su huella y subir el sello ?v=.

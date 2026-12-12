@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Bytgon · Ajustes</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;background:#0e1120;color:#fff;margin:0;padding:16px;width:340px}
+  h1{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  label{display:block;font-size:12px;color:#9aa3c8;margin:10px 0 4px}
+  input,select,textarea{width:100%;box-sizing:border-box;background:#15192e;color:#fff;border:1px solid #2a3052;border-radius:8px;padding:7px 9px;font:inherit}
+  button{margin-top:14px;background:linear-gradient(135deg,#03a9f4,#7c4dff);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
+  .hint{font-size:11px;color:#7a83a8;margin-top:6px}
+  .ok{color:#4ade80;font-size:12px;margin-top:8px}
+  .warn{color:#fbbf24;font-size:12px;margin-top:8px}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .status{padding:8px 10px;border-radius:8px;background:#15192e;border:1px solid #2a3052;font-size:12px;margin-bottom:10px}
+  .status.ok{background:#0f2a1c;border-color:#1f6b3e;color:#86efac}
+  .status.no{background:#2a1414;border-color:#6b1f1f;color:#fca5a5}
+  details{margin-top:14px}summary{cursor:pointer;color:#9aa3c8;font-size:12px}
+</style>
+</head>
+<body>
+  <h1>🐲 Bytgon Companion</h1>
+
+  <div id="pend" class="status no" hidden>
+    <b id="pendOrigin"></b> quiere emparejarse con esta extensión<span id="pendWas"></span>.
+    Acéptalo solo si es TU Bytgon: desde ese momento ese servidor podrá manejar este navegador.
+    <div style="margin-top:8px;display:flex;gap:8px"><button id="pendYes" type="button">Emparejar</button><button id="pendNo" type="button">No</button></div>
+  </div>
+  <div id="status" class="status">Comprobando emparejamiento…</div>
+  <p class="hint">El emparejamiento es automático: abre tu panel admin de Bytgon en cualquier pestaña y la extensión se conectará sola. Los campos de abajo son sólo para configuración manual opcional.</p>
+
+  <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer">
+    <input type="checkbox" id="autoRunAdminTasks" style="width:auto" checked />
+    <span>🤖 Ejecutar automáticamente tareas de navegador enviadas desde el chat admin</span>
+  </label>
+  <div class="row" style="margin-top:8px;align-items:center">
+    <div><label>Rondas máximas por tarea autónoma</label><input id="maxRounds" type="number" min="5" max="120" placeholder="40" /></div>
+  </div>
+
+  <details>
+    <summary>Configuración manual (opcional)</summary>
+    <label>API Base URL</label>
+    <input id="apiBase" placeholder="https://tu-bytgon.vercel.app" />
+
+    <label>Ruta del endpoint</label>
+    <input id="apiPath" placeholder="/api/admin-ai" />
+
+    <label>Companion token (auto-emparejado)</label>
+    <input id="companionToken" placeholder="bcx_..." />
+
+    <label>Firebase ID token (opcional)</label>
+    <textarea id="authToken" rows="2" placeholder="eyJhbGciOi..."></textarea>
+
+    <div class="row">
+      <div><label>Proveedor</label><input id="provider" placeholder="gemini, openai…" /></div>
+      <div><label>Modelo</label><input id="model" placeholder="opcional" /></div>
+    </div>
+
+    <label>ID de conversación a continuar</label>
+    <input id="conversationId" placeholder="(en blanco = nueva)" />
+
+    <button id="save">Guardar</button>
+    <div class="ok" id="ok"></div>
+  </details>
+
+  <p class="hint" style="margin-top:14px">Atajos: <b>Alt+B</b> mostrar/ocultar · <b>Alt+Shift+B</b> abrir chat.</p>
+
+<script src="popup.js"></script>
+</body>
+</html>

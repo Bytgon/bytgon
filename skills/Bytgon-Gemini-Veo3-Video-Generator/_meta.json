@@ -1,0 +1,6 @@
+{
+  "name": "Bytgon-Gemini-Veo3-Video-Generator",
+  "description": "Pipeline maestro para generar videos cinematográficos con Veo 3.0 vía Gemini + Composio y descarga autónoma programada. Cubre submit, polling con workbench, descarga a repo, y tareas programadas para evitar sesiones abiertas.",
+  "version": "1.0.0",
+  "tags": ["gemini", "veo-3", "composio", "video-generation", "polling", "autonomous", "scheduled-tasks", "bytgon"]
+}

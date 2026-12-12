@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Bytgon Blog</title>
+<script>
+/* v196 · tema de la casa (atributo data-bytheme; cookie primero) */
+document.documentElement.setAttribute('data-byself','bl196');
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  try{ window.dispatchEvent(new Event('bytheme')); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/blog.css?v=196">
+<link rel="icon" href="/assets/bytgon-icons.svg?v=200#bgi-newspaper" type="image/svg+xml">
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div id="loginView" class="login hidden">
+  <div class="login-card">
+    <div class="login-logo"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-newspaper"/></svg></div>
+    <h1>Bytgon Blog</h1>
+    <p>El blog de tus webs: escribe, optimiza para Google y para las IA, publica y mide. Todo en tu servidor.</p>
+    <button class="btn primary" id="loginBtn" type="button">Entrar con Google</button>
+    <div id="loginErr" class="login-err"></div>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <header class="topbar" id="topbar">
+    <a class="brand" href="/admin.html" title="Volver a Bytgon"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg><span>Blog</span></a>
+    <button class="site-switch" id="siteBtn" type="button" aria-haspopup="listbox"><span class="favicon" id="siteFav"></span><span class="name" id="siteName">Cargando…</span><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-down"/></svg></button>
+    <a class="open-blog hide-sm" id="openBlog" href="#" target="_blank" rel="noopener" title="Abrir el blog público en una pestaña nueva"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-external-link"/></svg><span>Ver el blog</span></a>
+    <div class="top-actions">
+      <button class="btn primary sm hide-sm" id="newPostBtn" type="button"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-pen-line"/></svg><span>Escribir</span></button>
+      <button class="icon-btn" id="askBtn" type="button" title="Preguntar a Bytgon sobre el blog"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg><span class="hide-sm">Preguntar a Bytgon</span></button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" onclick="byToggleTheme()"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></button>
+      <button class="icon-btn only-sm" id="navBtn" type="button" title="Menú"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-menu"/></svg></button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" id="sideNav" aria-label="Secciones"></nav>
+    <div class="main">
+      <main class="content" id="view" aria-live="polite"></main>
+    </div>
+  </div>
+  <aside class="drawer hidden" id="drawer" aria-label="Panel lateral"></aside>
+</div>
+<div id="modal" class="modal-root hidden"></div>
+<div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="siteMenu" class="menu hidden" role="listbox"></div>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+'use strict';
+/* Bytgon Blog 2 · entrada: Firebase (o Pase de Casa local) → token Bearer → /api/blog */
+(function () {
+  var booted = false;
+  function startBoot(apiFn) { if (booted) return; if (typeof window.BytgonBlogBoot !== 'function') { return setTimeout(function () { startBoot(apiFn); }, 40); } booted = true; window.BytgonBlogBoot(apiFn); }
+  var FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  document.getElementById('loginBtn').onclick = async function () { try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { document.getElementById('loginErr').textContent = e.message; } };
+  async function apiFn(action, body, opts) {
+    var u = auth.currentUser; if (!u) throw new Error('Sin sesión');
+    var tok = await u.getIdToken();
+    if (action === '__token') return tok;
+    if (action === '__upload') { var r0 = await fetch('/api/blog', { method: 'POST', headers: { 'Content-Type': body.file.type || 'application/octet-stream', 'Authorization': 'Bearer ' + tok, 'X-File-Name': encodeURIComponent(body.file.name || 'archivo'), 'X-Blog-Id': body.id, 'X-Alt': encodeURIComponent(body.alt || '') }, body: body.file }); var d0 = await r0.json().catch(function () { return {}; }); if (!r0.ok) { var e0 = new Error(d0.error || ('HTTP ' + r0.status)); e0.status = r0.status; throw e0; } return d0; }
+    var r = await fetch('/api/blog', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(Object.assign({ action: action }, body || {})) });
+    if (opts && opts.raw) return r;
+    var data = await r.json().catch(function () { return {}; });
+    if (!r.ok) { var e = new Error(data.error || ('HTTP ' + r.status)); e.status = r.status; e.data = data; throw e; }
+    return data;
+  }
+  auth.onAuthStateChanged(function (u) {
+    if (u) { document.getElementById('loginView').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); startBoot(apiFn); }
+    else { document.getElementById('loginView').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); }
+  });
+})();
+</script>
+<script src="/assets/blog-editor.js?v=255"></script>
+<script src="/assets/blog.js?v=255"></script>
+<script src="/assets/blog-views.js?v=255"></script>
+</body>
+</html>

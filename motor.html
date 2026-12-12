@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f6fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1122" media="(prefers-color-scheme: dark)">
+<title>Bytgon · Motor del agente</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Motor 2 (v204) · tema de la casa (atributo data-bytheme; la cookie manda) */
+document.documentElement.setAttribute('data-byself','ag204');
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/studio-kit/kit.css?v=2011">
+<link rel="icon" href="/assets/bytgon-studio-icons.svg?v=2011#bsi-cpu" type="image/svg+xml">
+<style>
+/* Motor 2 · página de estado y ajustes. Piel de la casa (kit.css): sin bordes, separación por fondo y espacio, sin emojis. */
+body{min-height:100dvh}
+.ag{max-width:980px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:14px}
+.ag-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ag-top h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.ag-top h1 .bgi{font-size:22px;color:var(--blue-ink)}
+.ag-top .sp{flex:1}
+.ag-card{background:var(--panel);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
+.ag-card h2{font-size:14px;margin:0;font-weight:800;display:flex;align-items:center;gap:8px}
+.ag-card h2 .bgi{font-size:16px;color:var(--muted)}
+.ag-card p{margin:0;color:var(--muted);line-height:1.5}
+.ag-note{border-radius:var(--r-sm);padding:11px 13px;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.ag-note .bgi{font-size:17px;margin-top:1px}
+.ag-note.warn{background:rgba(250,178,25,.16);color:var(--warn-ink)}
+.ag-note.bad{background:rgba(208,59,59,.13);color:var(--bad-ink)}
+.ag-note.ok{background:rgba(12,163,12,.12);color:var(--ok-ink)}
+.ag-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ag-kpi{background:var(--panel-2);border-radius:var(--r-sm);padding:11px 12px;min-width:0}
+.ag-kpi .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ag-kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
+.ag-set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.ag-set .t b{display:block;font-weight:700}
+.ag-set .t span{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:1px}
+.ag-set .c{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ag-set .c .sk-in{width:104px;text-align:right}
+.ag-set .c select.sk-in{width:150px;text-align:left}
+.ag-prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ag-prof button{background:var(--panel-2);border-radius:var(--r-sm);padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ag-prof button b{font-weight:800}.ag-prof button span{color:var(--muted);font-size:12px;line-height:1.35}
+.ag-prof button.on{background:var(--sel-soft);box-shadow:0 0 0 2px var(--sel)}
+.ag-list{display:flex;flex-direction:column;gap:6px}
+.ag-row{background:var(--panel-2);border-radius:var(--r-sm);padding:9px 12px;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(64px,.6fr));gap:8px;align-items:center}
+.ag-row .id{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag-row .id small{display:block;font-family:var(--font);color:var(--muted);font-size:11.5px;margin-top:1px;overflow:hidden;text-overflow:ellipsis}
+.ag-row .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.ag-row .n small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.ag-row.head{background:transparent;padding-top:0;padding-bottom:0;color:var(--muted);font-size:11.5px}
+.ag-row.head .n{font-weight:500}
+.ag-busy{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.ag-foot{color:var(--dim);font-size:12px;line-height:1.5}
+.ag-login{min-height:70dvh;display:grid;place-items:center;padding:20px}
+.ag-login .card{background:var(--panel);border-radius:var(--r);padding:26px;max-width:380px;text-align:center;display:flex;flex-direction:column;gap:12px}
+@media (max-width:640px){
+  .ag{padding:12px 12px 50px}
+  .ag-prof{grid-template-columns:1fr}
+  .ag-set{grid-template-columns:1fr}.ag-set .c{justify-content:flex-start}
+  .ag-row{grid-template-columns:minmax(0,1fr) auto auto}.ag-row .x2{display:none}.ag-row.head{display:none}
+}
+</style>
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div id="loginView" class="ag-login hidden"><div class="card"><h1 style="margin:0;font-size:18px">Bytgon · Motor del agente</h1><p class="muted" style="margin:0">Estado, ajustes y gasto del motor del agente de tu instalación.</p><button class="sk-btn primary block" id="loginBtn" type="button">Entrar con Google</button><div id="loginErr" class="small" style="color:var(--bad-ink)"></div></div></div>
+<div id="app" class="ag hidden">
+  <div class="ag-top">
+    <h1><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-cpu"/></svg> Motor del agente <span class="sk-chip" id="buildChip">…</span></h1>
+    <span class="sp"></span>
+    <button class="sk-btn sm" id="reload" type="button">Actualizar</button>
+    <button class="sk-btn sm ghost" type="button" onclick="byToggleTheme()">Día / noche</button>
+    <a class="sk-btn sm ghost" href="/admin.html">Volver al panel</a>
+  </div>
+  <div id="notes" class="col"></div>
+  <section class="ag-card">
+    <h2><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-activity"/></svg> Qué ha pasado en las conversaciones guardadas</h2>
+    <div class="ag-kpis" id="kpis"></div>
+    <p id="kpiNote"></p>
+  </section>
+  <section class="ag-card">
+    <h2><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-coins"/></svg> Ajustes</h2>
+    <div class="ag-set">
+      <div class="t"><b>Motor encendido</b><span>Apagado, el agente vuelve al bucle anterior (tandas de 265 s con «continúa»). No hace falta reiniciar.</span></div>
+      <div class="c"><button type="button" class="sk-switch" id="sEnabled" role="switch" aria-label="Motor encendido"></button></div>
+    </div>
+    <div>
+      <div class="t" style="margin-bottom:8px"><b>Perfil</b></div>
+      <div class="ag-prof" id="profiles"></div>
+    </div>
+    <div class="ag-set">
+      <div class="t"><b>Tope de gasto por ejecución</b><span>Al llegar, el agente se detiene, lo guarda todo y te pregunta. Avisa al 80 %. 0 = sin tope.</span></div>
+      <div class="c"><input class="sk-in" id="sBudget" type="number" min="0" step="1" inputmode="decimal"><span class="muted">$</span></div>
+      <div class="t"><b>Duración máxima de una ejecución</b><span>Minutos seguidos de trabajo antes de pausar y preguntar.</span></div>
+      <div class="c"><input class="sk-in" id="sMinutes" type="number" min="5" step="5" inputmode="numeric"><span class="muted">min</span></div>
+      <div class="t"><b>Esfuerzo de razonamiento</b><span>«Automático» lo ajusta al tamaño de la tarea (poco para lo rápido, alto para lo largo). El esfuerzo que elijas en el chat para un mensaje manda sobre esto.</span></div>
+      <div class="c"><select class="sk-in" id="sEffort"><option value="auto">Automático</option><option value="low">Bajo</option><option value="medium">Medio</option><option value="high">Alto</option><option value="xhigh">Muy alto</option><option value="max">Máximo</option></select></div>
+      <div class="t"><b>Mantener la caché mientras trabaja una herramienta lenta</b><span>Si un paso tarda más de 4 minutos (un render, una generación de vídeo), una llamada mínima evita que caduque la caché y haya que pagar todo el contexto otra vez.</span></div>
+      <div class="c"><button type="button" class="sk-switch" id="sKeep" role="switch" aria-label="Mantener la caché"></button></div>
+      <div class="t"><b>Subagentes</b><span>Deja que el agente encargue búsquedas y lecturas largas a un ayudante y reciba solo la conclusión. Varios ayudantes pueden trabajar a la vez.</span></div>
+      <div class="c"><button type="button" class="sk-switch" id="sSub" role="switch" aria-label="Subagentes"></button></div>
+      <div class="t"><b>Ayudantes a la vez</b><span>Cuántos ayudantes pueden trabajar al mismo tiempo cuando el agente lanza varios en una misma respuesta.</span></div>
+      <div class="c"><input class="sk-in" id="sHelpers" type="number" min="1" max="6" step="1" inputmode="numeric"></div>
+      <div class="t"><b>Herramientas a la vez</b><span>Las llamadas independientes de una misma respuesta (leer, buscar, descargar, generar imágenes o vídeo) se ejecutan a la vez. Lo que cambia cosas va siempre de una en una y en orden. 1 = todo de una en una.</span></div>
+      <div class="c"><input class="sk-in" id="sParallel" type="number" min="1" max="8" step="1" inputmode="numeric"></div>
+      <div class="t"><b>Atender a todos los proveedores</b><span>El motor trabaja también con el Bytgon Router, los proveedores compatibles con OpenAI, tu plan de ChatGPT y Gemini: una tarea = una ejecución, sin tandas ni «continúa». Apagado, solo atiende a la API nativa de Anthropic y el resto vuelve al bucle anterior.</span></div>
+      <div class="c"><button type="button" class="sk-switch" id="sOther" role="switch" aria-label="Atender a todos los proveedores"></button></div>
+    </div>
+    <div class="row end"><span class="muted small" id="saveState"></span></div>
+  </section>
+  <section class="ag-card">
+    <h2><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-brain"/></svg> Conversaciones recientes</h2>
+    <div class="ag-list" id="sessions"></div>
+  </section>
+  <section class="ag-card">
+    <h2><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-archive"/></svg> Espacio en disco</h2>
+    <p id="diskLine"></p>
+    <div class="row wrap"><button class="sk-btn sm" id="gcDry" type="button">Ver qué se podría liberar</button><button class="sk-btn sm danger hidden" id="gcDo" type="button">Liberar</button></div>
+    <p id="gcOut"></p>
+  </section>
+  <p class="ag-foot">El motor guarda el hilo exacto de cada conversación en <span class="mono">data/agent/</span> de tu servidor. Las cifras de coste salen de lo que informa el proveedor en cada llamada, a la tarifa pública de <span id="priceDate">…</span>. Documentación: <a href="/README_MOTOR.md" target="_blank" rel="noopener">README_MOTOR.md</a>.</p>
+</div>
+<div class="sk-toasts" id="toasts" aria-live="polite"></div>
+<noscript><div style="padding:30px;text-align:center">Esta página necesita JavaScript.</div></noscript>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+'use strict';
+/* Motor 2 (v204) · página de estado y ajustes → /api/agent-engine */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  firebase.initializeApp(FIREBASE_CONFIG); var auth = firebase.auth();
+  $('loginBtn').onclick = async function () { try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { $('loginErr').textContent = e.message; } };
+  async function api(method, qs, body) {
+    var tok = await auth.currentUser.getIdToken(); var r;
+    try { r = await fetch('/api/agent-engine' + (qs || ''), { method: method, headers: Object.assign({ Authorization: 'Bearer ' + tok }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { return { ok: false, error: 'Sin conexión con el servidor.' }; }
+    var j = await r.json().catch(function () { return {}; }); if (typeof j !== 'object' || !j) j = {};
+    if (!r.ok && !j.error) j.error = r.status === 404 ? 'El servidor todavía no tiene el motor del agente: falta instalar la actualización.' : 'HTTP ' + r.status;
+    if (!r.ok) j.ok = false; return j;
+  }
+  function toast(text, kind) { var el = document.createElement('div'); el.className = 'sk-toast ' + (kind || 'info'); el.innerHTML = '<span class="tx">' + esc(text) + '</span>'; $('toasts').appendChild(el); setTimeout(function () { el.remove(); }, 3600); }
+  var money = function (n) { n = Number(n) || 0; return (n < 0.01 && n > 0 ? (n * 100).toFixed(2).replace('.', ',') + ' ¢' : n.toFixed(n < 10 ? 2 : (n < 100 ? 1 : 0)).replace('.', ',') + ' $'); };
+  var pct = function (x) { return Math.round((Number(x) || 0) * 100) + ' %'; };
+  var bytes = function (b) { b = Number(b) || 0; return b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : (b / 1073741824).toFixed(2).replace('.', ',') + ' GB'; };
+  var ago = function (t) { var s = Math.max(0, (Date.now() - Number(t || 0)) / 1000); if (s < 90) return 'ahora mismo'; if (s < 5400) return 'hace ' + Math.round(s / 60) + ' min'; if (s < 129600) return 'hace ' + Math.round(s / 3600) + ' h'; return 'hace ' + Math.round(s / 86400) + ' días'; };
+  var ST = null, saving = null;
+  var PROFILE_TEXT = { economico: 'Resultados de herramientas más cortos y resumen del hilo antes. Para tareas rutinarias.', equilibrado: 'El punto medio recomendado: resultados amplios y resumen cuando el contexto ya pesa.', maximo: 'Resultados casi enteros y contexto largo. Para trabajos donde cada detalle importa; cuesta más.' };
+  function note(kind, html) { return '<div class="ag-note ' + kind + '"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-' + (kind === 'ok' ? 'check' : 'circle-alert') + '"/></svg><div>' + html + '</div></div>'; }
+  function paintStatus() {
+    var s = ST.settings || {}; $('buildChip').textContent = (ST.name || 'Motor') + ' · v' + (ST.gen === 3 && ST.all_providers ? ST.all_providers : ST.build); $('priceDate').textContent = ST.pricing_as_of || '';
+    var n = '';
+    if (ST.restart && ST.restart.needs_restart) n += note('warn', '<b>Falta reiniciar Bytgon.</b> El agente que está en memoria es el anterior (v' + esc(ST.restart.agent_build_in_memory) + '): hasta que se reinicie el servicio, el chat sigue funcionando con el bucle antiguo y estos ajustes no tienen efecto.');
+    if (ST.breaker && ST.breaker.tripped) n += note('bad', '<b>El motor se ha apartado solo</b> tras dos fallos internos seguidos (' + esc(ST.breaker.last || 'sin detalle') + '). El agente usa el bucle anterior hasta ' + esc(new Date(ST.breaker.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })) + ' y después lo vuelve a intentar.');
+    if (ST.build && !ST.all_providers && !(ST.restart && ST.restart.needs_restart)) n += note('warn', '<b>Falta reiniciar Bytgon para estrenar el Motor 3.</b> Ya está instalado, pero el motor que hay en memoria es el anterior: hasta el reinicio solo atiende a la API nativa de Anthropic, y «Ayudantes a la vez», «Herramientas a la vez» y «Atender a todos los proveedores» no tienen efecto.');
+    if (!ST.enabled && !(ST.restart && ST.restart.needs_restart)) n += note('warn', 'El motor está <b>apagado</b>: el agente trabaja con el bucle anterior.');
+    if (!n && ST.enabled) n = note('ok', (ST.all_providers && s.other_providers !== false) ? 'El motor está en marcha y atiende <b>todas</b> las conversaciones: Bytgon Router, proveedores compatibles con OpenAI, tu plan de ChatGPT, Gemini y Anthropic. Las llamadas independientes van en paralelo (hasta ' + esc(String(s.parallel_tools || 1)) + ' a la vez).' : 'El motor está en marcha y atiende las conversaciones con modelos de Anthropic (API nativa). Con el resto de proveedores el agente sigue usando el bucle anterior.');
+    $('notes').innerHTML = n;
+    $('sEnabled').classList.toggle('on', !!s.enabled); $('sEnabled').setAttribute('aria-checked', s.enabled ? 'true' : 'false');
+    $('sKeep').classList.toggle('on', !!s.cache_keepalive); $('sKeep').setAttribute('aria-checked', s.cache_keepalive ? 'true' : 'false');
+    $('sSub').classList.toggle('on', !!s.subagents); $('sSub').setAttribute('aria-checked', s.subagents ? 'true' : 'false');
+    $('sOther').classList.toggle('on', s.other_providers !== false && !!ST.all_providers); $('sOther').setAttribute('aria-checked', (s.other_providers !== false && !!ST.all_providers) ? 'true' : 'false'); $('sOther').disabled = !ST.all_providers;
+    if (document.activeElement !== $('sParallel')) $('sParallel').value = s.parallel_tools || 1; if (document.activeElement !== $('sHelpers')) $('sHelpers').value = s.parallel_helpers || 1;
+    $('sParallel').disabled = !ST.all_providers; $('sHelpers').disabled = !ST.all_providers;
+    if (document.activeElement !== $('sBudget')) $('sBudget').value = s.budget_usd; if (document.activeElement !== $('sMinutes')) $('sMinutes').value = s.max_minutes; $('sEffort').value = s.effort || 'auto';
+    var P = ST.profiles || {}; $('profiles').innerHTML = Object.keys(P).map(function (k) { return '<button type="button" data-p="' + esc(k) + '" class="' + (s.profile === k ? 'on' : '') + '" aria-pressed="' + (s.profile === k) + '"><b>' + esc(P[k].label || k) + '</b><span>' + esc(PROFILE_TEXT[k] || '') + '</span></button>'; }).join('');
+    Array.prototype.forEach.call($('profiles').querySelectorAll('button'), function (b) { b.onclick = function () { save({ profile: b.getAttribute('data-p') }); }; });
+  }
+  function paintSessions(S) {
+    var list = (S && S.list) || []; var withInfo = list.filter(function (x) { return typeof x.cost === 'number'; });
+    var tot = withInfo.reduce(function (a, x) { a.cost += x.cost; a.nc += x.cost_nocache || 0; a.calls += x.calls || 0; a.comp += x.compactions || 0; a.failed += x.failed || 0; return a; }, { cost: 0, nc: 0, calls: 0, comp: 0, failed: 0 });
+    var saved = Math.max(0, tot.nc - tot.cost);
+    var k = [[money(tot.cost), 'gastado en ' + withInfo.length + ' conversación(es)'], [money(saved), 'ahorrado por la caché'], [String(tot.calls), 'llamadas al modelo'], [String(tot.comp), 'resúmenes del hilo'], [String(tot.failed), 'llamadas fallidas']];
+    $('kpis').innerHTML = k.map(function (x) { return '<div class="ag-kpi"><div class="v">' + esc(x[0]) + '</div><div class="l">' + esc(x[1]) + '</div></div>'; }).join('');
+    $('kpiNote').textContent = withInfo.length ? 'Sin caché, esas mismas llamadas habrían costado ' + money(tot.nc) + '. Las llamadas fallidas no cuestan.' : 'Todavía no hay conversaciones atendidas por el motor.';
+    $('sessions').innerHTML = list.length ? '<div class="ag-row head"><div>Conversación</div><div class="n x2">Llamadas</div><div class="n x2">De caché</div><div class="n">Coste</div><div class="n">Sin caché</div></div>' + list.map(function (x) {
+      var has = typeof x.cost === 'number';
+      return '<div class="ag-row"><div class="id">' + (x.busy ? '<span class="ag-busy" title="Trabajando ahora"></span>' : '') + esc(x.id) + '<small>' + esc((has ? (x.model || '') + ' · ' : '') + ago(x.updated) + (has && x.compactions ? ' · ' + x.compactions + ' resumen(es)' : '') + ' · ' + bytes(x.bytes)) + '</small></div>' +
+        '<div class="n x2">' + (has ? x.calls : '—') + '</div><div class="n x2">' + (has ? pct(x.cache_share) : '—') + '</div><div class="n">' + (has ? money(x.cost) : '—') + '</div><div class="n">' + (has ? money(x.cost_nocache) : '—') + '</div></div>';
+    }).join('') : '<p>Todavía no hay ninguna. Aparecerán aquí en cuanto el agente atienda una conversación del panel.</p>';
+    $('diskLine').textContent = (S.sessions || 0) + ' conversación(es) · ' + bytes(S.bytes) + ' de hilos y resultados · ' + bytes(S.prefix_bytes) + ' de prefijos compartidos.';
+  }
+  async function load() {
+    var a = await api('GET', '?action=status'); if (!a.ok) { $('notes').innerHTML = note('bad', esc(a.error || 'No se pudo leer el estado del motor.')); return; }
+    ST = a; paintStatus();
+    var s = await api('GET', '?action=sessions&limit=30'); if (s.ok) paintSessions(s);
+  }
+  async function save(patch) {
+    $('saveState').textContent = 'Guardando…';
+    var r = await api('POST', '', { action: 'settings', patch: patch });
+    if (!r.ok) { $('saveState').textContent = ''; toast(r.error || 'No se pudo guardar.', 'bad'); return; }
+    ST.settings = r.settings; ST.enabled = !!r.settings.enabled; paintStatus(); $('saveState').textContent = 'Guardado ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  function later(patchFn) { clearTimeout(saving); saving = setTimeout(function () { save(patchFn()); }, 600); }
+  $('sEnabled').onclick = function () { save({ enabled: !ST.settings.enabled }); };
+  $('sKeep').onclick = function () { save({ cache_keepalive: !ST.settings.cache_keepalive }); };
+  $('sSub').onclick = function () { save({ subagents: !ST.settings.subagents }); };
+  $('sOther').onclick = function () { save({ other_providers: ST.settings.other_providers === false }); };
+  $('sParallel').oninput = function () { later(function () { return { parallel_tools: Math.max(1, Math.min(8, Math.round(Number($('sParallel').value) || 1))) }; }); };
+  $('sHelpers').oninput = function () { later(function () { return { parallel_helpers: Math.max(1, Math.min(6, Math.round(Number($('sHelpers').value) || 1))) }; }); };
+  $('sBudget').oninput = function () { later(function () { return { budget_usd: Math.max(0, Number($('sBudget').value) || 0) }; }); };
+  $('sMinutes').oninput = function () { later(function () { return { max_minutes: Math.max(5, Number($('sMinutes').value) || 240) }; }); };
+  $('sEffort').onchange = function () { save({ effort: $('sEffort').value }); };
+  $('reload').onclick = load;
+  $('gcDry').onclick = async function () {
+    var r = await api('POST', '', { action: 'gc' }); if (!r.ok) { toast(r.error || 'No se pudo calcular.', 'bad'); return; }
+    var nothing = !(r.bytes_freed > 0);
+    $('gcOut').textContent = nothing ? 'Ahora mismo no hay nada que liberar: solo se limpian los resultados guardados de conversaciones sin actividad desde hace más de 14 días y las conversaciones sin actividad desde hace más de 60.' : 'Se liberarían ' + bytes(r.bytes_freed) + ': ' + (r.results_freed || 0) + ' resultado(s) antiguo(s) y ' + (r.sessions_removed || 0) + ' conversación(es) sin actividad desde hace más de 60 días. Los hilos recientes no se tocan y el historial del chat tampoco (esto es solo la copia de trabajo del motor).';
+    $('gcDo').classList.toggle('hidden', nothing);
+  };
+  $('gcDo').onclick = async function () {
+    var w = prompt('Esto borra del disco los resultados antiguos y las conversaciones del motor sin actividad desde hace más de 60 días. No se puede deshacer.\n\nEscribe LIMPIAR para confirmar.'); if (w !== 'LIMPIAR') return;
+    var r = await api('POST', '', { action: 'gc', dry: false, confirm: 'LIMPIAR' }); if (!r.ok) { toast(r.error || 'No se pudo limpiar.', 'bad'); return; }
+    toast('Liberados ' + bytes(r.bytes_freed) + '.', 'ok'); $('gcDo').classList.add('hidden'); $('gcOut').textContent = ''; load();
+  };
+  auth.onAuthStateChanged(function (u) { if (u) { $('loginView').classList.add('hidden'); $('app').classList.remove('hidden'); load(); } else { $('loginView').classList.remove('hidden'); $('app').classList.add('hidden'); } });
+})();
+</script>
+</body>
+</html>

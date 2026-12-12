@@ -1,0 +1,34 @@
+name: Idea or improvement · Idea o mejora
+description: Something Bytgon could do, or do better · Algo que Bytgon podría hacer, o hacer mejor
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or in Spanish. · Puedes escribir en español o en inglés.
+  - type: textarea
+    id: problema
+    attributes:
+      label: The problem · El problema
+      description: What are you trying to do, and what gets in the way today? · ¿Qué intentas hacer y qué te lo impide hoy?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea · La idea
+      description: How you imagine it working. · Cómo te lo imaginas.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: What you do meanwhile · Qué haces mientras tanto
+      description: Workarounds or other tools you use for this. · Rodeos u otras herramientas que usas para esto.
+  - type: checkboxes
+    id: ayudar
+    attributes:
+      label: Would you help? · ¿Te gustaría ayudar?
+      options:
+        - label: I could try to send the change myself · Podría intentar enviar el cambio yo
+        - label: I can test it when it is ready · Puedo probarlo cuando esté listo

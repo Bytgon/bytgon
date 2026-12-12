@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Bytgon Analytics</title>
+<script>
+/* v195 · tema de la casa (atributo data-bytheme; cookie primero) */
+document.documentElement.setAttribute('data-byself','an195');
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  try{ window.dispatchEvent(new Event('bytheme')); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/analytics.css?v=195">
+<link rel="icon" href="/assets/bytgon-icons.svg?v=200#bgi-chart-bar" type="image/svg+xml">
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="an-tex" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.5" opacity=".35"/></pattern></defs></svg>
+<div id="loginView" class="login hidden">
+  <div class="login-card">
+    <div class="login-logo"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-chart-bar"/></svg></div>
+    <h1>Bytgon Analytics</h1>
+    <p>Visitas, comportamiento y por qué. La analítica de tus webs, en tu propio servidor.</p>
+    <button class="btn primary" id="loginBtn" type="button">Entrar con Google</button>
+    <div id="loginErr" class="login-err"></div>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <header class="topbar" id="topbar">
+    <a class="brand" href="/admin.html" title="Volver a Bytgon"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg><span>Analytics</span></a>
+    <button class="site-switch" id="siteBtn" type="button" aria-haspopup="listbox"><span class="favicon" id="siteFav"></span><span class="name" id="siteName">Cargando…</span><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-down"/></svg></button>
+    <button class="live-badge" id="liveBadge" type="button" title="Personas en tu web ahora mismo. Pulsa para verlas en tiempo real."><span class="dot"></span><b id="liveN">0</b><span class="lbl">ahora en tu web</span></button>
+    <div class="top-actions">
+      <button class="icon-btn" id="askBtn" type="button" title="Preguntar a Bytgon sobre lo que estás viendo"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-sparkles"/></svg><span class="hide-sm">Preguntar a Bytgon</span></button>
+      <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" onclick="byToggleTheme()"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-sun-moon"/></svg></button>
+      <button class="icon-btn only-sm" id="navBtn" type="button" title="Menú"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-icons.svg?v=200#bgi-menu"/></svg></button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" id="sideNav" aria-label="Secciones"></nav>
+    <div class="main">
+      <div class="filterbar" id="filterBar"></div>
+      <main class="content" id="view" aria-live="polite"></main>
+    </div>
+  </div>
+  <aside class="drawer hidden" id="drawer" aria-label="Panel lateral"></aside>
+</div>
+<div id="modal" class="modal-root hidden"></div>
+<div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="siteMenu" class="menu hidden" role="listbox"></div>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+'use strict';
+/* Bytgon Analytics 2 · entrada: Firebase (o Pase de Casa local) → token Bearer → /api/analytics. El modo público (#/public/<token>) no necesita sesión. */
+(function () {
+  var PUBLIC = /^#\/public\//.test(location.hash);
+  var booted = false;
+  function startBoot(apiFn) { if (booted) return; if (typeof window.BytgonAnalyticsBoot !== 'function') { return setTimeout(function () { startBoot(apiFn); }, 40); } booted = true; window.BytgonAnalyticsBoot(apiFn, { public: PUBLIC }); }
+  if (PUBLIC) { document.getElementById('app').classList.remove('hidden'); startBoot(null); return; }
+  var FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  document.getElementById('loginBtn').onclick = async function () { try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { document.getElementById('loginErr').textContent = e.message; } };
+  async function apiFn(action, body) {
+    var u = auth.currentUser; if (!u) throw new Error('Sin sesión');
+    var tok = await u.getIdToken();
+    if (action === '__token') return tok;
+    var r = await fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(Object.assign({ action: action }, body || {})) });
+    if (body && body.__raw) return r;
+    var data = await r.json().catch(function () { return {}; });
+    if (!r.ok) { var e = new Error(data.error || ('HTTP ' + r.status)); e.status = r.status; e.data = data; throw e; }
+    return data;
+  }
+  auth.onAuthStateChanged(function (u) {
+    if (u) { document.getElementById('loginView').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); startBoot(apiFn); }
+    else { document.getElementById('loginView').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); }
+  });
+})();
+</script>
+<script src="/assets/analytics-viz.js?v=255"></script>
+<script src="/assets/analytics.js?v=255"></script>
+<script src="/assets/analytics-views.js?v=195"></script>
+</body>
+</html>

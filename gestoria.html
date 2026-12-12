@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/bytgon-i18n.js?v=255"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c36ad" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1122" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gestoría">
+<title>Bytgon Gestoría</title>
+<link rel="manifest" href="/gestoria.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* v201 · tema de la casa (atributo data-bytheme; cookie primero) */
+document.documentElement.setAttribute('data-byself','ge201');
+try{ var __m=null; var __c=document.cookie.match(/(?:^|; )by_theme=(night|day)/); if(__c) __m=__c[1];
+  if(!__m){ try{ __m=localStorage.getItem('by_theme_global'); }catch(e){} }
+  document.documentElement.setAttribute('data-bytheme', __m==='night' ? 'night' : 'day'); }catch(e){}
+window.byToggleTheme=function(){try{
+  var el=document.documentElement, next=(el.getAttribute('data-bytheme')==='night')?'day':'night';
+  el.setAttribute('data-bytheme',next);
+  try{ document.cookie='by_theme='+next+';path=/;max-age=31536000'; }catch(e){}
+  try{ localStorage.setItem('by_theme_global',next); }catch(e){}
+  try{ if(window.BytgonTheme&&BytgonTheme.set) BytgonTheme.set(next,'global'); }catch(e){}
+  try{ window.dispatchEvent(new Event('bytheme')); }catch(e){}
+}catch(e){}};
+</script>
+<link rel="stylesheet" href="/assets/studio-kit/kit.css?v=2011">
+<link rel="stylesheet" href="/assets/gestoria.css?v=2011">
+<link rel="icon" href="/assets/bytgon-studio-icons.svg?v=2011#bsi-landmark" type="image/svg+xml">
+<script src="/assets/bytgon-touch.js?v=215"></script>
+</head>
+<body>
+<div id="loginView" class="ge-login hidden">
+  <div class="ge-login-card">
+    <div class="ge-login-logo"><svg class="bgi" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/bytgon-studio-icons.svg?v=2011#bsi-landmark"/></svg></div>
+    <h1>Bytgon Gestoría</h1>
+    <p id="loginSub">Facturas, impuestos, calendario fiscal, buscador legal, documentos y firma. En tu servidor, con tu agente.</p>
+    <button class="sk-btn primary" id="loginBtn" type="button">Entrar con Google</button>
+    <div id="loginErr" class="ge-login-err"></div>
+  </div>
+</div>
+<div id="geApp" class="ge hidden">
+  <header id="geTop" class="ge-top" role="banner"></header>
+  <nav id="geRail" class="ge-rail" aria-label="Secciones"></nav>
+  <main id="geView" class="ge-view" aria-live="polite"></main>
+  <nav id="geTabs" class="ge-tabs" aria-label="Secciones"></nav>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script>if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-app-compat.js"><\/scr'+'ipt>');}</script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script>if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
+<script src="/assets/local-session.js"></script>
+<script src="/api/firebase-config?js=1"></script>
+<script>
+'use strict';
+/* Bytgon Gestoría · entrada: Firebase (o Pase de Casa local) → token Bearer → /api/gestoria */
+(function () {
+  var booted = false;
+  function startBoot(apiFn) { if (booted) return; if (typeof window.BytgonGestoriaBoot !== 'function') { return setTimeout(function () { startBoot(apiFn); }, 40); } booted = true; window.BytgonGestoriaBoot(apiFn); }
+  var FIREBASE_CONFIG = window.BYTGON_FIREBASE_CONFIG || { apiKey: "TU_FIREBASE_API_KEY", authDomain: "TU-PROYECTO.firebaseapp.com", projectId: "TU-PROYECTO-FIREBASE" };
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  document.getElementById('loginBtn').onclick = async function () { try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { document.getElementById('loginErr').textContent = e.message; } };
+  async function apiFn(action, body) {
+    var u = auth.currentUser; if (!u) throw new Error('Sin sesión');
+    var tok = await u.getIdToken();
+    if (action === '__token') return tok;
+    if (action === '__upload') { var f = body.file; var hdr = { 'Content-Type': (f && f.type) || 'application/octet-stream', 'Authorization': 'Bearer ' + tok, 'X-File-Name': encodeURIComponent(body.name || (f && f.name) || 'archivo'), 'X-Kind': body.kind || 'receipts' }; if (body.entity) hdr['X-Entity'] = body.entity; var ru = await fetch('/api/gestoria/upload', { method: 'POST', headers: hdr, body: f }); var du = await ru.json().catch(function () { return { ok: false, error: 'HTTP ' + ru.status }; }); if (!ru.ok && !du.error) du.error = 'HTTP ' + ru.status; return du; }
+    if (action === '__get') { var rg = await fetch(body.url, { headers: { 'Authorization': 'Bearer ' + tok } }); return rg; }
+    var r = await fetch('/api/gestoria', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(Object.assign({ action: action }, body || {})) });
+    var data = await r.json().catch(function () { return {}; });
+    if (typeof data !== 'object' || data === null) data = { ok: false };
+    Object.defineProperty(data, '_status', { value: r.status, enumerable: false });
+    if (!r.ok && data.ok === undefined) data.ok = false;
+    if (!r.ok && !data.error) data.error = 'HTTP ' + r.status;
+    return data;
+  }
+  auth.onAuthStateChanged(function (u) {
+    if (u) { document.getElementById('loginView').classList.add('hidden'); document.getElementById('geApp').classList.remove('hidden'); startBoot(apiFn); }
+    else { document.getElementById('loginView').classList.remove('hidden'); document.getElementById('geApp').classList.add('hidden'); }
+  });
+})();
+</script>
+<script type="module" src="/assets/gestoria/main.js?v=2550"></script>
+</body>
+</html>

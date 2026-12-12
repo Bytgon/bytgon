@@ -1,0 +1,2385 @@
+{
+ "_": {
+  "area": "music-studio",
+  "v": 255,
+  "nota": "Music Studio (music-studio.html, assets/music-studio/ y lo que enseñan api/music-studio.js y lib/music-*.js). Vocabulario de DAW: playlist, channel rack, piano roll, mixer, pattern, quantize, key, stem.",
+  "no": [
+   ".ms-sound"
+  ],
+  "si": [
+   ".ms-sound .play",
+   ".ms-sound .fav",
+   ".ms-sound .lic",
+   ".ms-sound .m"
+  ]
+ },
+ "t": {
+  "Bytgon Music Studio": "Bytgon Music Studio",
+  "Tu DAW en el servidor: afinación global, tonalidad coherente y el mismo proyecto que edita el agente.": "Your DAW on your own server: global tuning, a consistent key and the same project your agent edits.",
+  "Entrar con Google": "Sign in with Google",
+  "Transporte": "Transport",
+  "Navegador": "Browser",
+  "Paneles": "Panels",
+  "Inspector": "Inspector",
+  "Barra móvil": "Mobile bar",
+  "Arrastra para cambiar el ancho (doble clic restablece)": "Drag to resize (double-click to reset)",
+  "sin servidor": "no server",
+  "no encontrado": "not found",
+  "no encontrada": "not found",
+  "Hay cambios sin guardar de la sesión anterior": "There are unsaved changes from your previous session",
+  "Recuperar": "Recover",
+  "Recuperar borrador": "Recover draft",
+  "Borrador recuperado": "Draft recovered",
+  "no se pudo crear": "couldn't create it",
+  "operación fallida": "operation failed",
+  "no se pudo guardar": "couldn't save",
+  "edición": "edit",
+  "Proyecto actualizado con los cambios del agente": "Project updated with the agent's changes",
+  "Loop": "Loop",
+  "Loop off": "Loop off",
+  "Rango de loop": "Loop range",
+  "Este navegador no permite grabar audio": "This browser can't record audio",
+  "Grabando audio…": "Recording audio…",
+  "Grabando MIDI…": "Recording MIDI…",
+  "Grabación vacía": "Empty recording",
+  "Guardando la toma…": "Saving the take…",
+  "no se pudo subir": "couldn't upload it",
+  "Pista de audio": "Audio track",
+  "Grabación": "Recording",
+  "Toma guardada en la biblioteca y colocada en la playlist": "Take saved to the library and placed in the playlist",
+  "No se grabaron notas": "No notes were recorded",
+  "Grabación MIDI": "MIDI recording",
+  "No hay nada tocado en ese tiempo": "Nothing was played in that time",
+  "Captura retroactiva": "Retroactive capture",
+  "Borrar notas": "Delete notes",
+  "Borrar clips": "Delete clips",
+  "Borrar automatización": "Delete automation",
+  "Duplicar notas (Ctrl+B)": "Duplicate notes (Ctrl+B)",
+  "Duplicar clips": "Duplicate clips",
+  "Pegar notas": "Paste notes",
+  "Pegar clips": "Paste clips",
+  "Mover notas": "Move notes",
+  "Mover clips": "Move clips",
+  "Transponer clips": "Transpose clips",
+  "Silenciar notas": "Mute notes",
+  "Activar notas": "Unmute notes",
+  "Silenciar clips": "Mute clips",
+  "Activar clips": "Unmute clips",
+  "Cuantizar": "Quantize",
+  "Cortar en el cabezal": "Cut at the playhead",
+  "Contexto copiado: pégaselo al agente en el chat": "Context copied: paste it to the agent in the chat",
+  "Contexto para el agente": "Context for the agent",
+  "Edición": "Edit",
+  "Vista": "View",
+  "Herramientas": "Tools",
+  "Música": "Music",
+  "Nuevo proyecto…": "New project…",
+  "Guardar ahora": "Save now",
+  "Guardar versión con nombre…": "Save a named version…",
+  "Importar audio o MIDI…": "Import audio or MIDI…",
+  "Copiar contexto para el agente": "Copy context for the agent",
+  "Borrar selección": "Delete selection",
+  "Deseleccionar": "Deselect",
+  "Duplicar (FL: Ctrl+B)": "Duplicate (FL: Ctrl+B)",
+  "Cortar": "Cut",
+  "Pegar en el cabezal": "Paste at the playhead",
+  "Silenciar / activar selección": "Mute / unmute selection",
+  "Cuantizar selección a la rejilla": "Quantize selection to the grid",
+  "Cortar clips en el cabezal": "Cut clips at the playhead",
+  "Subir una octava": "Octave up",
+  "Bajar una octava": "Octave down",
+  "Playlist": "Playlist",
+  "Rack de canales (step sequencer)": "Channel rack (step sequencer)",
+  "Piano roll": "Piano roll",
+  "Mixer": "Mixer",
+  "Navegador de sonidos": "Sound browser",
+  "Mostrar / ocultar inspector": "Show / hide inspector",
+  "Paleta de comandos": "Command palette",
+  "Z…M y Q…P tocan notas; +/− cambian de octava": "Z…M and Q…P play notes; +/− change octave",
+  "Clic dibuja · arrastre mueve · borde derecho alarga · doble clic borra · rueda+Ctrl zoom": "Click draws · drag moves · right edge stretches · double-click deletes · Ctrl+wheel zooms",
+  "Tema día / noche": "Day / night theme",
+  "Imán on / off": "Snap on / off",
+  "Reproducir / pausar": "Play / pause",
+  "Detener (volver al inicio)": "Stop (back to the start)",
+  "Grabar (audio o MIDI según el panel)": "Record (audio or MIDI depending on the panel)",
+  "Alternar modo patrón / canción": "Toggle pattern / song mode",
+  "Loop on / off": "Loop on / off",
+  "Ir al inicio": "Go to start",
+  "Ir al final": "Go to end",
+  "Metrónomo (off / al grabar / siempre)": "Metronome (off / while recording / always)",
+  "Teclado del PC como piano": "Computer keyboard as piano",
+  "Captura retroactiva (último minuto tocado)": "Retroactive capture (last minute played)",
+  "Tap tempo…": "Tap tempo…",
+  "Herramienta: dibujar": "Tool: draw",
+  "Herramienta: pintar": "Tool: paint",
+  "Herramienta: borrar": "Tool: erase",
+  "Herramienta: seleccionar": "Tool: select",
+  "Herramienta: cortar": "Tool: slice",
+  "Herramienta: silenciar": "Tool: mute",
+  "Herramienta: deslizar contenido (playlist)": "Tool: slip content (playlist)",
+  "Herramienta: zoom": "Tool: zoom",
+  "Tonalidad y escala…": "Key and scale…",
+  "Afinación (A = 432 / 440 Hz)…": "Tuning (A = 432 / 440 Hz)…",
+  "Progresión de acordes…": "Chord progression…",
+  "Fijar la tonalidad en las notas (escribir el re-mapeo)": "Bake the key into the notes (write the remapping)",
+  "Componer con el compositor interno…": "Compose with the built-in composer…",
+  "Riff machine (melodía nueva en el patrón)": "Riff machine (new melody in the pattern)",
+  "Riff machine": "Riff machine",
+  "Herramientas del piano roll (arpegio, strum, flam, chop…)…": "Piano roll tools (arpeggio, strum, flam, chop…)…",
+  "Mover la selección a la izquierda (rejilla)": "Move the selection left (grid)",
+  "Mover la selección a la derecha": "Move the selection right",
+  "Subir un semitono": "Up a semitone",
+  "Bajar un semitono": "Down a semitone",
+  "Mover 1 tick": "Move 1 tick",
+  "Compás anterior": "Previous bar",
+  "Compás siguiente": "Next bar",
+  "patrón no encontrado": "pattern not found",
+  "instrumento no encontrado": "instrument not found",
+  "Vacío": "Empty",
+  "Trap": "Trap",
+  "House": "House",
+  "EDM Drop": "EDM Drop",
+  "Reggaetón": "Reggaeton",
+  "Reggae roots": "Roots reggae",
+  "Lo-Fi Chill": "Lo-Fi Chill",
+  "Future Bass": "Future Bass",
+  "Pop": "Pop",
+  "Hip-Hop Boom Bap": "Hip-Hop Boom Bap",
+  "Drum & Bass": "Drum & Bass",
+  "Banda sonora": "Soundtrack",
+  "Balada": "Ballad",
+  "Afrobeat": "Afrobeat",
+  "Bossa nova": "Bossa nova",
+  "A = 432 Hz": "A = 432 Hz",
+  "no es WAV": "not a WAV",
+  "WAV sin fmt/data": "WAV without fmt/data",
+  "sin región": "no region",
+  "Vibraphone - Soft Mallets": "Vibraphone - Soft Mallets",
+  "MKII VIOLINS": "MKII VIOLINS",
+  "Entrada": "Input",
+  "entrada no abierta": "input not open",
+  "Patrón": "Pattern",
+  "Stems": "Stems",
+  "MIDI y proyecto": "MIDI and project",
+  "Renders": "Renders",
+  "Rango": "Range",
+  "Canción completa": "Whole song",
+  "Rango del loop": "Loop range",
+  "Patrón actual": "Current pattern",
+  "Clips seleccionados": "Selected clips",
+  "Formato": "Format",
+  "WAV (sin pérdida)": "WAV (lossless)",
+  "FLAC (sin pérdida, comprimido)": "FLAC (lossless, compressed)",
+  "MP3 320 kbps": "MP3 320 kbps",
+  "OGG Vorbis": "OGG Vorbis",
+  "AAC / M4A": "AAC / M4A",
+  "Profundidad WAV": "WAV bit depth",
+  "El render interno es flotante; 16 bits añade dither para no perder detalle.": "The internal render is floating point; 16-bit adds dither so no detail is lost.",
+  "Frecuencia de muestreo": "Sample rate",
+  "Cola (reverbs y delays)": "Tail (reverbs and delays)",
+  "Sin cola": "No tail",
+  "Normalizar": "Normalize",
+  "No (tal cual suena)": "No (as it sounds)",
+  "Pico a −1 dBTP": "Peak at −1 dBTP",
+  "Nombre del archivo": "File name",
+  "Canales (un stem por canal)": "Channels (one stem per channel)",
+  "Los envíos a buses se incluyen en cada stem; el sidechain se respeta porque el grafo entero se renderiza cada vez.": "Bus sends are included in each stem; sidechain is respected because the whole graph is rendered every time.",
+  "Exportar MIDI de la canción": "Export the song's MIDI",
+  "Exportar MIDI del patrón actual": "Export the current pattern's MIDI",
+  "Guardar proyecto como JSON": "Save project as JSON",
+  "Proyecto descargado": "Project downloaded",
+  "El MIDI lleva las notas EFECTIVAS (ya re-mapeadas a la tonalidad actual), el mapa de tempo y los compases; PPQ 192.": "The MIDI carries the EFFECTIVE notes (already remapped to the current key), the tempo map and the time signatures; PPQ 192.",
+  "Todavía no hay renders de este proyecto": "No renders of this project yet",
+  "Añadir a la playlist": "Add to the playlist",
+  "Enviar a la papelera": "Move to trash",
+  "Enviar el render a la papelera": "Move the render to the trash",
+  "A la papelera": "To the trash",
+  "Renderizar": "Render",
+  "Mismo motor, sin tiempo real": "Same engine, offline",
+  "Elige al menos un canal": "Pick at least one channel",
+  "no se pudo exportar": "couldn't export it",
+  "Añadir render": "Add render",
+  "Añadido a la playlist": "Added to the playlist",
+  "Mayor": "Major",
+  "Menor natural": "Natural minor",
+  "Menor armónica": "Harmonic minor",
+  "Menor melódica": "Melodic minor",
+  "Mayor armónica": "Harmonic major",
+  "Dórica": "Dorian",
+  "Frigia": "Phrygian",
+  "Lidia": "Lydian",
+  "Mixolidia": "Mixolydian",
+  "Locria": "Locrian",
+  "Frigia dominante": "Phrygian dominant",
+  "Menor húngara": "Hungarian minor",
+  "Doble armónica": "Double harmonic",
+  "Menor napolitana": "Neapolitan minor",
+  "Pentatónica mayor": "Major pentatonic",
+  "Pentatónica menor": "Minor pentatonic",
+  "Blues": "Blues",
+  "Blues mayor": "Major blues",
+  "Japonesa (in sen)": "Japanese (in sen)",
+  "Hirajoshi": "Hirajoshi",
+  "Tonos enteros": "Whole tone",
+  "Disminuida (T-S)": "Diminished (W-H)",
+  "Disminuida (S-T)": "Diminished (H-W)",
+  "Cromática": "Chromatic",
+  "Relativa mayor": "Relative major",
+  "Paralela mayor": "Parallel major",
+  "Dominante (V)": "Dominant (V)",
+  "Subdominante (iv)": "Subdominant (iv)",
+  "Relativa menor": "Relative minor",
+  "Paralela menor": "Parallel minor",
+  "Subdominante (IV)": "Subdominant (IV)",
+  "Semitono arriba (energía)": "Semitone up (energy)",
+  "Tono arriba": "Whole tone up",
+  "Pop clásica": "Classic pop",
+  "Pop sensible": "Sensitive pop",
+  "Pachelbel": "Pachelbel",
+  "Andalucía": "Andalusian",
+  "Menor épica": "Epic minor",
+  "épica": "epic",
+  "Trap oscuro": "Dark trap",
+  "Rhythm changes (A)": "Rhythm changes (A)",
+  "EDM anthem": "EDM anthem",
+  "House deep": "Deep house",
+  "Dembow": "Dembow",
+  "Rock": "Rock",
+  "Blues 12": "12-bar blues",
+  "Cine": "Cinematic",
+  "Misterio": "Mystery",
+  "R&B neo-soul": "R&B neo-soul",
+  "Gospel": "Gospel",
+  "Seno": "Sine",
+  "Triángulo": "Triangle",
+  "Sierra": "Saw",
+  "Cuadrada": "Square",
+  "Abre un proyecto": "Open a project",
+  "Clip": "Clip",
+  "Master": "Master",
+  "Canal": "Channel",
+  "Instrumento": "Instrument",
+  "Automatización": "Automation",
+  "Volver al proyecto": "Back to the project",
+  "Tonalidad y afinación": "Key and tuning",
+  "afinación estándar": "standard tuning",
+  "Progresión de acordes": "Chord progression",
+  "Sin progresión: la guía de acordes, el autotune y el compositor usan una implícita.": "No progression: the chord guide, autotune and the composer use an implied one.",
+  "Editar progresión…": "Edit progression…",
+  "Escribe los acordes como notas en el patrón actual": "Writes the chords as notes in the current pattern",
+  "Escribir en el patrón…": "Write into the pattern…",
+  "Tempo, compás y swing": "Tempo, time signature and swing",
+  "Tempo": "Tempo",
+  "Swing": "Swing",
+  "Cambios de tempo en el tiempo": "Tempo changes over time",
+  "Pista de tempo…": "Tempo track…",
+  "Proyecto": "Project",
+  "Revisión": "Revision",
+  "Instrumentos": "Instruments",
+  "Patrones": "Patterns",
+  "Notas": "Notes",
+  "Clips": "Clips",
+  "Canales": "Channels",
+  "Duración": "Duration",
+  "Semilla": "Seed",
+  "La semilla hace reproducibles la probabilidad de las notas y el humanize": "The seed makes note probability and humanize reproducible",
+  "Nueva semilla": "New seed",
+  "Melódico": "Melodic",
+  "Armónico (acordes)": "Harmonic (chords)",
+  "Bajo": "Bass",
+  "Percusión (no sigue tonalidad ni afinación)": "Percussion (follows neither key nor tuning)",
+  "Rol": "Role",
+  "Sigue la tonalidad (re-mapeo por grados)": "Follows the key (remapped by scale degree)",
+  "Seguir tonalidad": "Follow key",
+  "Afinación": "Tuning",
+  "Osciladores": "Oscillators",
+  "Onda": "Wave",
+  "Nivel 1": "Level 1",
+  "Nivel 2": "Level 2",
+  "Nivel": "Level",
+  "Octava": "Octave",
+  "Semi": "Semi",
+  "Semitonos": "Semitones",
+  "Fino": "Fine",
+  "Unísono": "Unison",
+  "Detune": "Detune",
+  "Spread": "Spread",
+  "Oscilador 1": "Oscillator 1",
+  "Oscilador 2": "Oscillator 2",
+  "Sub": "Sub",
+  "Ruido": "Noise",
+  "Glide": "Glide",
+  "Voces": "Voices",
+  "Ganancia": "Gain",
+  "Sub, ruido y voz": "Sub, noise and voicing",
+  "Legato (una sola voz, glide entre notas)": "Legato (one voice, glide between notes)",
+  "Legato": "Legato",
+  "Filtro y envolventes": "Filter and envelopes",
+  "Paso bajo": "Low-pass",
+  "Paso alto": "High-pass",
+  "Paso banda": "Band-pass",
+  "Notch": "Notch",
+  "Tipo de filtro": "Filter type",
+  "Corte": "Cutoff",
+  "Reso": "Reso",
+  "Resonancia": "Resonance",
+  "Envolvente al filtro": "Filter envelope amount",
+  "Seguimiento de teclado": "Key tracking",
+  "Drive": "Drive",
+  "Envolvente de amplitud": "Amp envelope",
+  "Envolvente del filtro": "Filter envelope",
+  "Ataque": "Attack",
+  "Decay": "Decay",
+  "Sostenido": "Sustain",
+  "Release": "Release",
+  "Onda LFO": "LFO wave",
+  "Destino LFO": "LFO target",
+  "Velocidad LFO": "LFO rate",
+  "Cantidad": "Amount",
+  "Cantidad LFO": "LFO amount",
+  "Velocidad": "Velocity",
+  "Velocidad a amplitud": "Velocity to amp",
+  "Velocidad al filtro": "Velocity to filter",
+  "Lead": "Lead",
+  "Teclas": "Keys",
+  "Pad": "Pad",
+  "Pluck": "Pluck",
+  "Presets de partida": "Starting presets",
+  "Pads": "Pads",
+  "Kit": "Kit",
+  "Kit base": "Base kit",
+  "Los pads sin sample propio usan el kit del pack (808/909…)": "Pads without their own sample use the pack's kit (808/909…)",
+  "Arrastra un sonido de la biblioteca a un pad. Cada pad tiene tono, decay, pan y choke.": "Drag a sound from the library onto a pad. Each pad has pitch, decay, pan and choke.",
+  "Sampler": "Sampler",
+  "Arrastra aquí un sonido de la biblioteca": "Drag a sound from the library here",
+  "Sin sample: arrastra uno": "No sample: drag one in",
+  "Sample": "Sample",
+  "Raíz": "Root",
+  "Nota raíz": "Root note",
+  "Afinar": "Tune",
+  "Referencia del sample": "Sample reference",
+  "Ref. grab.": "Rec. ref.",
+  "Loop del sample": "Sample loop",
+  "One-shot (ignora la duración de la nota)": "One-shot (ignores the note length)",
+  "Instrumento muestreado": "Sampled instrument",
+  "Tipo": "Type",
+  "Variante": "Variant",
+  "p. ej. CP80 (piano eléctrico) o marimba (soundfont)": "e.g. CP80 (electric piano) or marimba (soundfont)",
+  "Los samples se descargan de smplr (CC0/MIT) y se guardan en la caché del navegador; la afinación A = ref se aplica por detune.": "Samples are downloaded from smplr (CC0/MIT) and kept in the browser cache; the A = ref tuning is applied via detune.",
+  "Notas seleccionadas": "Selected notes",
+  "Pan": "Pan",
+  "Afinación fina": "Fine tuning",
+  "Probabilidad": "Probability",
+  "Nota": "Note",
+  "Frecuencia": "Frequency",
+  "Grado": "Degree",
+  "Silenciar": "Mute",
+  "Arpegiar": "Arpeggiate",
+  "Ajustar a escala": "Snap to scale",
+  "Clip de audio": "Audio clip",
+  "Clip de patrón": "Pattern clip",
+  "Pista": "Track",
+  "(único)": "(unique)",
+  "Ganancia del clip": "Clip gain",
+  "Tono": "Pitch",
+  "Tono del clip": "Clip pitch",
+  "Fade in": "Fade in",
+  "Fade out": "Fade out",
+  "Tempo, tonalidad y afinación del audio": "Audio tempo, key and tuning",
+  "Warp": "Warp",
+  "Beats (al tempo, tono fijo)": "Beats (to tempo, fixed pitch)",
+  "Tones (material tonal)": "Tones (tonal material)",
+  "Complex (mezclas)": "Complex (full mixes)",
+  "Repitch (cambia el tono, como vinilo)": "Repitch (changes pitch, like vinyl)",
+  "Off (sin estirar)": "Off (no stretching)",
+  "BPM original": "Original BPM",
+  "Necesario para el warp; se detecta al importar": "Needed for warping; it's detected on import",
+  "Tonalidad original": "Original key",
+  "Sigue la tonalidad del proyecto (transpone por el camino corto, formantes conservados)": "Follows the project's key (transposes the short way, formants preserved)",
+  "Seguir afinación": "Follow tuning",
+  "Conservar formantes": "Preserve formants",
+  "Formantes": "Formants",
+  "Invertir (reverse)": "Reverse",
+  "Reverse": "Reverse",
+  "Estirado": "Stretch",
+  "Variante re-afinada lista (sin coste de CPU al reproducir)": "Retuned variant ready (no CPU cost on playback)",
+  "Abrir en el piano roll": "Open in the piano roll",
+  "Crea una copia propia del patrón para este clip": "Makes this clip its own copy of the pattern",
+  "Hacer único": "Make unique",
+  "Sigue la tonalidad": "Follows the key",
+  "Sigue la afinación": "Follows the tuning",
+  "Por grados (recomendado)": "By scale degree (recommended)",
+  "Cromático + ajuste a escala": "Chromatic + snap to scale",
+  "Cromático puro": "Pure chromatic",
+  "Canal de pista": "Mixer track",
+  "Volumen": "Volume",
+  "Anchura": "Width",
+  "Limitador": "Limiter",
+  "Inserts": "Inserts",
+  "Bypass": "Bypass",
+  "Bajar": "Move down",
+  "Subir": "Move up",
+  "Mover insert": "Move insert",
+  "Quitar insert": "Remove insert",
+  "Añadir insert": "Add insert",
+  "Envíos": "Sends",
+  "No hay buses: créalos en el mixer (reverb, delay, grupos).": "No buses: create them in the mixer (reverb, delay, groups).",
+  "Envío": "Send",
+  "Graves": "Low",
+  "Medios": "Mid",
+  "Agudos": "High",
+  "F graves": "Low freq",
+  "F agudos": "High freq",
+  "Umbral": "Threshold",
+  "Ratio": "Ratio",
+  "Codo": "Knee",
+  "Mezcla": "Mix",
+  "Bits": "Bits",
+  "Retardo": "Delay",
+  "Octavas": "Octaves",
+  "Base": "Base",
+  "Tiempo": "Time",
+  "Cola": "Tail",
+  "Ventana": "Window",
+  "Retune": "Retune",
+  "Humano": "Human",
+  "Flex": "Flex",
+  "Vibrato": "Vibrato",
+  "División": "Division",
+  "Modo": "Mode",
+  "Sobremuestreo": "Oversampling",
+  "Sigue": "Follow",
+  "Sin sidechain": "No sidechain",
+  "Sidechain": "Sidechain",
+  "La señal de ese canal aplasta esta (ducking)": "That channel's signal ducks this one",
+  "Elige una respuesta de impulso…": "Choose an impulse response…",
+  "Impulso": "Impulse",
+  "Sincronizado al tempo": "Synced to tempo",
+  "Automatizar un parámetro…": "Automate a parameter…",
+  "Carril": "Lane",
+  "Carril de automatización creado en la playlist": "Automation lane created in the playlist",
+  "Destino": "Target",
+  "Puntos": "Points",
+  "Activa": "Active",
+  "LFO sobre los puntos": "LFO over the points",
+  "Borrar carril": "Delete lane",
+  "Camelot": "Camelot",
+  "Todas las notas con «sigue la tonalidad» se re-mapean por grados al instante (reversible). La percusión no cambia.": "Every note set to “follows the key” is remapped by scale degree instantly (reversible). Percussion doesn't change.",
+  "· la progresión pasaría a:": "· the progression would become:",
+  "Escuchar escala y acordes": "Listen to the scale and chords",
+  "Fijar: escribir el re-mapeo en las notas (en vez de re-mapear en reproducción)": "Bake: write the remapping into the notes (instead of remapping during playback)",
+  "Tónica": "Tonic",
+  "Escala": "Scale",
+  "Modulaciones sugeridas": "Suggested modulations",
+  "Tonalidad y escala del proyecto": "Project key and scale",
+  "(re-mapeo en reproducción; «Fijar» cuando quieras)": "(remapped during playback; “Bake” whenever you want)",
+  "instrumentos (frecuencias calculadas, no detune),": "instruments (calculated frequencies, not detune),",
+  "440 · estándar": "440 · standard",
+  "432 · «Verdi»": "432 · “Verdi”",
+  "442 · orquestas": "442 · orchestras",
+  "415 · barroco": "415 · baroque",
+  "−14 LUFS (streaming)": "−14 LUFS (streaming)",
+  "−16 LUFS (Apple Music)": "−16 LUFS (Apple Music)",
+  "−23 LUFS (broadcast)": "−23 LUFS (broadcast)",
+  "El audio va a la biblioteca con análisis (BPM, tonalidad con la A del proyecto). El MIDI crea instrumentos y un patrón en este proyecto. El JSON abre un proyecto nuevo (acepta el formato anterior). El .flp se convierte en el servidor.": "Audio goes to the library with analysis (BPM, key using the project's A). MIDI creates instruments and a pattern in this project. JSON opens a new project (the old format is accepted). The .flp is converted on the server.",
+  "único": "unique",
+  "A minor": "A minor",
+  "Oír A4 a la referencia elegida": "Hear A4 at the chosen reference",
+  "Oír A4": "Hear A4",
+  "Hz exactos": "Exact Hz",
+  "Afinación de referencia": "Reference tuning",
+  "Una sola referencia para todo el proyecto": "A single reference for the whole project",
+  "4 4 4 4 (beats por acorde; vacío = un compás)": "4 4 4 4 (beats per chord; empty = one bar)",
+  "Elegir de la biblioteca (82 progresiones)": "Choose from the library (82 progressions)",
+  "Escuchar": "Listen",
+  "Tríadas": "Triads",
+  "Séptimas": "Sevenths",
+  "Mano izquierda (bajo + tríada)": "Left hand (bass + triad)",
+  "Pad (abierto)": "Pad (open)",
+  "Grados (numerales romanos, relativos a la tonalidad: cambian con ella)": "Degrees (Roman numerals, relative to the key: they change with it)",
+  "Duraciones en beats (opcional)": "Durations in beats (optional)",
+  "Voicing para la guía y «Escribir en el patrón»": "Voicing for the guide and “Write into the pattern”",
+  "Quitar progresión": "Remove progression",
+  "Progresión": "Progression",
+  "Primero define una progresión": "Define a progression first",
+  "Escribir la progresión como notas": "Write the progression as notes",
+  "En el patrón actual, en la tonalidad de referencia del patrón": "In the current pattern, in the pattern's reference key",
+  "Compases": "Bars",
+  "Voicing": "Voicing",
+  "Séptimas diatónicas": "Diatonic sevenths",
+  "Mano izquierda": "Left hand",
+  "Ritmo": "Rhythm",
+  "Acorde entero": "Whole chord",
+  "Dos por compás": "Two per bar",
+  "Pump (por tiempo)": "Pump (per beat)",
+  "Stabs": "Stabs",
+  "A contratiempo": "Offbeat",
+  "Sustituir las notas del instrumento en el patrón": "Replace the instrument's notes in the pattern",
+  "Escribir": "Write",
+  "Escribir acordes": "Write chords",
+  "Las notas ya están escritas en la tonalidad actual": "The notes are already written in the current key",
+  "Fijar la tonalidad en las notas": "Bake the key into the notes",
+  "Fijar": "Bake",
+  "Fijar tonalidad": "Bake key",
+  "Notas fijadas en la tonalidad actual": "Notes baked into the current key",
+  "Batería": "Drums",
+  "Melodía (motivo + variaciones)": "Melody (motif + variations)",
+  "Acordes (progresión con conducción de voces)": "Chords (progression with voice leading)",
+  "Arpegio": "Arpeggio",
+  "Largos": "Long",
+  "Pump": "Pump",
+  "Contratiempo": "Offbeat",
+  "Pulso": "Pulse",
+  "Walking": "Walking",
+  "Largas": "Long",
+  "Reggae": "Reggae",
+  "Arriba": "Up",
+  "Abajo": "Down",
+  "Arriba y abajo": "Up and down",
+  "Aleatorio": "Random",
+  "Rápido": "Fast",
+  "Automático": "Automatic",
+  "Compositor interno": "Built-in composer",
+  "Qué componer": "What to compose",
+  "Estilo": "Style",
+  "Densidad (0-1)": "Density (0-1)",
+  "Octava base": "Base octave",
+  "Semilla (misma semilla = mismo resultado)": "Seed (same seed = same result)",
+  "Sustituir lo que haya del instrumento en el patrón": "Replace whatever the instrument has in the pattern",
+  "Componer": "Compose",
+  "Arpegiar (1/16, arriba)": "Arpeggiate (1/16, up)",
+  "Arpegiar (1/16, arriba y abajo, 2 octavas)": "Arpeggiate (1/16, up and down, 2 octaves)",
+  "Strum (rasgueo)": "Strum",
+  "Flam": "Flam",
+  "Chop a 1/16": "Chop to 1/16",
+  "Chop a 1/8": "Chop to 1/8",
+  "Glue (unir)": "Glue",
+  "Articular 50 %": "Articulate 50%",
+  "Invertir en el tiempo": "Reverse in time",
+  "Invertir melódicamente (en la escala)": "Invert melodically (in the scale)",
+  "Doble velocidad": "Double speed",
+  "Media velocidad": "Half speed",
+  "Octava arriba": "Octave up",
+  "Octava abajo": "Octave down",
+  "Ajustar a la escala": "Snap to the scale",
+  "Limitar a C3–C5": "Limit to C3–C5",
+  "Aleatorizar suave (velocidad y timing)": "Gentle randomize (velocity and timing)",
+  "Aleatorizar tono ±2 (en la escala)": "Randomize pitch ±2 (in the scale)",
+  "Rampa de velocidad 40 → 100 %": "Velocity ramp 40 → 100%",
+  "Niveles: velocidad ×0,8": "Levels: velocity ×0.8",
+  "LFO sobre velocidad (1 compás)": "LFO on velocity (1 bar)",
+  "LFO sobre pan": "LFO on pan",
+  "Claw (quitar 1 de cada 2)": "Claw (remove every other note)",
+  "Riff machine (melodía nueva)": "Riff machine (new melody)",
+  "rampa hasta el siguiente": "ramp to the next one",
+  "Curva de tempo": "Tempo curve",
+  "Quitar cambio de tempo": "Remove tempo change",
+  "Añadir cambio en el cabezal": "Add a change at the playhead",
+  "Cambio de tempo": "Tempo change",
+  "Los cambios de tempo se colocan en el tiempo; «rampa» acelera o frena linealmente (por beats) hasta el siguiente punto. También puedes automatizar «tempo» en la playlist.": "Tempo changes are placed in time; “ramp” speeds up or slows down linearly (by beats) to the next point. You can also automate “tempo” in the playlist.",
+  "Pista de tempo": "Tempo track",
+  "Sonido": "Sound",
+  "Nombre del pad": "Pad name",
+  "Afinación (¢, −2400…2400)": "Tuning (¢, −2400…2400)",
+  "Decay (0,05–4; 4 = entero)": "Decay (0.05–4; 4 = full)",
+  "Ganancia (0–2)": "Gain (0–2)",
+  "Pan (−1…1)": "Pan (−1…1)",
+  "Choke (corta al pad MIDI nº, vacío = ninguno)": "Choke (cuts off MIDI pad no.; empty = none)",
+  "Renombrar proyecto": "Rename project",
+  "Sin proyecto": "No project",
+  "Nombre del proyecto": "Project name",
+  "Escribe un nombre": "Enter a name",
+  "Estado de guardado · clic para guardar ahora": "Save status · click to save now",
+  "Historial de cambios": "Change history",
+  "Sin cambios todavía": "No changes yet",
+  "Rack": "Rack",
+  "Herramienta": "Tool",
+  "Dibujar": "Draw",
+  "Pintar": "Paint",
+  "Deslizar": "Slip",
+  "Zoom": "Zoom",
+  "Copiar el contexto del proyecto para pegárselo al agente": "Copy the project context to paste it to the agent",
+  "Versiones e historial…": "Versions and history…",
+  "Afinación…": "Tuning…",
+  "Progresión…": "Progression…",
+  "Atajos": "Shortcuts",
+  "Nada que deshacer": "Nothing to undo",
+  "Nada que rehacer": "Nothing to redo",
+  "Error al guardar": "Error while saving",
+  "Cambios pendientes": "Pending changes",
+  "Reproducir / pausar (Espacio)": "Play / pause (Space)",
+  "Detener (Esc)": "Stop (Esc)",
+  "Grabar (Ctrl+R)": "Record (Ctrl+R)",
+  "Modo patrón / canción (L)": "Pattern / song mode (L)",
+  "Posición (compás.tiempo.tick) · clic para escribir": "Position (bar.beat.tick) · click to type",
+  "Ir a la posición": "Go to position",
+  "compás.tiempo (p. ej. 5.1)": "bar.beat (e.g. 5.1)",
+  "Tempo · clic para escribir · arrastra arriba/abajo · doble clic: tap tempo": "Tempo · click to type · drag up/down · double-click: tap tempo",
+  "Tempo (BPM)": "Tempo (BPM)",
+  "Entre 10 y 522": "Between 10 and 522",
+  "Compás": "Time signature",
+  "Tiempos por compás": "Beats per bar",
+  "Figura": "Note value",
+  "Tonalidad y escala del proyecto (Ctrl+Shift+T) · todo se re-mapea al cambiarla": "Project key and scale (Ctrl+Shift+T) · everything is remapped when you change it",
+  "Afinación de referencia: afecta a sintes, samplers, clips de audio y metrónomo (Ctrl+Shift+A)": "Reference tuning: affects synths, samplers, audio clips and the metronome (Ctrl+Shift+A)",
+  "A = 440 Hz": "A = 440 Hz",
+  "Progresión de acordes (grados, sigue la tonalidad)": "Chord progression (degrees, follows the key)",
+  "Sin progresión": "No progression",
+  "Loop on / off (Ctrl+L)": "Loop on / off (Ctrl+L)",
+  "Metrónomo: off / al grabar / siempre (Ctrl+M)": "Metronome: off / while recording / always (Ctrl+M)",
+  "Imán / rejilla (Alt+G)": "Snap / grid (Alt+G)",
+  "Sin imán": "No snap",
+  "Volumen de escucha (no afecta a la exportación)": "Monitoring volume (doesn't affect the export)",
+  "Silenciar escucha": "Mute monitoring",
+  "Nivel del master": "Master level",
+  "Eventos planificados": "Scheduled events",
+  "Inicio (Inicio)": "Start (Home)",
+  "Patrón actual (teclas 1-9)": "Current pattern (keys 1-9)",
+  "Instrumento actual": "Current instrument",
+  "Sonidos": "Sounds",
+  "Instrum.": "Instr.",
+  "no es un archivo MIDI (MThd)": "not a MIDI file (MThd)",
+  "Clic: seleccionar · doble clic: renombrar": "Click: select · double-click: rename",
+  "Nombre del canal": "Channel name",
+  "Renombrar canal": "Rename channel",
+  "Volumen master": "Master volume",
+  "Mute": "Mute",
+  "Activar canal": "Unmute channel",
+  "Silenciar canal": "Mute channel",
+  "Solo": "Solo",
+  "Quitar solo": "Unsolo",
+  "Canal nuevo": "New channel",
+  "Bus": "Bus",
+  "Bus de reverb": "Reverb bus",
+  "Reverb": "Reverb",
+  "Bus de delay": "Delay bus",
+  "Delay": "Delay",
+  "Bus vacío (grupo)": "Empty bus (group)",
+  "Grupo": "Group",
+  "Al mover faders, pans o knobs durante la reproducción se escriben puntos de automatización": "Moving faders, pans or knobs during playback writes automation points",
+  "Escribir automatización": "Write automation",
+  "Mueve un control durante la reproducción para automatizarlo": "Move a control during playback to automate it",
+  "Escritura de automatización desactivada": "Automation writing off",
+  "Escucha en mono (comprobar compatibilidad; no afecta a la exportación)": "Mono monitoring (check compatibility; doesn't affect the export)",
+  "Analizador de espectro y LUFS del master": "Master spectrum analyzer and LUFS",
+  "Añadir insert…": "Add insert…",
+  "Techo (dBTP)": "Ceiling (dBTP)",
+  "Techo": "Ceiling",
+  "Color": "Color",
+  "Automatizar volumen": "Automate volume",
+  "Automatizar pan": "Automate pan",
+  "Restablecer (0 dB, centro, sin inserts)": "Reset (0 dB, center, no inserts)",
+  "Restablecer canal": "Reset channel",
+  "Borrar canal": "Delete channel",
+  "Los instrumentos y pistas que lo usan pasan al primer canal.": "The instruments and tracks using it move to the first channel.",
+  "Borrar bus": "Delete bus",
+  "Kick": "Kick",
+  "Rim": "Rim",
+  "Snare": "Snare",
+  "Clap": "Clap",
+  "Tom grave": "Low tom",
+  "Tom medio": "Mid tom",
+  "Hat cerrado": "Closed hat",
+  "Hat abierto": "Open hat",
+  "Tom agudo": "High tom",
+  "Crash": "Crash",
+  "Ride": "Ride",
+  "Cencerro": "Cowbell",
+  "Perc": "Perc",
+  "Shaker": "Shaker",
+  "Piano de cola (Splendid)": "Grand piano (Splendid)",
+  "Piano eléctrico": "Electric piano",
+  "Mallets (VCSL)": "Mallets (VCSL)",
+  "Bajo (Smolken)": "Bass (Smolken)",
+  "Mellotron": "Mellotron",
+  "Caja de ritmos": "Drum machine",
+  "GM Soundfont": "GM Soundfont",
+  "EQ 3 bandas": "3-band EQ",
+  "EQ paramétrico": "Parametric EQ",
+  "Filtro": "Filter",
+  "Compresor": "Compressor",
+  "Puerta": "Gate",
+  "Distorsión": "Distortion",
+  "Saturación tape": "Tape saturation",
+  "Bitcrusher": "Bitcrusher",
+  "Chorus": "Chorus",
+  "Flanger": "Flanger",
+  "Phaser": "Phaser",
+  "Trémolo": "Tremolo",
+  "Autofiltro": "Auto filter",
+  "Autopan": "Autopan",
+  "Reverb por IR": "IR reverb",
+  "Imager": "Imager",
+  "Pitch shift": "Pitch shift",
+  "Desplazador de frecuencia": "Frequency shifter",
+  "Autotune": "Autotune",
+  "Sinte": "Synth",
+  "Soundfont": "Soundfont",
+  "Marca": "Marker",
+  "Canción sin título": "Untitled song",
+  "Acordes": "Chords",
+  "Voz": "Vocals",
+  "Extra 1": "Extra 1",
+  "Extra 2": "Extra 2",
+  "Extra 3": "Extra 3",
+  "Reverb bus": "Reverb bus",
+  "Delay bus": "Delay bus",
+  "Bytgon Kit 808": "Bytgon Kit 808",
+  "Bajo Sub": "Sub Bass",
+  "Teclas Soft": "Soft Keys",
+  "Lead Saw": "Lead Saw",
+  "Patrón 1": "Pattern 1",
+  "Audio / FX": "Audio / FX",
+  "Canal 1": "Channel 1",
+  "pista no encontrada": "track not found",
+  "canal no encontrado": "channel not found",
+  "el proyecto no tiene progresión: usa set_progression": "the project has no progression: use set_progression",
+  "marcador no encontrado": "marker not found",
+  "instrumento de batería no encontrado": "drum instrument not found",
+  "pad o midi requerido": "pad or midi required",
+  "sin notas seleccionadas": "no notes selected",
+  "clip no encontrado": "clip not found",
+  "pista destino no encontrada": "target track not found",
+  "clip de patrón no encontrado": "pattern clip not found",
+  "debe quedar al menos un canal": "at least one channel must remain",
+  "canal no encontrado (usa id \"ch0\", índice o nombre)": "channel not found (use id “ch0”, an index or a name)",
+  "bus no encontrado": "bus not found",
+  "máximo 16 inserts": "16 inserts at most",
+  "insert no encontrado": "insert not found",
+  "carril no encontrado": "lane not found",
+  "Proyectos": "Projects",
+  "Subir audio (o suéltalo aquí)": "Upload audio (or drop it here)",
+  "Importar por URL": "Import from URL",
+  "Buscar sonido, etiqueta, tonalidad…": "Search sounds, tags, keys…",
+  "Todo": "All",
+  "Pack": "Pack",
+  "Fábrica": "Factory",
+  "Samples": "Samples",
+  "Subidas": "Uploaded",
+  "Solo favoritos": "Favorites only",
+  "Instrumento (SFZ)": "Instrument (SFZ)",
+  "Toma": "Take",
+  "Stem": "Stem",
+  "Las audiciones suenan ya con la afinación y la tonalidad del proyecto (y al tempo si es un loop)": "Previews already play at the project's tuning and key (and at its tempo if it's a loop)",
+  "Audición en contexto (A =": "Preview in context (A =",
+  "Hz ·": "Hz ·",
+  "Suelta audio para subirlo a la biblioteca": "Drop audio to upload it to the library",
+  "Nada por aquí. Sube audio con el botón de arriba o suéltalo en este panel.": "Nothing here. Upload audio with the button above or drop it on this panel.",
+  "Escuchar (clic: en contexto · Alt+clic: tal cual)": "Listen (click: in context · Alt+click: as is)",
+  "Licencia": "License",
+  "Favorito": "Favorite",
+  "Añadir instrumento": "Add instrument",
+  "melódico": "melodic",
+  "armónico": "harmonic",
+  "percusión": "percussion",
+  "Nuevo patrón": "New pattern",
+  "Arrastra un patrón a la playlist para colocarlo. Teclas 1-9 cambian el patrón actual.": "Drag a pattern onto the playlist to place it. Keys 1-9 switch the current pattern.",
+  "Progresiones": "Progressions",
+  "Editar la progresión del proyecto": "Edit the project's progression",
+  "pop, trap, jazz, épica…": "pop, trap, jazz, epic…",
+  "Progresión de la casa": "Built-in progression",
+  "Escuchar en la tonalidad actual": "Listen in the current key",
+  "Usar en el proyecto": "Use in the project",
+  "Nuevo proyecto": "New project",
+  "Importar proyecto, MIDI o FLP": "Import project, MIDI or FLP",
+  "Proyecto del formato anterior: se migra al abrirlo": "Project in the old format: it's migrated when you open it",
+  "Añadir a la playlist en el cabezal": "Add to the playlist at the playhead",
+  "Como instrumento sampler nuevo": "As a new sampler instrument",
+  "Sampler creado: tócalo con el teclado del PC (Ctrl+T)": "Sampler created: play it with the computer keyboard (Ctrl+T)",
+  "Al pad de la batería…": "To a drum pad…",
+  "Etiquetas y licencia…": "Tags and license…",
+  "Etiquetas (coma)": "Tags (comma-separated)",
+  "Tonalidad (opcional)": "Key (optional)",
+  "BPM (opcional)": "BPM (optional)",
+  "Enviado a la papelera": "Moved to the trash",
+  "El archivo se usa en proyectos": "The file is used in projects",
+  "Enviar igualmente": "Move it anyway",
+  "Añadir audio": "Add audio",
+  "No hay batería en el proyecto": "There are no drums in the project",
+  "Asignar al pad": "Assign to pad",
+  "Sinte · Lead": "Synth · Lead",
+  "Sinte · Bajo": "Synth · Bass",
+  "Sinte · Teclas": "Synth · Keys",
+  "Sinte · Pad": "Synth · Pad",
+  "Sinte · Pluck": "Synth · Pluck",
+  "Batería 808": "808 drums",
+  "Batería 909": "909 drums",
+  "Batería acústica": "Acoustic drums",
+  "Piano de cola (smplr, descarga samples)": "Grand piano (smplr, downloads samples)",
+  "Piano eléctrico (smplr)": "Electric piano (smplr)",
+  "Mallets (smplr)": "Mallets (smplr)",
+  "Bajo acústico (smplr)": "Acoustic bass (smplr)",
+  "Mellotron (smplr)": "Mellotron (smplr)",
+  "Soundfont GM (smplr)…": "GM Soundfont (smplr)…",
+  "Instrumento General MIDI": "General MIDI instrument",
+  "Nombre (p. ej. acoustic_grand_piano, violin, trumpet, marimba)": "Name (e.g. acoustic_grand_piano, violin, trumpet, marimba)",
+  "Sampler vacío (arrastra un sonido)": "Empty sampler (drag a sound in)",
+  "Propiedades (inspector)": "Properties (inspector)",
+  "Duplicar (con notas)": "Duplicate (with notes)",
+  "Duplicar instrumento": "Duplicate instrument",
+  "Canal propio en el mixer": "Its own mixer channel",
+  "No seguir la tonalidad": "Don't follow the key",
+  "Seguir la tonalidad": "Follow the key",
+  "Seguir la afinación (A = ref)": "Follow the tuning (A = ref)",
+  "Ignorar la afinación (quedarse en 440)": "Ignore the tuning (stay at 440)",
+  "Afinación del instrumento": "Instrument tuning",
+  "Se borran también sus notas en todos los patrones (se puede deshacer).": "Its notes in every pattern are deleted too (you can undo it).",
+  "Borrar instrumento": "Delete instrument",
+  "Colocar en la playlist (cabezal)": "Place in the playlist (at the playhead)",
+  "Colocar patrón": "Place pattern",
+  "Longitud": "Length",
+  "Duplicar patrón": "Duplicate pattern",
+  "Vaciar notas": "Clear notes",
+  "Vaciar patrón": "Clear pattern",
+  "Se quitan también sus clips de la playlist.": "Its clips are removed from the playlist too.",
+  "Borrar patrón": "Delete pattern",
+  "Duplicado": "Duplicated",
+  "Describir (texto para el agente)": "Describe (text for the agent)",
+  "Va a la papelera; se puede restaurar.": "It goes to the trash; you can restore it.",
+  "Proyecto en la papelera": "Project moved to the trash",
+  "Todavía no hay proyectos": "No projects yet",
+  "Plantilla": "Template",
+  "Tempo (vacío: el de la plantilla)": "Tempo (empty: the template's)",
+  "Tonalidad (vacío: la de la plantilla)": "Key (empty: the template's)",
+  "Afinación A =": "Tuning A =",
+  "440 Hz (estándar)": "440 Hz (standard)",
+  "Guardar versión": "Save version",
+  "Nombre de la versión": "Version name",
+  "Versiones con nombre": "Named versions",
+  "Ninguna todavía (Ctrl+Shift+S)": "None yet (Ctrl+Shift+S)",
+  "Volver a esta": "Go back to this one",
+  "El estado actual queda en el historial como una revisión más.": "The current state stays in the history as one more revision.",
+  "Versión restaurada": "Version restored",
+  "Historial de guardados": "Save history",
+  "Versiones e historial": "Versions and history",
+  "La papelera está vacía": "The trash is empty",
+  "Restaurar": "Restore",
+  "Restaurado": "Restored",
+  "Papelera de proyectos": "Project trash",
+  "Suelta aquí audio (WAV/MP3/FLAC/OGG), MIDI (.mid), un proyecto (.json) o un FL Studio (.flp/.zip)": "Drop audio (WAV/MP3/FLAC/OGG), MIDI (.mid), a project (.json) or an FL Studio file (.flp/.zip) here",
+  "o pulsa para elegir archivos": "or click to choose files",
+  "Proyecto importado": "Project imported",
+  "Convirtiendo el proyecto de FL Studio…": "Converting the FL Studio project…",
+  "URL directa al archivo de audio": "Direct URL to the audio file",
+  "Nombre (opcional)": "Name (optional)",
+  "ver fuente": "view source",
+  "Se analizan BPM, tonalidad y sonoridad al llegar": "BPM, key and loudness are analyzed on arrival",
+  "no se pudo importar": "couldn't import it",
+  "MIDI importado": "MIDI imported",
+  "Instrumento SFZ": "SFZ instrument",
+  "Proyecto FL Studio convertido: está en Proyectos": "FL Studio project converted: it's in Projects",
+  "Grabar": "Record",
+  "La grabación empieza en el cabezal; cuenta de entrada con metrónomo": "Recording starts at the playhead; count-in with the metronome",
+  "Qué grabar": "What to record",
+  "Audio (micro / entrada)": "Audio (mic / input)",
+  "MIDI / teclado del PC": "MIDI / computer keyboard",
+  "Predeterminada": "Default",
+  "Estéreo": "Stereo",
+  "Monitorizar la entrada (auriculares)": "Monitor the input (headphones)",
+  "Cuenta de entrada (compases)": "Count-in (bars)",
+  "Sin cuenta": "No count-in",
+  "1 compás": "1 bar",
+  "Cuantizar el MIDI a la rejilla": "Quantize MIDI to the grid",
+  "Teclado del PC activado para grabar (Ctrl+T)": "Computer keyboard on for recording (Ctrl+T)",
+  "Pulsa al ritmo (o la tecla T). Cuatro pulsos bastan.": "Tap along to the beat (or press T). Four taps are enough.",
+  "Tap tempo": "Tap tempo",
+  "Patrón (1-9)": "Pattern (1-9)",
+  "Instrumento del piano roll": "Piano roll instrument",
+  "Tonalidad del patrón": "Pattern key",
+  "Notas fantasma de los otros instrumentos (Alt+clic las edita)": "Ghost notes from the other instruments (Alt+click edits them)",
+  "Guía de acordes de la progresión por compás": "Chord guide for the progression, bar by bar",
+  "Herramientas (Alt+T)": "Tools (Alt+T)",
+  "Sellos: acordes y escalas": "Stamps: chords and scales",
+  "Sellos": "Stamps",
+  "Compases del patrón": "Pattern bars",
+  "Longitud del patrón": "Pattern length",
+  "Acercar (Ctrl+rueda)": "Zoom in (Ctrl+wheel)",
+  "Alejar": "Zoom out",
+  "Acercar": "Zoom in",
+  "Carril inferior": "Bottom lane",
+  "Afinación fina (¢)": "Fine tuning (¢)",
+  "Vel": "Vel",
+  "Rel": "Rel",
+  "Borrar nota": "Delete note",
+  "Activar nota": "Unmute note",
+  "Silenciar nota": "Mute note",
+  "Cortar nota": "Slice note",
+  "Pintar nota": "Paint note",
+  "Dibujar nota": "Draw note",
+  "Pintar notas": "Paint notes",
+  "Alargar nota": "Lengthen note",
+  "Redimensionar notas": "Resize notes",
+  "Duplicar notas": "Duplicate notes",
+  "Sello de acorde": "Chord stamp",
+  "Acordes (en la tonalidad del patrón)": "Chords (in the pattern's key)",
+  "Escala ascendente (desde el cabezal)": "Ascending scale (from the playhead)",
+  "Sello de escala": "Scale stamp",
+  "Escala descendente": "Descending scale",
+  "Escribir la progresión como acordes…": "Write the progression as chords…",
+  "Doble clic: renombrar": "Double-click: rename",
+  "Bloquear": "Lock",
+  "Activar pista": "Unmute track",
+  "Silenciar pista": "Mute track",
+  "Desbloquear": "Unlock",
+  "Nombre de la pista": "Track name",
+  "Renombrar pista": "Rename track",
+  "Activar / desactivar": "Enable / disable",
+  "Pista MIDI (patrones)": "MIDI track (patterns)",
+  "Pista con canal propio en el mixer": "Track with its own mixer channel",
+  "Ocultar carriles de automatización": "Hide automation lanes",
+  "Mostrar carriles de automatización": "Show automation lanes",
+  "Modo patrón: reproduce solo el patrón actual en bucle": "Pattern mode: loops only the current pattern",
+  "Modo canción: reproduce la playlist": "Song mode: plays the playlist",
+  "Ajustar a la canción": "Fit to the song",
+  "Añadir marcador en el cabezal": "Add marker at the playhead",
+  "Marcador": "Marker",
+  "Sección": "Section",
+  "Inicio de loop": "Loop start",
+  "Saltar": "Skip",
+  "Pausa": "Pause",
+  "Cambio de tonalidad en el cabezal": "Key change at the playhead",
+  "Tonalidad aquí": "Key here",
+  "Cambio de tempo en el cabezal": "Tempo change at the playhead",
+  "Tempo aquí": "Tempo here",
+  "Transición": "Transition",
+  "Salto": "Jump",
+  "Rampa hasta el siguiente cambio": "Ramp to the next change",
+  "Insertar / borrar tiempo": "Insert / delete time",
+  "Insertar 1 compás en el cabezal": "Insert 1 bar at the playhead",
+  "Insertar tiempo": "Insert time",
+  "Insertar 4 compases": "Insert 4 bars",
+  "Borrar el rango del loop": "Delete the loop range",
+  "Borrar tiempo": "Delete time",
+  "Duplicar el rango del loop al final": "Duplicate the loop range at the end",
+  "Duplicar rango": "Duplicate range",
+  "Convertir en salto": "Make it a jump",
+  "Convertir en rampa": "Make it a ramp",
+  "Curva": "Curve",
+  "Quitar punto": "Remove point",
+  "Punto de automatización": "Automation point",
+  "Borrar clip": "Delete clip",
+  "Activar clip": "Unmute clip",
+  "Silenciar clip": "Mute clip",
+  "Cortar clip": "Slice clip",
+  "Pista bloqueada": "Track locked",
+  "Pista de audio: arrastra un sonido desde el navegador": "Audio track: drag a sound from the browser",
+  "Pintar patrones": "Paint patterns",
+  "Tensión": "Tension",
+  "Mover punto": "Move point",
+  "Redimensionar": "Resize",
+  "Recortar inicio": "Trim start",
+  "Deslizar contenido": "Slip content",
+  "Master · volumen": "Master · volume",
+  "Altura": "Height",
+  "Pequeña": "Small",
+  "Media": "Medium",
+  "Grande": "Large",
+  "Canal del mixer": "Mixer channel",
+  "Seguir la afinación": "Follow the tuning",
+  "No seguir la afinación": "Don't follow the tuning",
+  "Reordenar": "Reorder",
+  "Exportar esta pista como stem": "Export this track as a stem",
+  "Borrar pista": "Delete track",
+  "Propiedades": "Properties",
+  "Hacer único (copia propia del patrón)": "Make unique (its own copy of the pattern)",
+  "Trocear por compases": "Slice by bars",
+  "Trocear": "Slice",
+  "Nombre del clip": "Clip name",
+  "Renombrar clip": "Rename clip",
+  "Quitar reverse": "Remove reverse",
+  "Normalizar ganancia a 0 dB": "Normalize gain to 0 dB",
+  "Analizar BPM y tonalidad del audio": "Analyze the audio's BPM and key",
+  "Metadatos del clip": "Clip metadata",
+  "Cambio de tonalidad": "Key change",
+  "Aplicar el cambio (Aceptar) o quitarlo (Cancelar)?": "Apply the change (OK) or remove it (Cancel)?",
+  "Quitar cambio de tonalidad": "Remove key change",
+  "Borrar marcador": "Delete marker",
+  "Quitar marcador": "Remove marker",
+  "Resolución de los pasos": "Step resolution",
+  "Graph editor (velocidad, pan, afinación, probabilidad por paso)": "Graph editor (velocity, pan, tuning, probability per step)",
+  "Abrir el piano roll del instrumento actual (F7)": "Open the current instrument's piano roll (F7)",
+  "Silenciar fila": "Mute row",
+  "Activar fila": "Unmute row",
+  "Paso": "Step",
+  "Silenciar / activar": "Mute / unmute",
+  "Repetir ×2 (ratchet)": "Repeat ×2 (ratchet)",
+  "Ratchet": "Ratchet",
+  "Repetir ×3": "Repeat ×3",
+  "Añade un instrumento para empezar": "Add an instrument to start",
+  "Clic: activa un paso · arrastra: pinta · clic derecho: velocidad, repetir, silenciar · los pasos son notas reales del patrón (se ven también en el piano roll).": "Click: turns a step on · drag: paints · right-click: velocity, repeat, mute · steps are real notes in the pattern (you also see them in the piano roll).",
+  "Graph editor": "Graph editor",
+  "Rellenar cada 2 pasos": "Fill every 2 steps",
+  "Rellenar cada 4 pasos": "Fill every 4 steps",
+  "Rellenar cada 8 pasos": "Fill every 8 steps",
+  "Rellenar todos": "Fill all",
+  "Rotar a la derecha": "Rotate right",
+  "Rotar": "Rotate",
+  "Rotar a la izquierda": "Rotate left",
+  "Invertir pasos (on ↔ off)": "Invert steps (on ↔ off)",
+  "Invertir": "Invert",
+  "Aleatorio (densidad 50 %)": "Random (50% density)",
+  "Humanizar velocidad y timing": "Humanize velocity and timing",
+  "Humanizar": "Humanize",
+  "Sonido del pad…": "Pad sound…",
+  "Afinación / decay / pan del pad…": "Pad tuning / decay / pan…",
+  "Nota raíz de la fila…": "Row root note…",
+  "Nota de la fila": "Row note",
+  "Nombre (p. ej. C3) o número MIDI": "Name (e.g. C3) or MIDI number",
+  "Nota no válida": "Invalid note",
+  "Componer con el compositor…": "Compose with the composer…",
+  "Vaciar fila": "Clear row",
+  "Teclado": "Keyboard",
+  "Unauthorized: inicia sesión": "Unauthorized: sign in",
+  "ruta inválida": "invalid path",
+  "archivo no encontrado": "file not found",
+  "ffmpeg no disponible en el servidor": "ffmpeg isn't available on the server",
+  "no es un archivo de audio": "it isn't an audio file",
+  "archivo demasiado grande": "file too large",
+  "proyecto no encontrado": "project not found",
+  "id y project requeridos": "id and project required",
+  "conflicto de revisión": "revision conflict",
+  "ops debe ser un array JSON": "ops must be a JSON array",
+  "demasiadas ops (máx 2000)": "too many ops (2000 max)",
+  "no está en la papelera": "it isn't in the trash",
+  "revisión o versión no disponible": "revision or version not available",
+  "base64 o path requerido": "base64 or path required",
+  "MIDI demasiado grande": "MIDI too large",
+  "el MIDI no contiene notas": "the MIDI has no notes",
+  "Batería MIDI": "MIDI drums",
+  "solo se pueden borrar archivos de music/samples, uploads, renders o stems (van a la papelera)": "only files in music/samples, uploads, renders or stems can be deleted (they go to the trash)",
+  "base64 o data_url requerido": "base64 or data_url required",
+  "url no permitida": "URL not allowed",
+  "audio requerido (ruta de la biblioteca, URL o dataURL)": "audio required (library path, URL or dataURL)",
+  "solo renders o stems": "renders or stems only",
+  "código Camelot inválido (1A..12B)": "invalid Camelot code (1A..12B)",
+  "no reconocido": "not recognized",
+  "pack no encontrado: ejecuta node scripts/gen-music-pack.mjs": "pack not found: run node scripts/gen-music-pack.mjs",
+  "pásame id del catálogo o url http(s)": "give me a catalog id or an http(s) URL",
+  "trabajo no encontrado": "job not found",
+  "id de demo requerido (p.ej. island_reggae)": "demo id required (e.g. island_reggae)",
+  "path debe ser un .flp o .zip de la biblioteca (súbelo primero)": "path must be a .flp or .zip in the library (upload it first)",
+  "el proyecto resultante (formato antiguo) se migra a mus-2 al abrirlo": "the resulting project (old format) is migrated to mus-2 when opened",
+  "path debe ser un .sfz de la biblioteca": "path must be a .sfz in the library",
+  "render en servidor no disponible: Chromium no encontrado (el navegador del editor sí puede exportar)": "server render not available: Chromium not found (the editor's browser can still export)",
+  "método no permitido": "method not allowed",
+  "JSON inválido": "Invalid JSON",
+  "IA generada": "AI-generated",
+  "Chromium no disponible para el render en servidor (BYTGON_CHROME)": "Chromium not available for the server render (BYTGON_CHROME)",
+  "Pack Bytgon": "Bytgon pack",
+  "CC0 (Bytgon)": "CC0 (Bytgon)",
+  "Audio del sitio": "Site audio",
+  "Música del sitio": "Site music",
+  "WAV sin data": "WAV without data",
+  "Axis (la del pop)": "Axis (the pop one)",
+  "La más usada de la era moderna: tensión V→vi y vuelta luminosa por IV.": "The most used of the modern era: V→vi tension and a bright return through IV.",
+  "Axis rotada (V primero)": "Rotated Axis (V first)",
+  "Empieza en dominante: sensación de arranque en el aire que resuelve.": "Starts on the dominant: a mid-air launch that resolves.",
+  "Pop-punk clásica": "Classic pop-punk",
+  "Subdominante temprana: empuje constante hacia delante.": "Early subdominant: constant forward push.",
+  "Años 50 (doo-wop)": "The '50s (doo-wop)",
+  "El círculo dorado de los 50: I–vi abraza, IV–V despide y repite.": "The golden '50s circle: I–vi embraces, IV–V waves goodbye and repeats.",
+  "Sensible (Axis menor)": "Sensitive (minor Axis)",
+  "La Axis empezando en vi: drama primero, esperanza después.": "The Axis starting on vi: drama first, hope after.",
+  "Royal road (J-pop)": "Royal road (J-pop)",
+  "Subdominante inicial japonesa: flotante, nunca del todo en casa.": "Japanese opening subdominant: floating, never quite home.",
+  "Descenso suave": "Gentle descent",
+  "iii en vez de IV: bajada por terceras que acaricia.": "iii instead of IV: a caressing descent in thirds.",
+  "Canon (1ª mitad)": "Canon (1st half)",
+  "Media secuencia de Pachelbel: bajo descendente eterno.": "Half of Pachelbel's sequence: an endless descending bass.",
+  "Canon (2ª mitad)": "Canon (2nd half)",
+  "Cierre del canon: plagal + auténtica.": "The canon's close: plagal + authentic.",
+  "Crush ascendente": "Rising crush",
+  "iii intermedio: sube por el arcoíris antes de asentarse.": "Passing iii: climbs the rainbow before settling.",
+  "Épica menor (Axis menor)": "Epic minor (minor Axis)",
+  "La Axis del mundo menor: cuatro pilares, cero debilidad.": "The Axis of the minor world: four pillars, zero weakness.",
+  "Cadencia andaluza": "Andalusian cadence",
+  "Bajada frigia milenaria: España entera en cuatro acordes.": "An age-old Phrygian descent: all of Spain in four chords.",
+  "Trap fundacional": "Foundational trap",
+  "Órbita corta alrededor de la tónica menor: hipnosis.": "A tight orbit around the minor tonic: hypnosis.",
+  "Trap con v menor": "Trap with minor v",
+  "Dominante menor: nunca resuelve del todo, perfecto para loops.": "Minor dominant: never fully resolves, perfect for loops.",
+  "Menor armónica clásica": "Classic harmonic minor",
+  "V7 mayor sobre menor: la tensión clásica por excelencia.": "Major V7 over minor: the classic tension par excellence.",
+  "Eólica de vuelta": "Aeolian turnaround",
+  "VII natural + iv: rock modal sin dominantes.": "Natural VII + iv: modal rock without dominants.",
+  "Dark pop": "Dark pop",
+  "Relativa temprana y descenso: ochentera y moderna a la vez.": "Early relative and a descent: '80s and modern at once.",
+  "Susurro menor": "Minor whisper",
+  "iv suave y salida por VII→III: círculo de quintas menor.": "A soft iv and an exit through VII→III: minor circle of fifths.",
+  "Frigia pendular": "Swinging Phrygian",
+  "El bII frigio: dos acordes, tensión infinita.": "The Phrygian bII: two chords, endless tension.",
+  "Cadencia eólica": "Aeolian cadence",
+  "VI–VII–i: la llegada épica de mil tráilers.": "VI–VII–i: the epic arrival of a thousand trailers.",
+  "Mayor-menor agridulce": "Bittersweet major-minor",
+  "III mayor prestado + iv menor: sonrisa con lágrima.": "Borrowed major III + minor iv: a smile with a tear.",
+  "ii–V–I con vuelta": "ii–V–I with a turnaround",
+  "El motor del jazz con séptimas y regreso por vi.": "The engine of jazz with sevenths and a return through vi.",
+  "Neo-soul descendente": "Descending neo-soul",
+  "Séptimas encadenadas bajando por el círculo: mantequilla.": "Chained sevenths walking down the circle: butter.",
+  "Gospel plagal": "Plagal gospel",
+  "I7 hacia IV y el iv de vuelta: amén extendido.": "I7 to IV and back through iv: an extended amen.",
+  "R&B suspendido": "Suspended R&B",
+  "Nunca pisa la tónica: el groove vive en la espera.": "Never lands on the tonic: the groove lives in the waiting.",
+  "Lluvia púrpura": "Purple Rain",
+  "Empezar en ii: pregunta elegante que el V responde.": "Starting on ii: an elegant question the V answers.",
+  "Deep house": "Deep house",
+  "Séptimas menores en órbita: la noche no termina.": "Minor sevenths in orbit: the night never ends.",
+  "Festival lift": "Festival lift",
+  "La sensible con drop: tristeza que explota en luz.": "The sensitive one with a drop: sadness that bursts into light.",
+  "Melodic techno": "Melodic techno",
+  "v menor y VII: oscuridad que nunca resuelve, ideal 124bpm.": "Minor v and VII: darkness that never resolves, ideal at 124 bpm.",
+  "Trance clásico": "Classic trance",
+  "Péndulo IV–V bajo relativa menor: elevación continua.": "A IV–V pendulum over the relative minor: continuous lift.",
+  "UK garage": "UK garage",
+  "Séptimas ascendentes con caída a casa: swing británico.": "Rising sevenths with a fall back home: British swing.",
+  "Lofi de estudio": "Study lofi",
+  "Rueda de jazz suavizada: perfecta para loopear horas.": "A softened jazz wheel: perfect for looping for hours.",
+  "Boom bap menor": "Minor boom bap",
+  "Blues menor comprimido: cabeza arriba y abajo.": "Compressed minor blues: head nodding up and down.",
+  "West coast": "West coast",
+  "Menor con III y VI mayores: sol de California en menor.": "Minor with major III and VI: California sun in a minor key.",
+  "Drill oscuro": "Dark drill",
+  "bII frigio + V mayor: amenaza con puñal clásico.": "Phrygian bII + major V: a classic dagger threat.",
+  "Mixolidia de estadio": "Stadium Mixolydian",
+  "bVII prestado: el rock de estadio en estado puro.": "Borrowed bVII: stadium rock in its purest form.",
+  "Folk de fogata": "Campfire folk",
+  "Tres acordes y la verdad: la ronda campfire eterna.": "Three chords and the truth: the eternal campfire round.",
+  "Indie ascensor": "Indie elevator",
+  "IV–V–iii–vi: la escalera emocional del indie asiático.": "IV–V–iii–vi: the emotional staircase of Asian indie.",
+  "Grunge power": "Grunge power",
+  "Todo prestado del eólico con quintas: los 90 enteros.": "All borrowed from Aeolian with power chords: the entire '90s.",
+  "Balada ascendente": "Rising ballad",
+  "iii de camino: cada acorde sube un peldaño el corazón.": "iii along the way: every chord lifts the heart a step.",
+  "La rueda madre del jazz: I–vi–ii–V con séptimas.": "The mother wheel of jazz: I–vi–ii–V with sevenths.",
+  "ii–V–i menor": "Minor ii–V–i",
+  "m7b5→V7→i: la cadencia menor del cine negro.": "m7b5→V7→i: the minor cadence of film noir.",
+  "Bossa con II7": "Bossa with II7",
+  "II7 dominante secundario: Ipanema en cuatro compases.": "Secondary dominant II7: Ipanema in four bars.",
+  "Asombro (cine)": "Wonder (film)",
+  "bVI mayor prestado: el acorde del asombro en Hollywood.": "Borrowed major bVI: Hollywood's chord of wonder.",
+  "Héroe moderno": "Modern hero",
+  "V→bVII: el doble dominante del cine de superhéroes.": "V→bVII: the double dominant of superhero movies.",
+  "Sueño lidio": "Lydian dream",
+  "II mayor lidio pendular: gravedad desactivada.": "A swinging Lydian major II: gravity switched off.",
+  "Reggaeton épico": "Epic reggaeton",
+  "La épica menor al dembow: fórmula de mil hits.": "The epic minor over dembow: the formula of a thousand hits.",
+  "Reggaeton pendular": "Swinging reggaeton",
+  "Vaivén VI–VII: la ola que no rompe nunca.": "A VI–VII sway: the wave that never breaks.",
+  "Afro luminosa": "Bright afro",
+  "Descenso diatónico cálido: guitarras al amanecer.": "A warm diatonic descent: guitars at dawn.",
+  "Bachata amarga": "Bitter bachata",
+  "Círculo menor descendente: el despecho hecho armonía.": "A descending minor circle: heartbreak turned into harmony.",
+  "Salsa montuno": "Salsa montuno",
+  "ii–V perpetuo: el motor del montuno.": "A perpetual ii–V: the engine of the montuno.",
+  "Corazón abierto": "Open heart",
+  "Empieza en la herida (vi) y camina a casa.": "Starts at the wound (vi) and walks home.",
+  "Emo brillante": "Bright emo",
+  "Axis con séptimas mayores: tristeza que brilla.": "Axis with major sevenths: sadness that shines.",
+  "Ambient suspendido": "Suspended ambient",
+  "Sus en todo: sin terceras no hay drama, solo aire.": "Sus everywhere: without thirds there's no drama, only air.",
+  "Piano triste": "Sad piano",
+  "III mayor que consuela, iv que vuelve a doler.": "A major III that comforts, a iv that hurts again.",
+  "Funk two-chord": "Two-chord funk",
+  "Dorian i7–IV7: James Brown lo sabía: dos acordes bastan.": "Dorian i7–IV7: James Brown knew it — two chords are enough.",
+  "Disco elegante": "Elegant disco",
+  "ii–V a maj7: la pista de baile con esmoquin.": "ii–V to maj7: the dance floor in a tuxedo.",
+  "Boogie dominantes": "Dominant boogie",
+  "Todo séptimas dominantes: el blues electrificado.": "All dominant sevenths: the blues, electrified.",
+  "Mediantes cromáticas": "Chromatic mediants",
+  "Saltos de tercera cromática: Hollywood y los Beatles.": "Chromatic third jumps: Hollywood and the Beatles.",
+  "Backdoor dominante": "Backdoor dominant",
+  "bVII7 resolviendo a I: la resolución por la puerta de atrás.": "bVII7 resolving to I: resolution through the back door.",
+  "Línea cliché": "Line cliché",
+  "La voz interior baja cromática: James Bond en 4 acordes.": "The inner voice moving down chromatically: James Bond in 4 chords.",
+  "Círculo de quintas": "Circle of fifths",
+  "Cuatro saltos de quinta: la gravedad de la música tonal.": "Four jumps of a fifth: the gravity of tonal music.",
+  "clásica": "classical",
+  "boda": "wedding",
+  "cine": "film",
+  "celta": "Celtic",
+  "alegre": "cheerful",
+  "emotiva": "emotional",
+  "retro": "retro",
+  "elegante": "elegant",
+  "flamenca": "flamenco",
+  "oscura": "dark",
+  "relajada": "relaxed",
+  "jazz": "jazz",
+  "festival": "festival",
+  "house": "house",
+  "urbana": "urban",
+  "rock": "rock",
+  "blues": "blues",
+  "tensa": "tense",
+  "suave": "smooth",
+  "gospel": "gospel",
+  "Doo-wop": "Doo-wop",
+  "Lo-fi": "Lo-fi",
+  "II-V-I": "II-V-I",
+  "Ajustes": "Properties",
+  "i VI III VII · I V vi IV · ii7 V7 Imaj7": "i VI III VII  ·  I V vi IV  ·  ii7 V7 Imaj7",
+  "propio": "own",
+  "ver": "see",
+  "Inicio": "Start",
+  "Actualizar": "Refresh",
+  "off": "off",
+  "Reverb b": "Reverb b",
+  "Delay bu": "Delay bu",
+  "Papelera…": "Trash…",
+  "kick": "kick",
+  "rim": "rim",
+  "snare": "snare",
+  "clap": "clap",
+  "Hi-hat": "Hi-hat",
+  "hat": "hat",
+  "openhat": "openhat",
+  "crash": "crash",
+  "ride": "ride",
+  "cowbell": "cowbell",
+  "perc": "perc",
+  "shaker": "shaker",
+  "One-shot": "One-shot",
+  "acoustic": "acoustic",
+  "custom": "custom",
+  "lofi": "lofi",
+  "Id": "Id",
+  "afrobeat": "afrobeat",
+  "ballad": "ballad",
+  "bossa": "bossa",
+  "dnb": "dnb",
+  "edm": "edm",
+  "futurebass": "futurebass",
+  "hiphop": "hiphop",
+  "pop": "pop",
+  "reggae": "reggae",
+  "reggaeton": "reggaeton",
+  "techno": "techno",
+  "trap": "trap",
+  "fija": "fixed key",
+  "bajo": "bass",
+  "Compositor…": "Composer…",
+  "Teclado musical (Ctrl+T)": "Musical keyboard (Ctrl+T)",
+  "moverse": "move",
+  "ejecutar": "run",
+  "creado": "created",
+  "415 Hz (barroco)": "415 Hz (baroque)",
+  "442 Hz (orquesta)": "442 Hz (orchestra)",
+  "16 bits + dither TPDF": "16-bit + TPDF dither",
+  "24 bits": "24-bit",
+  "32 bits flotante": "32-bit float",
+  "salto": "jump",
+  "agridulce": "bittersweet",
+  "amenaza": "menace",
+  "anhelo": "longing",
+  "asombro": "awe",
+  "bendición": "blessing",
+  "bola de espejos": "mirror ball",
+  "cadillac": "cadillac",
+  "café": "coffee",
+  "calle": "street",
+  "club": "club",
+  "clásico": "classic",
+  "confesión": "confession",
+  "consuelo": "comfort",
+  "declaración": "declaration",
+  "despecho": "heartbreak",
+  "drama": "drama",
+  "dulce": "sweet",
+  "elevación": "lift",
+  "enamorado": "in love",
+  "energía": "energy",
+  "euforia": "euphoria",
+  "fiesta": "party",
+  "flotante": "floating",
+  "flotar": "float",
+  "franela": "flannel",
+  "frío": "cold",
+  "giro": "twist",
+  "glamour oscuro": "dark glamour",
+  "groove": "groove",
+  "groove infinito": "endless groove",
+  "head-nod": "head-nod",
+  "heroico": "heroic",
+  "himno": "anthem",
+  "hipnosis": "hypnosis",
+  "hogar": "home",
+  "inevitable": "inevitable",
+  "juvenil": "youthful",
+  "lluvia": "rain",
+  "lágrima": "tear",
+  "majestuosa": "majestic",
+  "manos arriba": "hands up",
+  "maravilla": "wonder",
+  "melancolía": "melancholy",
+  "neón": "neon",
+  "niebla": "fog",
+  "noche": "night",
+  "noir": "noir",
+  "nostalgia": "nostalgia",
+  "nostalgia dorada": "golden nostalgia",
+  "ola": "wave",
+  "optimista": "optimistic",
+  "pasión": "passion",
+  "perreo épico": "epic perreo",
+  "playa": "beach",
+  "puerta trasera": "back door",
+  "rabia": "rage",
+  "resolución": "resolution",
+  "saudade": "saudade",
+  "slick": "slick",
+  "sol": "sun",
+  "solemne": "solemn",
+  "sudor": "sweat",
+  "tensión": "tension",
+  "terciopelo": "velvet",
+  "triunfo oscuro": "dark triumph",
+  "viaje": "journey",
+  "viaje nocturno": "night drive",
+  "vuelo": "flight",
+  "íntima": "intimate",
+  "audio IA insertado": "AI audio inserted",
+  "importado": "imported",
+  "punk": "punk",
+  "soul": "soul",
+  "anime": "anime",
+  "drill": "drill",
+  "metal": "metal",
+  "tango": "tango",
+  "folk": "folk",
+  "synthwave": "synthwave",
+  "bedroom": "bedroom",
+  "trailer": "trailer",
+  "indie": "indie",
+  "neosoul": "neosoul",
+  "deep": "deep",
+  "progressive": "progressive",
+  "trance": "trance",
+  "garage": "garage",
+  "boombap": "boombap",
+  "gfunk": "gfunk",
+  "country": "country",
+  "grunge": "grunge",
+  "swing": "swing",
+  "latin": "latin",
+  "afropop": "afropop",
+  "bachata": "bachata",
+  "salsa": "salsa",
+  "emo": "emo",
+  "midwest": "midwest",
+  "ambient": "ambient",
+  "chill": "chill",
+  "funk": "funk",
+  "disco": "disco",
+  "psych": "psych",
+  "bond": "bond",
+  "city-pop": "city-pop",
+  "r&b": "r&b",
+  "2step": "2step",
+  "classic-rock": "classic-rock",
+  "j-rock": "j-rock",
+  "alt-rock": "alt-rock",
+  "latin-jazz": "latin-jazz",
+  "dream-pop": "dream-pop",
+  "nu-disco": "nu-disco",
+  "blues-rock": "blues-rock",
+  "Afinación automática": "Automatic pitch correction"
+ },
+ "p": [
+  [
+   "No se pudo abrir el proyecto: (.+)",
+   "Couldn't open the project: $t1"
+  ],
+  [
+   "Proyecto «(.+)» creado",
+   "Project “$t1” created"
+  ],
+  [
+   "1 cambio no se pudo aplicar sobre la versión del agente",
+   "1 change couldn't be applied on top of the agent's version"
+  ],
+  [
+   "(\\d+) cambios no se pudo aplicar sobre la versión del agente",
+   "$1 changes couldn't be applied on top of the agent's version"
+  ],
+  [
+   "Micrófono no disponible: (.+)",
+   "Microphone not available: $1"
+  ],
+  [
+   "No se pudo guardar la toma: (.+)",
+   "Couldn't save the take: $t1"
+  ],
+  [
+   "1 notas grabadas en «(.+)»",
+   "1 note recorded in “$t1”"
+  ],
+  [
+   "(\\d+) notas grabadas en «(.+)»",
+   "$1 notes recorded in “$t2”"
+  ],
+  [
+   "Octava (-?\\d+)",
+   "Octave $1"
+  ],
+  [
+   "(\\d+) notas capturadas de lo que acabas de tocar",
+   "$1 notes captured from what you just played"
+  ],
+  [
+   "Patrón (\\d+)",
+   "Pattern $1"
+  ],
+  [
+   "Tonalidad (.+?) · A = (\\S+ Hz) · (\\d+ BPM): estos datos se escriben en los metadatos y en el nombre de cada stem\\. El render se hace sin tiempo real con el MISMO motor que escuchas\\.",
+   "Key $t1 · A = $2 · $3: this data is written to the metadata and to each stem's name. The render runs offline with the SAME engine you hear."
+  ],
+  [
+   "Tonalidad (.+?) · A = (\\S+ Hz) · (\\d+ BPM): estos datos se escriben en los metadatos\\. El render se hace sin tiempo real con el MISMO motor que escuchas\\.",
+   "Key $t1 · A = $2 · $3: this data is written to the metadata. The render runs offline with the SAME engine you hear."
+  ],
+  [
+   "(.+) · pico real (\\S+ dBTP) · (\\S+ LUFS)",
+   "$1 · true peak $2 · $3"
+  ],
+  [
+   "Render listo: (.+) \\((.+)\\)",
+   "Render ready: $1 ($t2)"
+  ],
+  [
+   "No se pudo exportar: (.+)",
+   "Couldn't export: $t1"
+  ],
+  [
+   "Renderizando (\\d+) stems…",
+   "Rendering $1 stems…"
+  ],
+  [
+   "Stem (\\d+)/(\\d+): (.+)",
+   "Stem $1/$2: $t3"
+  ],
+  [
+   "(\\d+) stems guardados en music/stems \\(con tonalidad, BPM y afinación en el nombre\\)",
+   "$1 stems saved in music/stems (with key, BPM and tuning in the name)"
+  ],
+  [
+   "Error en los stems: (.+)",
+   "Error in the stems: $t1"
+  ],
+  [
+   "MIDI descargado: (.+)",
+   "MIDI downloaded: $1"
+  ],
+  [
+   "Error en el inspector: (.+)",
+   "Error in the inspector: $1"
+  ],
+  [
+   "Camelot (\\S+)",
+   "Camelot $1"
+  ],
+  [
+   "A = (\\S+ Hz)",
+   "A = $1"
+  ],
+  [
+   "Instrumento actual: (.+)",
+   "Current instrument: $t1"
+  ],
+  [
+   "Sigue la afinación \\(A = (\\S+ Hz)\\)",
+   "Follows the tuning (A = $1)"
+  ],
+  [
+   "Preset (.+)",
+   "Preset $t1"
+  ],
+  [
+   "«Ref\\. grab\\.» es la afinación con la que se grabó el sample \\(440 normalmente\\): así suena exacto a A = (\\S+ Hz)\\.",
+   "“Rec. ref.” is the tuning the sample was recorded at (usually 440): that way it sounds exactly at A = $1."
+  ],
+  [
+   "Sigue la afinación \\(re-afina a A = (\\S+ Hz) sin cambiar el tempo\\)",
+   "Follows the tuning (retunes to A = $1 without changing the tempo)"
+  ],
+  [
+   "Error al procesar: (.+)",
+   "Processing error: $1"
+  ],
+  [
+   "Procesando audio… (\\d+) %",
+   "Processing audio… $1%"
+  ],
+  [
+   "Limitador final \\(techo (\\S+ dBTP)\\)",
+   "Final limiter (ceiling $1)"
+  ],
+  [
+   "Este proyecto tiene (\\d+) cambio\\(s\\) de tonalidad en el tiempo: aquí se edita la inicial\\. Los cambios se editan en la regla de la playlist\\.",
+   "This project has $1 key change(s) over time: here you edit the starting key. The changes are edited on the playlist ruler."
+  ],
+  [
+   "Tonalidad (\\S+) (\\S+)",
+   "Key $1 $t2"
+  ],
+  [
+   "\\(([+-]?[\\d.,]+ ¢) respecto a 440\\)\\. Cambia al instante:",
+   "($1 from 440). Changes instantly:"
+  ],
+  [
+   "clips de audio \\(variante re-afinada sin cambiar el tempo, formantes conservados\\), metrónomo, audiciones, afinador y detección de tonalidad\\. Se mantienen igual: (\\d+) percusiones y los clips marcados como «no sigue la afinación»\\. La exportación usa la misma referencia\\.",
+   "audio clips (retuned variant without changing the tempo, formants preserved), metronome, previews, tuner and key detection. Unchanged: $1 percussion instruments and the clips set to “doesn't follow the tuning”. The export uses the same reference."
+  ],
+  [
+   "(\\d+(?:[.,]\\d+)? Hz)",
+   "$1"
+  ],
+  [
+   "Afinación A = (\\S+ Hz)",
+   "Tuning A = $1"
+  ],
+  [
+   "Todo el proyecto suena ahora a A = (\\S+ Hz)",
+   "The whole project now sounds at A = $1"
+  ],
+  [
+   "No entiendo «(.+)»\\. Usa numerales romanos: I ii iii IV V vi vii°, con b/# y sufijos 7, maj7, sus4, dim, aug\\.",
+   "I don't understand “$t1”. Use Roman numerals: I ii iii IV V vi vii°, with b/# and the suffixes 7, maj7, sus4, dim, aug."
+  ],
+  [
+   "En (\\S+) (.+) · guía del piano roll, autotune y compositor",
+   "In $1 $t2 · piano roll guide, autotune and composer"
+  ],
+  [
+   "(\\d+) patrón\\(es\\) se escribieron en otra tonalidad \\((.+)\\) y suenan re-mapeados a (\\S+) (\\S+)\\. Fijar reescribe sus notas en (\\S+) (\\S+): el piano roll mostrará lo que suena\\. Se puede deshacer\\.",
+   "$1 pattern(s) were written in another key ($2) and sound remapped to $3 $t4. Baking rewrites their notes in $5 $t6: the piano roll will show what you hear. You can undo it."
+  ],
+  [
+   "Para «(.+)» en el patrón «(.+)» \\((\\S+) (\\S+), sin coste\\)",
+   "For “$t1” in the “$t2” pattern ($3 $t4, free)"
+  ],
+  [
+   "Pad (.+) · (.+)",
+   "Pad $t1 · $2"
+  ],
+  [
+   "Kit (\\S+) \\(pack\\)",
+   "Kit $1 (pack)"
+  ],
+  [
+   "Proyectos \\((.+)\\)",
+   "Projects ($1)"
+  ],
+  [
+   "Volver a: (.+)",
+   "Go back to: $t1"
+  ],
+  [
+   "Teclado del PC como piano \\((.+)\\)",
+   "Computer keyboard as piano ($1)"
+  ],
+  [
+   "Paleta de comandos \\((.+)\\)",
+   "Command palette ($1)"
+  ],
+  [
+   "Atajos \\((.+)\\)",
+   "Shortcuts ($1)"
+  ],
+  [
+   "Exportar \\((.+)\\)",
+   "Export ($1)"
+  ],
+  [
+   "Duración (.+)",
+   "Duration $1"
+  ],
+  [
+   "Patrón: (.+)",
+   "Pattern: $t1"
+  ],
+  [
+   "Instrumento: (.+)",
+   "Instrument: $t1"
+  ],
+  [
+   "Teclado del PC activo \\(octava (-?\\d+)\\)",
+   "Computer keyboard on (octave $1)"
+  ],
+  [
+   "(\\d+) patrones · (\\d+) notas",
+   "$1 patterns · $2 notes"
+  ],
+  [
+   "1 notas seleccionadas",
+   "1 note selected"
+  ],
+  [
+   "(\\d+) notas seleccionadas",
+   "$1 notes selected"
+  ],
+  [
+   "1 clips seleccionados",
+   "1 clip selected"
+  ],
+  [
+   "(\\d+) clips seleccionados",
+   "$1 clips selected"
+  ],
+  [
+   "No se pudo iniciar el estudio: (.+)",
+   "Couldn't start the studio: $t1"
+  ],
+  [
+   "Envío a (.+) \\(clic derecho: pre-fader\\)",
+   "Send to $t1 (right-click: pre-fader)"
+  ],
+  [
+   "Limitador final \\((\\S+ dB)\\)",
+   "Final limiter ($1)"
+  ],
+  [
+   "Canal (\\d+)",
+   "Channel $1"
+  ],
+  [
+   "Techo del limitador: (\\S+ dB)",
+   "Limiter ceiling: $1"
+  ],
+  [
+   "Borrar «(.+)»",
+   "Delete “$t1”"
+  ],
+  [
+   "Pista (\\d+)",
+   "Track $1"
+  ],
+  [
+   "(.+) \\(único\\)",
+   "$t1 (unique)"
+  ],
+  [
+   "Bus (\\d+)",
+   "Bus $1"
+  ],
+  [
+   "tipo de insert desconocido: (.+)",
+   "unknown insert type: $1"
+  ],
+  [
+   "Error en el panel: (.+)",
+   "Error in the panel: $1"
+  ],
+  [
+   "Afina la búsqueda para ver los (\\d+) restantes",
+   "Narrow the search to see the remaining $1"
+  ],
+  [
+   "No se pudo reproducir: (.+)",
+   "Couldn't play it: $1"
+  ],
+  [
+   "(\\d+) compases · (\\d+) notas · (\\d+) en playlist · ref (\\S+) (\\S+)",
+   "$1 bars · $2 notes · $3 in playlist · ref $4 $t5"
+  ],
+  [
+   "Progresión: (.+)",
+   "Progression: $t1"
+  ],
+  [
+   "Progresión «(.+)» aplicada en (\\S+) (\\S+)",
+   "Progression “$t1” applied in $2 $t3"
+  ],
+  [
+   "Analizar \\(BPM, tonalidad con A = (\\S+)\\)",
+   "Analyze (BPM, key at A = $1)"
+  ],
+  [
+   "«(.+)» en el pad (\\d+)",
+   "“$t1” on pad $2"
+  ],
+  [
+   "Añadir (.+)",
+   "Add $t1"
+  ],
+  [
+   "Versión (\\d{1,2}/\\d{1,2}/\\d{4}, .+)",
+   "Version $1"
+  ],
+  [
+   "Versión «(.+)» guardada",
+   "Version “$t1” saved"
+  ],
+  [
+   "Volver a «(.+)»",
+   "Go back to “$t1”"
+  ],
+  [
+   "Vuelto a la revisión (\\d+)",
+   "Back to revision $1"
+  ],
+  [
+   "JSON inválido: (.+)",
+   "Invalid JSON: $1"
+  ],
+  [
+   "Subiendo 1 archivo…",
+   "Uploading 1 file…"
+  ],
+  [
+   "Subiendo (\\d+) archivos…",
+   "Uploading $1 files…"
+  ],
+  [
+   "1 archivo en la biblioteca",
+   "1 file in the library"
+  ],
+  [
+   "(\\d+) archivos en la biblioteca",
+   "$1 files in the library"
+  ],
+  [
+   "MIDI importado: (\\d+) pistas, patrón «(.+)»",
+   "MIDI imported: $1 tracks, pattern “$t2”"
+  ],
+  [
+   "SFZ cargado: (\\d+) regiones",
+   "SFZ loaded: $1 regions"
+  ],
+  [
+   "(\\d+) compases",
+   "$1 bars"
+  ],
+  [
+   "No se pudo abrir la entrada: (.+)",
+   "Couldn't open the input: $1"
+  ],
+  [
+   "El patrón se escribió en (\\S+) (\\S+) y suena re-mapeado a (\\S+) (\\S+)\\. Fijar escribe el re-mapeo en las notas\\.",
+   "The pattern was written in $1 $t2 and sounds remapped to $3 $t4. Bake writes the remapping into the notes."
+  ],
+  [
+   "→ suena en (\\S+) (.+)",
+   "→ sounds in $1 $t2"
+  ],
+  [
+   "Cambio de tempo en (.+)",
+   "Tempo change at $1"
+  ],
+  [
+   "Editar tempo \\((\\S+ bpm)\\)",
+   "Edit tempo ($1)"
+  ],
+  [
+   "1 clips se borran con ella \\(se puede deshacer\\)\\.",
+   "1 clip is deleted with it (you can undo it)."
+  ],
+  [
+   "(\\d+) clips se borran con ella \\(se puede deshacer\\)\\.",
+   "$1 clips are deleted with it (you can undo it)."
+  ],
+  [
+   "Cambio de tonalidad en (.+)",
+   "Key change at $1"
+  ],
+  [
+   "Nueva tonalidad desde (.+)",
+   "New key from $1"
+  ],
+  [
+   "Paso (\\d+) · vel (\\d+)",
+   "Step $1 · vel $2"
+  ],
+  [
+   "Paso (\\d+)",
+   "Step $1"
+  ],
+  [
+   "Velocidad (\\d+)",
+   "Velocity $1"
+  ],
+  [
+   "Rellenar cada (\\d+)",
+   "Fill every $1"
+  ],
+  [
+   "ruta fuera de la biblioteca: (.+)",
+   "path outside the library: $1"
+  ],
+  [
+   "ffmpeg falló: (.+)",
+   "ffmpeg failed: $1"
+  ],
+  [
+   "formato no admitido: (.+)",
+   "unsupported format: $1"
+  ],
+  [
+   "proyecto no encontrado: (.+)",
+   "project not found: $1"
+  ],
+  [
+   "duplicado de (.+)",
+   "duplicate of $1"
+  ],
+  [
+   "versión (.+)",
+   "version $1"
+  ],
+  [
+   "Vuelta a (.+)",
+   "Back to $1"
+  ],
+  [
+   "MIDI importado: (\\d+) pistas",
+   "MIDI imported: $1 tracks"
+  ],
+  [
+   "el archivo se usa en (\\d+) proyecto\\(s\\): (.+) \\(force:true para enviarlo a la papelera igualmente\\)",
+   "the file is used in $1 project(s): $2 (force:true to move it to the trash anyway)"
+  ],
+  [
+   "la URL no parece audio \\((.+)\\)",
+   "the URL doesn't look like audio ($1)"
+  ],
+  [
+   "análisis: (\\S+) (\\S+), (\\S+ bpm)",
+   "analysis: $1 $t2, $3"
+  ],
+  [
+   "demo no encontrada: (.+)",
+   "demo not found: $1"
+  ],
+  [
+   "Renderizando (.+)…",
+   "Rendering $1…"
+  ],
+  [
+   "acción desconocida: (.+)",
+   "unknown action: $1"
+  ],
+  [
+   "la página de render no inicializó \\((.+)\\)",
+   "the render page didn't initialize ($1)"
+  ],
+  [
+   "(pop|rock|edm|punk|soul|ballad|anime|city-pop|clásica|boda|r&b|trap|cine|flamenco|reggaeton|drill|hiphop|metal|tango|folk|celta|synthwave|bedroom|epic|trailer|indie|jazz|neosoul|lofi|gospel|house|deep|progressive|techno|melodic|trance|garage|2step|boombap|gfunk|classic-rock|country|j-rock|grunge|alt-rock|swing|bossa|latin-jazz|dream-pop|latin|afrobeat|afropop|bachata|salsa|emo|midwest|ambient|chill|funk|disco|nu-disco|blues-rock|psych|bond), (pop|rock|edm|punk|soul|ballad|anime|city-pop|clásica|boda|r&b|trap|cine|flamenco|reggaeton|drill|hiphop|metal|tango|folk|celta|synthwave|bedroom|epic|trailer|indie|jazz|neosoul|lofi|gospel|house|deep|progressive|techno|melodic|trance|garage|2step|boombap|gfunk|classic-rock|country|j-rock|grunge|alt-rock|swing|bossa|latin-jazz|dream-pop|latin|afrobeat|afropop|bachata|salsa|emo|midwest|ambient|chill|funk|disco|nu-disco|blues-rock|psych|bond)",
+   "$t1, $t2"
+  ],
+  [
+   "Deshacer: (.+) \\(([^()]+)\\)",
+   "Undo: $t1 ($2)"
+  ],
+  [
+   "Rehacer: (.+) \\(([^()]+)\\)",
+   "Redo: $t1 ($2)"
+  ],
+  [
+   "Nada que deshacer \\(([^()]+)\\)",
+   "Nothing to undo ($1)"
+  ],
+  [
+   "Nada que rehacer \\(([^()]+)\\)",
+   "Nothing to redo ($1)"
+  ],
+  [
+   "Deshacer: (.+)",
+   "Undo: $t1"
+  ],
+  [
+   "Rehacer: (.+)",
+   "Redo: $t1"
+  ],
+  [
+   "([b#♭♯]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(?:°|ø|\\+)?(?: ?(?:maj7|maj9|m7b5|mMaj7|m7|m9|m6|7|9|11|13|sus2|sus4|add9|dim7|dim|aug|6))?(?: – [b#♭♯]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(?:°|ø|\\+)?(?: ?(?:maj7|maj9|m7b5|mMaj7|m7|m9|m6|7|9|11|13|sus2|sus4|add9|dim7|dim|aug|6))?)+)",
+   "$1"
+  ],
+  [
+   "([b#♭♯]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(?:°|ø|\\+)?(?: ?(?:maj7|maj9|m7b5|mMaj7|m7|m9|m6|7|9|11|13|sus2|sus4|add9|dim7|dim|aug|6))?)",
+   "$1"
+  ],
+  [
+   "((?:[A-G][#b♯♭]?(?:maj7#11|maj7#5|mMaj7|m7b5|7sus4|madd9|maj9|maj7|dim7|aug7|add9|sus2|sus4|6/9|dim|aug|m11|m6|m7|m9|13|m|5|6|7|9)?|\\?)(?: · (?:[A-G][#b♯♭]?(?:maj7#11|maj7#5|mMaj7|m7b5|7sus4|madd9|maj9|maj7|dim7|aug7|add9|sus2|sus4|6/9|dim|aug|m11|m6|m7|m9|13|m|5|6|7|9)?|\\?))+)",
+   "$1"
+  ],
+  [
+   "([A-G][#b♯♭]?(?:maj7#11|maj7#5|mMaj7|m7b5|7sus4|madd9|maj9|maj7|dim7|aug7|add9|sus2|sus4|6/9|dim|aug|m11|m6|m7|m9|13|m|5|6|7|9)?)",
+   "$1"
+  ],
+  [
+   "((?:loop|oneshot|midi|instrument)(?: · .+)?)",
+   "$1"
+  ],
+  [
+   "1 sonidos",
+   "1 sound"
+  ],
+  [
+   "(\\d+) sonidos",
+   "$1 sounds"
+  ],
+  [
+   "1 instrumentos · 1 patrones · 1 notas",
+   "1 instrument · 1 pattern · 1 note"
+  ],
+  [
+   "1 instrumentos · 1 patrones · (\\d[\\d.,]*) notas",
+   "1 instrument · 1 pattern · $1 notes"
+  ],
+  [
+   "1 instrumentos · (\\d[\\d.,]*) patrones · 1 notas",
+   "1 instrument · $1 patterns · 1 note"
+  ],
+  [
+   "1 instrumentos · (\\d[\\d.,]*) patrones · (\\d[\\d.,]*) notas",
+   "1 instrument · $1 patterns · $2 notes"
+  ],
+  [
+   "(\\d[\\d.,]*) instrumentos · 1 patrones · 1 notas",
+   "$1 instruments · 1 pattern · 1 note"
+  ],
+  [
+   "(\\d[\\d.,]*) instrumentos · 1 patrones · (\\d[\\d.,]*) notas",
+   "$1 instruments · 1 pattern · $2 notes"
+  ],
+  [
+   "(\\d[\\d.,]*) instrumentos · (\\d[\\d.,]*) patrones · 1 notas",
+   "$1 instruments · $2 patterns · 1 note"
+  ],
+  [
+   "(\\d[\\d.,]*) instrumentos · (\\d[\\d.,]*) patrones · (\\d[\\d.,]*) notas",
+   "$1 instruments · $2 patterns · $3 notes"
+  ],
+  [
+   "(\\S+ bpm) · (\\S+) (\\S+) · A=(\\S+) · 1 patrones · 1 notas · (.+)",
+   "$1 · $2 $3 · A=$4 · 1 pattern · 1 note · $t5"
+  ],
+  [
+   "(\\S+ bpm) · (\\S+) (\\S+) · A=(\\S+) · 1 patrones · (\\d[\\d.,]*) notas · (.+)",
+   "$1 · $2 $3 · A=$4 · 1 pattern · $5 notes · $t6"
+  ],
+  [
+   "(\\S+ bpm) · (\\S+) (\\S+) · A=(\\S+) · (\\d[\\d.,]*) patrones · 1 notas · (.+)",
+   "$1 · $2 $3 · A=$4 · $5 patterns · 1 note · $t6"
+  ],
+  [
+   "(\\S+ bpm) · (\\S+) (\\S+) · A=(\\S+) · (\\d[\\d.,]*) patrones · (\\d[\\d.,]*) notas · (.+)",
+   "$1 · $2 $3 · A=$4 · $5 patterns · $6 notes · $t7"
+  ],
+  [
+   "(\\S+) · ([\\d.,]+ [KMGT]?B) · ([^·]+?)((?: · [^·]+)*)",
+   "$1 · $2 · $t3$4"
+  ],
+  [
+   "(\\S+ bpm) · (\\S+) (\\S+) · (\\S+ LUFS)",
+   "$1 · $2 $3 · $4"
+  ],
+  [
+   "(\\d+) \\+ (\\d+) buses",
+   "$1 + $2 buses"
+  ],
+  [
+   "(.+) · (\\S+) · ([\\d.,]+ beats) · vel (\\d+)",
+   "$1 · $2 · $3 · vel $4"
+  ],
+  [
+   "(.+) · (\\S+) · ([\\d.,]+ beats)",
+   "$1 · $2 · $3"
+  ],
+  [
+   "([\\d.,]+ beats) · clic: escuchar",
+   "$1 · click: listen"
+  ],
+  [
+   "1 notas copiadas",
+   "1 note copied"
+  ],
+  [
+   "(\\d[\\d.,]*) notas copiadas",
+   "$1 notes copied"
+  ],
+  [
+   "(\\d[\\d.,]*) notas compuestas \\(semilla (\\d+)\\)",
+   "$1 notes composed (seed $2)"
+  ],
+  [
+   "([\\d.,]+ kHz)",
+   "$1"
+  ],
+  [
+   "(\\d+) regiones \\(SFZ\\)",
+   "$1 regions (SFZ)"
+  ],
+  [
+   "Ahora: (\\S+) (.+)",
+   "Now: $1 $t2"
+  ],
+  [
+   "(\\d+) clips",
+   "$1 clips"
+  ],
+  [
+   "(\\d+ min)",
+   "$1"
+  ],
+  [
+   "([+-]?[\\d.,]+ ¢) respecto a 440",
+   "$1 from 440"
+  ],
+  [
+   "([A-G][#b♯♭]?) Pentatónica mayor",
+   "$1 major pentatonic"
+  ],
+  [
+   "([A-G][#b♯♭]?) Pentatónica menor",
+   "$1 minor pentatonic"
+  ],
+  [
+   "([A-G][#b♯♭]?) Japonesa \\(in sen\\)",
+   "$1 Japanese (in sen)"
+  ],
+  [
+   "([A-G][#b♯♭]?) Frigia dominante",
+   "$1 Phrygian dominant"
+  ],
+  [
+   "([A-G][#b♯♭]?) Menor napolitana",
+   "$1 Neapolitan minor"
+  ],
+  [
+   "([A-G][#b♯♭]?) Disminuida \\(T\\-S\\)",
+   "$1 diminished (W-H)"
+  ],
+  [
+   "([A-G][#b♯♭]?) Disminuida \\(S\\-T\\)",
+   "$1 diminished (H-W)"
+  ],
+  [
+   "([A-G][#b♯♭]?) Menor armónica",
+   "$1 harmonic minor"
+  ],
+  [
+   "([A-G][#b♯♭]?) Menor melódica",
+   "$1 melodic minor"
+  ],
+  [
+   "([A-G][#b♯♭]?) Mayor armónica",
+   "$1 harmonic major"
+  ],
+  [
+   "([A-G][#b♯♭]?) Doble armónica",
+   "$1 double harmonic"
+  ],
+  [
+   "([A-G][#b♯♭]?) Menor natural",
+   "$1 natural minor"
+  ],
+  [
+   "([A-G][#b♯♭]?) Menor húngara",
+   "$1 Hungarian minor"
+  ],
+  [
+   "([A-G][#b♯♭]?) Tonos enteros",
+   "$1 whole tone"
+  ],
+  [
+   "([A-G][#b♯♭]?) Blues mayor",
+   "$1 major blues"
+  ],
+  [
+   "([A-G][#b♯♭]?) Mixolidia",
+   "$1 Mixolydian"
+  ],
+  [
+   "([A-G][#b♯♭]?) Hirajoshi",
+   "$1 Hirajoshi"
+  ],
+  [
+   "([A-G][#b♯♭]?) Cromática",
+   "$1 chromatic"
+  ],
+  [
+   "([A-G][#b♯♭]?) Dórica",
+   "$1 Dorian"
+  ],
+  [
+   "([A-G][#b♯♭]?) Frigia",
+   "$1 Phrygian"
+  ],
+  [
+   "([A-G][#b♯♭]?) Locria",
+   "$1 Locrian"
+  ],
+  [
+   "([A-G][#b♯♭]?) Mayor",
+   "$1 major"
+  ],
+  [
+   "([A-G][#b♯♭]?) Lidia",
+   "$1 Lydian"
+  ],
+  [
+   "([A-G][#b♯♭]?) Blues",
+   "$1 blues"
+  ],
+  [
+   "(\\S+) LUFS",
+   "$1 LUFS"
+  ],
+  [
+   "corto (\\S+)",
+   "short $1"
+  ],
+  [
+   "pico (\\S+) dB",
+   "peak $1 dB"
+  ],
+  [
+   "pico (\\S+)",
+   "peak $1"
+  ],
+  [
+   "(-?[\\d.,]+ dB)",
+   "$1"
+  ],
+  [
+   "([\\d.,]+ bpm)",
+   "$1"
+  ],
+  [
+   "1 compases · 1 notas · (\\d+) en playlist · ref (.+)",
+   "1 bar · 1 note · $1 in playlist · ref $t2"
+  ],
+  [
+   "1 compases · (\\d[\\d.,]*) notas · (\\d+) en playlist · ref (.+)",
+   "1 bar · $1 notes · $2 in playlist · ref $t3"
+  ],
+  [
+   "(\\d+) compases · 1 notas · (\\d+) en playlist · ref (.+)",
+   "$1 bars · 1 note · $2 in playlist · ref $t3"
+  ],
+  [
+   "(\\d+) compases · (\\d[\\d.,]*) notas · (\\d+) en playlist · ref (.+)",
+   "$1 bars · $2 notes · $3 in playlist · ref $t4"
+  ],
+  [
+   "(Relativa mayor|Relativa menor|Paralela mayor|Paralela menor|Dominante \\(V\\)|Subdominante \\(iv\\)|Subdominante \\(IV\\)|Semitono arriba \\(energía\\)|Tono arriba): (.+)",
+   "$t1: $t2"
+  ],
+  [
+   "(\\S+ bpm) · ([A-G][#b♯♭]?) (\\S+) · A=(\\S+)",
+   "$1 · $2 $3 · A=$4"
+  ],
+  [
+   "1 patrones · 1 notas · (.+)",
+   "1 pattern · 1 note · $t1"
+  ],
+  [
+   "1 patrones · (\\d[\\d.,]*) notas · (.+)",
+   "1 pattern · $1 notes · $t2"
+  ],
+  [
+   "(\\d[\\d.,]*) patrones · 1 notas · (.+)",
+   "$1 patterns · 1 note · $t2"
+  ],
+  [
+   "(\\d[\\d.,]*) patrones · (\\d[\\d.,]*) notas · (.+)",
+   "$1 patterns · $2 notes · $t3"
+  ],
+  [
+   "rev (\\d+) · (\\S+) · (.+)",
+   "rev $1 · $2 · $t3"
+  ],
+  [
+   "(.+) \\(([A-Z0-9]{1,3})\\)",
+   "$T1 ($2)"
+  ],
+  [
+   "(.+) · clic: escuchar · doble clic: editar",
+   "$1 · click: listen · double-click: edit"
+  ],
+  [
+   "(.+) · canal (.+) · clic: seleccionar · doble clic: piano roll",
+   "$t1 · channel $t2 · click: select · double-click: piano roll"
+  ],
+  [
+   "(.+) · clic: editar · Alt\\+clic: bypass",
+   "$t1 · click: edit · Alt+click: bypass"
+  ],
+  [
+   "(.+) · (\\S+ bpm) · ([A-G][#b♯♭]?) (\\S+)",
+   "$t1 · $2 · $3 $4"
+  ],
+  [
+   "A = (\\S+ Hz) · (\\S+ bpm) · (.+)",
+   "A = $1 · $2 · $3"
+  ],
+  [
+   "(.+) \\((\\d+) notas\\)",
+   "$t1 ($2 notes)"
+  ],
+  [
+   "Deshecho: (.+)",
+   "Undone: $t1"
+  ],
+  [
+   "Rehecho: (.+)",
+   "Redone: $t1"
+  ],
+  [
+   "MIDI: (.+)",
+   "MIDI: $t1"
+  ],
+  [
+   "1 clips copiados",
+   "1 clip copied"
+  ],
+  [
+   "(\\d+) clips copiados",
+   "$1 clips copied"
+  ],
+  [
+   "Herramienta: (.+)",
+   "Tool: $t1"
+  ],
+  [
+   "(.+): (\\d+) notas",
+   "$t1: $2 notes"
+  ],
+  [
+   "1 nota",
+   "1 note"
+  ],
+  [
+   "(\\d[\\d.,]*) notas",
+   "$1 notes"
+  ],
+  [
+   "(.+) · 1 cambio",
+   "$t1 · 1 change"
+  ],
+  [
+   "(.+) · (\\d+) cambios",
+   "$t1 · $2 changes"
+  ],
+  [
+   "Camelot (\\S+) · 1 cambio",
+   "Camelot $1 · 1 change"
+  ],
+  [
+   "Camelot (\\S+) · (\\d+) cambios",
+   "Camelot $1 · $2 changes"
+  ],
+  [
+   "1 cambios",
+   "1 change"
+  ],
+  [
+   "(\\d+) cambios",
+   "$1 changes"
+  ],
+  [
+   "kit (\\S+)",
+   "kit $1"
+  ],
+  [
+   "([\\d.,]+ beats) · (.+)",
+   "$1 · $2"
+  ],
+  [
+   "([\\d.,]+ beats)",
+   "$1"
+  ],
+  [
+   "→ suena (.+)",
+   "→ sounds $1"
+  ],
+  [
+   "(.+): (\\d[\\d.,]*) notas · referencia ([A-G][#b♯♭]?) (.+)",
+   "$t1: $2 notes · reference $3 $4"
+  ],
+  [
+   "Pista: (.+)",
+   "Track: $t1"
+  ],
+  [
+   "([\\d.,]+ ms)",
+   "$1"
+  ],
+  [
+   "Tonalidad: (.+)",
+   "Key: $t1"
+  ],
+  [
+   "1 eventos",
+   "1 event"
+  ],
+  [
+   "(\\d+) eventos",
+   "$1 events"
+  ],
+  [
+   "1 nota seleccionado",
+   "1 note selected"
+  ],
+  [
+   "(\\d+) notas seleccionados",
+   "$1 notes selected"
+  ],
+  [
+   "1 clip seleccionado",
+   "1 clip selected"
+  ],
+  [
+   "Insert: (.+)",
+   "Insert: $t1"
+  ],
+  [
+   "(.+) copia",
+   "$t1 copy"
+  ],
+  [
+   "rev (\\d+) · (.+)",
+   "rev $1 · $t2"
+  ],
+  [
+   "Importado: (.+)",
+   "Imported: $1"
+  ],
+  [
+   "FLP: (.+)",
+   "FLP: $t1"
+  ],
+  [
+   "Carril: (.+)",
+   "Lane: $t1"
+  ],
+  [
+   "1 puntos(.*)",
+   "1 point$1"
+  ],
+  [
+   "(\\d+) puntos(.*)",
+   "$1 points$2"
+  ],
+  [
+   "· vel (\\d+)",
+   "· vel $1"
+  ],
+  [
+   "El patrón se escribió en ([A-G][#b♯♭]?) (\\S+) y suena re-mapeado a ([A-G][#b♯♭]?) (\\S+)\\. Fijar escribe el re-mapeo en las notas\\.",
+   "The pattern was written in $1 $2 and sounds remapped to $3 $4. Bake writes the remapping into the notes."
+  ],
+  [
+   "demo instalada: (.+)",
+   "demo installed: $1"
+  ],
+  [
+   "Version (\\d{1,2}/\\d{1,2}/\\d{4}, .+)",
+   "Version $1"
+  ],
+  [
+   "((?:Ctrl|Alt|Shift|Cmd|Meta)(?:\\+(?:Ctrl|Alt|Shift))*\\+[^\\sA-Za-z0-9])",
+   "$1"
+  ]
+ ]
+}

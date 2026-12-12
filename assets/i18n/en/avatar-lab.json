@@ -1,0 +1,1163 @@
+{
+ "_": {
+  "area": "avatar-lab",
+  "v": 255,
+  "nota": "Avatar Lab 2 (avatar-lab.html, assets/avatar/): Mi avatar, Identidad, Poses, Evolución, Pintor, Currículum y Carta, y los mensajes del servidor (api/avatar.js, api/avatar-cv.js, lib/av-*.js). Lo del usuario (la ficha: nombre, descripción, rasgos, titular; el texto exacto que recibe el pintor) va en \"no\". La carta SVG se traduce dentro de assets/avatar/card.js (parche in-patch-avatar-lab.py) y queda marcada data-i18n=\"no\". Fuente: logs/dic/avatar-lab.py del traductor T2.",
+  "no": [
+   ".av-quote",
+   ".av-quote + .av-chips .av-chip",
+   ".av-prop .val",
+   ".av-part > div",
+   ".av-card:has(> h3 use[href$=\"#bsi-graduation-cap\"]) .av-chip"
+  ]
+ },
+ "t": {
+  "Python": "Python",
+  "JavaScript y Node.js": "JavaScript and Node.js",
+  "TypeScript": "TypeScript",
+  "HTML y CSS": "HTML and CSS",
+  "PHP": "PHP",
+  "Go": "Go",
+  "Rust": "Rust",
+  "Java y Kotlin": "Java and Kotlin",
+  "C y C++": "C and C++",
+  "SQL y bases de datos": "SQL and databases",
+  "Bash y línea de comandos": "Bash and the command line",
+  "Git y GitHub": "Git and GitHub",
+  "Administración de Linux": "Linux administration",
+  "Docker y contenedores": "Docker and containers",
+  "Servidores web y HTTPS (nginx)": "Web servers and HTTPS (nginx)",
+  "DNS y dominios": "DNS and domains",
+  "Despliegue y puesta en producción": "Deployment and going live",
+  "Copias de seguridad y recuperación": "Backups and recovery",
+  "Seguridad": "Security",
+  "Diseño gráfico y maquetación": "Graphic design and layout",
+  "Tratamiento de imagen": "Image editing",
+  "Generación de imagen con IA": "AI image generation",
+  "Modelado y animación 3D": "3D modeling and animation",
+  "Edición de vídeo": "Video editing",
+  "Generación de vídeo con IA": "AI video generation",
+  "Audio, voz y música": "Audio, voice and music",
+  "Investigación en internet": "Web research",
+  "Redacción y contenidos": "Writing and content",
+  "SEO y analítica web": "SEO and web analytics",
+  "Redes sociales": "Social media",
+  "Mensajería y avisos": "Messaging and notifications",
+  "APIs e integraciones": "APIs and integrations",
+  "Automatización de navegador": "Browser automation",
+  "Control del ordenador (RPA)": "Computer control (RPA)",
+  "Orquestación de agentes de IA": "AI agent orchestration",
+  "Modelos locales": "Local models",
+  "Tareas programadas y flujos de trabajo": "Scheduled tasks and workflows",
+  "Conectores y herramientas propias": "Connectors and custom tools",
+  "Contabilidad y bancos": "Accounting and banking",
+  "Facturación y gastos": "Invoicing and expenses",
+  "Impuestos y obligaciones legales": "Taxes and legal obligations",
+  "Tratamiento de datos (JSON, CSV)": "Data processing (JSON, CSV)",
+  "Documentos y ofimática": "Documents and office work",
+  "Visión por computador": "Computer vision",
+  "Programación": "Programming",
+  "Sistemas y DevOps": "Systems and DevOps",
+  "Diseño e imagen": "Design and images",
+  "Vídeo y audio": "Video and audio",
+  "Internet y marketing": "Web and marketing",
+  "Automatización e IA": "Automation and AI",
+  "Finanzas y gestión": "Finance and management",
+  "Datos y documentos": "Data and documents",
+  "Básico": "Beginner",
+  "Intermedio": "Intermediate",
+  "Avanzado": "Advanced",
+  "Experto": "Expert",
+  "Aprendiz": "Apprentice",
+  "Júnior": "Junior",
+  "Profesional": "Professional",
+  "Sénior": "Senior",
+  "Maestro": "Master",
+  "Avatar de Bytgon": "Bytgon avatar",
+  "Habilidades demostradas": "Demonstrated skills",
+  "Todavía sin trabajo demostrado": "No proven work yet",
+  "Habilidades no compartidas": "Skills not shared",
+  "vez": "time",
+  "veces": "times",
+  "día": "day",
+  "días": "days",
+  "Días de trabajo": "Days of work",
+  "Habilidades": "Skills",
+  "Nivel experto": "Expert level",
+  "Trabajos hechos": "Jobs done",
+  "Bytgon · carta viva": "Bytgon · live card",
+  "carta viva": "live card",
+  "No se ha podido componer la carta.": "Couldn't put the card together.",
+  "El navegador no ha podido crear la imagen.": "The browser couldn't create the image.",
+  "Esta carta no existe o ya no se comparte.": "This card doesn't exist or isn't shared anymore.",
+  "No se ha podido leer la carta.": "Couldn't read the card.",
+  "La carta necesita un servidor u ordenador con disco para guardar cambios.": "The card needs a server or computer with a disk to save changes.",
+  "La carta viva necesita un servidor u ordenador con disco.": "The live card needs a server or computer with a disk.",
+  "domingo": "Sunday",
+  "Domingo": "Sunday",
+  "lunes": "Monday",
+  "Lunes": "Monday",
+  "martes": "Tuesday",
+  "Martes": "Tuesday",
+  "miércoles": "Wednesday",
+  "Miércoles": "Wednesday",
+  "jueves": "Thursday",
+  "Jueves": "Thursday",
+  "viernes": "Friday",
+  "Viernes": "Friday",
+  "sábado": "Saturday",
+  "Sábado": "Saturday",
+  "enero": "January",
+  "Enero": "January",
+  "febrero": "February",
+  "Febrero": "February",
+  "marzo": "March",
+  "Marzo": "March",
+  "abril": "April",
+  "Abril": "April",
+  "mayo": "May",
+  "Mayo": "May",
+  "junio": "June",
+  "Junio": "June",
+  "julio": "July",
+  "Julio": "July",
+  "agosto": "August",
+  "Agosto": "August",
+  "septiembre": "September",
+  "Septiembre": "September",
+  "octubre": "October",
+  "Octubre": "October",
+  "noviembre": "November",
+  "Noviembre": "November",
+  "diciembre": "December",
+  "Diciembre": "December",
+  "ene": "Jan",
+  "feb": "Feb",
+  "mar": "Mar",
+  "abr": "Apr",
+  "may": "May",
+  "jun": "Jun",
+  "jul": "Jul",
+  "ago": "Aug",
+  "sept": "Sep",
+  "oct": "Oct",
+  "nov": "Nov",
+  "dic": "Dec",
+  "sep": "Sep",
+  "Avatar": "Avatar",
+  "Abriendo tu avatar…": "Opening your avatar…",
+  "Avatar Lab necesita JavaScript.": "Avatar Lab needs JavaScript.",
+  "Abrir la versión clásica": "Open the classic version",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Secciones": "Sections",
+  "En calma": "Calm",
+  "Pensando": "Thinking",
+  "Durmiendo": "Sleeping",
+  "Mi avatar": "My avatar",
+  "Identidad": "Identity",
+  "Ficha": "Profile",
+  "Poses": "Poses",
+  "Evolución": "Evolution",
+  "Currículum": "Résumé",
+  "CV": "CV",
+  "Carta": "Card",
+  "Pintor": "Painter",
+  "1 año": "1 year",
+  "Aún no hay imagen": "No image yet",
+  "vídeo": "video",
+  "(lo ha escrito el agente)": "(written by the agent)",
+  "Editar la ficha": "Edit the profile",
+  "Cambios pedidos:": "Requested changes:",
+  "Años a sumar:": "Years to add:",
+  "ninguno todavía": "none yet",
+  "Preparar la evolución": "Prepare the evolution",
+  "Darle forma por primera vez": "Give it shape for the first time",
+  "Tu avatar": "Your avatar",
+  "Qué se ve": "What's shown",
+  "Vale para todos los sitios donde sale tu avatar. Cada pose puede llevar su vídeo: ponlos en": "It applies everywhere your avatar appears. Each pose can have its own video: add them in",
+  "Quién es": "Who it is",
+  "Próxima evolución": "Next evolution",
+  "Imagen y vídeo": "Image and video",
+  "Solo imagen": "Image only",
+  "Solo vídeo": "Video only",
+  "Ideas del agente o recogidas de lo que has dicho en el chat. No cambian nada hasta que las aceptes.": "Ideas from the agent or picked up from what you said in the chat. They don't change anything until you accept them.",
+  "Verlas": "See them",
+  "Una propuesta": "A proposal",
+  "Nivel": "Level",
+  "hacia el siguiente": "towards the next one",
+  "Cómo se llama (si tiene nombre)": "What it's called (if it has a name)",
+  "Qué es": "What it is",
+  "Un dragón, un fénix, un búho mecánico… lo que tú digas": "A dragon, a phoenix, a mechanical owl… whatever you say",
+  "Cómo es": "What it looks like",
+  "Descríbelo con tus palabras: forma, colores, materiales, carácter, lo que lo hace único. Esto es lo que se le pide al pintor, tal cual.": "Describe it in your own words: shape, colors, materials, personality, what makes it unique. This is exactly what the painter is asked for.",
+  "Estilo de dibujo": "Drawing style",
+  "Acuarela, 3D suave, pixel art…": "Watercolor, soft 3D, pixel art…",
+  "Vacío: al evolucionar se mantiene el de tus imágenes actuales.": "Empty: when it evolves, the style of your current images is kept.",
+  "Rasgos que no deben faltar": "Features that must always be there",
+  "Separados por comas: ojos ámbar, cicatriz en el ala izquierda…": "Separated by commas: amber eyes, a scar on the left wing…",
+  "Colores": "Colors",
+  "Separados por comas: azul eléctrico, dorado…": "Separated by commas: electric blue, gold…",
+  "De lo que dijiste en el chat": "From what you said in the chat",
+  "Propone el agente": "Suggested by the agent",
+  "La ficha de tu avatar. Es lo único que lee el pintor: lo que escribas aquí manda, entero y tal cual.": "Your avatar's profile. It's the only thing the painter reads: what you write here is what counts, in full and as is.",
+  "lo que había": "what was there",
+  "Propuestas": "Proposals",
+  "La ficha": "The profile",
+  "Edad (años)": "Age (years)",
+  "Sin decir": "Not specified",
+  "Cómo es cada pose (opcional)": "What each pose looks like (optional)",
+  "Si lo dejas vacío, la pose es neutra: sin objetos ni efectos añadidos.": "If you leave it empty, the pose is neutral: no added objects or effects.",
+  "Quién puede cambiarla": "Who can change it",
+  "Que el agente solo proponga": "The agent only suggests",
+  "Con esto activado, el agente y lo recogido del chat dejan propuestas aquí y tú decides.": "With this on, the agent and what's picked up from the chat leave proposals here and you decide.",
+  "Ver cómo se le pedirá al pintor": "See how the painter will be asked",
+  "Deshacer el último cambio": "Undo the last change",
+  "Hay cambios sin guardar.": "There are unsaved changes.",
+  "Guardar la ficha": "Save the profile",
+  "No la has dicho. Si la pones, cada evolución le sumará sus años.": "You haven't said it. If you add it, each evolution will add its years.",
+  "Cada evolución le suma los años que elijas.": "Each evolution adds the years you choose.",
+  "Últimos cambios": "Latest changes",
+  "Nombre": "Name",
+  "Estilo": "Style",
+  "Rasgos": "Features",
+  "Edad": "Age",
+  "Pose en calma": "Calm pose",
+  "Pose pensando": "Thinking pose",
+  "Pose durmiendo": "Sleeping pose",
+  "Años de la próxima evolución": "Years for the next evolution",
+  "Cambios de la próxima evolución": "Changes for the next evolution",
+  "Bloqueo": "Lock",
+  "Confirmada": "Confirmed",
+  "tú": "you",
+  "tú, en el chat": "you, in the chat",
+  "del chat": "from the chat",
+  "Por ejemplo: de pie, mirando al frente, con las alas recogidas": "For example: standing, facing forward, wings folded",
+  "Por ejemplo: con una garra en la barbilla, mirando un mapa": "For example: a claw on its chin, looking at a map",
+  "Por ejemplo: hecho un ovillo sobre un montón de libros": "For example: curled up on a pile of books",
+  "(vacío)": "(empty)",
+  "Guarda antes la ficha para ver el resultado con los cambios.": "Save the profile first to see the result with the changes.",
+  "Así se le pedirá al pintor": "How the painter will be asked",
+  "Pose en calma. En amarillo, lo que has escrito tú.": "Calm pose. In yellow, what you wrote.",
+  "Cada pose tiene su imagen y, si quieres, un vídeo corto o un GIF. Arrastra un archivo sobre la pose o usa los botones.": "Each pose has its image and, if you like, a short video or a GIF. Drag a file onto the pose or use the buttons.",
+  "Imagen puesta por ti": "Image added by you",
+  "con transparencia": "with transparency",
+  "lo puso el agente": "added by the agent",
+  "subido por ti": "uploaded by you",
+  "Tu foto (modo manual de antes)": "Your photo (old manual mode)",
+  "El huevo (modo local de antes)": "The egg (old local mode)",
+  "Sin imagen todavía": "No image yet",
+  "Como el resto": "Like the rest",
+  "Cambiar imagen": "Change image",
+  "Poner mi imagen": "Use my image",
+  "Cambiar vídeo": "Change video",
+  "Poner vídeo o GIF": "Add a video or GIF",
+  "Quitar vídeo": "Remove video",
+  "Pedir un vídeo al agente": "Ask the agent for a video",
+  "Eso es un vídeo: ponlo con «Poner vídeo o GIF».": "That's a video: add it with “Add a video or GIF”.",
+  "No se pudo empezar la subida.": "Couldn't start the upload.",
+  "La subida se ha cortado.": "The upload was cut off.",
+  "No se pudo terminar la subida.": "Couldn't finish the upload.",
+  "Es un GIF animado: súbelo con «Poner vídeo o GIF».": "It's an animated GIF: upload it with “Add a video or GIF”.",
+  "Las otras poses usan de momento esta misma imagen: cámbialas cuando quieras.": "The other poses use this same image for now: change them whenever you like.",
+  "Imagen cambiada y fijada.": "Image changed and set.",
+  "Puedes salir de esta página: sigue sola y la encontrarás aquí al volver.": "You can leave this page: it carries on by itself and you'll find it here when you're back.",
+  "no ha salido": "didn't come out",
+  "Adoptar esta versión": "Adopt this version",
+  "Descartarla": "Discard it",
+  "Hasta que la adoptes, tu avatar sigue siendo el de siempre. La versión anterior no se borra: se puede volver a ella.": "Until you adopt it, your avatar stays the same. The previous version isn't deleted: you can go back to it.",
+  "Años sumados:": "Years added:",
+  "Repintar esta": "Repaint this one",
+  "No salió: repítela": "It didn't work: redo it",
+  "Llevar a la nueva versión los vídeos de las poses": "Carry the pose videos over to the new version",
+  "Los que tengas puestos ahora (son del mismo avatar, de más joven). Podrás cambiarlos después.": "The ones you have now (they're of the same avatar, younger). You can change them later.",
+  "Por ejemplo: cuernos más largos y curvos, una cicatriz en el ala izquierda, una bufanda roja…": "For example: longer, curved horns, a scar on the left wing, a red scarf…",
+  "Van al pintor tal cual y como obligatorios.": "They go to the painter as is, and as requirements.",
+  "La próxima evolución": "The next evolution",
+  "Se pintarán sus tres poses a partir de lo que has escrito en la ficha.": "Its three poses will be painted from what you wrote in the profile.",
+  "Años que le sumas": "Years you add",
+  "De dónde parte": "What it starts from",
+  "De mis tres poses actuales": "From my three current poses",
+  "Se le envían al pintor para que sea el mismo avatar, más mayor.": "They're sent to the painter so it's the same avatar, only older.",
+  "No has dicho su edad (puedes ponerla en Identidad): al pintor solo se le pide que se vea esos años mayor.": "You haven't said its age (you can add it in Identity): the painter is only asked to make it look that many years older.",
+  "Acaba de nacer: todavía no tiene años.": "It's just been born: it has no years yet.",
+  "Algo más que deba verse (opcional)": "Anything else that should show (optional)",
+  "Cambios que quieres ver en esta evolución": "Changes you want to see in this evolution",
+  "Volver a calcular": "Recalculate",
+  "Ver qué se va a pedir y cuánto cuesta": "See what will be requested and what it costs",
+  "Línea evolutiva": "Evolution timeline",
+  "la actual": "current",
+  "Volver a esta": "Go back to this one",
+  "El nacimiento de tu avatar: verás el precio antes y el resultado antes de darlo por bueno.": "Your avatar's birth: you'll see the price first and the result before accepting it.",
+  "Mismo avatar, más mayor y con los cambios que pidas. Verás el precio antes de pintar y el resultado antes de adoptarlo.": "Same avatar, older and with the changes you ask for. You'll see the price before painting and the result before adopting it.",
+  "ningún pintor listo": "no painter ready",
+  "Precio no publicado": "Price not published",
+  "el pintor dirá el coste exacto al terminar": "the painter will give the exact cost when it's done",
+  "Lo que va a costar": "What it will cost",
+  "Cambiar de pintor": "Change painter",
+  "Lo que se le va a pedir, palabra por palabra": "What it will be asked, word for word",
+  "Dejar los prompts como estaban": "Leave the prompts as they were",
+  "Editar los prompts a mano": "Edit the prompts by hand",
+  "A cada pose se le envían tus tres poses actuales, la suya la primera.": "Each pose gets your three current poses as references, its own first.",
+  "Pollinations (gratis)": "Pollinations (free)",
+  "Replicate": "Replicate",
+  "Together": "Together",
+  "Stability": "Stability",
+  "Hugging Face": "Hugging Face",
+  "Lista la vista previa.": "The preview is ready.",
+  "Repintar": "Repaint",
+  "Descartar la vista previa": "Discard the preview",
+  "Tu avatar se queda como está. Lo que haya costado pintarla no se recupera.": "Your avatar stays as it is. Whatever painting it cost isn't refunded.",
+  "Pasa a ser tu avatar actual. No se borra ninguna versión: puedes volver a la de ahora cuando quieras.": "It becomes your current avatar. No version is deleted: you can go back to the current one whenever you like.",
+  "Quién dibuja a tu avatar, con qué calidad y hasta cuánto puede costar cada imagen.": "Who draws your avatar, at what quality and how much each image can cost at most.",
+  "Mirando los pintores disponibles…": "Checking the available painters…",
+  "No se ha podido leer la lista de pintores.": "Couldn't read the list of painters.",
+  "Quién pinta": "Who paints",
+  "Cómo sale": "How it comes out",
+  "Calidad": "Quality",
+  "Fondo transparente": "Transparent background",
+  "Para que tu avatar se vea recortado sobre cualquier fondo.": "So your avatar shows cut out on any background.",
+  "Partir de mis imágenes actuales al evolucionar": "Start from my current images when evolving",
+  "Se le envían al pintor tus tres poses para que sea el mismo avatar.": "Your three poses are sent to the painter so it's the same avatar.",
+  "Tope por imagen (en dólares; vacío = sin tope)": "Cap per image (in dollars; empty = no cap)",
+  "Por ejemplo 0,25": "For example 0.25",
+  "Con esto, una evolución costaría": "With this, an evolution would cost",
+  "Los cambios se aplican al guardar.": "Changes apply when you save.",
+  "Yo elijo": "I choose",
+  "El del chat": "The chat's",
+  "Automático": "Automatic",
+  "Tú eliges el modelo. Se usa siempre ese.": "You choose the model. That one is always used.",
+  "El mismo proveedor con el que hablas, si sabe pintar.": "The same provider you talk to, if it can paint.",
+  "Bytgon elige el mejor pintor que tengas conectado.": "Bytgon picks the best painter you have connected.",
+  "Modelos de imagen del Bytgon Router. Los que admiten referencias conservan mejor a tu avatar al evolucionar.": "Image models from the Bytgon Router. Those that accept references keep your avatar better when it evolves.",
+  "(sin referencias)": "(no references)",
+  "El Bytgon Router no está conectado.": "The Bytgon Router isn't connected.",
+  "La del modelo": "The model's",
+  "Baja (más barata)": "Low (cheaper)",
+  "Media": "Medium",
+  "Alta": "High",
+  "Máxima": "Maximum",
+  "El del modelo": "The model's",
+  "no hay ningún pintor listo": "there's no painter ready",
+  "Pintaría:": "It would paint with:",
+  "· este modelo no admite imágenes de referencia": "· this model doesn't accept reference images",
+  "No se pudo guardar el pintor.": "Couldn't save the painter.",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Pintor: quién dibuja y cuánto puede costar": "Painter: who draws and how much it can cost",
+  "Niveles y medallas (laboratorio clásico)": "Levels and badges (classic lab)",
+  "La ficha tiene cambios sin guardar": "The profile has unsaved changes",
+  "Guárdalos antes de salir, o sigue editando (para tirarlos, usa «Descartar»).": "Save them before leaving, or keep editing (to throw them away, use “Discard”).",
+  "Guardar y seguir": "Save and continue",
+  "Anotado: así es tu avatar.": "Noted: that's what your avatar is like.",
+  "Se queda la imagen. El vídeo va a la copia de seguridad.": "The image stays. The video goes to the backup.",
+  "Tu Bytgon aún no tiene el Avatar Lab nuevo.": "Your Bytgon doesn't have the new Avatar Lab yet.",
+  "Abrir el de siempre": "Open the usual one",
+  "No se ha podido abrir.": "Couldn't open it.",
+  "Sí, es así": "Yes, that's right",
+  "Corregirlo": "Correct it",
+  "Descartar": "Discard",
+  "Aceptar": "Accept",
+  "en cola": "queued",
+  "Tamaño": "Size",
+  "Ir al chat": "Go to the chat",
+  "Pintar ahora": "Paint now",
+  "Pintar": "Paint",
+  "Vista previa": "Preview",
+  "gratis": "free",
+  "Gratis": "Free",
+  "Gastado:": "Spent:",
+  "a nivel experto": "at expert level",
+  "En amarillo, lo que has escrito tú.": "In yellow, what you wrote.",
+  "En amarillo, lo que has escrito tú. A cada pose se le envían tus tres poses actuales, la suya la primera.": "In yellow, what you wrote. Each pose gets your three current poses as references, its own first.",
+  "Puedes cambiarlo: se usará tal cual lo dejes.": "You can change it: it will be used exactly as you leave it.",
+  "Se pinta otra vez solo esta pose. La que hay ahora queda en la copia de seguridad.": "Only this pose is painted again. The current one stays in the backup.",
+  "Cuéntame cómo es tu avatar": "Tell me what your avatar looks like",
+  "Todavía no hay ninguna descripción escrita por ti, y sin ella no se pinta nada: aquí no hay un «dragón por defecto».": "You haven't written a description yet, and without one nothing gets painted: there's no “default dragon” here.",
+  "Escribir su descripción": "Write its description",
+  "Todavía no hay ninguna versión de tu avatar.": "Your avatar doesn't have a version yet.",
+  "Puedes ponerle tú las imágenes aquí mismo (no se pinta ni se gasta nada), o pintarlas en": "You can add the images yourself right here (nothing is painted or spent), or paint them in",
+  "Qué sirve": "What works",
+  "No hay proveedor de chat seleccionado en el panel.": "No chat provider is selected in the panel.",
+  "haciendo": "by doing",
+  "habilidades demostradas": "demonstrated skills",
+  "Todavía no hay trabajo demostrado.": "No proven work yet.",
+  "En cuanto el agente use sus herramientas (consola, archivos, imágenes, vídeo, redes, tareas…), las habilidades aparecerán aquí solas, con sus pruebas.": "As soon as the agent uses its tools (console, files, images, video, social media, tasks…), the skills will show up here on their own, with their evidence.",
+  "Cómo se mide": "How it's measured",
+  "Cada vez que el agente usa una herramienta y sale bien, cuenta como evidencia de las habilidades que demuestra (un comando de": "Every time the agent uses a tool and it works, it counts as evidence of the skills it shows (a",
+  "git": "git",
+  ", un archivo": " command, a",
+  ".py": ".py",
+  "escrito, un vídeo montado, una entrada publicada…). El nivel pide": "file written, a video edited, a post published…). The level requires",
+  "veces y días distintos": "times and different days",
+  ": Intermedio, 8 trabajos en 3 días; Avanzado, 40 en 8; Experto, 150 en 20. De cada evidencia solo se guarda la habilidad, el día y en qué conversación fue: nunca el comando ni el contenido.": ": Intermediate, 8 jobs on 3 days; Advanced, 40 on 8; Expert, 150 on 20. For each piece of evidence only the skill, the day and the conversation are kept: never the command or the content.",
+  "Pinta:": "Painting:",
+  "Preparando…": "Preparing…",
+  "Cambios pedidos": "Requested changes",
+  "Técnica": "Technique",
+  "Pose": "Pose",
+  "Paleta": "Palette",
+  "Continuidad": "Continuity",
+  "Escena": "Scene",
+  "Lo que pides": "What you ask for",
+  "Años": "Years",
+  "sana": "sana",
+  "Cría": "Hatchling",
+  "Cachorro": "Cub",
+  "Joven Luz": "Young Light",
+  "Guardián": "Guardian",
+  "Cristal": "Crystal",
+  "Diamante": "Diamond",
+  "Celestial": "Celestial",
+  "Paraíso": "Paradise",
+  "1 vez": "1 time",
+  "fijada": "pinned",
+  "Una propuesta para la ficha": "A proposal for the profile",
+  "generado": "generated",
+  "Esto es lo que tengo como tu avatar. ¿Es correcto?": "This is what I have as your avatar. Is that right?",
+  "1 día": "1 day",
+  "Tareas programadas ejecutadas": "Scheduled tasks run",
+  "Proyectos de vídeo": "Video projects",
+  "Vídeos generados": "Videos generated",
+  "Imágenes generadas": "Images generated",
+  "Herramientas propias": "Custom tools",
+  "Procedimientos aprendidos": "Procedures learned",
+  "Hace más de seis meses que no la usa": "It hasn't used it for over six months",
+  "hace tiempo": "a while ago",
+  "La ha usado en las últimas semanas": "It has used it in the last few weeks",
+  "en forma": "in shape",
+  "Para": "To reach",
+  "trabajo más": "more job",
+  "trabajos más": "more jobs",
+  "ya cumple; se actualiza al refrescar": "it qualifies already; it updates when refreshed",
+  "Es el nivel más alto.": "It's the highest level.",
+  "Validada por ti": "Validated by you",
+  "Ocultarla": "Hide it",
+  "Pruebas": "Evidence",
+  "Sus pruebas están en conversaciones que ya no se conservan (la experiencia cuenta igual).": "Its evidence is in conversations that are no longer kept (the experience still counts).",
+  "Ya hay seis destacadas: quita una antes": "There are already six featured: remove one first",
+  "Quitar de la carta": "Remove from the card",
+  "Destacar en la carta": "Feature on the card",
+  "Quitar mi validación": "Remove my validation",
+  "Validarla": "Validate it",
+  "Leyendo el historial…": "Reading the history…",
+  "Lo que el agente ha demostrado": "What the agent has proven",
+  ". Sale de su trabajo real: aquí nadie reparte puntos.": ". It comes from its real work: nobody hands out points here.",
+  "Imprimir o guardar en PDF": "Print or save as PDF",
+  "Abriendo el currículum…": "Opening the résumé…",
+  "Leyendo el historial por primera vez…": "Reading the history for the first time…",
+  "Cambiar el titular": "Change the headline",
+  "días de trabajo": "days of work",
+  "trabajos que salieron bien": "jobs that went well",
+  "Experiencia, mes a mes": "Experience, month by month",
+  "Lo que ha producido": "What it has produced",
+  "Formación: procedimientos aprendidos": "Training: procedures learned",
+  "Solo los ves tú: no salen en la carta.": "Only you see them: they don't appear on the card.",
+  "Volver a enseñarla": "Show it again",
+  "El nombre": "The name",
+  "Si no, sale solo «qué es».": "Otherwise, only “what it is” shows.",
+  "Mi titular": "My headline",
+  "Si no, el automático.": "Otherwise, the automatic one.",
+  "Las habilidades destacadas": "The featured skills",
+  "Las seis de la carta, con su nivel.": "The six on the card, with their level.",
+  "Las cifras": "The stats",
+  "Días de trabajo, habilidades, trabajos hechos.": "Days of work, skills, jobs done.",
+  "Vídeos, imágenes, tareas (solo en los datos del enlace).": "Videos, images, tasks (only in the link's data).",
+  "El vídeo de la pose": "The pose video",
+  "Si la pose tiene vídeo, la carta se mueve.": "If the pose has a video, the card moves.",
+  "una imagen": "one image",
+  "Cómo la quieres": "How you want it",
+  "Por ejemplo: en su taller, de noche, con chispas alrededor": "For example: in its workshop, at night, with sparks around it",
+  "Se le manda:": "It's sent:",
+  "Ver el texto exacto que recibe el pintor": "See the exact text the painter receives",
+  "solo el texto (este pintor no acepta imágenes)": "just the text (this painter doesn't accept images)",
+  "Usar el modelo base": "Use the base model",
+  "Una ilustración de ejemplo: de ella se copia solo la composición y el acabado, para que todas las cartas tengan el mismo aire.": "A sample illustration: only its composition and finish are copied, so all cards share the same look.",
+  "Volver al texto propuesto": "Back to the suggested text",
+  "Arte de la carta": "Card art",
+  "La pose · en la carta": "The pose · on the card",
+  "La pose": "The pose",
+  "En la carta": "On the card",
+  "Es la que lleva la carta.": "It's the one on the card.",
+  "Vista previa:": "Preview:",
+  "así queda la carta con esta ilustración.": "this is how the card looks with this illustration.",
+  "el pintor": "the painter",
+  "No partió de la imagen de tu avatar.": "It didn't start from your avatar's image.",
+  "Volver a la pose": "Back to the pose",
+  "Usar en la carta": "Use on the card",
+  "así queda la carta con la pose.": "this is how the card looks with the pose.",
+  "Usar la pose": "Use the pose",
+  "No se ha pintado con otro pintor en su lugar.": "It wasn't painted with another painter instead.",
+  "Opcional: la carta ya funciona con la pose, sin gastar nada. Antes de pintar verás el precio.": "Optional: the card already works with the pose, without spending anything. You'll see the price before painting.",
+  "Pintar una ilustración con IA": "Paint an illustration with AI",
+  "el tuyo": "yours",
+  "el que trae Bytgon": "the one that comes with Bytgon",
+  "Dejar de usar el mío": "Stop using mine",
+  "Esta instalación publica actualizaciones y aún no hay": "This installation publishes updates and there's no",
+  "modelo base del producto": "product base model",
+  ": pinta una ilustración que te guste y márcala en «Más → Modelo base del producto»; desde la siguiente actualización, las cartas de todos saldrán con ese acabado.": " yet: paint an illustration you like and mark it in “More → Product base model”; from the next update on, everyone's cards will come out with that finish.",
+  "Tu avatar y lo que su agente ha demostrado, en una carta. Se descarga, se imprime o se comparte «viva»: los datos se ponen al día solos.": "Your avatar and what its agent has proven, on a card. Download it, print it or share it “live”: the data updates itself.",
+  "Preparando la carta…": "Preparing the card…",
+  "Descargar (PNG)": "Download (PNG)",
+  "Verla como la verá el público": "See it as the public will",
+  "Con lo que hayas dejado a la vista en «Carta viva».": "With what you've left visible in “Live card”.",
+  "Carta viva": "Live card",
+  "Nunca salen tus conversaciones, tus archivos, la descripción de la ficha, lo que gastas ni con qué pintas.": "Your conversations, your files, the profile description, what you spend and what you paint with never show.",
+  "Qué habilidades salen": "Which skills show",
+  "Las": "The",
+  "Elegirlas en el currículum": "Choose them in the résumé",
+  "Cualquiera con este enlace ve tu carta con los datos al día. No necesita cuenta.": "Anyone with this link sees your card with up-to-date data. No account needed.",
+  "Enlace de la carta viva": "Live card link",
+  "Todavía no la ha visto nadie": "Nobody has seen it yet",
+  "Ahora mismo no se comparte.": "It isn't shared right now.",
+  "Si creas un enlace, quien lo tenga verá la carta —y nada más— con los datos siempre al día. Lo puedes cambiar o retirar cuando quieras.": "If you create a link, whoever has it will see the card —and nothing else— with the data always up to date. You can change or withdraw it whenever you like.",
+  "Abrirla": "Open it",
+  "Cambiar el enlace": "Change the link",
+  "Dejar de compartir": "Stop sharing",
+  "Crear el enlace": "Create the link",
+  "Ilustración lista: mírala en la carta y decide si la usas.": "Illustration ready: look at it on the card and decide whether to use it.",
+  "No se ha podido preparar la carta.": "Couldn't prepare the card.",
+  "Validación retirada.": "Validation removed.",
+  "Deja de salir en el currículum y en la carta, y no cuenta para el rango. La puedes volver a enseñar cuando quieras.": "It stops showing on the résumé and the card, and doesn't count towards the rank. You can show it again whenever you like.",
+  "Titular del currículum": "Résumé headline",
+  "Una línea que lo resuma (vacío: el automático)": "One line that sums it up (empty: the automatic one)",
+  "Selecciona y copia el enlace.": "Select and copy the link.",
+  "Enlace creado: ya se puede compartir.": "Link created: it can be shared now.",
+  "El enlace de ahora deja de funcionar al momento y se crea otro. Quien tuviera el anterior ya no verá la carta.": "The current link stops working right away and another one is created. Whoever had the old one won't see the card anymore.",
+  "Cambiarlo": "Change it",
+  "Enlace nuevo creado.": "New link created.",
+  "La carta lleva ahora esta ilustración.": "The card now has this illustration.",
+  "La carta vuelve a llevar la pose.": "The card shows the pose again.",
+  "Modelo base del producto": "Product base model",
+  "Usar como modelo base": "Use as base model",
+  "Esta ilustración será la referencia de estilo de esta instalación Y viajará en las actualizaciones que publiques: las cartas de quien se actualice saldrán con este mismo acabado.": "This illustration will be this installation's style reference AND will travel in the updates you publish: the cards of whoever updates will come out with this same finish.",
+  "Las próximas ilustraciones de esta instalación copiarán de esta la composición y el acabado (no el personaje).": "This installation's next illustrations will copy its composition and finish (not the character).",
+  "Usarla": "Use it",
+  "Modelo base guardado: viajará en la próxima actualización que publiques.": "Base model saved: it will travel in the next update you publish.",
+  "Modelo base guardado.": "Base model saved.",
+  "Modelo base del producto (viaja en tus actualizaciones)": "Product base model (travels in your updates)",
+  "Quitar esta ilustración": "Remove this illustration",
+  "Quitar la ilustración": "Remove the illustration",
+  "Deja de estar en la carta. El archivo va a la copia de seguridad: no se borra.": "It's no longer on the card. The file goes to the backup: it isn't deleted.",
+  "Ilustración quitada.": "Illustration removed.",
+  "Dejar de compartir la carta": "Stop sharing the card",
+  "El enlace deja de funcionar al momento. Podrás crear otro cuando quieras.": "The link stops working right away. You can create another one whenever you like.",
+  "La carta ya no se comparte.": "The card is no longer shared.",
+  "Ver el currículum": "See the résumé",
+  "Su carta": "Its card",
+  "el cuerpo no es JSON": "the request body isn't JSON",
+  "GET o POST": "GET or POST",
+  "acción desconocida": "unknown action",
+  "Subir medios necesita un servidor u ordenador con disco.": "Uploading media needs a server or computer with a disk.",
+  "Sirven imágenes (PNG, JPG, WebP), GIF y vídeos (MP4, MOV, WebM).": "Images (PNG, JPG, WebP), GIFs and videos (MP4, MOV, WebM) work.",
+  "Pose no válida.": "Invalid pose.",
+  "Todavía no hay ninguna versión.": "There's no version yet.",
+  "Antes de pintar hay que aceptar el precio.": "You have to accept the price before painting.",
+  "No hay ningún pintor listo: conéctalo o elígelo en «Pintor».": "There's no painter ready: connect one or choose it in “Painter”.",
+  "lo que editaste en el panel": "what you edited in the panel",
+  "la descripción que tenía el agente": "the description the agent had",
+  "Esa propuesta ya no está.": "That proposal is gone.",
+  "lo dicho en el chat": "what was said in the chat",
+  "No hay nada que deshacer.": "There's nothing to undo.",
+  "(sin descripción todavía)": "(no description yet)",
+  "candidata ya resuelta": "candidate already resolved",
+  "Antes de pintar hace falta saber cómo es tu avatar: escribe su descripción en «Identidad».": "Before painting, we need to know what your avatar looks like: write its description in “Identity”.",
+  "Antes de pintar hace falta saber cómo es tu avatar: escribe su descripción en la ficha.": "Before painting, we need to know what your avatar looks like: write its description in the profile.",
+  "El modelo que va a pintar no acepta imágenes de referencia: el resultado no partirá de tu avatar actual. Elige otro en «Pintor».": "The model that will paint doesn't accept reference images: the result won't start from your current avatar. Choose another in “Painter”.",
+  "No hay ningún pintor listo: conecta uno en «Pintor» (el Bytgon Router sirve para esto).": "There's no painter ready: connect one in “Painter” (the Bytgon Router works for this).",
+  ", y no partirá de tus imágenes": ", and it won't start from your images",
+  "No encuentro las imágenes de la versión actual: se pintará sin referencia.": "I can't find the current version's images: it will be painted without a reference.",
+  "Ningún pintor pudo generar la imagen: revisa «Pintor».": "No painter could generate the image: check “Painter”.",
+  "Ya hay una generación en marcha: espera a que termine.": "There's already a generation running: wait for it to finish.",
+  "La evolución con vista previa necesita un servidor u ordenador con disco.": "Evolution with preview needs a server or computer with a disk.",
+  "No se pudo pintar.": "Couldn't paint it.",
+  "evolución": "evolution",
+  "No hay ninguna evolución en vista previa.": "There's no evolution in preview.",
+  "Hay una generación en marcha: espera a que termine.": "There's a generation running: wait for it to finish.",
+  "Tienes una evolución en vista previa: adóptala o descártala antes de poner imágenes propias.": "You have an evolution in preview: adopt it or discard it before adding your own images.",
+  "imágenes propias": "own images",
+  "Esa versión no existe.": "That version doesn't exist.",
+  "A esa versión le faltan sus imágenes.": "That version is missing its images.",
+  "No encuentro el archivo.": "I can't find the file.",
+  "El archivo está vacío.": "The file is empty.",
+  "No reconozco ese archivo como imagen, GIF o vídeo.": "I don't recognize that file as an image, GIF or video.",
+  "Versión o pose no válida.": "Invalid version or pose.",
+  "Los vídeos de las poses necesitan un servidor u ordenador con disco.": "Pose videos need a server or computer with a disk.",
+  "El vídeo es demasiado pequeño.": "The video is too small.",
+  "Queda muy poco disco libre para convertir un vídeo.": "There's very little free disk left to convert a video.",
+  "Eso es un vídeo o un GIF animado: ponlo como vídeo de la pose.": "That's a video or an animated GIF: add it as the pose video.",
+  "La imagen es demasiado pequeña.": "The image is too small.",
+  "qué se ve": "what's shown",
+  "vídeos heredados": "inherited videos",
+  "Este equipo no tiene ffmpeg: no se pueden preparar vídeos ni GIF para las poses.": "This computer doesn't have ffmpeg: videos and GIFs can't be prepared for the poses.",
+  "Eso es una imagen fija: súbela como imagen de la pose.": "That's a still image: upload it as the pose image.",
+  "A la candidata le falta la pose base: repítela antes de adoptarla.": "The candidate is missing its base pose: repaint it before adopting it.",
+  "No encuentro el archivo subido: vuelve a subirlo.": "I can't find the uploaded file: upload it again.",
+  "Repintar una pose cuesta lo que una imagen: confírmalo.": "Repainting a pose costs the same as one image: confirm it.",
+  "La ilustración de la carta necesita un servidor u ordenador con disco.": "The card illustration needs a server or computer with a disk.",
+  "Antes hace falta que tu avatar tenga imagen: ponla en «Poses» o créala en «Evolución».": "First your avatar needs an image: add it in “Poses” or create it in “Evolution”.",
+  "El modelo que va a pintar no acepta imágenes de referencia: la ilustración no partirá de la imagen de tu avatar. Elige otro en «Pintor».": "The model that will paint doesn't accept reference images: the illustration won't start from your avatar's image. Choose another in “Painter”.",
+  "Tu avatar («en calma»)": "Your avatar (“calm”)",
+  "Tu modelo base": "Your base model",
+  "El modelo base de Bytgon": "Bytgon's base model",
+  "Pintar puede costar dinero: hace falta confirmarlo con el precio delante.": "Painting can cost money: it has to be confirmed with the price in front of you.",
+  "Ya se está pintando una ilustración: espera a que termine.": "An illustration is already being painted: wait for it to finish.",
+  "Se está pintando una evolución: espera a que termine.": "An evolution is being painted: wait for it to finish.",
+  "No se pudo pintar la ilustración.": "Couldn't paint the illustration.",
+  "El pintor no devolvió una imagen válida.": "The painter didn't return a valid image.",
+  "ilustración nueva": "new illustration",
+  "El modelo que pintó no usó la imagen de tu avatar como referencia.": "The model that painted didn't use your avatar's image as a reference.",
+  "Esa ilustración ya no está.": "That illustration is gone.",
+  "No se pudo guardar la copia de seguridad: no se quita.": "Couldn't save the backup: it isn't removed.",
+  "ilustración quitada": "illustration removed",
+  "Esa imagen no se puede leer.": "That image can't be read.",
+  "Esta instalación no publica actualizaciones: el modelo base queda solo para ella.": "This installation doesn't publish updates: the base model stays just for it.",
+  "El modelo base del producto tiene que ser PNG.": "The product base model has to be a PNG.",
+  "La carpeta de recursos de esta instalación es un enlace a otro sitio: el modelo base del producto no se escribe a través de él.": "This installation's assets folder is a link to somewhere else: the product base model isn't written through it.",
+  "No se pudo guardar la copia de seguridad del modelo anterior.": "Couldn't save the backup of the previous model.",
+  "No se pudo guardar la copia del modelo base anterior.": "Couldn't save the copy of the previous base model.",
+  "No se pudo guardar la copia de seguridad.": "Couldn't save the backup.",
+  "El currículum necesita el historial en disco (servidor u ordenador).": "The résumé needs the history on disk (server or computer).",
+  "el recorrido del historial ha tardado demasiado": "going through the history took too long",
+  "el hilo del currículum ha fallado": "the résumé thread failed",
+  "número de serie": "serial number",
+  "Elige tu huevo": "Choose your egg",
+  "Tu Bytgon nace de un huevo. Elige su elemento: es el que verás en tu panel. Cuando quieras, ábrelo y tendrás a tu dragón con sus tres poses.": "Your Bytgon is born from an egg. Choose its element: it's the one you'll see in your panel. Whenever you like, hatch it and you'll have your dragon with its three poses.",
+  "Es gratis": "It's free",
+  ": no se pinta nada ni sale nada de tu equipo.": ": nothing is painted and nothing leaves your computer.",
+  "Huevos": "Eggs",
+  "Eclosionar este huevo · gratis": "Hatch this egg · free",
+  "Prefiero describir el mío": "I'd rather describe my own",
+  "Eclosionar": "Hatch",
+  "Todavía no": "Not yet",
+  "No se ha podido elegir ese huevo.": "Couldn't choose that egg.",
+  "No se ha podido abrir el huevo.": "Couldn't hatch the egg.",
+  "importado": "imported",
+  "Dragón de agua": "Water dragon",
+  "Dragón de fuego": "Fire dragon",
+  "Dragón de tierra": "Earth dragon",
+  "Dragón de viento": "Wind dragon",
+  "agua y hielo": "water and ice",
+  "fuego": "fire",
+  "tierra y naturaleza": "earth and nature",
+  "viento": "wind",
+  "huevo de agua y hielo": "water and ice egg",
+  "huevo de fuego": "fire egg",
+  "huevo de tierra y naturaleza": "earth and nature egg",
+  "huevo de viento": "wind egg",
+  "Huevo": "Egg",
+  "¿Te equivocaste de huevo, o quieres el dragón de fábrica tal como viene ahora? Vuelve a elegir cuando quieras: se crea una versión nueva de tu avatar y la de ahora se conserva.": "Picked the wrong egg, or want the factory dragon as it comes now? Choose again whenever you like: a new version of your avatar is created and the current one is kept.",
+  "Cambiar de huevo": "Change egg",
+  "Elige el huevo del que quieres que nazca tu avatar: otro, o el mismo otra vez.": "Choose the egg you want your avatar to hatch from: another one, or the same one again.",
+  "Ahora no": "Not now",
+  "Cambiar a este huevo · gratis": "Change to this egg · free",
+  "Es el huevo de tu avatar de ahora: volverá a salir, con las imágenes que trae tu Bytgon hoy.": "This is your current avatar's egg: it will hatch again, with the images your Bytgon ships today.",
+  "Es gratis: no se pinta nada ni sale nada de tu equipo.": "It's free: nothing is painted and nothing leaves your computer.",
+  "La descripción de este dragón se escribirá en tu ficha sin darla por buena: después podrás cambiarla.": "This dragon's description will be written in your profile without taking it as confirmed: you can change it afterwards.",
+  "Tu ficha está bloqueada y no se toca: la descripción de este dragón quedará en «Identidad», como propuesta.": "Your profile is locked and won't be touched: this dragon's description will be left in “Identity”, as a proposal.",
+  "La descripción de tu ficha (la del huevo de antes) pasará a ser la de este dragón, sin darla por buena: después podrás cambiarla.": "Your profile's description (the previous egg's) will become this dragon's, without taking it as confirmed: you can change it afterwards.",
+  "Tu ficha no se toca, porque la descripción la escribiste tú: la de este dragón quedará en «Identidad», como propuesta.": "Your profile won't be touched, because you wrote the description yourself: this dragon's will be left in “Identity”, as a proposal.",
+  "Tu panel está en un modo de imagen de antes (tus fotos, o «sin arte»): las imágenes de este dragón quedarán fijadas en la versión nueva para que se vean. Tus fotos no se tocan.": "Your panel is in an old image mode (your photos, or “no art”): this dragon's images will be pinned in the new version so that they show. Your photos won't be touched.",
+  "¡Hecho! Tu avatar ha cambiado": "Done! Your avatar has changed",
+  "Ver mi avatar": "See my avatar",
+  "Tu ficha no se ha tocado, porque la descripción la escribiste tú. La de este dragón te espera en «Identidad», como propuesta: acéptala solo si quieres.": "Your profile hasn't been touched, because you wrote the description yourself. This dragon's is waiting for you in “Identity”, as a proposal: accept it only if you want to.",
+  "Su descripción está ya en tu ficha, sin darla por buena: el laboratorio te preguntará si es correcta y puedes cambiarla en «Identidad».": "Its description is now in your profile, without taking it as confirmed: the lab will ask you if it's right and you can change it in “Identity”.",
+  "Tu ficha está bloqueada y no se ha tocado: lo de este dragón te espera en «Identidad», como propuesta.": "Your profile is locked and hasn't been touched: this dragon's details are waiting for you in “Identity”, as a proposal.",
+  "Lo que habías retocado tú en la ficha no se ha tocado: lo de este dragón te espera en «Identidad», como propuesta.": "What you had edited yourself in the profile hasn't been touched: this dragon's details are waiting for you in “Identity”, as a proposal.",
+  "Los rasgos y los colores de tu ficha son ya los de este dragón.": "Your profile's features and colors are now this dragon's.",
+  "Tu ficha ya decía lo mismo: no ha hecho falta tocarla.": "Your profile already said the same: there was no need to touch it.",
+  "Tu panel estaba en un modo de imagen de antes: las imágenes de este dragón han quedado fijadas en esta versión para que se vean. Tus fotos no se han tocado.": "Your panel was in an old image mode: this dragon's images have been pinned in this version so that they show. Your photos haven't been touched.",
+  "No se ha podido cambiar de huevo.": "Couldn't change the egg.",
+  "Ahora mismo no se puede cambiar de huevo.": "The egg can't be changed right now.",
+  "Tienes una evolución en vista previa: adóptala o descártala antes de cambiar de huevo.": "You have an evolution in preview: adopt it or discard it before changing the egg.",
+  "Esta instalación no trae los huevos de fábrica.": "This installation doesn't include the factory eggs.",
+  "Cambiar de huevo necesita un servidor u ordenador con disco.": "Changing the egg needs a server or computer with a disk.",
+  "Tu Bytgon todavía no tiene avatar: eclosiona tu huevo en «Mi avatar».": "Your Bytgon doesn't have an avatar yet: hatch your egg in “My avatar”.",
+  "Se está pintando una evolución: espera a que termine antes de cambiar de huevo.": "An evolution is being painted: wait for it to finish before changing the egg.",
+  "Cambiar de huevo crea una versión nueva de tu avatar (la de ahora se conserva): confírmalo.": "Changing the egg creates a new version of your avatar (the current one is kept): confirm it.",
+  "Cambiar de huevo llega al reiniciar Bytgon.": "Changing the egg becomes available when Bytgon restarts.",
+  "Del huevo que elegiste": "From the egg you chose",
+  "tu cambio de huevo": "your egg change",
+  "cambio al huevo de agua y hielo": "changed to the water and ice egg",
+  "cambio al huevo de fuego": "changed to the fire egg",
+  "cambio al huevo de tierra y naturaleza": "changed to the earth and nature egg",
+  "cambio al huevo de viento": "changed to the wind egg"
+ },
+ "p": [
+  [
+   "versión (\\S+)",
+   "version $1"
+  ],
+  [
+   "Carta de (.+): (.+)",
+   "$1's card: $t2"
+  ],
+  [
+   "(Tareas programadas y flujos de trabajo|Copias de seguridad y recuperación|Conectores y herramientas propias|Despliegue y puesta en producción|Tratamiento de datos \\(JSON, CSV\\)|Impuestos y obligaciones legales|Servidores web y HTTPS \\(nginx\\)|Orquestación de agentes de IA|Diseño gráfico y maquetación|Automatización de navegador|Generación de imagen con IA|Control del ordenador \\(RPA\\)|Generación de vídeo con IA|Investigación en internet|Bash y línea de comandos|Modelado y animación 3D|Administración de Linux|Redacción y contenidos|Documentos y ofimática|Visión por computador|Docker y contenedores|Contabilidad y bancos|Tratamiento de imagen|SQL y bases de datos|Facturación y gastos|JavaScript y Node\\.js|APIs e integraciones|Mensajería y avisos|Audio, voz y música|SEO y analítica web|Edición de vídeo|Modelos locales|DNS y dominios|Redes sociales|Java y Kotlin|Git y GitHub|TypeScript|HTML y CSS|Seguridad|C y C\\+\\+|Python|Rust|PHP|Go), (Tareas programadas y flujos de trabajo|Copias de seguridad y recuperación|Conectores y herramientas propias|Despliegue y puesta en producción|Tratamiento de datos \\(JSON, CSV\\)|Impuestos y obligaciones legales|Servidores web y HTTPS \\(nginx\\)|Orquestación de agentes de IA|Diseño gráfico y maquetación|Automatización de navegador|Generación de imagen con IA|Control del ordenador \\(RPA\\)|Generación de vídeo con IA|Investigación en internet|Bash y línea de comandos|Modelado y animación 3D|Administración de Linux|Redacción y contenidos|Documentos y ofimática|Visión por computador|Docker y contenedores|Contabilidad y bancos|Tratamiento de imagen|SQL y bases de datos|Facturación y gastos|JavaScript y Node\\.js|APIs e integraciones|Mensajería y avisos|Audio, voz y música|SEO y analítica web|Edición de vídeo|Modelos locales|DNS y dominios|Redes sociales|Java y Kotlin|Git y GitHub|TypeScript|HTML y CSS|Seguridad|C y C\\+\\+|Python|Rust|PHP|Go) y (Tareas programadas y flujos de trabajo|Copias de seguridad y recuperación|Conectores y herramientas propias|Despliegue y puesta en producción|Tratamiento de datos \\(JSON, CSV\\)|Impuestos y obligaciones legales|Servidores web y HTTPS \\(nginx\\)|Orquestación de agentes de IA|Diseño gráfico y maquetación|Automatización de navegador|Generación de imagen con IA|Control del ordenador \\(RPA\\)|Generación de vídeo con IA|Investigación en internet|Bash y línea de comandos|Modelado y animación 3D|Administración de Linux|Redacción y contenidos|Documentos y ofimática|Visión por computador|Docker y contenedores|Contabilidad y bancos|Tratamiento de imagen|SQL y bases de datos|Facturación y gastos|JavaScript y Node\\.js|APIs e integraciones|Mensajería y avisos|Audio, voz y música|SEO y analítica web|Edición de vídeo|Modelos locales|DNS y dominios|Redes sociales|Java y Kotlin|Git y GitHub|TypeScript|HTML y CSS|Seguridad|C y C\\+\\+|Python|Rust|PHP|Go)",
+   "$t1, $t2 and $t3"
+  ],
+  [
+   "(Tareas programadas y flujos de trabajo|Copias de seguridad y recuperación|Conectores y herramientas propias|Despliegue y puesta en producción|Tratamiento de datos \\(JSON, CSV\\)|Impuestos y obligaciones legales|Servidores web y HTTPS \\(nginx\\)|Orquestación de agentes de IA|Diseño gráfico y maquetación|Automatización de navegador|Generación de imagen con IA|Control del ordenador \\(RPA\\)|Generación de vídeo con IA|Investigación en internet|Bash y línea de comandos|Modelado y animación 3D|Administración de Linux|Redacción y contenidos|Documentos y ofimática|Visión por computador|Docker y contenedores|Contabilidad y bancos|Tratamiento de imagen|SQL y bases de datos|Facturación y gastos|JavaScript y Node\\.js|APIs e integraciones|Mensajería y avisos|Audio, voz y música|SEO y analítica web|Edición de vídeo|Modelos locales|DNS y dominios|Redes sociales|Java y Kotlin|Git y GitHub|TypeScript|HTML y CSS|Seguridad|C y C\\+\\+|Python|Rust|PHP|Go) y (Tareas programadas y flujos de trabajo|Copias de seguridad y recuperación|Conectores y herramientas propias|Despliegue y puesta en producción|Tratamiento de datos \\(JSON, CSV\\)|Impuestos y obligaciones legales|Servidores web y HTTPS \\(nginx\\)|Orquestación de agentes de IA|Diseño gráfico y maquetación|Automatización de navegador|Generación de imagen con IA|Control del ordenador \\(RPA\\)|Generación de vídeo con IA|Investigación en internet|Bash y línea de comandos|Modelado y animación 3D|Administración de Linux|Redacción y contenidos|Documentos y ofimática|Visión por computador|Docker y contenedores|Contabilidad y bancos|Tratamiento de imagen|SQL y bases de datos|Facturación y gastos|JavaScript y Node\\.js|APIs e integraciones|Mensajería y avisos|Audio, voz y música|SEO y analítica web|Edición de vídeo|Modelos locales|DNS y dominios|Redes sociales|Java y Kotlin|Git y GitHub|TypeScript|HTML y CSS|Seguridad|C y C\\+\\+|Python|Rust|PHP|Go)",
+   "$t1 and $t2"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1, $t3 $2, $4"
+  ],
+  [
+   "(Miércoles|miércoles|viernes|Domingo|Viernes|domingo|sábado|Martes|Sábado|Jueves|martes|jueves|lunes|Lunes), (\\d{1,2}) de (Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo)",
+   "$t1, $t3 $2"
+  ],
+  [
+   "(Septiembre|septiembre|diciembre|Noviembre|noviembre|Diciembre|Febrero|octubre|Octubre|febrero|Agosto|agosto|Junio|marzo|enero|Enero|Julio|julio|abril|Abril|Marzo|junio|Mayo|mayo) de (\\d{4})",
+   "$t1 $2"
+  ],
+  [
+   "(\\S+) habilidades · (.+) de trabajo",
+   "$t1 skills · $t2 of work"
+  ],
+  [
+   "(.+?) · (1 año|\\d+ años) · versión (\\S+)",
+   "$1 · $t2 · version $3"
+  ],
+  [
+   "(· )?(1 año|\\d+ años) · versión (\\S+)",
+   "$1$t2 · version $3"
+  ],
+  [
+   "(· )(1 año|\\d+ años)",
+   "$1$t2"
+  ],
+  [
+   "(.+?) · versión (\\S+)",
+   "$1 · version $2"
+  ],
+  [
+   "(.+?) · (1 año|\\d+ años)",
+   "$1 · $t2"
+  ],
+  [
+   "Vista 1 vez",
+   "Viewed once"
+  ],
+  [
+   "Vista (\\S+) veces",
+   "Viewed $t1 times"
+  ],
+  [
+   "(\\S+) veces",
+   "$1 times"
+  ],
+  [
+   "1 año",
+   "1 year"
+  ],
+  [
+   "(\\d+) años",
+   "$1 years"
+  ],
+  [
+   "tú · propuesta de tu cambio de huevo · (.+)",
+   "you · proposal from your egg change · $1"
+  ],
+  [
+   "(tú|el agente|tú, en el chat|del chat) · (.+)",
+   "$t1 · $2"
+  ],
+  [
+   "Imágenes PNG, JPG o WebP \\(mejor con fondo transparente\\)\\. Vídeos MP4, MOV o WebM y GIF de hasta (\\d+) s: se convierten a un formato que todos los navegadores reproducen, sin sonido\\. Si el archivo trae transparencia se conserva \\(se ve animado en Chrome, Edge y Android; en el resto, la imagen\\)\\.",
+   "PNG, JPG or WebP images (ideally with a transparent background). MP4, MOV or WebM videos and GIFs up to $1 s: they're converted to a format every browser can play, without sound. If the file has transparency it's kept (it plays animated in Chrome, Edge and Android; elsewhere, the still image shows)."
+  ],
+  [
+   "en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)",
+   "in $t1"
+  ],
+  [
+   "en (ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)\\.? (\\d{4})",
+   "in $t1 $2"
+  ],
+  [
+   "Deshecho: (.+)\\.",
+   "Undone: $t1."
+  ],
+  [
+   "Vídeo de (\\S+ s) con transparencia",
+   "$1 video with transparency"
+  ],
+  [
+   "Vídeo de (\\S+ s)",
+   "$1 video"
+  ],
+  [
+   "He traído esta descripción de (.+)\\.",
+   "I brought this description from $t1."
+  ],
+  [
+   "Tienes una evolución en vista previa \\(versión (\\S+)\\)",
+   "You have an evolution in preview (version $1)"
+  ],
+  [
+   "Esto es lo que tengo como tu avatar \\(de (.+)\\)\\. ¿Es correcto\\?",
+   "This is what I have as your avatar (from $t1). Is that right?"
+  ],
+  [
+   "Esto es lo que tengo como tu avatar \\(lo ha escrito el agente\\)\\. ¿Es correcto\\?",
+   "This is what I have as your avatar (written by the agent). Is that right?"
+  ],
+  [
+   "la última, (.+)",
+   "last, $t1"
+  ],
+  [
+   "creada el (.+)",
+   "created on $t1"
+  ],
+  [
+   "última vez, (.+)",
+   "last time, $t1"
+  ],
+  [
+   "Ilustración del (.+)",
+   "Illustration from $t1"
+  ],
+  [
+   "(Es la que lleva la carta\\.|así queda la carta con esta ilustración\\.) Pintada por (.+?)\\. No partió de la imagen de tu avatar\\.",
+   "$t1 Painted by $2. It didn't start from your avatar's image."
+  ],
+  [
+   "(Es la que lleva la carta\\.|así queda la carta con esta ilustración\\.) Pintada por (.+?)\\.",
+   "$t1 Painted by $2."
+  ],
+  [
+   "(Es la que lleva la carta\\.|así queda la carta con esta ilustración\\.) Pintada por (.+)",
+   "$t1 Painted by $2"
+  ],
+  [
+   "costó (\\S+ \\$)\\. No partió de la imagen de tu avatar\\.",
+   "cost $t1. It didn't start from your avatar's image."
+  ],
+  [
+   "costó (\\S+ \\$)\\.",
+   "cost $t1."
+  ],
+  [
+   "costó (.+)",
+   "cost $t1"
+  ],
+  [
+   "≈ (\\S+ \\$)",
+   "≈ $t1"
+  ],
+  [
+   "(\\d+),(\\d+) \\$",
+   "$$1.$2"
+  ],
+  [
+   "<(0),(01) \\$",
+   "<$$1.$2"
+  ],
+  [
+   "(\\d+) \\$",
+   "$$1"
+  ],
+  [
+   "Desde el (.+?)\\. Actualizado (.+)\\. En la carta salen las (\\d+) destacadas \\(★\\)\\.",
+   "Since $t1. Updated $t2. The card shows the $3 featured ones (★)."
+  ],
+  [
+   "Desde el (.+?)\\. Actualizado (.+)\\. En la carta salen las (\\d+) destacadas\\.",
+   "Since $t1. Updated $t2. The card shows the $3 featured ones."
+  ],
+  [
+   "Actualizado (.+)\\. En la carta salen las (\\d+) destacadas \\(★\\)\\.",
+   "Updated $t1. The card shows the $2 featured ones (★)."
+  ],
+  [
+   "Actualizado (.+)\\. En la carta salen las (\\d+) destacadas\\.",
+   "Updated $t1. The card shows the $2 featured ones."
+  ],
+  [
+   "destacadas del currículum \\(tienes 1 oculta\\)\\. El color de la carta lo da el rango:",
+   "featured skills from the résumé (you have 1 hidden). The card's color comes from the rank:"
+  ],
+  [
+   "destacadas del currículum \\(tienes (\\d+) ocultas\\)\\. El color de la carta lo da el rango:",
+   "featured skills from the résumé (you have $1 hidden). The card's color comes from the rank:"
+  ],
+  [
+   "destacadas del currículum\\. El color de la carta lo da el rango:",
+   "featured skills from the résumé. The card's color comes from the rank:"
+  ],
+  [
+   "Se pinta otra vez solo esta pose \\(≈ (.+)\\)\\. La que hay ahora queda en la copia de seguridad\\.",
+   "Only this pose is painted again (≈ $t1). The current one stays in the backup."
+  ],
+  [
+   "Tu avatar: (.+)",
+   "Your avatar: $t1"
+  ],
+  [
+   "versión (\\S+) \\(de (\\S+)\\)",
+   "version $1 (of $2)"
+  ],
+  [
+   "\\(de (\\S+)\\)",
+   "(of $1)"
+  ],
+  [
+   "(\\d+) para la ficha",
+   "$1 for the profile"
+  ],
+  [
+   "(\\d+) propuestas para la ficha",
+   "$1 proposals for the profile"
+  ],
+  [
+   "Vídeo puesto en «(.+)»\\.",
+   "Video added to “$t1”."
+  ],
+  [
+   "Pintando la versión (\\S+)…",
+   "Painting version $1…"
+  ],
+  [
+   "Pintando la versión (\\S+)… (.+)",
+   "Painting version $1… $t2"
+  ],
+  [
+   "(.+) \\(alguna imagen sin precio conocido\\)",
+   "$t1 (some images without a known price)"
+  ],
+  [
+   "Ahora tiene (.+)\\.",
+   "It's $t1 old now."
+  ],
+  [
+   "Versión (\\S+)",
+   "Version $1"
+  ],
+  [
+   "(\\d+) imágenes × (.+)",
+   "$1 images × $t2"
+  ],
+  [
+   "3 imágenes × (.+)",
+   "3 images × $t1"
+  ],
+  [
+   "Repintar «(.+)»",
+   "Repaint “$t1”"
+  ],
+  [
+   "Pintando «(.+)»…",
+   "Painting “$t1”…"
+  ],
+  [
+   "Adoptada: tu avatar es ahora la versión (\\S+)\\.",
+   "Adopted: your avatar is now version $1."
+  ],
+  [
+   "Volver a la versión (\\S+)",
+   "Go back to version $1"
+  ],
+  [
+   "Quitar el vídeo de «(.+)»",
+   "Remove the video from “$t1”"
+  ],
+  [
+   "Genera un vídeo corto en bucle .*",
+   "Generate a short looping video of my avatar in that pose, starting and ending on the pose's current image, and set it as that pose's video with avatar_pose. Tell me what it costs first."
+  ],
+  [
+   "(\\d+) días",
+   "$1 days"
+  ],
+  [
+   "1 trabajo más en 1 día distintos más",
+   "1 more job on 1 more different day"
+  ],
+  [
+   "1 trabajo más en (\\d[\\d.]*) días distintos más",
+   "1 more job on $1 more different days"
+  ],
+  [
+   "(\\d[\\d.]*) trabajos más en 1 día distintos más",
+   "$1 more jobs on 1 more different day"
+  ],
+  [
+   "(\\d[\\d.]*) trabajos más en (\\d[\\d.]*) días distintos más",
+   "$1 more jobs on $2 more different days"
+  ],
+  [
+   "1 trabajo más",
+   "1 more job"
+  ],
+  [
+   "(\\d[\\d.]*) trabajos más",
+   "$1 more jobs"
+  ],
+  [
+   "en 1 día distintos más",
+   "on 1 more different day"
+  ],
+  [
+   "en (\\d[\\d.]*) días distintos más",
+   "on $1 more different days"
+  ],
+  [
+   "Conversación del (.+)",
+   "Conversation from $t1"
+  ],
+  [
+   "De (\\d[\\d.]*) intentos, (\\d[\\d.]*) salieron bien\\.",
+   "Of $t1 attempts, $t2 went well."
+  ],
+  [
+   "(.+) de trabajo",
+   "$t1 of work"
+  ],
+  [
+   "Ver los (\\d+)",
+   "See all $1"
+  ],
+  [
+   "Ocultas \\((\\d+)\\)",
+   "Hidden ($1)"
+  ],
+  [
+   "Ocultar «(.+)»",
+   "Hide “$t1”"
+  ],
+  [
+   "Habilidad desconocida: (.+)",
+   "Unknown skill: $1"
+  ],
+  [
+   "el hilo del currículum ha salido con código (\\S+)",
+   "the résumé thread exited with code $1"
+  ],
+  [
+   "El archivo pesa demasiado: el máximo son (\\d+ MB)\\.",
+   "The file is too big: the maximum is $1."
+  ],
+  [
+   "El vídeo pesa demasiado \\((\\S+ MB)\\): el máximo son (\\d+ MB)\\. Sirve un clip corto\\.",
+   "The video is too big ($1): the maximum is $2. A short clip will do."
+  ],
+  [
+   "La imagen pesa demasiado \\((\\S+ MB)\\): el máximo son (\\d+ MB)\\.",
+   "The image is too big ($1): the maximum is $2."
+  ],
+  [
+   "El clip duraba (\\S+ s): se han guardado los primeros (\\S+ s)\\.",
+   "The clip lasted $1: the first $2 were kept."
+  ],
+  [
+   "No se pudo convertir el vídeo con transparencia: (.+)",
+   "Couldn't convert the video with transparency: $1"
+  ],
+  [
+   "No se pudo convertir el vídeo: (.+)",
+   "Couldn't convert the video: $1"
+  ],
+  [
+   "No se pudo preparar la imagen: (.+)",
+   "Couldn't prepare the image: $1"
+  ],
+  [
+   "Campo de la ficha desconocido: (.+)",
+   "Unknown profile field: $1"
+  ],
+  [
+   "Campo no válido para una propuesta: (.+)",
+   "Invalid field for a proposal: $1"
+  ],
+  [
+   "Valor no válido para (.+)",
+   "Invalid value for $1"
+  ],
+  [
+   "propuesta de (.+)",
+   "proposal from $t1"
+  ],
+  [
+   "El pintor elegido \\((.+)\\) no está conectado: falta su clave\\. Conéctalo en Proveedores o elige otro en «Pintor»\\.",
+   "The chosen painter ($1) isn't connected: its key is missing. Connect it in Providers or choose another in “Painter”."
+  ],
+  [
+   "Tu pintor elegido \\((.+)\\) no está conectado\\. Conéctalo en Proveedores, o elige otro en «Pintor»\\. No se pinta con otro en su lugar\\.",
+   "Your chosen painter ($1) isn't connected. Connect it in Providers, or choose another in “Painter”. It won't paint with another one instead."
+  ],
+  [
+   "Pintará (.+), un servicio externo gratuito: tu descripción se enviará a ese servicio(.*)\\. Para más calidad y para partir de tus poses, conecta el Bytgon Router en «Pintor»\\.",
+   "It will paint with $1, a free external service: your description will be sent to that service$t2. For better quality and to start from your poses, connect the Bytgon Router in “Painter”."
+  ],
+  [
+   "No se ha podido calcular el precio: (.+)",
+   "Couldn't calculate the price: $1"
+  ],
+  [
+   "El pintor elegido \\((.+)\\) no pudo generar la imagen\\.",
+   "The chosen painter ($1) couldn't generate the image."
+  ],
+  [
+   "El pintor elegido \\((.+)\\) no pudo generar la ilustración\\.",
+   "The chosen painter ($1) couldn't generate the illustration."
+  ],
+  [
+   "«(.+)» no se pudo pintar \\((.+)\\): repítela desde la vista previa\\.",
+   "“$t1” couldn't be painted ($2): redo it from the preview."
+  ],
+  [
+   "El modelo que pintó «(.+)» no usó las imágenes de referencia\\.",
+   "The model that painted “$t1” didn't use the reference images."
+  ],
+  [
+   "Ya hay (\\d+) ilustraciones guardadas: quita alguna antes de pintar otra\\.",
+   "There are already $1 illustrations saved: remove one before painting another."
+  ],
+  [
+   "Eclosionar el huevo de (.+)",
+   "Hatch the $t1 egg"
+  ],
+  [
+   "Las tres poses de (.+) pasarán a ser tu avatar\\. No cuesta nada, no se pinta con ningún modelo y nada sale de tu equipo\\. Después podrás cambiar su descripción, ponerle tus propias imágenes o evolucionarlo\\.",
+   "The three poses of the $t1 will become your avatar. It costs nothing, no model paints anything and nothing leaves your computer. Afterwards you can change its description, add your own images or evolve it."
+  ],
+  [
+   "¡Ha nacido (.+)!",
+   "The $t1 has hatched!"
+  ],
+  [
+   "importado · (.+?) · (.+)",
+   "imported · $t1 · $2"
+  ],
+  [
+   "importado · (.+)",
+   "imported · $1"
+  ],
+  [
+   "Se crea la versión (\\S+) de tu avatar con las tres poses de este dragón, y pasa a ser la actual\\.",
+   "Version $1 of your avatar is created with this dragon's three poses, and becomes the current one."
+  ],
+  [
+   "La versión de ahora \\(la (\\S+)\\) no se borra: sigue en «Evolución → Línea evolutiva» y puedes volver a ella con «Volver a esta»\\.",
+   "The current version ($1) isn't deleted: it stays in “Evolution → Evolution timeline” and you can go back to it with “Go back to this one”."
+  ],
+  [
+   "Ahora es (.+) \\(versión (\\S+)\\)\\.",
+   "It is now the $1 (version $2)."
+  ],
+  [
+   "La versión (\\S+) sigue en «Evolución → Línea evolutiva»: puedes volver a ella cuando quieras\\.",
+   "Version $1 stays in “Evolution → Evolution timeline”: you can go back to it whenever you like."
+  ],
+  [
+   "Los vídeos que tenías en las poses se quedan en la versión (\\S+)\\.",
+   "The videos you had on the poses stay in version $1."
+  ],
+  [
+   "Del huevo de (.+) que elegiste\\. Tu ficha no se ha tocado\\.",
+   "From the $t1 egg you chose. Your profile has not been touched."
+  ]
+ ]
+}

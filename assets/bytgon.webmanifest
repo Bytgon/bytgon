@@ -1,0 +1,16 @@
+{
+  "id": "/bytgon",
+  "name": "Bytgon",
+  "short_name": "Bytgon",
+  "description": "Tu agente, tus estudios y tus labs",
+  "lang": "es",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#f3f6fc",
+  "icons": [
+    { "src": "/assets/bytgon-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/bytgon-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

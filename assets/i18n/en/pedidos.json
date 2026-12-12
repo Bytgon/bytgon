@@ -1,0 +1,28 @@
+{
+ "_": {
+  "area": "pedidos",
+  "v": 255,
+  "nota": "Pedidos que la INTERFAZ manda al chat en nombre del usuario (botones «pídeselo al agente», ?ask= de los labs, el consejo de Nexus…). Solo los usa BytgonI18n.pedido() en las entradas del chat: no traducen la pantalla. Frases EXACTAS o patrones; lo que escribe o dicta la persona no coincide y sale tal cual. Cada traductor puede añadir los de su área en un pedidos.json de su carpeta (in-juntar.mjs los junta)."
+ },
+ "t": {
+  "Convoca al council con council_deliberate para responder: «¿Cuál es la mejor mejora que podríamos hacer a este proyecto ahora mismo y por qué?». Muéstrame el veredicto final y un resumen de lo que aportó cada miembro.": "Convene the council with council_deliberate to answer: “What's the best improvement we could make to this project right now, and why?”. Show me the final verdict and a summary of what each member contributed.",
+  "Convoca al consejo con council_deliberate para responder: «¿Cuál es la mejor mejora que podríamos hacer a este proyecto ahora mismo y por qué?». Enséñame el veredicto final y un resumen de lo que aportó cada miembro.": "Convene the council with council_deliberate to answer: “What's the best improvement we could make to this project right now, and why?”. Show me the final verdict and a summary of what each member contributed.",
+  "Autodiseña el enrutado óptimo de modelos: 1) usa provider_status para ver qué proveedores y keys tengo; 2) usage_report(30) para ver en qué gasto; 3) list_provider_models de los 2-3 proveedores más potentes para elegir modelos exactos (mira precio y contexto); 4) aplica set_routing_config asignando a cada tipo de tarea (code, vision, image, fast, cheap, reasoning, creative, writing, translation) el mejor modelo calidad/precio disponible, y configura un council de 3 miembros complementarios + presidente; 5) explícame el diseño, por qué cada elección y el impacto estimado en coste.": "Design the optimal model routing yourself: 1) use provider_status to see which providers and keys I have; 2) usage_report(30) to see what I spend on; 3) list_provider_models for the 2–3 most powerful providers to choose exact models (look at price and context); 4) apply set_routing_config, assigning each task type (code, vision, image, fast, cheap, reasoning, creative, writing, translation) the best available quality/price model, and set up a council of 3 complementary members + a chair; 5) explain the design to me, why each choice, and the estimated impact on cost.",
+  "Diseña el enrutado óptimo de modelos: 1) usa provider_status para ver qué proveedores y cuentas tengo; 2) usage_report(30) para ver en qué gasto; 3) list_provider_models de los 2 o 3 proveedores más potentes para elegir modelos exactos (mira precio y contexto; el Bytgon Router es el principal y, si tengo conectada una suscripción, úsala donde convenga porque no gasta saldo de API); 4) aplica set_routing_config asignando a cada tipo de tarea el mejor modelo calidad/precio; 5) explícame el diseño, por qué cada elección y el impacto estimado en coste.": "Design the optimal model routing: 1) use provider_status to see which providers and accounts I have; 2) usage_report(30) to see what I spend on; 3) list_provider_models for the 2 or 3 most powerful providers to choose exact models (look at price and context; the Bytgon Router is the main one and, if I have a subscription connected, use it where it makes sense because it doesn't spend API balance); 4) apply set_routing_config, assigning each task type the best quality/price model; 5) explain the design to me, why each choice, and the estimated impact on cost.",
+  "Quiero usar mi suscripción de Dreamina: lee las instrucciones del CLI oficial que está instalado en este servidor, dime cuántos créditos tengo y qué modelos de imagen y de vídeo puedo usar. No generes nada todavía.": "I want to use my Dreamina subscription: read the instructions of the official CLI installed on this server, tell me how many credits I have and which image and video models I can use. Don't generate anything yet."
+ },
+ "p": [
+  [
+   "Quiero usar mi suscripción de (.+?): mira con mcp_list_tools qué puede hacer su conector y explícame en pocas líneas qué modelos tengo y cuánto cuesta cada cosa\\. No generes nada todavía\\.",
+   "I want to use my $1 subscription: check with mcp_list_tools what its connector can do and explain in a few lines which models I have and how much each thing costs. Don't generate anything yet."
+  ],
+  [
+   "Quiero usar mi suscripción de Dreamina con su CLI oficial para agentes\\. Lee su página oficial \\((.+?)\\), enséñame el comando de instalación EXACTO que indica y qué hace, y ESPERA mi visto bueno antes de ejecutar nada\\. Después me guías para iniciar sesión \\(te dará un enlace y un código que abro yo\\)\\.",
+   "I want to use my Dreamina subscription with its official CLI for agents. Read its official page ($1), show me the EXACT install command it gives and what it does, and WAIT for my go-ahead before running anything. Then guide me to sign in (it'll give you a link and a code that I'll open myself)."
+  ],
+  [
+   "Genera un vídeo corto en bucle \\(unos 4 segundos, sin sonido\\) de mi avatar en su pose «(.+?)», partiendo de la imagen actual de esa pose como primer y último fotograma, y ponlo como vídeo de esa pose con avatar_pose\\. Antes dime cuánto cuesta\\.",
+   "Make a short looping video (about 4 seconds, no sound) of my avatar in its “$t1” pose, starting from that pose's current image as the first and last frame, and set it as that pose's video with avatar_pose. Tell me how much it costs first."
+  ]
+ ]
+}

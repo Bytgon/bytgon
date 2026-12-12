@@ -1,0 +1,686 @@
+{
+ "cc": "RO",
+ "name": {
+  "es": "Rumanía",
+  "en": "Romania"
+ },
+ "currency": "RON",
+ "locale": "ro-RO",
+ "tz": "Europe/Bucharest",
+ "lang": "ro",
+ "depth": "base",
+ "version": "2026.1",
+ "verified_at": "2026-06",
+ "verified_note": {
+  "es": "Pack base: tipos, impuestos principales, autoridad, calendario orientativo y fuentes oficiales con conocimiento a junio de 2026. Verifica los plazos exactos y los tramos en la fuente oficial antes de confiar en ellos; puedes editarlos en Ajustes → País.",
+  "en": "Base pack: rates, main taxes, authority, indicative calendar and official sources as of June 2026. Verify exact deadlines and brackets against the official source; editable in Settings → Country."
+ },
+ "tax_authority": {
+  "name": "ANAF · Spațiul Privat Virtual",
+  "short": "ANAF",
+  "url": "https://www.anaf.ro",
+  "efile": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/",
+  "id_label": "CUI / CIF",
+  "calendar": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Calendar/Calendar_obligatii_fiscale.htm"
+ },
+ "entity_types": [
+  {
+   "id": "individual",
+   "name": {
+    "es": "Persona física / autónomo",
+    "en": "Sole trader / self-employed"
+   },
+   "kind": "individual",
+   "income_tax": "income",
+   "estimator": "generic",
+   "notes": {
+    "es": "CAS 25 % y CASS 10 % sobre bases de 6/12/24 salarios mínimos según la renta neta (PFA)",
+    "en": "CAS 25 % y CASS 10 % sobre bases de 6/12/24 salarios mínimos según la renta neta (PFA)"
+   }
+  },
+  {
+   "id": "company",
+   "name": {
+    "es": "Sociedad",
+    "en": "Company"
+   },
+   "kind": "company",
+   "income_tax": "corporate",
+   "estimator": "generic_company",
+   "notes": {
+    "es": "Impozit pe profit 16 % (microempresas 1 %/3 % de ingresos hasta 100.000 €)",
+    "en": "Impozit pe profit 16 % (microempresas 1 %/3 % de ingresos hasta 100.000 €)"
+   }
+  }
+ ],
+ "flags": [
+  {
+   "id": "employees",
+   "name": {
+    "es": "Tengo empleados",
+    "en": "Employees"
+   }
+  },
+  {
+   "id": "intra_eu",
+   "name": {
+    "es": "Comercio internacional / intracomunitario",
+    "en": "Cross-border / intra-EU trade"
+   }
+  }
+ ],
+ "vat": {
+  "name": "TVA",
+  "short": "TVA",
+  "recoverable": true,
+  "default": "std",
+  "rates": [
+   {
+    "id": "std",
+    "rate": 21,
+    "label": {
+     "es": "General 21 %",
+     "en": "Standard 21%"
+    }
+   },
+   {
+    "id": "red",
+    "rate": 11,
+    "label": {
+     "es": "Reducido 11 %",
+     "en": "Reduced 11%"
+    }
+   },
+   {
+    "id": "zero",
+    "rate": 0,
+    "label": {
+     "es": "0 % / exento",
+     "en": "0% / exempt"
+    }
+   }
+  ],
+  "periods": [
+   {
+    "id": "m",
+    "name": {
+     "es": "Mensual",
+     "en": "Monthly"
+    }
+   },
+   {
+    "id": "q",
+    "name": {
+     "es": "Trimestral",
+     "en": "Quarterly"
+    }
+   },
+   {
+    "id": "a",
+    "name": {
+     "es": "Anual",
+     "en": "Annual"
+    }
+   }
+  ],
+  "default_period": "q",
+  "registration_threshold": {
+   "amount": 395000,
+   "currency": "RON",
+   "note": {
+    "es": "Umbral de registro orientativo: 395.000 RON.",
+    "en": "Indicative registration threshold: 395,000 RON."
+   }
+  },
+  "oss": true,
+  "reverse_charge_intra_eu": true,
+  "exemptions": [
+   {
+    "id": "exempt",
+    "label": {
+     "es": "Exento",
+     "en": "Exempt"
+    }
+   },
+   {
+    "id": "export",
+    "label": {
+     "es": "Exportación",
+     "en": "Export"
+    }
+   },
+   {
+    "id": "rc",
+    "label": {
+     "es": "Inversión del sujeto pasivo",
+     "en": "Reverse charge"
+    }
+   }
+  ]
+ },
+ "taxes": {
+  "income": {
+   "name": "Impozit pe venit 10 % (plano)",
+   "short": "Impozit",
+   "scales": {
+    "2026": {
+     "scale": [
+      [
+       null,
+       10
+      ]
+     ],
+     "note": {
+      "es": "Escala orientativa 2026 (Impozit pe venit 10 % (plano)). Verifica tramos, mínimos exentos y deducciones en la fuente oficial.",
+      "en": "Indicative 2026 scale (Impozit pe venit 10 % (plano)). Verify brackets and allowances officially."
+     },
+     "verify": true
+    }
+   }
+  },
+  "corporate": {
+   "name": "Impozit",
+   "short": "IS",
+   "rate": 16,
+   "notes": {
+    "es": "Impozit pe profit 16 % (microempresas 1 %/3 % de ingresos hasta 100.000 €)",
+    "en": "Impozit pe profit 16 % (microempresas 1 %/3 % de ingresos hasta 100.000 €)"
+   }
+  }
+ },
+ "social": {
+  "name": "Cotizaciones sociales",
+  "method": "note",
+  "notes": {
+   "es": "CAS 25 % y CASS 10 % sobre bases de 6/12/24 salarios mínimos según la renta neta (PFA)",
+   "en": "CAS 25 % y CASS 10 % sobre bases de 6/12/24 salarios mínimos según la renta neta (PFA)"
+  }
+ },
+ "withholding": {
+  "notes": {
+   "es": "Consulta las retenciones aplicables en la fuente oficial.",
+   "en": "Check applicable withholdings officially."
+  }
+ },
+ "filings": [
+  {
+   "id": "vat_q",
+   "short": "IVA",
+   "kind": "return",
+   "name": {
+    "es": "Declaración de TVA (trimestral)",
+    "en": "TVA return (quarterly)"
+   },
+   "applies": {
+    "vat_period": [
+     "q"
+    ],
+    "vat_registered": true
+   },
+   "schedule": {
+    "kind": "quarterly",
+    "month_offset": 1,
+    "from": 1,
+    "to": 25
+   },
+   "link": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/",
+   "importance": "high",
+   "notes": {
+    "es": "Fecha típica; confirma la tuya con la autoridad.",
+    "en": "Typical date; confirm with your authority."
+   }
+  },
+  {
+   "id": "income_annual",
+   "short": "Renta",
+   "kind": "return",
+   "name": {
+    "es": "Declaración anual · Impozit pe venit 10 %",
+    "en": "Annual return · Impozit pe venit 10 %"
+   },
+   "applies": {
+    "entity_types": [
+     "individual"
+    ]
+   },
+   "schedule": {
+    "kind": "annual",
+    "from": "01-01",
+    "to": "05-25",
+    "year_offset": 1
+   },
+   "link": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/",
+   "importance": "high",
+   "notes": {
+    "es": "Plazo general de la declaración anual de personas físicas con actividad; verifica el calendario oficial.",
+    "en": "General annual filing window for individuals with business income; verify the official calendar."
+   }
+  },
+  {
+   "id": "corporate_annual",
+   "short": "Sociedades",
+   "kind": "return",
+   "name": {
+    "es": "Declaración anual del impuesto de sociedades",
+    "en": "Annual corporate tax return"
+   },
+   "applies": {
+    "entity_types": [
+     "company"
+    ]
+   },
+   "schedule": {
+    "kind": "fiscal_year_end",
+    "fy_end": "12-31",
+    "months_after": 6
+   },
+   "link": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/",
+   "importance": "high",
+   "notes": {
+    "es": "Supuesto: 6 meses tras el cierre; ajusta el cierre y el plazo en Ajustes.",
+    "en": "Assumes 6 months after year-end; adjust in Settings."
+   }
+  }
+ ],
+ "weekend": [
+  6,
+  0
+ ],
+ "deadline_shift": "next_business",
+ "holidays": {
+  "fixed": [
+   "01-01",
+   "01-02",
+   "01-06",
+   "01-07",
+   "01-24",
+   "05-01",
+   "06-01",
+   "08-15",
+   "11-30",
+   "12-01",
+   "12-25",
+   "12-26"
+  ],
+  "easter": [
+   "good_friday",
+   "easter_sunday",
+   "easter_monday",
+   "whit_sunday",
+   "whit_monday"
+  ],
+  "rules": [],
+  "note": "Pascua ortodoxa (difiere de la occidental)"
+ },
+ "coa": {
+  "name": "Plan de cuentas genérico (IFRS para pymes)",
+  "accounts": [
+   [
+    "1000",
+    "Caja",
+    "asset"
+   ],
+   [
+    "1010",
+    "Bancos",
+    "asset"
+   ],
+   [
+    "1100",
+    "Clientes (cuentas por cobrar)",
+    "asset"
+   ],
+   [
+    "1200",
+    "Impuesto soportado a recuperar",
+    "asset"
+   ],
+   [
+    "1300",
+    "Retenciones y pagos a cuenta",
+    "asset"
+   ],
+   [
+    "1500",
+    "Equipos informáticos",
+    "asset"
+   ],
+   [
+    "1510",
+    "Mobiliario",
+    "asset"
+   ],
+   [
+    "1520",
+    "Vehículos",
+    "asset"
+   ],
+   [
+    "1530",
+    "Software",
+    "asset"
+   ],
+   [
+    "1600",
+    "Depreciación acumulada",
+    "asset"
+   ],
+   [
+    "2000",
+    "Proveedores (cuentas por pagar)",
+    "liability"
+   ],
+   [
+    "2100",
+    "Impuesto repercutido a pagar",
+    "liability"
+   ],
+   [
+    "2200",
+    "Retenciones a ingresar",
+    "liability"
+   ],
+   [
+    "2300",
+    "Seguridad social a pagar",
+    "liability"
+   ],
+   [
+    "2400",
+    "Impuesto sobre beneficios a pagar",
+    "liability"
+   ],
+   [
+    "2500",
+    "Préstamos",
+    "liability"
+   ],
+   [
+    "2600",
+    "Anticipos de clientes",
+    "liability"
+   ],
+   [
+    "3000",
+    "Capital / aportaciones",
+    "equity"
+   ],
+   [
+    "3100",
+    "Retiradas del titular / dividendos",
+    "equity"
+   ],
+   [
+    "3900",
+    "Resultado del ejercicio",
+    "equity"
+   ],
+   [
+    "4000",
+    "Ventas de bienes",
+    "income"
+   ],
+   [
+    "4100",
+    "Prestación de servicios",
+    "income"
+   ],
+   [
+    "4900",
+    "Otros ingresos",
+    "income"
+   ],
+   [
+    "5000",
+    "Compras / coste de ventas",
+    "expense"
+   ],
+   [
+    "5100",
+    "Subcontratas",
+    "expense"
+   ],
+   [
+    "6000",
+    "Publicidad y marketing",
+    "expense"
+   ],
+   [
+    "6100",
+    "Comisiones bancarias",
+    "expense"
+   ],
+   [
+    "6200",
+    "Seguros",
+    "expense"
+   ],
+   [
+    "6300",
+    "Material de oficina",
+    "expense"
+   ],
+   [
+    "6400",
+    "Servicios profesionales",
+    "expense"
+   ],
+   [
+    "6500",
+    "Alquiler",
+    "expense"
+   ],
+   [
+    "6600",
+    "Suministros y telecomunicaciones",
+    "expense"
+   ],
+   [
+    "6650",
+    "Software y suscripciones",
+    "expense"
+   ],
+   [
+    "6700",
+    "Viajes y desplazamientos",
+    "expense"
+   ],
+   [
+    "6750",
+    "Comidas y representación",
+    "expense"
+   ],
+   [
+    "6800",
+    "Vehículos y transporte",
+    "expense"
+   ],
+   [
+    "6900",
+    "Sueldos y salarios",
+    "expense"
+   ],
+   [
+    "6950",
+    "Cotizaciones sociales",
+    "expense"
+   ],
+   [
+    "6960",
+    "Cotización social del titular",
+    "expense"
+   ],
+   [
+    "6980",
+    "Tributos y tasas",
+    "expense"
+   ],
+   [
+    "6990",
+    "Otros gastos",
+    "expense"
+   ],
+   [
+    "7000",
+    "Depreciación",
+    "expense"
+   ],
+   [
+    "7100",
+    "Intereses",
+    "expense"
+   ],
+   [
+    "8000",
+    "Ingresos financieros",
+    "income"
+   ]
+  ],
+  "map": {
+   "receivable": "1100",
+   "payable": "2000",
+   "suppliers": "2000",
+   "sales": "4000",
+   "sales_services": "4100",
+   "purchases": "5000",
+   "expenses": "6990",
+   "vat_output": "2100",
+   "vat_input": "1200",
+   "vat_due": "2100",
+   "withholding_received": "1300",
+   "withholding_paid": "2200",
+   "bank": "1010",
+   "cash": "1000",
+   "equity": "3000",
+   "result": "3900",
+   "owner_draw": "3100",
+   "social_security": "2300",
+   "social_expense": "6960",
+   "tax_payable": "2400",
+   "bank_fees": "6100",
+   "dep_expense": "7000",
+   "depreciation": "1600",
+   "assets_fixed": "1500",
+   "software": "1530",
+   "furniture": "1510",
+   "vehicles": "1520",
+   "interest": "7100",
+   "unearned": "2600"
+  },
+  "groups": {
+   "1": "asset",
+   "2": "liability",
+   "3": "equity",
+   "4": "income",
+   "5": "expense",
+   "6": "expense",
+   "7": "expense",
+   "8": "income"
+  }
+ },
+ "depreciation": [
+  {
+   "id": "it",
+   "name": {
+    "es": "Equipos informáticos (3-5 años)",
+    "en": "IT equipment (3–5 years)"
+   },
+   "pct": 25,
+   "years": 4
+  },
+  {
+   "id": "furniture",
+   "name": {
+    "es": "Mobiliario (10 años)",
+    "en": "Furniture (10 years)"
+   },
+   "pct": 10,
+   "years": 10
+  },
+  {
+   "id": "vehicles",
+   "name": {
+    "es": "Vehículos (5 años)",
+    "en": "Vehicles (5 years)"
+   },
+   "pct": 20,
+   "years": 5
+  },
+  {
+   "id": "software",
+   "name": {
+    "es": "Software (3 años)",
+    "en": "Software (3 years)"
+   },
+   "pct": 33.33,
+   "years": 3
+  }
+ ],
+ "invoice_rules": {
+  "required": [
+   "number",
+   "date",
+   "issuer_tax_id",
+   "issuer_address",
+   "customer_name",
+   "description",
+   "total"
+  ],
+  "simplified_limit": null,
+  "retention_years": 7,
+  "series_reset": "year",
+  "customer_id_required": false,
+  "number_rule": {
+   "es": "Numeración correlativa única; identifica al emisor con su ID fiscal; desglosa el impuesto si estás registrado.",
+   "en": "Unique sequential numbering; issuer tax ID; itemise tax if registered."
+  },
+  "einvoice": {
+   "format": "ubl",
+   "mandatory_b2b": {
+    "es": "Consulta el estado de la factura electrónica obligatoria en tu país (ver notas).",
+    "en": "Check your country's e-invoicing mandate (see notes)."
+   }
+  }
+ },
+ "legal": {
+  "sources": [
+   {
+    "id": "src0",
+    "name": "Legislație · just.ro",
+    "kind": "link",
+    "url": "https://legislatie.just.ro",
+    "search_url": "https://legislatie.just.ro/Public/RezultateCautare?keyword={q}"
+   },
+   {
+    "id": "src1",
+    "name": "ANAF",
+    "kind": "link",
+    "url": "https://www.anaf.ro",
+    "search_url": "https://www.anaf.ro/anaf/internet/ANAF/cautare?q={q}"
+   },
+   {
+    "id": "eurlex",
+    "name": "EUR-Lex",
+    "kind": "api",
+    "provider": "eurlex",
+    "lang": "RON",
+    "url": "https://eur-lex.europa.eu",
+    "search_url": "https://eur-lex.europa.eu/search.html?scope=EURLEX&text={q}&type=quick"
+   }
+  ],
+  "key_laws": []
+ },
+ "links": {
+  "register": "https://www.onrc.ro",
+  "efile": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/",
+  "calendar": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Calendar/Calendar_obligatii_fiscale.htm",
+  "vat_check": "https://ec.europa.eu/taxation_customs/vies/"
+ },
+ "estimator": "generic",
+ "notes": [
+  {
+   "es": "TVA 21 % y 11 % desde el 1-ago-2025. Decont TVA (D300) hasta el 25 del mes siguiente. Declarația unică (D212) hasta el 25 de mayo. e-Factura B2B obligatoria vía SPV; e-TVA. Festivos de Pascua ortodoxa: el pack usa la Pascua occidental, ajústalos a mano.",
+   "en": "TVA 21 % y 11 % desde el 1-ago-2025. Decont TVA (D300) hasta el 25 del mes siguiente. Declarația unică (D212) hasta el 25 de mayo. e-Factura B2B obligatoria vía SPV; e-TVA. Festivos de Pascua ortodoxa: el pack usa la Pascua occidental, ajústalos a mano."
+  }
+ ]
+}

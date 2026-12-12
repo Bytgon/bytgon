@@ -1,0 +1,2235 @@
+{
+ "_": {
+  "area": "analytics",
+  "v": 255,
+  "nota": "Bytgon Analytics (analytics.html + assets/analytics*.js) y los textos que pinta su servidor (lib/an-*.js, api/analytics*.js): métricas, hallazgos, avisos, comprobaciones de instalación. Países, continentes e idiomas: nombres CLDR (logs/gen-nombres.mjs).",
+  "no": [
+   ".tbl td .sub",
+   ".code",
+   ".mono",
+   "#drawer .m.u",
+   ".funnel .step > div:first-child > b",
+   ".site-row b",
+   ".sess .pill.ok",
+   ".timeline .tl"
+  ]
+ },
+ "t": {
+  "Bytgon Analytics": "Bytgon Analytics",
+  "Visitas, comportamiento y por qué. La analítica de tus webs, en tu propio servidor.": "Visits, behavior and the why. Analytics for your sites, on your own server.",
+  "Entrar con Google": "Sign in with Google",
+  "Volver a Bytgon": "Back to Bytgon",
+  "Personas en tu web ahora mismo. Pulsa para verlas en tiempo real.": "People on your site right now. Tap to see them in real time.",
+  "ahora en tu web": "on your site now",
+  "Preguntar a Bytgon sobre lo que estás viendo": "Ask Bytgon about what you're looking at",
+  "Preguntar a Bytgon": "Ask Bytgon",
+  "Cambiar tema": "Change theme",
+  "Secciones": "Sections",
+  "Panel lateral": "Side panel",
+  "Entender": "Understand",
+  "Resumen": "Overview",
+  "Tiempo real": "Real time",
+  "Tráfico": "Traffic",
+  "Adquisición": "Acquisition",
+  "Contenido": "Content",
+  "Comportamiento": "Behavior",
+  "Audiencia": "Audience",
+  "Resultados": "Results",
+  "Conversiones": "Conversions",
+  "Retención": "Retention",
+  "Velocidad y errores": "Speed and errors",
+  "Detalle": "Details",
+  "Sesiones y grabaciones": "Sessions and recordings",
+  "Alertas e informes": "Alerts and reports",
+  "Comparar webs": "Compare sites",
+  "Ajustes e instalación": "Settings and installation",
+  "Volver al agente": "Back to the agent",
+  "Panel compartido": "Shared dashboard",
+  "Sin webs": "No sites",
+  "Página": "Page",
+  "Página de entrada": "Entry page",
+  "Página de salida": "Exit page",
+  "Canal": "Channel",
+  "Fuente": "Source",
+  "Referente": "Referrer",
+  "País": "Country",
+  "Dispositivo": "Device",
+  "Navegador": "Browser",
+  "Sistema": "OS",
+  "Pantalla": "Screen",
+  "Campaña": "Campaign",
+  "Evento": "Event",
+  "Objetivo": "Goal",
+  "Tipo de visitante": "Visitor type",
+  "Hora": "Hour",
+  "Continente": "Continent",
+  "Interés": "Interest",
+  "Búsqueda": "Search",
+  "Segmento": "Segment",
+  "Con grabación": "With recording",
+  "Convirtieron": "Converted",
+  "Con errores": "With errors",
+  "Con fricción": "With friction",
+  "Nuevos": "New",
+  "Recurrentes": "Returning",
+  "Últimos 7 días": "Last 7 days",
+  "Últimos 14 días": "Last 14 days",
+  "Últimos 28 días": "Last 28 days",
+  "Últimos 30 días": "Last 30 days",
+  "Últimos 30 días (detalle)": "Last 30 days (detail)",
+  "Últimos 90 días": "Last 90 days",
+  "Esta semana": "This week",
+  "Semana pasada": "Last week",
+  "Este mes": "This month",
+  "Mes pasado": "Last month",
+  "Últimos 6 meses": "Last 6 months",
+  "Últimos 12 meses": "Last 12 months",
+  "Este año": "This year",
+  "Todo": "All time",
+  "Rango personalizado": "Custom range",
+  "Comparar con": "Compare with",
+  "vs. anterior": "vs. previous",
+  "vs. año pasado": "vs. last year",
+  "sin comparar": "no comparison",
+  "Todos los visitantes": "All visitors",
+  "Quitar filtro": "Remove filter",
+  "Limpiar filtros": "Clear filters",
+  "¿Por qué?": "Why?",
+  "Explicar los cambios de este periodo": "Explain the changes in this period",
+  "Añade tu primera web": "Add your first site",
+  "En un clic si está en este servidor, o pegando un fragmento si está fuera.": "In one click if it's on this server, or by pasting a snippet if it's hosted elsewhere.",
+  "Añadir una web": "Add a site",
+  "Comparar todas": "Compare all",
+  "Vista no disponible": "View not available",
+  "Sí, adelante": "Yes, go ahead",
+  "Nada que exportar": "Nothing to export",
+  "No se pudo copiar": "Couldn't copy",
+  "No disponible en el panel compartido": "Not available in the shared dashboard",
+  "El agente sirve todavía la versión anterior de Analytics: reinicia el servicio bytgon para activar Analytics 2.": "The agent is still serving the previous version of Analytics: restart the bytgon service to turn on Analytics 2.",
+  "sin cambios": "no change",
+  "nuevo": "new",
+  "Sin datos en este periodo": "No data in this period",
+  "Sin datos": "No data",
+  "Sin novedades destacables en este periodo.": "Nothing notable in this period.",
+  "Qué hacer:": "What to do:",
+  "Calculando…": "Calculating…",
+  "Trabajando…": "Working…",
+  "Pensando…": "Thinking…",
+  "Descargando…": "Downloading…",
+  "Visitas": "Visits",
+  "Visitantes": "Visitors",
+  "Páginas": "Pages",
+  "Páginas vistas": "Pageviews",
+  "Vistas": "Views",
+  "Rebote": "Bounce",
+  "Atención": "Engaged time",
+  "Atención media": "Avg. engaged time",
+  "Conv.": "Conv.",
+  "Tasa": "Rate",
+  "Valor": "Value",
+  "Elemento": "Element",
+  "Clics": "Clicks",
+  "Rabia": "Rage",
+  "Sin resp.": "Dead",
+  "Ahora": "Now",
+  "Antes": "Before",
+  "Cambio": "Change",
+  "Web": "Site",
+  "Fuente principal": "Top source",
+  "Página principal": "Top page",
+  "Scroll": "Scroll",
+  "Entradas": "Entrances",
+  "Salida": "Exit rate",
+  "Errores": "Errors",
+  "Ruta": "Path",
+  "Cargas": "Loads",
+  "Asistente": "Assistant",
+  "Plataforma": "Platform",
+  "Envíos": "Submissions",
+  "Formulario": "Form",
+  "Tipo": "Type",
+  "Nivel": "Level",
+  "Sin datos de esta página en el periodo.": "No data for this page in this period.",
+  "Mapa de calor": "Heatmap",
+  "Filtrar por esta página": "Filter by this page",
+  "Flujo desde aquí": "Flow from here",
+  "Scroll medio": "Avg. scroll",
+  "Salen aquí": "Exit here",
+  "Rebote (entrando)": "Bounce (as entry)",
+  "Vistas en el periodo": "Views in this period",
+  "Hasta dónde bajan": "How far they scroll",
+  "Porcentaje de vistas que llegan a cada tramo": "Share of views that reach each depth",
+  "Final": "End",
+  "De dónde llegan a esta página": "Where visitors to this page come from",
+  "A dónde van después": "Where they go next",
+  "De qué página vienen": "Which page they come from",
+  "Qué pulsan aquí": "What they click here",
+  "Velocidad en esta página": "Speed on this page",
+  "Sin mediciones todavía.": "No measurements yet.",
+  "Errores aquí": "Errors here",
+  "Últimas visitas que pasaron por aquí": "Latest visits that came through here",
+  "LCP · contenido principal": "LCP · main content",
+  "INP · respuesta": "INP · responsiveness",
+  "CLS · estabilidad": "CLS · stability",
+  "FCP · primer contenido": "FCP · first content",
+  "TTFB · servidor": "TTFB · server",
+  "p75 · bueno": "p75 · good",
+  "p75 · mejorable": "p75 · needs improvement",
+  "p75 · lento": "p75 · poor",
+  "grabación": "recording",
+  "fricción": "friction",
+  "Visita": "Visit",
+  "Ver la grabación": "Watch the recording",
+  "Quién y cómo": "Who and how",
+  "Procedencia": "Origin",
+  "Zona horaria": "Time zone",
+  "Conexión": "Connection",
+  "Duración": "Duration",
+  "Scroll máximo": "Max scroll",
+  "Consentimiento": "Consent",
+  "Propiedades": "Properties",
+  "Visitante": "Visitor",
+  "sin indicar": "not specified",
+  "sin historial": "no history",
+  "Qué hizo, paso a paso": "What they did, step by step",
+  "directo": "direct",
+  "buscador": "search engine",
+  "red social": "social network",
+  "asistente de IA": "AI assistant",
+  "correo": "email",
+  "anuncio": "ad",
+  "campaña": "campaign",
+  "otra web": "another site",
+  "interno": "internal",
+  "alto": "high",
+  "medio": "medium",
+  "bajo": "low",
+  "Envía el formulario": "Submits form",
+  "Empieza el formulario": "Starts form",
+  "Pestaña": "Tab",
+  "Grabación de la visita": "Visit recording",
+  "Cargando grabación…": "Loading recording…",
+  "Esta visita no tiene grabación guardada.": "This visit has no saved recording.",
+  "Grabación ligera (versión anterior del script)": "Light recording (previous script version)",
+  "Grabación fiel del DOM": "Faithful DOM recording",
+  "Movimiento del ratón": "Mouse movement",
+  "Qué pulsan": "What they click",
+  "Sin grabaciones": "No recordings",
+  "Anillos rojos: clics de rabia · violeta: clics sin respuesta": "Red rings: rage clicks · purple: dead clicks",
+  "Movimiento": "Movement",
+  "Ordenador": "Desktop",
+  "Móvil": "Mobile",
+  "Tablet": "Tablet",
+  "Televisor": "TV",
+  "¿Por qué cambió?": "Why did it change?",
+  "Métrica": "Metric",
+  "Que lo explique Bytgon": "Let Bytgon explain it",
+  "Sin comparación": "No comparison",
+  "Por fuente": "By source",
+  "Por página de entrada": "By entry page",
+  "Por página": "By page",
+  "Por dispositivo": "By device",
+  "Por país": "By country",
+  "Por canal": "By channel",
+  "Por navegador": "By browser",
+  "Por referente": "By referrer",
+  "Bytgon ve lo mismo que tú en esta pantalla (web, periodo, métricas y hallazgos) y puede consultar más datos.": "Bytgon sees what you see on this screen (site, period, metrics and insights) and can look up more data.",
+  "Pregunta lo que quieras: ¿por qué bajaron las visitas el martes?, ¿qué página debería mejorar primero?…": "Ask anything: why did visits drop on Tuesday? Which page should I improve first?…",
+  "Explícame qué está pasando en mi web y por qué": "Explain what's happening on my site and why",
+  "¿Qué debería mejorar primero y cómo?": "What should I improve first, and how?",
+  "¿Por qué cambiaron las visitas respecto al periodo anterior?": "Why did visits change compared with the previous period?",
+  "Resume la semana en 5 frases para enviar a mi equipo": "Sum up the week in 5 sentences to send to my team",
+  "Explícame qué está pasando en mi web en este periodo, por qué, y qué debería hacer.": "Explain what's happening on my site in this period, why, and what I should do.",
+  "(consultando datos…)": "(looking up data…)",
+  "Sin respuesta. Abre el chat del agente para seguir.": "No answer. Open the agent's chat to continue.",
+  "Abrir la pregunta en el chat de Bytgon": "Open the question in Bytgon's chat",
+  "error del proveedor": "provider error",
+  "Bytgon te avisa por correo y Telegram cuando pasa algo importante, y te manda un resumen cuando tú digas.": "Bytgon alerts you by email and Telegram when something important happens, and sends you a digest whenever you choose.",
+  "Canales": "Channels",
+  "Por dónde te avisamos": "Where we alert you",
+  "Correo de destino": "Destination email",
+  "tu@correo.com": "you@example.com",
+  "Sin servicio de correo configurado en el agente (RESEND_API_KEY).": "No email service set up in the agent (RESEND_API_KEY).",
+  "Avisar también por Telegram": "Also alert me on Telegram",
+  "Bot conectado.": "Bot connected.",
+  "Enviar prueba por correo": "Send a test email",
+  "Enviar prueba por Telegram": "Send a Telegram test",
+  "Correo de prueba enviado": "Test email sent",
+  "Mensaje de prueba enviado": "Test message sent",
+  "Qué avisos quieres": "Which alerts you want",
+  "Se comprueban cada 5 minutos con la línea base de las últimas 4 semanas": "Checked every 5 minutes against the baseline of the last 4 weeks",
+  "Pico de visitas ahora mismo": "Traffic spike right now",
+  "Cuando en la última hora llegan 3 veces más visitas de lo normal a esa hora.": "When the last hour brings 3 times more visits than usual for that time.",
+  "Bajón del día": "Daily drop",
+  "A partir de las 13:00, si llevas menos del 30 % de lo normal.": "From 13:00, if you're below 30 % of your usual traffic.",
+  "Errores JavaScript nuevos o en racha": "New JavaScript errors or error bursts",
+  "Un error que no había aparecido en 7 días, o una racha en la última hora.": "An error not seen in the last 7 days, or a burst in the last hour.",
+  "Web lenta hoy": "Slow site today",
+  "A las 20:00, si LCP, INP o CLS del día están en rojo.": "At 20:00, if the day's LCP, INP or CLS are in the red.",
+  "No llegan datos": "No data coming in",
+  "Si una web con visitas lleva más de 6 horas sin enviar nada.": "If a site that gets visits has sent nothing for more than 6 hours.",
+  "Webs nuevas que te enlazan": "New sites linking to you",
+  "Cada mañana, si ayer apareció un referente nuevo con 5 o más visitas.": "Every morning, if a new referrer with 5 or more visits showed up yesterday.",
+  "Conversiones al instante": "Instant conversions",
+  "Agrupadas cada 10 minutos.": "Grouped every 10 minutes.",
+  "Alertas activadas": "Alerts enabled",
+  "Visitas mínimas al día para avisar (evita ruido en webs pequeñas)": "Minimum visits per day to alert (avoids noise on small sites)",
+  "Resúmenes": "Digests",
+  "Qué pasó, por qué y qué hacer, en tu correo o Telegram": "What happened, why and what to do, in your email or Telegram",
+  "Resumen diario (de ayer)": "Daily digest (yesterday)",
+  "Resumen semanal": "Weekly digest",
+  "Domingo": "Sunday",
+  "Lunes": "Monday",
+  "Martes": "Tuesday",
+  "Miércoles": "Wednesday",
+  "Jueves": "Thursday",
+  "Viernes": "Friday",
+  "Sábado": "Saturday",
+  "También por Telegram": "Also on Telegram",
+  "Ver el resumen semanal": "See the weekly digest",
+  "Ver el resumen de ayer": "See yesterday's digest",
+  "Enviármelo ahora": "Send it to me now",
+  "Resumen enviado": "Digest sent",
+  "Historial": "History",
+  "Últimos avisos enviados (o guardados si no había canal)": "Latest alerts sent (or saved if there was no channel)",
+  "Todavía ninguno. Puedes forzar una comprobación ahora.": "None yet. You can force a check now.",
+  "Comprobar reglas ahora": "Check rules now",
+  "Nada que avisar ahora mismo": "Nothing to report right now",
+  "Resumen de ayer": "Yesterday's digest",
+  "Resumen de la semana": "This week's digest",
+  "Tus webs": "Your sites",
+  "Seguimiento y privacidad": "Tracking and privacy",
+  "Objetivos": "Goals",
+  "Embudos": "Funnels",
+  "Segmentos": "Segments",
+  "Datos y espacio": "Data and storage",
+  "Pulsa una web para verla. Verifica la instalación cuando quieras.": "Tap a site to view it. Check the installation whenever you like.",
+  "Todavía no has añadido ninguna.": "You haven't added any yet.",
+  "demo": "demo",
+  "instalada por nginx": "installed via nginx",
+  "instalada (hay una versión nueva del script)": "installed (a new script version is available)",
+  "no instalada": "not installed",
+  "instalada en archivos": "installed in the files",
+  "fragmento": "snippet",
+  "nunca": "never",
+  "Ver": "View",
+  "Instalación": "Installation",
+  "Nombre de la web": "Site name",
+  "Eliminar esta web y sus datos": "Delete this site and its data",
+  "Se quitará el seguimiento (la web queda como estaba) y se borrarán TODOS sus datos de analítica. No se puede deshacer.": "Tracking will be removed (the site stays as it was) and ALL its analytics data will be deleted. This can't be undone.",
+  "Web eliminada": "Site deleted",
+  "Las webs de este servidor se instalan en un clic, sin tocar sus archivos y de forma reversible. Las externas, pegando un fragmento.": "Sites on this server install in one click, without touching their files, and it can be undone. External ones, by pasting a snippet.",
+  "https://miweb.com (o la ruta de su carpeta en este servidor)": "https://mysite.com (or its folder path on this server)",
+  "Añadir y medir": "Add and track",
+  "Detectadas en este servidor": "Found on this server",
+  "Escribe la dirección de la web": "Type the site's address",
+  "Instalada por nginx (en un clic, reversible)": "Installed via nginx (one click, can be undone)",
+  "Esta web está en este servidor: instálala en un clic": "This site is on this server: install it in one click",
+  "Bytgon añade el script en cada página desde nginx, sin tocar los archivos de la web. Al quitarlo, la web queda exactamente como estaba.": "Bytgon adds the script to every page from nginx, without touching the site's files. Remove it and the site is exactly as it was.",
+  "instalada": "installed",
+  "Actualizar a la versión nueva del script": "Update to the new script version",
+  "Quitar de la web": "Remove from the site",
+  "Quitar el seguimiento": "Remove tracking",
+  "La web quedará exactamente como estaba antes de instalar. Los datos ya recogidos se conservan.": "The site will be exactly as it was before installing. Data already collected is kept.",
+  "Verificar instalación": "Check installation",
+  "Pega este fragmento antes de </head> en todas las páginas": "Paste this snippet before </head> on every page",
+  "Sirve para cualquier web (WordPress, Shopify, Webflow, Framer, Wix, a mano…). Puedes quitarlo cuando quieras borrando la línea.": "Works on any site (WordPress, Shopify, Webflow, Framer, Wix, hand-coded…). You can remove it anytime by deleting the line.",
+  "Fragmento para pegar (webs externas o gestores)": "Snippet to paste (external sites or CMSs)",
+  "Google Tag Manager, eventos propios y API del script": "Google Tag Manager, custom events and the script API",
+  "Instalación por comando (si el agente no tuviera permisos)": "Install by command (if the agent doesn't have permission)",
+  "Alternativa: insertar en los archivos HTML": "Alternative: insert into the HTML files",
+  "Simular (sin cambiar nada)": "Simulate (change nothing)",
+  "Insertar en los archivos": "Insert into the files",
+  "Quitar de los archivos": "Remove from the files",
+  "Ya estaba al día.": "It was already up to date.",
+  "Pega este comando en la terminal del servidor:": "Paste this command into the server's terminal:",
+  "URL pública": "Public URL",
+  "Identificación del visitante": "Visitor identification",
+  "Completa: identificador anónimo en el navegador (retención y recurrentes entre días)": "Full: anonymous ID in the browser (retention and returning visitors across days)",
+  "Sin identificador: hash diario con sal (no requiere aviso de cookies en la mayoría de casos)": "No ID: daily salted hash (no cookie notice needed in most cases)",
+  "Nunca se guarda la IP. Si tu web pide consentimiento, llama a bytgon('consent', 'granted'|'denied').": "The IP is never stored. If your site asks for consent, call bytgon('consent', 'granted'|'denied').",
+  "Grabar sesiones (DOM fiel, texto tecleado enmascarado)": "Record sessions (faithful DOM, typed text masked)",
+  "Muestreo %": "Sampling %",
+  "Guardar días": "Keep for (days)",
+  "Enmascarar TODO el texto de la página": "Mask ALL text on the page",
+  "Mapas de calor (instantáneas de página)": "Heatmaps (page snapshots)",
+  "Enlaces externos": "Outbound links",
+  "Descargas": "Downloads",
+  "Formularios": "Forms",
+  "Errores JS": "JS errors",
+  "Web Vitals": "Web Vitals",
+  "Rutas con # (apps SPA con hash)": "Routes with # (hash-based SPAs)",
+  "Respetar Do Not Track": "Respect Do Not Track",
+  "Respetar Global Privacy Control": "Respect Global Privacy Control",
+  "Rutas excluidas (una por línea; admite * )": "Excluded paths (one per line; * allowed)",
+  "IPs excluidas (una por línea; admite 1.2.3.* y 1.2.3.0/24): tu oficina, tu casa…": "Excluded IPs (one per line; 1.2.3.* and 1.2.3.0/24 allowed): your office, your home…",
+  "Moneda": "Currency",
+  "Guardar datos (días)": "Keep data (days)",
+  "Los cambios de seguimiento llegan a las webs en unos minutos (el script relee su configuración cada 5).": "Tracking changes reach your sites within a few minutes (the script rereads its settings every 5).",
+  "Condición": "Condition",
+  "contiene": "contains",
+  "es exactamente": "is exactly",
+  "empieza por": "starts with",
+  "termina en": "ends with",
+  "patrón con *": "pattern with *",
+  "expresión regular": "regular expression",
+  "patrón *": "pattern *",
+  "regex": "regex",
+  "Segundos": "Seconds",
+  "% de scroll": "% scrolled",
+  "Nuevo objetivo": "New goal",
+  "Un objetivo es lo que quieres que pase: una compra, un formulario, una descarga, llegar a una página, quedarse X segundos… Bytgon te dirá qué canal, página y dispositivo lo consiguen.": "A goal is what you want to happen: a purchase, a form, a download, reaching a page, staying X seconds… Bytgon will tell you which channel, page and device make it happen.",
+  "Llega a una página": "Reaches a page",
+  "Evento propio": "Custom event",
+  "Envía un formulario": "Submits a form",
+  "Pulsa un elemento": "Clicks an element",
+  "Sale a un enlace externo": "Follows an outbound link",
+  "Descarga un archivo": "Downloads a file",
+  "Se queda X segundos": "Stays X seconds",
+  "Baja X % de la página": "Scrolls X % of the page",
+  "Ve X páginas": "Views X pages",
+  "Objetivos guardados": "Goals saved",
+  "Los objetivos se evalúan en las visitas nuevas desde que se guardan.": "Goals are evaluated on new visits from the moment they're saved.",
+  "Un embudo son pasos en orden (ver producto → carrito → pago → compra). Verás en qué paso se cae la gente y a dónde se va.": "A funnel is a series of steps in order (view product → cart → checkout → purchase). You'll see at which step people drop off and where they go.",
+  "orden estricto": "strict order",
+  "Nombre del paso": "Step name",
+  "Enlace externo": "Outbound link",
+  "Descarga": "Download",
+  "Paso": "Step",
+  "Nuevo embudo": "New funnel",
+  "Embudos guardados": "Funnels saved",
+  "Un segmento es un filtro guardado (móvil desde España, llegan desde IA, campaña X…). Se aplica a todas las pantallas desde la barra superior.": "A segment is a saved filter (mobile from Spain, coming from AI, campaign X…). Apply it to every screen from the top bar.",
+  "valor (varios con coma, ! para excluir, * comodín)": "value (separate several with commas, ! to exclude, * wildcard)",
+  "Nuevo segmento": "New segment",
+  "Segmentos guardados": "Segments saved",
+  "Panel compartido de solo lectura": "Read-only shared dashboard",
+  "Un enlace para tu equipo o un cliente: ve el resumen (sin sesiones ni grabaciones) sin entrar en Bytgon. Puedes desactivarlo cuando quieras.": "A link for your team or a client: they see the overview (no sessions or recordings) without signing in to Bytgon. You can turn it off whenever you like.",
+  "Copiar enlace": "Copy link",
+  "Crear enlace público": "Create public link",
+  "Espacio en disco de esta web": "Disk space used by this site",
+  "Total": "Total",
+  "Sesiones (días)": "Sessions (days)",
+  "Agregados": "Aggregates",
+  "Grabaciones": "Recordings",
+  "Instantáneas": "Snapshots",
+  "Libre en el servidor": "Free on the server",
+  "Aplicar retención ahora": "Apply retention now",
+  "Exportar sesiones (CSV)": "Export sessions (CSV)",
+  "País por IP": "Country by IP",
+  "Sin base de países: el país se deduce de la zona horaria del navegador (menos preciso). Descarga la base libre (CC0, unos 26 MB de descarga, 6 MB en disco).": "No country database: the country is inferred from the browser's time zone (less accurate). Download the free database (CC0, about 26 MB to download, 6 MB on disk).",
+  "Descargar base de países": "Download country database",
+  "Web de ejemplo": "Demo site",
+  "Crea una tienda ficticia con 45 días de visitas, objetivos y embudos para explorar el panel.": "Creates a fictional store with 45 days of visits, goals and funnels so you can explore the dashboard.",
+  "Crear web de ejemplo": "Create demo site",
+  "Borrar webs de ejemplo": "Delete demo sites",
+  "Explícamelo": "Explain it to me",
+  "persona en tu web ahora mismo": "person on your site right now",
+  "personas en tu web ahora mismo": "people on your site right now",
+  "Pulsa una ficha para cambiar la métrica · pasa el ratón para ver cada punto": "Tap a tile to change the metric · hover to see each point",
+  "Horas": "Hours",
+  "Días": "Days",
+  "Semanas": "Weeks",
+  "Meses": "Months",
+  "Año pasado": "Last year",
+  "Periodo anterior": "Previous period",
+  "Qué está pasando y por qué": "What's happening and why",
+  "Hallazgos calculados con tus datos; pulsa uno para ver el detalle": "Insights calculated from your data; tap one to see the details",
+  "De dónde viene el tráfico": "Where traffic comes from",
+  "Reparto por canal · pulsa una parte para filtrar": "Split by channel · tap a segment to filter",
+  "Ver adquisición": "See acquisition",
+  "Páginas más vistas": "Top pages",
+  "Vistas acumuladas": "Cumulative views",
+  "Pulsa una página para ver su ficha completa": "Tap a page to see its full details",
+  "Ver contenido": "See content",
+  "Países": "Countries",
+  "Dispositivos y navegadores": "Devices and browsers",
+  "Conversiones en el periodo": "Conversions in this period",
+  "Define qué quieres que pase en tu web": "Define what you want to happen on your site",
+  "Crear un objetivo": "Create a goal",
+  "Eventos": "Events",
+  "Web Vitals (p75) y errores JavaScript": "Web Vitals (p75) and JavaScript errors",
+  "Rápida": "Fast",
+  "Mejorable": "Needs improvement",
+  "Lenta": "Slow",
+  "cargas con LCP, INP y CLS buenos": "loads with good LCP, INP and CLS",
+  "Sin mediciones de velocidad todavía.": "No speed measurements yet.",
+  "Ver velocidad y errores": "See speed and errors",
+  "Fricción": "Friction",
+  "Clics de rabia y clics sin respuesta": "Rage clicks and dead clicks",
+  "Clics de rabia": "Rage clicks",
+  "Sin respuesta": "Dead clicks",
+  "Ningún visitante se ha frustrado. Bien.": "No visitors got frustrated. Nice.",
+  "personas en tu web ahora": "people on your site now",
+  "páginas vistas por minuto, última media hora": "pageviews per minute, last half hour",
+  "Páginas ahora": "Pages now",
+  "De dónde vienen": "Where they come from",
+  "Países y dispositivos": "Countries and devices",
+  "Qué están haciendo": "What they're doing",
+  "Flujo de actividad en directo": "Live activity feed",
+  "Visitantes activos": "Active visitors",
+  "Pulsa uno para ver su visita": "Tap one to see their visit",
+  "ve": "views",
+  "pulsa": "clicks",
+  "evento": "event",
+  "sale a": "exits to",
+  "descarga": "downloads",
+  "envía formulario": "submits a form",
+  "empieza formulario": "starts a form",
+  "deja": "leaves",
+  "reproduce": "plays",
+  "consentimiento": "consent",
+  "Visitas activas": "Active visits",
+  "Nadie ahora mismo.": "Nobody right now.",
+  "Sin actividad reciente.": "No recent activity.",
+  "grabando": "recording",
+  "Nadie activo.": "Nobody active.",
+  "Pulsa un canal para filtrar todo el panel": "Tap a channel to filter the whole dashboard",
+  "Fuentes": "Sources",
+  "Tráfico desde asistentes de IA": "Traffic from AI assistants",
+  "Todavía ninguna visita desde ChatGPT, Perplexity, Gemini, Claude…": "No visits from ChatGPT, Perplexity, Gemini, Claude… yet",
+  "Las IA citan páginas con respuestas claras y actualizadas. Mira en Contenido cuáles son las páginas de entrada de este tráfico (filtro: canal = Asistentes de IA).": "AI assistants cite pages with clear, up-to-date answers. Check Content to see which entry pages get this traffic (filter: channel = AI assistants).",
+  "Para aparecer en las respuestas de las IA: contenido claro, con la respuesta al principio, datos propios y páginas rápidas.": "To show up in AI answers: clear content with the answer up front, your own data and fast pages.",
+  "Webs que te enlazan": "Sites linking to you",
+  "Referentes externos": "External referrers",
+  "Páginas de entrada por las que llegan": "Entry pages they land on",
+  "Campañas (utm_campaign)": "Campaigns (utm_campaign)",
+  "Origen y medio (utm)": "Source and medium (utm)",
+  "Anuncios (identificadores de clic)": "Ads (click IDs)",
+  "Páginas concretas que te enlazan": "Specific pages linking to you",
+  "URL del referente (cuando el navegador la envía)": "Referrer URL (when the browser sends it)",
+  "Todas las páginas": "All pages",
+  "Páginas de entrada": "Entry pages",
+  "Páginas de salida": "Exit pages",
+  "Páginas no encontradas (404)": "Pages not found (404)",
+  "Rango largo: datos agregados (sin visitantes únicos por página ni clics).": "Long range: aggregated data (no unique visitors per page or clicks).",
+  "Rango largo: visitantes estimados.": "Long range: estimated visitors.",
+  "Por dónde entran": "Where they enter",
+  "Por dónde salen": "Where they leave",
+  "La primera página de cada visita y qué pasa después": "The first page of each visit and what happens next",
+  "La última página de cada visita": "The last page of each visit",
+  "Páginas que no existen (404)": "Pages that don't exist (404)",
+  "Rutas que la gente intenta abrir y no están: crea redirecciones o arregla los enlaces": "Paths people try to open that aren't there: create redirects or fix the links",
+  "Ninguna en este periodo.": "None in this period.",
+  "Flujo de navegación": "Navigation flow",
+  "Primera página → segunda → tercera… · pulsa una página para empezar el flujo desde ella": "First page → second → third… · tap a page to start the flow from it",
+  "Desde el principio": "From the start",
+  "Qué más pulsan": "What gets clicked most",
+  "Fricción: rabia y clics sin respuesta": "Friction: rage and dead clicks",
+  "Rabia: varios clics seguidos en el mismo sitio. Sin respuesta: un clic en algo que parece pulsable pero no cambia nada.": "Rage: several clicks in a row on the same spot. Dead: a click on something that looks clickable but doesn't change anything.",
+  "Sin fricción detectada en este periodo.": "No friction detected in this period.",
+  "Mapas de calor por página": "Heatmaps by page",
+  "Clics, movimiento y scroll sobre la página real": "Clicks, movement and scroll on the real page",
+  "Eventos propios": "Custom events",
+  "Lo que tu web mide con bytgon('event', …) o data-bytgon-event": "What your site tracks with bytgon('event', …) or data-bytgon-event",
+  "Ninguno todavía. Añade data-bytgon-event=\"nombre\" a un botón o llama a bytgon('event', 'nombre').": "None yet. Add data-bytgon-event=\"name\" to a button or call bytgon('event', 'name').",
+  "Salidas a otras webs": "Outbound clicks",
+  "Formularios enviados": "Forms submitted",
+  "Objetivos y embudos": "Goals and funnels",
+  "Todavía no tienes objetivos": "You don't have any goals yet",
+  "Un objetivo es lo que quieres que pase: una compra, un formulario, una descarga, llegar a /gracias… Defínelo y Bytgon te dirá qué canal, página y dispositivo lo consiguen.": "A goal is what you want to happen: a purchase, a form, a download, reaching /thanks… Define it and Bytgon will tell you which channel, page and device make it happen.",
+  "Crear mi primer objetivo": "Create my first goal",
+  "Tasa (visitas con conversión)": "Rate (visits with a conversion)",
+  "Visitas en el periodo": "Visits in this period",
+  "Conversiones en el tiempo": "Conversions over time",
+  "Página justo antes": "Page right before",
+  "Crea un embudo (ver producto → carrito → pago → compra) para saber en qué paso se cae la gente.": "Create a funnel (view product → cart → checkout → purchase) to find out at which step people drop off.",
+  "Crear embudo": "Create funnel",
+  "Atribución por canal": "Attribution by channel",
+  "Último toque: el canal de la visita que convierte. Primer toque: el canal por el que esa persona llegó la primera vez.": "Last touch: the channel of the visit that converts. First touch: the channel through which that person first arrived.",
+  "Último toque": "Last touch",
+  "Primer toque": "First touch",
+  "Puntuación de velocidad": "Speed score",
+  "Porcentaje de cargas con LCP, INP y CLS buenos": "Share of loads with good LCP, INP and CLS",
+  "Sin mediciones": "No measurements",
+  "Google considera buena una web cuando el 75 % de las cargas (p75) están en verde. Esto lo miden tus visitantes reales, no un laboratorio.": "Google considers a site good when 75 % of loads (p75) are green. This is measured by your real visitors, not in a lab.",
+  "Las cinco métricas": "The five metrics",
+  "p75 y reparto bueno / mejorable / lento": "p75 and the good / needs improvement / poor split",
+  "Aún no hay mediciones en este periodo.": "No measurements in this period yet.",
+  "Las que más cargas tienen primero; en rojo las lentas": "Most-loaded first; slow ones in red",
+  "ok": "ok",
+  "mejorable": "needs improvement",
+  "lenta": "slow",
+  "Los móviles suelen ir más lentos: compara": "Phones are usually slower: compare",
+  "Qué elemento es el LCP": "Which element is the LCP",
+  "El contenido más grande que se pinta: si es una imagen, comprímela y dale prioridad": "The largest content painted: if it's an image, compress it and give it priority",
+  "Errores JavaScript": "JavaScript errors",
+  "Ningún error en el periodo": "No errors in this period",
+  "Visto": "Seen",
+  "Navegadores": "Browsers",
+  "Visitas con este error:": "Visits with this error:",
+  "ver visita": "see visit",
+  "Rutas que la gente abre y no existen": "Paths people open that don't exist",
+  "Ninguna en el periodo": "None in this period",
+  "Idiomas": "Languages",
+  "Nuevos y recurrentes": "New and returning",
+  "Alto: leen, bajan, interactúan o convierten": "High: they read, scroll, interact or convert",
+  "A qué horas te visitan": "What times people visit",
+  "Qué días": "Which days",
+  "Visitas por día de la semana": "Visits by day of the week",
+  "Lun": "Mon",
+  "Mar": "Tue",
+  "Mié": "Wed",
+  "Jue": "Thu",
+  "Vie": "Fri",
+  "Sáb": "Sat",
+  "Dom": "Sun",
+  "Dispositivos": "Devices",
+  "Sistemas": "Operating systems",
+  "Tamaños de pantalla": "Screen sizes",
+  "Resoluciones": "Resolutions",
+  "Continentes": "Continents",
+  "Cuánta gente vuelve y cuánto tiempo sigue volviendo": "How many people come back, and for how long",
+  "Visitantes conocidos": "Known visitors",
+  "Han vuelto alguna vez": "Have come back at least once",
+  "Activos en 30 días": "Active in the last 30 days",
+  "Activos en 7 días": "Active in the last 7 days",
+  "Nuevos hoy": "New today",
+  "Esta web está en modo sin identificador: cada día el visitante es nuevo, así que la retención entre días no se puede medir. Cámbialo en Ajustes → Seguimiento si quieres cohortes.": "This site is in no-ID mode: each visitor counts as new every day, so retention across days can't be measured. Change it in Settings → Tracking if you want cohorts.",
+  "Cohortes": "Cohorts",
+  "De las personas que llegaron por primera vez cada mes, cuántas vuelven en los meses siguientes": "Of the people who first arrived each month, how many come back in the following months",
+  "De las personas que llegaron por primera vez cada semana, cuántas vuelven en las semanas siguientes": "Of the people who first arrived each week, how many come back in the following weeks",
+  "Todavía no hay cohortes.": "No cohorts yet.",
+  "Fidelidad": "Loyalty",
+  "Cuántas visitas ha hecho cada persona en el periodo analizado": "How many visits each person made in the period",
+  "1 visita": "1 visit",
+  "11 o más": "11 or more",
+  "Personas": "People",
+  "Cómo leerlo": "How to read it",
+  "La primera columna siempre es 100 %. Si la segunda baja mucho, la primera visita no deja ganas de volver: revisa el contenido de entrada y da un motivo para regresar (novedades, correo, cuenta). Las filas de abajo son cohortes recientes: aún no han tenido tiempo.": "The first column is always 100 %. If the second drops a lot, the first visit doesn't make people want to come back: review your landing content and give them a reason to return (news, email, an account). The bottom rows are recent cohorts: they haven't had time yet.",
+  "Más recientes": "Most recent",
+  "Más interés": "Most interest",
+  "Más tiempo": "Longest",
+  "Más páginas": "Most pages",
+  "Más problemas": "Most problems",
+  "Con conversión": "With a conversion",
+  "Buscar (página, fuente, país, evento…)": "Search (page, source, country, event…)",
+  "No hay visitas con estos criterios.": "No visits match these criteria.",
+  "Anteriores": "Previous",
+  "Siguientes": "Next",
+  "gráfico": "chart",
+  "Cuota": "Share",
+  "Mes": "Month",
+  "Semana": "Week",
+  "Vuelven": "Come back",
+  "Entrada": "Entry",
+  "Salen de la web": "Leave the site",
+  "Visitas que salen": "Visits that leave",
+  "Del nivel": "Of this step",
+  "Página de fondo": "Background page",
+  "Esta grabación no tiene datos reproducibles.": "This recording has no playable data.",
+  "Grabación": "Recording",
+  "Reproducir": "Play",
+  "Velocidad": "Speed",
+  "Saltar pausas: sí": "Skip idle time: on",
+  "Saltar pausas: no": "Skip idle time: off",
+  "Acorta los ratos sin actividad": "Shortens idle stretches",
+  "Cambio de página": "Page change",
+  "Pausa": "Pause",
+  "Repetir": "Replay",
+  "sí": "yes",
+  "Tienda de ejemplo (demo)": "Sample store (demo)",
+  "Compra realizada": "Purchase completed",
+  "Formulario de contacto": "Contact form",
+  "Ve la página de precios": "Views the pricing page",
+  "Embudo de compra": "Purchase funnel",
+  "Ve un producto": "Views a product",
+  "Llegan desde IA": "Coming from AI",
+  "(nuevo)": "(new)",
+  "(desaparece)": "(gone)",
+  "(en curso)": "(in progress)",
+  "Deja": "Leaves",
+  "Convierte": "Converts",
+  "Pulsa": "Clicks",
+  "Página no encontrada": "Page not found",
+  "Sale hacia": "Exits to",
+  "Medio": "Media",
+  "Embudo": "Funnel",
+  "1 error": "1 error",
+  "desconocida": "unknown",
+  "móvil (hasta 480)": "mobile (up to 480)",
+  "móvil grande o tablet (481-820)": "large phone or tablet (481-820)",
+  "portátil (821-1280)": "laptop (821-1280)",
+  "escritorio (1281-1920)": "desktop (1281-1920)",
+  "pantalla grande (más de 1920)": "large screen (over 1920)",
+  "Tasa de rebote": "Bounce rate",
+  "Duración media": "Avg. duration",
+  "Páginas por visita": "Pages per visit",
+  "Tasa de conversión": "Conversion rate",
+  "Nuevos visitantes": "New visitors",
+  "Nuevos (%)": "New (%)",
+  "Recurrentes (%)": "Returning (%)",
+  "Clics sin respuesta": "Dead clicks",
+  "Visitas con interés": "Engaged visits",
+  "Interés alto": "High interest",
+  "Recurrente": "Returning",
+  "(vacío)": "(empty)",
+  "(salió)": "(exited)",
+  "LCP · carga del contenido principal": "LCP · main content load",
+  "CLS · estabilidad visual": "CLS · visual stability",
+  "INP · respuesta a la interacción": "INP · interaction response",
+  "TTFB · respuesta del servidor": "TTFB · server response",
+  "Directo": "Direct",
+  "Buscadores": "Search engines",
+  "Redes sociales": "Social networks",
+  "Asistentes de IA": "AI assistants",
+  "Anuncios": "Ads",
+  "Campañas": "Campaigns",
+  "Otras webs": "Other sites",
+  "Interno": "Internal",
+  "Otro": "Other",
+  "domingo": "Sundays",
+  "lunes": "Mondays",
+  "martes": "Tuesdays",
+  "miércoles": "Wednesdays",
+  "jueves": "Thursdays",
+  "viernes": "Fridays",
+  "sábado": "Saturdays",
+  "Sin visitas en este periodo": "No visits in this period",
+  "Todavía no ha entrado nadie hoy. Si acabas de instalar el script, comprueba la instalación en Ajustes.": "Nobody has visited yet today. If you've just installed the script, check the installation in Settings.",
+  "Comprueba la instalación o amplía el rango.": "Check the installation or widen the range.",
+  "Cambio repartido entre muchas fuentes y páginas.": "The change is spread across many sources and pages.",
+  "Refuerza lo que está funcionando: más contenido y enlaces hacia esas páginas y fuentes.": "Double down on what's working: more content and links pointing to those pages and sources.",
+  "Revisa si cambió algo en esas fuentes (campaña parada, enlace roto, posición en Google).": "Check whether something changed in those sources (a paused campaign, a broken link, your Google ranking).",
+  "Mira qué publicaste o quién te enlazó ese día y repítelo.": "Look at what you published or who linked to you that day, and do it again.",
+  "Muy por debajo de la media de ese día de la semana en las últimas 4 semanas.": "Well below the average for that weekday over the last 4 weeks.",
+  "Comprueba caídas de la web, cambios en campañas o en el posicionamiento.": "Check for site outages, campaign changes or ranking changes.",
+  "Estas páginas ya las citan las IA: mantenlas actualizadas y con respuestas directas al principio.": "AI assistants already cite these pages: keep them up to date, with direct answers at the top.",
+  "Agradece el enlace o aprovecha la relación (colaboración, contenido conjunto).": "Say thanks for the link or build on the relationship (a collaboration, joint content).",
+  "Comprueba enlaces internos, posicionamiento y si siguen enlazadas desde el menú.": "Check internal links, rankings and whether they're still linked from the menu.",
+  "Prueba tu web en un móvil: velocidad, textos, botones pequeños y ventanas emergentes.": "Try your site on a phone: speed, text, small buttons and pop-ups.",
+  "Esos elementos parecen pulsables pero no responden, o responden lento. Arréglalos o cambia su aspecto.": "Those elements look clickable but don't respond, or respond slowly. Fix them or change how they look.",
+  "Abre Velocidad y errores para ver navegador, página y grabaciones de esas visitas.": "Open Speed and errors to see the browser, page and recordings of those visits.",
+  "Crea redirecciones o arregla los enlaces que llevan a esas rutas.": "Create redirects or fix the links that point to those paths.",
+  "Afecta a toda la web.": "It affects the whole site.",
+  "Reduce el peso de la imagen principal y el tiempo de respuesta del servidor.": "Reduce the size of the main image and the server's response time.",
+  "Hay JavaScript que bloquea las interacciones: reparte el trabajo o quita scripts.": "Some JavaScript is blocking interactions: split up the work or remove scripts.",
+  "Reserva espacio para imágenes, anuncios y fuentes para que no salte el contenido.": "Reserve space for images, ads and fonts so the content doesn't jump around.",
+  "LCP, INP y CLS dentro de lo que Google considera bueno.": "LCP, INP and CLS within what Google considers good.",
+  "O nadie convierte o la regla del objetivo no coincide con lo que pasa en la web.": "Either nobody converts or the goal's rule doesn't match what happens on the site.",
+  "Comprueba la regla en Objetivos (ruta exacta, nombre del evento).": "Check the rule in Goals (exact path, event name).",
+  "Invierte más en ese canal y simplifica el camino desde la página previa.": "Invest more in that channel and simplify the path from the previous page.",
+  "Publica y lanza campañas justo antes de esos momentos.": "Publish and launch campaigns just before those times.",
+  "Pon lo importante arriba, acorta la carga y añade un siguiente paso claro.": "Put what matters at the top, cut the load time and add a clear next step.",
+  "Enlaza desde ahí a tu objetivo (contacto, compra, suscripción).": "Link from there to your goal (contact, purchase, subscription).",
+  "Tienes una audiencia fiel; vale la pena cuidarla con novedades y correo.": "You have a loyal audience; it's worth looking after it with news and email.",
+  "Puede que el script ya no esté en la web (cambio de plantilla, caché, nueva versión).": "The script may no longer be on the site (template change, cache, new version).",
+  "Pulsa «Verificar instalación» en Ajustes.": "Press “Check installation” in Settings.",
+  "Sin periodo de comparación.": "No comparison period.",
+  "Bot de Telegram configurado (TELEGRAM_BOT_TOKEN).": "Telegram bot set up (TELEGRAM_BOT_TOKEN).",
+  "Sin TELEGRAM_BOT_TOKEN: conecta tu bot desde Ajustes del agente (guía BYTGON_GUIA_TELEGRAM_USUARIO.md) para recibir alertas en Telegram.": "No TELEGRAM_BOT_TOKEN: connect your bot from the agent's Settings (guide BYTGON_GUIA_TELEGRAM_USUARIO.md) to get alerts on Telegram.",
+  "Correo no configurado (RESEND_API_KEY).": "Email not set up (RESEND_API_KEY).",
+  "fallo al enviar": "failed to send",
+  "sin canal configurado (se guarda en el historial)": "no channel set up (saved in the history)",
+  "sin canal configurado": "no channel set up",
+  "Pon un correo de destino en Alertas.": "Set a destination email in Alerts.",
+  "Las visitas van muy por debajo de la media de este día de la semana. Comprueba que la web funciona, que el script sigue instalado y si se ha parado alguna campaña.": "Visits are well below the average for this weekday. Check that the site works, that the script is still installed and whether any campaign has stopped.",
+  "Sin novedades destacables.": "Nothing notable.",
+  "Máximo 500 webs.": "500 sites maximum.",
+  "Pon la URL de la web (por ejemplo https://miweb.com).": "Enter the site's URL (for example https://mysite.com).",
+  "lote inválido": "invalid batch",
+  "(clic de rabia)": "(rage click)",
+  "(clic sin respuesta)": "(dead click)",
+  "carpeta /var/www/html": "folder /var/www/html",
+  "Escribe la URL de tu web o la ruta de su carpeta.": "Type your site's URL or its folder path.",
+  "Esa dirección no parece válida.": "That address doesn't look valid.",
+  "Esta web no está servida por el nginx de este servidor: pega el fragmento en su HTML (o en su gestor: WordPress, Shopify, Webflow, Framer, Wix...).": "This site isn't served by this server's nginx: paste the snippet into its HTML (or into its CMS: WordPress, Shopify, Webflow, Framer, Wix...).",
+  "no se pudo leer": "couldn't be read",
+  "sin permiso de escritura": "no write permission",
+  "Bytgon no es root en este servidor: usa el ayudante con sudo o el comando.": "Bytgon isn't root on this server: use the sudo helper or the command.",
+  "Ningún bloque server de ese vhost sirve contenido (ni proxy_pass ni root): no hay dónde instalar.": "No server block in that vhost serves content (no proxy_pass or root): there's nowhere to install.",
+  "nginx -t falló: NO se ha tocado la web (vhost restaurado tal cual estaba).": "nginx -t failed: the site was NOT touched (vhost restored exactly as it was).",
+  "No se pudo recargar nginx: vhost restaurado.": "Couldn't reload nginx: vhost restored.",
+  "Bytgon no es root: usa el comando.": "Bytgon isn't root: use the command.",
+  "no se pudo leer el vhost": "couldn't read the vhost",
+  "nginx -t falló: vhost restaurado.": "nginx -t failed: vhost restored.",
+  "nginx -t falló: config anterior restaurada.": "nginx -t failed: previous config restored.",
+  "no legible": "not readable",
+  "La web responde": "The site responds",
+  "El script está en el HTML": "The script is in the HTML",
+  "clave correcta": "correct key",
+  "hay un script de Bytgon pero con OTRA clave": "there's a Bytgon script, but with ANOTHER key",
+  "no aparece": "not found",
+  "El script se descarga": "The script downloads",
+  "El colector responde": "The collector responds",
+  "Llegan datos": "Data is coming in",
+  "todavía ninguno": "none yet",
+  "La web no respondió a tiempo.": "The site didn't respond in time.",
+  "JSON no válido": "Invalid JSON",
+  "Pega este comando en la terminal del servidor (como root). Para que Bytgon lo haga solo en adelante, añade la línea sudoers del README.": "Paste this command into the server's terminal (as root). For Bytgon to do it on its own from now on, add the sudoers line from the README.",
+  "Falta la carpeta de la web.": "The site's folder is missing.",
+  "Solo para instalaciones por nginx.": "Only for nginx installations.",
+  "Sesión no encontrada": "Session not found",
+  "enlace no válido": "invalid link",
+  "Este enlace ya no está activo.": "This link is no longer active.",
+  "ticket caducado: vuelve a abrir el panel": "ticket expired: open the dashboard again",
+  "lun": "Mon",
+  "mar": "Tue",
+  "mié": "Wed",
+  "jue": "Thu",
+  "vie": "Fri",
+  "sáb": "Sat",
+  "dom": "Sun",
+  "outbound": "outbound",
+  "download": "download",
+  "newsletter": "newsletter",
+  "facebook": "facebook",
+  "instagram": "instagram",
+  "email": "email",
+  "/admin /wp-admin*": "/admin /wp-admin*",
+  "local@bytgon": "local@bytgon",
+  "(otras)": "(other)",
+  "(salida)": "(exit)",
+  ". Pulsa para ver el tiempo real.": ". Tap to see real time.",
+  "Isla de la Ascensión": "Ascension Island",
+  "Andorra": "Andorra",
+  "Emiratos Árabes Unidos": "United Arab Emirates",
+  "Afganistán": "Afghanistan",
+  "Antigua y Barbuda": "Antigua & Barbuda",
+  "Anguila": "Anguilla",
+  "Albania": "Albania",
+  "Armenia": "Armenia",
+  "Curazao": "Curaçao",
+  "Angola": "Angola",
+  "Antártida": "Antarctica",
+  "Argentina": "Argentina",
+  "Samoa Americana": "American Samoa",
+  "Austria": "Austria",
+  "Australia": "Australia",
+  "Aruba": "Aruba",
+  "Islas Aland": "Åland Islands",
+  "Azerbaiyán": "Azerbaijan",
+  "Bosnia y Herzegovina": "Bosnia & Herzegovina",
+  "Barbados": "Barbados",
+  "Bangladés": "Bangladesh",
+  "Bélgica": "Belgium",
+  "Burkina Faso": "Burkina Faso",
+  "Bulgaria": "Bulgaria",
+  "Baréin": "Bahrain",
+  "Burundi": "Burundi",
+  "Benín": "Benin",
+  "San Bartolomé": "St. Barthélemy",
+  "Bermudas": "Bermuda",
+  "Brunéi": "Brunei",
+  "Bolivia": "Bolivia",
+  "Caribe neerlandés": "Caribbean Netherlands",
+  "Brasil": "Brazil",
+  "Bahamas": "Bahamas",
+  "Bután": "Bhutan",
+  "Myanmar (Birmania)": "Myanmar (Burma)",
+  "Isla Bouvet": "Bouvet Island",
+  "Botsuana": "Botswana",
+  "Bielorrusia": "Belarus",
+  "Belice": "Belize",
+  "Canadá": "Canada",
+  "Islas Cocos": "Cocos (Keeling) Islands",
+  "República Democrática del Congo": "Congo - Kinshasa",
+  "República Centroafricana": "Central African Republic",
+  "Congo": "Congo - Brazzaville",
+  "Suiza": "Switzerland",
+  "Côte d’Ivoire": "Côte d’Ivoire",
+  "Islas Cook": "Cook Islands",
+  "Chile": "Chile",
+  "Camerún": "Cameroon",
+  "China": "China",
+  "Colombia": "Colombia",
+  "Isla Clipperton": "Clipperton Island",
+  "Sark": "Sark",
+  "Costa Rica": "Costa Rica",
+  "Serbia": "Serbia",
+  "Cuba": "Cuba",
+  "Cabo Verde": "Cape Verde",
+  "Isla de Navidad": "Christmas Island",
+  "Chipre": "Cyprus",
+  "Chequia": "Czechia",
+  "Alemania": "Germany",
+  "Diego García": "Diego Garcia",
+  "Yibuti": "Djibouti",
+  "Dinamarca": "Denmark",
+  "Dominica": "Dominica",
+  "República Dominicana": "Dominican Republic",
+  "Argelia": "Algeria",
+  "Ceuta y Melilla": "Ceuta & Melilla",
+  "Ecuador": "Ecuador",
+  "Estonia": "Estonia",
+  "Egipto": "Egypt",
+  "Sáhara Occidental": "Western Sahara",
+  "Eritrea": "Eritrea",
+  "España": "Spain",
+  "Etiopía": "Ethiopia",
+  "Unión Europea": "European Union",
+  "zona del euro": "Eurozone",
+  "Finlandia": "Finland",
+  "Fiyi": "Fiji",
+  "Islas Malvinas": "Falkland Islands",
+  "Micronesia": "Micronesia",
+  "Islas Feroe": "Faroe Islands",
+  "Francia": "France",
+  "Gabón": "Gabon",
+  "Reino Unido": "United Kingdom",
+  "Granada": "Grenada",
+  "Georgia": "Georgia",
+  "Guayana Francesa": "French Guiana",
+  "Guernesey": "Guernsey",
+  "Ghana": "Ghana",
+  "Gibraltar": "Gibraltar",
+  "Groenlandia": "Greenland",
+  "Gambia": "Gambia",
+  "Guinea": "Guinea",
+  "Guadalupe": "Guadeloupe",
+  "Guinea Ecuatorial": "Equatorial Guinea",
+  "Grecia": "Greece",
+  "Islas Georgia del Sur y Sandwich del Sur": "South Georgia & South Sandwich Islands",
+  "Guatemala": "Guatemala",
+  "Guam": "Guam",
+  "Guinea-Bisáu": "Guinea-Bissau",
+  "Guyana": "Guyana",
+  "RAE de Hong Kong (China)": "Hong Kong SAR China",
+  "Islas Heard y McDonald": "Heard & McDonald Islands",
+  "Honduras": "Honduras",
+  "Croacia": "Croatia",
+  "Haití": "Haiti",
+  "Hungría": "Hungary",
+  "Canarias": "Canary Islands",
+  "Indonesia": "Indonesia",
+  "Irlanda": "Ireland",
+  "Israel": "Israel",
+  "Isla de Man": "Isle of Man",
+  "India": "India",
+  "Territorio Británico del Océano Índico": "British Indian Ocean Territory",
+  "Irak": "Iraq",
+  "Irán": "Iran",
+  "Islandia": "Iceland",
+  "Italia": "Italy",
+  "Jersey": "Jersey",
+  "Jamaica": "Jamaica",
+  "Jordania": "Jordan",
+  "Japón": "Japan",
+  "Kenia": "Kenya",
+  "Kirguistán": "Kyrgyzstan",
+  "Camboya": "Cambodia",
+  "Kiribati": "Kiribati",
+  "Comoras": "Comoros",
+  "San Cristóbal y Nieves": "St. Kitts & Nevis",
+  "Corea del Norte": "North Korea",
+  "Corea del Sur": "South Korea",
+  "Kuwait": "Kuwait",
+  "Islas Caimán": "Cayman Islands",
+  "Kazajistán": "Kazakhstan",
+  "Laos": "Laos",
+  "Líbano": "Lebanon",
+  "Santa Lucía": "St. Lucia",
+  "Liechtenstein": "Liechtenstein",
+  "Sri Lanka": "Sri Lanka",
+  "Liberia": "Liberia",
+  "Lesoto": "Lesotho",
+  "Lituania": "Lithuania",
+  "Luxemburgo": "Luxembourg",
+  "Letonia": "Latvia",
+  "Libia": "Libya",
+  "Marruecos": "Morocco",
+  "Mónaco": "Monaco",
+  "Moldavia": "Moldova",
+  "Montenegro": "Montenegro",
+  "San Martín": "St. Martin",
+  "Madagascar": "Madagascar",
+  "Islas Marshall": "Marshall Islands",
+  "Macedonia del Norte": "North Macedonia",
+  "Mali": "Mali",
+  "Mongolia": "Mongolia",
+  "RAE de Macao (China)": "Macao SAR China",
+  "Islas Marianas del Norte": "Northern Mariana Islands",
+  "Martinica": "Martinique",
+  "Mauritania": "Mauritania",
+  "Montserrat": "Montserrat",
+  "Malta": "Malta",
+  "Mauricio": "Mauritius",
+  "Maldivas": "Maldives",
+  "Malaui": "Malawi",
+  "México": "Mexico",
+  "Malasia": "Malaysia",
+  "Mozambique": "Mozambique",
+  "Namibia": "Namibia",
+  "Nueva Caledonia": "New Caledonia",
+  "Níger": "Niger",
+  "Isla Norfolk": "Norfolk Island",
+  "Nigeria": "Nigeria",
+  "Vanuatu": "Vanuatu",
+  "Nicaragua": "Nicaragua",
+  "Países Bajos": "Netherlands",
+  "Noruega": "Norway",
+  "Nepal": "Nepal",
+  "Nauru": "Nauru",
+  "Niue": "Niue",
+  "Nueva Zelanda": "New Zealand",
+  "Omán": "Oman",
+  "Panamá": "Panama",
+  "Perú": "Peru",
+  "Polinesia Francesa": "French Polynesia",
+  "Papúa Nueva Guinea": "Papua New Guinea",
+  "Filipinas": "Philippines",
+  "Pakistán": "Pakistan",
+  "Polonia": "Poland",
+  "San Pedro y Miquelón": "St. Pierre & Miquelon",
+  "Islas Pitcairn": "Pitcairn Islands",
+  "Puerto Rico": "Puerto Rico",
+  "Territorios Palestinos": "Palestinian Territories",
+  "Portugal": "Portugal",
+  "Palaos": "Palau",
+  "Paraguay": "Paraguay",
+  "Catar": "Qatar",
+  "Territorios alejados de Oceanía": "Outlying Oceania",
+  "Reunión": "Réunion",
+  "Zimbabue": "Zimbabwe",
+  "Rumanía": "Romania",
+  "Rusia": "Russia",
+  "Ruanda": "Rwanda",
+  "Arabia Saudí": "Saudi Arabia",
+  "Islas Salomón": "Solomon Islands",
+  "Seychelles": "Seychelles",
+  "Sudán": "Sudan",
+  "Suecia": "Sweden",
+  "Singapur": "Singapore",
+  "Santa Elena": "St. Helena",
+  "Eslovenia": "Slovenia",
+  "Svalbard y Jan Mayen": "Svalbard & Jan Mayen",
+  "Eslovaquia": "Slovakia",
+  "Sierra Leona": "Sierra Leone",
+  "San Marino": "San Marino",
+  "Senegal": "Senegal",
+  "Somalia": "Somalia",
+  "Surinam": "Suriname",
+  "Sudán del Sur": "South Sudan",
+  "Santo Tomé y Príncipe": "São Tomé & Príncipe",
+  "El Salvador": "El Salvador",
+  "Sint Maarten": "Sint Maarten",
+  "Siria": "Syria",
+  "Esuatini": "Eswatini",
+  "Tristán de Acuña": "Tristan da Cunha",
+  "Islas Turcas y Caicos": "Turks & Caicos Islands",
+  "Chad": "Chad",
+  "Territorios Australes Franceses": "French Southern Territories",
+  "Togo": "Togo",
+  "Tailandia": "Thailand",
+  "Tayikistán": "Tajikistan",
+  "Tokelau": "Tokelau",
+  "Timor-Leste": "Timor-Leste",
+  "Turkmenistán": "Turkmenistan",
+  "Túnez": "Tunisia",
+  "Tonga": "Tonga",
+  "Turquía": "Türkiye",
+  "Trinidad y Tobago": "Trinidad & Tobago",
+  "Tuvalu": "Tuvalu",
+  "Taiwán": "Taiwan",
+  "Tanzania": "Tanzania",
+  "Ucrania": "Ukraine",
+  "Uganda": "Uganda",
+  "Islas menores alejadas de EE. UU.": "U.S. Outlying Islands",
+  "Naciones Unidas": "United Nations",
+  "Estados Unidos": "United States",
+  "Uruguay": "Uruguay",
+  "Uzbekistán": "Uzbekistan",
+  "Ciudad del Vaticano": "Vatican City",
+  "San Vicente y las Granadinas": "St. Vincent & Grenadines",
+  "Vietnam": "Vietnam",
+  "Venezuela": "Venezuela",
+  "Islas Vírgenes Británicas": "British Virgin Islands",
+  "Islas Vírgenes de EE. UU.": "U.S. Virgin Islands",
+  "Wallis y Futuna": "Wallis & Futuna",
+  "Samoa": "Samoa",
+  "Pseudoacentos": "Pseudo-Accents",
+  "Pseudobidi": "Pseudo-Bidi",
+  "Kosovo": "Kosovo",
+  "Yemen": "Yemen",
+  "Mayotte": "Mayotte",
+  "Sudáfrica": "South Africa",
+  "Zambia": "Zambia",
+  "Región desconocida": "Unknown Region",
+  "Europa": "Europe",
+  "América del Norte": "North America",
+  "América del Sur": "South America",
+  "Asia": "Asia",
+  "África": "Africa",
+  "Oceanía": "Oceania",
+  "Afar": "Afar",
+  "Abjasio": "Abkhazian",
+  "Afrikáans": "Afrikaans",
+  "Akan": "Akan",
+  "Amárico": "Amharic",
+  "Aragonés": "Aragonese",
+  "Árabe": "Arabic",
+  "Asamés": "Assamese",
+  "Avar": "Avaric",
+  "Aimara": "Aymara",
+  "Azerbaiyano": "Azerbaijani",
+  "Baskir": "Bashkir",
+  "Bielorruso": "Belarusian",
+  "Búlgaro": "Bulgarian",
+  "Bislama": "Bislama",
+  "Bambara": "Bambara",
+  "Bengalí": "Bangla",
+  "Tibetano": "Tibetan",
+  "Bretón": "Breton",
+  "Bosnio": "Bosnian",
+  "Catalán": "Catalan",
+  "Checheno": "Chechen",
+  "Chamorro": "Chamorro",
+  "Corso": "Corsican",
+  "Cree": "Cree",
+  "Checo": "Czech",
+  "Eslavo eclesiástico": "Church Slavic",
+  "Chuvasio": "Chuvash",
+  "Galés": "Welsh",
+  "Danés": "Danish",
+  "Alemán": "German",
+  "Divehi": "Divehi",
+  "Dzongkha": "Dzongkha",
+  "Ewé": "Ewe",
+  "Griego": "Greek",
+  "Inglés": "English",
+  "Esperanto": "Esperanto",
+  "Español": "Spanish",
+  "Estonio": "Estonian",
+  "Euskera": "Basque",
+  "Persa": "Persian",
+  "Fula": "Fula",
+  "Finés": "Finnish",
+  "Fiyiano": "Fijian",
+  "Feroés": "Faroese",
+  "Francés": "French",
+  "Frisón occidental": "Western Frisian",
+  "Irlandés": "Irish",
+  "Gaélico escocés": "Scottish Gaelic",
+  "Gallego": "Galician",
+  "Guaraní": "Guarani",
+  "Guyaratí": "Gujarati",
+  "Manés": "Manx",
+  "Hausa": "Hausa",
+  "Hebreo": "Hebrew",
+  "Hindi": "Hindi",
+  "Hiri motu": "Hiri Motu",
+  "Croata": "Croatian",
+  "Criollo haitiano": "Haitian Creole",
+  "Húngaro": "Hungarian",
+  "Armenio": "Armenian",
+  "Herero": "Herero",
+  "Interlingua": "Interlingua",
+  "Indonesio": "Indonesian",
+  "Interlingue": "Interlingue",
+  "Igbo": "Igbo",
+  "Yi de Sichuán": "Sichuan Yi",
+  "Inupiaq": "Inupiaq",
+  "Ido": "Ido",
+  "Islandés": "Icelandic",
+  "Italiano": "Italian",
+  "Inuktitut": "Inuktitut",
+  "Japonés": "Japanese",
+  "Javanés": "Javanese",
+  "Georgiano": "Georgian",
+  "Kongo": "Kongo",
+  "Kikuyu": "Kikuyu",
+  "Kuanyama": "Kuanyama",
+  "Kazajo": "Kazakh",
+  "Groenlandés": "Kalaallisut",
+  "Jemer": "Khmer",
+  "Canarés": "Kannada",
+  "Coreano": "Korean",
+  "Kanuri": "Kanuri",
+  "Cachemir": "Kashmiri",
+  "Kurdo": "Kurdish",
+  "Komi": "Komi",
+  "Córnico": "Cornish",
+  "Kirguís": "Kyrgyz",
+  "Latín": "Latin",
+  "Luxemburgués": "Luxembourgish",
+  "Ganda": "Ganda",
+  "Limburgués": "Limburgish",
+  "Lingala": "Lingala",
+  "Lao": "Lao",
+  "Lituano": "Lithuanian",
+  "Luba-katanga": "Luba-Katanga",
+  "Letón": "Latvian",
+  "Malgache": "Malagasy",
+  "Marshalés": "Marshallese",
+  "Maorí": "Māori",
+  "Macedonio": "Macedonian",
+  "Malayálam": "Malayalam",
+  "Mongol": "Mongolian",
+  "Maratí": "Marathi",
+  "Malayo": "Malay",
+  "Maltés": "Maltese",
+  "Birmano": "Burmese",
+  "Nauruano": "Nauru",
+  "Noruego bokmal": "Norwegian Bokmål",
+  "Ndebele septentrional": "North Ndebele",
+  "Nepalí": "Nepali",
+  "Ndonga": "Ndonga",
+  "Neerlandés": "Dutch",
+  "Noruego nynorsk": "Norwegian Nynorsk",
+  "Noruego": "Norwegian",
+  "Ndebele meridional": "South Ndebele",
+  "Navajo": "Navajo",
+  "Nyanja": "Nyanja",
+  "Occitano": "Occitan",
+  "Ojibwa": "Ojibwa",
+  "Oromo": "Oromo",
+  "Oriya": "Odia",
+  "Osético": "Ossetic",
+  "Punyabí": "Punjabi",
+  "Pali": "Pali",
+  "Polaco": "Polish",
+  "Pastún": "Pashto",
+  "Portugués": "Portuguese",
+  "Quechua": "Quechua",
+  "Romanche": "Romansh",
+  "Kirundi": "Rundi",
+  "Rumano": "Romanian",
+  "Ruso": "Russian",
+  "Kinyarwanda": "Kinyarwanda",
+  "Sánscrito": "Sanskrit",
+  "Sardo": "Sardinian",
+  "Sindi": "Sindhi",
+  "Sami septentrional": "Northern Sami",
+  "Sango": "Sango",
+  "Cingalés": "Sinhala",
+  "Eslovaco": "Slovak",
+  "Esloveno": "Slovenian",
+  "Samoano": "Samoan",
+  "Shona": "Shona",
+  "Somalí": "Somali",
+  "Albanés": "Albanian",
+  "Serbio": "Serbian",
+  "Suazi": "Swati",
+  "Sotho meridional": "Southern Sotho",
+  "Sundanés": "Sundanese",
+  "Sueco": "Swedish",
+  "Suajili": "Swahili",
+  "Tamil": "Tamil",
+  "Telugu": "Telugu",
+  "Tayiko": "Tajik",
+  "Tailandés": "Thai",
+  "Tigriña": "Tigrinya",
+  "Turcomano": "Turkmen",
+  "Filipino": "Filipino",
+  "Setsuana": "Tswana",
+  "Tongano": "Tongan",
+  "Turco": "Turkish",
+  "Tsonga": "Tsonga",
+  "Tártaro": "Tatar",
+  "Tahitiano": "Tahitian",
+  "Uigur": "Uyghur",
+  "Ucraniano": "Ukrainian",
+  "Urdu": "Urdu",
+  "Uzbeko": "Uzbek",
+  "Venda": "Venda",
+  "Vietnamita": "Vietnamese",
+  "Volapük": "Volapük",
+  "Valón": "Walloon",
+  "Wólof": "Wolof",
+  "Xhosa": "Xhosa",
+  "Yidis": "Yiddish",
+  "Yoruba": "Yoruba",
+  "Zhuang": "Zhuang",
+  "Chino": "Chinese",
+  "Zulú": "Zulu",
+  "ChatGPT": "ChatGPT",
+  "Perplexity": "Perplexity",
+  "Claude": "Claude",
+  "Copilot": "Copilot",
+  "Phind": "Phind",
+  "Mistral": "Mistral",
+  "DeepSeek": "DeepSeek",
+  "Grok": "Grok",
+  "Meta AI": "Meta AI",
+  "Poe": "Poe",
+  "HuggingChat": "HuggingChat",
+  "Kimi": "Kimi",
+  "Doubao": "Doubao",
+  "Qwen": "Qwen",
+  "Pi": "Pi",
+  "Felo": "Felo",
+  "Andi": "Andi",
+  "Komo": "Komo",
+  "Exa": "Exa",
+  "NotebookLM": "NotebookLM",
+  "Manus": "Manus",
+  "Genspark": "Genspark",
+  "Jasper": "Jasper",
+  "Writesonic": "Writesonic",
+  "Google AI Studio": "Google AI Studio",
+  "Google Ads": "Google Ads",
+  "Google Display": "Google Display",
+  "Meta Ads": "Meta Ads",
+  "Microsoft Ads": "Microsoft Ads",
+  "TikTok Ads": "TikTok Ads",
+  "X Ads": "X Ads",
+  "LinkedIn Ads": "LinkedIn Ads",
+  "Yandex Ads": "Yandex Ads",
+  "Snapchat Ads": "Snapchat Ads",
+  "Reddit Ads": "Reddit Ads",
+  "Pinterest Ads": "Pinterest Ads",
+  "Edge": "Edge",
+  "Opera": "Opera",
+  "Samsung Internet": "Samsung Internet",
+  "Yandex": "Yandex",
+  "UC Browser": "UC Browser",
+  "Vivaldi": "Vivaldi",
+  "Whale": "Whale",
+  "Mi Browser": "Mi Browser",
+  "Huawei Browser": "Huawei Browser",
+  "QQ Browser": "QQ Browser",
+  "Silk": "Silk",
+  "Arc": "Arc",
+  "Firefox": "Firefox",
+  "Internet Explorer": "Internet Explorer",
+  "Snapchat": "Snapchat",
+  "Pinterest": "Pinterest",
+  "Windows 8": "Windows 8",
+  "Windows 7": "Windows 7",
+  "Windows 10": "Windows 10",
+  "Windows 11": "Windows 11",
+  "Windows Phone": "Windows Phone",
+  "Tizen": "Tizen",
+  "Xbox": "Xbox",
+  "Nintendo": "Nintendo",
+  "Ubuntu": "Ubuntu",
+  "Fedora": "Fedora",
+  "Debian": "Debian",
+  "Bing": "Bing",
+  "Yahoo": "Yahoo",
+  "Baidu": "Baidu",
+  "Ecosia": "Ecosia",
+  "Qwant": "Qwant",
+  "Brave Search": "Brave Search",
+  "Startpage": "Startpage",
+  "Ask": "Ask",
+  "Naver": "Naver",
+  "Seznam": "Seznam",
+  "Kagi": "Kagi",
+  "Presearch": "Presearch",
+  "Sogou": "Sogou",
+  "Daum": "Daum",
+  "Swisscows": "Swisscows",
+  "Mojeek": "Mojeek",
+  "Lilo": "Lilo",
+  "X (Twitter)": "X (Twitter)",
+  "Reddit": "Reddit",
+  "Threads": "Threads",
+  "Tumblr": "Tumblr",
+  "Weibo": "Weibo",
+  "Discord": "Discord",
+  "Mastodon": "Mastodon",
+  "Bluesky": "Bluesky",
+  "Twitch": "Twitch",
+  "Quora": "Quora",
+  "Medium": "Medium",
+  "Substack": "Substack",
+  "Hacker News": "Hacker News",
+  "Product Hunt": "Product Hunt",
+  "Kakao": "Kakao",
+  "Vimeo": "Vimeo",
+  "Flickr": "Flickr",
+  "Meetup": "Meetup",
+  "Nextdoor": "Nextdoor",
+  "Lemmy": "Lemmy",
+  "WhatsApp": "WhatsApp",
+  "Telegram": "Telegram",
+  "DuckDuckGo": "DuckDuckGo",
+  "Brave": "Brave",
+  "Character.AI": "Character.AI",
+  "Bytgon AI": "Bytgon AI"
+ },
+ "p": [
+  [
+   "(lun|mar|mié|jue|vie|sáb|dom), (\\d{1,2} \\S+)",
+   "$t1, $t2"
+  ],
+  [
+   "(\\d{1,2} \\S+), (\\d{1,2}:\\d{2})",
+   "$t1, $2"
+  ],
+  [
+   "sem\\. (.+)",
+   "Week of $1"
+  ],
+  [
+   "(Hoy|Ayer|Últimos 7 días|Últimos 14 días|Últimos 30 días|Últimos 90 días|Esta semana|Semana pasada|Este mes|Mes pasado|Últimos 6 meses|Últimos 12 meses|Este año|Todo|.+? → .+?) · (.+?) → (.+?) · detalle limitado a los últimos 120 días",
+   "$t1 · $t2 → $t3 · details limited to the last 120 days"
+  ],
+  [
+   "(Hoy|Ayer|Últimos 7 días|Últimos 14 días|Últimos 30 días|Últimos 90 días|Esta semana|Semana pasada|Este mes|Mes pasado|Últimos 6 meses|Últimos 12 meses|Este año|Todo|.+? → .+?) · (.+?) · detalle limitado a los últimos 120 días",
+   "$t1 · $t2 · details limited to the last 120 days"
+  ],
+  [
+   "(Hoy|Ayer|Últimos 7 días|Últimos 14 días|Últimos 30 días|Últimos 90 días|Esta semana|Semana pasada|Este mes|Mes pasado|Últimos 6 meses|Últimos 12 meses|Este año|Todo|.+? → .+?) · (.+?) → (.+)",
+   "$t1 · $t2 → $t3"
+  ],
+  [
+   "(Hoy|Ayer|Últimos 7 días|Últimos 14 días|Últimos 30 días|Últimos 90 días|Esta semana|Semana pasada|Este mes|Mes pasado|Últimos 6 meses|Últimos 12 meses|Este año|Todo|.+? → .+?) · (.+)",
+   "$t1 · $t2"
+  ],
+  [
+   "De dónde viene la gente y qué hace cada fuente · (.+?) · agregados",
+   "Where people come from and what each source does · $t1 · aggregated"
+  ],
+  [
+   "De dónde viene la gente y qué hace cada fuente · (.+)",
+   "Where people come from and what each source does · $t1"
+  ],
+  [
+   "Qué páginas se ven, cuánto se leen y por dónde entra y sale la gente · (.+)",
+   "Which pages get viewed, how much they're read, and where people come in and leave · $t1"
+  ],
+  [
+   "Por dónde se mueven, qué pulsan y dónde se frustran · (.+)",
+   "How people move around, what they click and where they get frustrated · $t1"
+  ],
+  [
+   "Objetivos, embudos y a quién atribuir cada conversión · (.+)",
+   "Goals, funnels and which channel gets credit for each conversion · $t1"
+  ],
+  [
+   "Cómo de rápida la ven los visitantes \\(Web Vitals de Google\\) y qué se rompe · (.+)",
+   "How fast visitors find your site (Google's Web Vitals) and what breaks · $t1"
+  ],
+  [
+   "Quién te visita: de dónde, con qué y cuándo · (.+)",
+   "Who visits you: from where, on what and when · $t1"
+  ],
+  [
+   "(.+?) visitas en (.+?) · pulsa una para ver qué hizo paso a paso y su grabación",
+   "$1 visits in $t2 · tap one to see what they did step by step, and the recording"
+  ],
+  [
+   "Todas tus webs en el mismo periodo \\((.+)\\)",
+   "All your sites over the same period ($t1)"
+  ],
+  [
+   "(.+) · ([^·]+) · Bytgon Analytics",
+   "$1 · $t2 · Bytgon Analytics"
+  ],
+  [
+   "([^·]+) · Bytgon Analytics",
+   "$t1 · Bytgon Analytics"
+  ],
+  [
+   "Explícame con detalle por qué ha cambiado la métrica «(.+?)» en este periodo respecto al anterior, qué fuentes, páginas y dispositivos explican la diferencia, y qué debería hacer\\.",
+   "Explain in detail why the “$1” metric changed in this period compared with the previous one, which sources, pages and devices explain the difference, and what I should do."
+  ],
+  [
+   "No se pudo mostrar: (.+)",
+   "Couldn't show it: $t1"
+  ],
+  [
+   "No se pudieron cargar tus webs: (.+)",
+   "Couldn't load your sites: $t1"
+  ],
+  [
+   "No se pudo cargar esta vista: (.+)",
+   "Couldn't load this view: $t1"
+  ],
+  [
+   "No se pudo enviar: (.+)",
+   "Couldn't send it: $t1"
+  ],
+  [
+   "Web añadida, pero no se pudo instalar sola: (.+)",
+   "Site added, but it couldn't install itself: $t1"
+  ],
+  [
+   "No se pudo: (.+)",
+   "It didn't work: $t1"
+  ],
+  [
+   "No pude responder desde aquí \\((.+)\\)\\.",
+   "I couldn't answer from here ($t1)."
+  ],
+  [
+   "Acción desconocida: (.+)",
+   "Unknown action: $1"
+  ],
+  [
+   "Esa web ya está añadida: (.+)",
+   "That site has already been added: $1"
+  ],
+  [
+   "No existe esa ruta en este servidor: (.+)",
+   "That path doesn't exist on this server: $1"
+  ],
+  [
+   "No se encontró el vhost de nginx de esta web en (.+?)\\.",
+   "Couldn't find this site's nginx vhost in $1."
+  ],
+  [
+   "No se pudo leer el vhost: (.+)",
+   "Couldn't read the vhost: $1"
+  ],
+  [
+   "No se pudo escribir la config de nginx: (.+)",
+   "Couldn't write the nginx config: $1"
+  ],
+  [
+   "No se pudo escribir el vhost: (.+)",
+   "Couldn't write the vhost: $1"
+  ],
+  [
+   "último dato (.+)",
+   "last data $t1"
+  ],
+  [
+   "· (\\d[\\d.,]*) ahora",
+   "· $1 now"
+  ],
+  [
+   "(\\d+) en (.+?) ahora · (\\d+) en todas tus webs\\. Pulsa para ver el tiempo real\\.",
+   "$1 on $2 now · $3 across all your sites. Tap to see real time."
+  ],
+  [
+   "(\\d+) en (.+?) ahora\\. Pulsa para ver el tiempo real\\.",
+   "$1 on $2 now. Tap to see real time."
+  ],
+  [
+   "· (\\d+) en todas tus webs\\. Pulsa para ver el tiempo real\\.",
+   "· $1 across all your sites. Tap to see real time."
+  ],
+  [
+   "Conversión: (.+?) en (.+)",
+   "Conversion: $1 on $2"
+  ],
+  [
+   "Conversión: (.+)",
+   "Conversion: $1"
+  ],
+  [
+   "Clic: (.+)",
+   "Click: $1"
+  ],
+  [
+   "Lo que pasa en (.+?) ahora mismo \\(últimos 5 minutos\\)\\. Se actualiza solo\\.",
+   "What's happening on $1 right now (last 5 minutes). Updates on its own."
+  ],
+  [
+   "Segmento: (.+)",
+   "Segment: $1"
+  ],
+  [
+   "(Página|Página de entrada|Página de salida|Canal|Fuente|Referente|País|Dispositivo|Navegador|Sistema|Idioma|Pantalla|Campaña|Evento|Objetivo|Tipo de visitante|Hora|Día|Continente|Interés|Búsqueda|Con grabación|Convirtieron|Con errores|Con fricción|Nuevos|Recurrentes): (.+)",
+   "$t1: $2"
+  ],
+  [
+   "(\\d[\\d.,]*) de (\\d[\\d.,]*)",
+   "$1 of $2"
+  ],
+  [
+   "(\\d+)–(\\d+) de (.+)",
+   "$1–$2 of $3"
+  ],
+  [
+   "Ver todo \\((\\d[\\d.,]*)\\)",
+   "See all ($1)"
+  ],
+  [
+   "Ver los (\\d+) hallazgos",
+   "See all $1 insights"
+  ],
+  [
+   "periodo anterior: (.+)",
+   "previous period: $1"
+  ],
+  [
+   "(.+?) salen de la web desde aquí",
+   "$1 leave the site from here"
+  ],
+  [
+   "(.+?) entran directamente aquí",
+   "$1 land directly here"
+  ],
+  [
+   "(.+?) clics · (.+?) de rabia · (.+?) sin respuesta",
+   "$1 clicks · $2 rage · $3 dead"
+  ],
+  [
+   "(.+?) mediciones · (.+?) buenas",
+   "$1 measurements · $2 good"
+  ],
+  [
+   "1 error",
+   "1 error"
+  ],
+  [
+   "(\\d+) errores",
+   "$1 errors"
+  ],
+  [
+   "(.+?) · (Móvil|Tablet|Ordenador|Televisor) · (.+?) · (.+?) · 1 pág\\.",
+   "$t1 · $t2 · $3 · $t4 · 1 page"
+  ],
+  [
+   "(.+?) · (Móvil|Tablet|Ordenador|Televisor) · (.+?) · (.+?) · (\\d+) pág\\.",
+   "$t1 · $t2 · $3 · $t4 · $5 pages"
+  ],
+  [
+   "(.+?) · (Móvil|Tablet|Ordenador|Televisor) · (.+?) · (.+)",
+   "$t1 · $t2 · $3 · $t4"
+  ],
+  [
+   "(.+?) · (Móvil|Tablet|Ordenador|Televisor) · (.*)",
+   "$t1 · $t2 · $t3"
+  ],
+  [
+   "(Móvil|Tablet|Ordenador|Televisor) · (.+?) · (.+)",
+   "$t1 · $2 · $t3"
+  ],
+  [
+   "1 pág\\. · (.+) atención",
+   "1 page · $1 engaged"
+  ],
+  [
+   "(\\d+) pág\\. · (.+) atención",
+   "$1 pages · $2 engaged"
+  ],
+  [
+   "Visita del (.+?) · (.+?) · (Móvil|Tablet|Ordenador|Televisor)",
+   "Visit on $t1 · $t2 · $t3"
+  ],
+  [
+   "interés (alto|medio|bajo) \\((\\d+)\\)",
+   "interest: $t1 ($2)"
+  ],
+  [
+   "visita nº (\\d+)",
+   "visit #$1"
+  ],
+  [
+   "(.+?) \\((directo|buscador|red social|asistente de IA|correo|anuncio|campaña|otra web|interno)\\)(.*)",
+   "$1 ($t2)$3"
+  ],
+  [
+   "(.+?) \\(ventana (.+?)\\)",
+   "$1 (window $2)"
+  ],
+  [
+   "(.+?) \\(atención real (.+?)\\)",
+   "$1 (actual engaged time $2)"
+  ],
+  [
+   "1 visitas · primera el (.+?) desde (.+)",
+   "1 visit · first on $1 from $t2"
+  ],
+  [
+   "(.+?) visitas · primera el (.+?) desde (.+)",
+   "$1 visits · first on $2 from $t3"
+  ],
+  [
+   "(.+?) · (.+?) · (.+?) · 1 páginas",
+   "$t1 · $2 · $3 · 1 page"
+  ],
+  [
+   "(.+?) · (.+?) · (.+?) · (\\d+) páginas",
+   "$t1 · $2 · $3 · $4 pages"
+  ],
+  [
+   "Mapa de calor · (.+)",
+   "Heatmap · $1"
+  ],
+  [
+   "Fondo: la página tal como la vio un visitante \\((.+?)\\) · (.+?) clics",
+   "Background: the page as a visitor saw it ($t1) · $2 clicks"
+  ],
+  [
+   "Fondo: copia estática de la página \\(aún sin instantánea grabada\\) · (.+?) clics",
+   "Background: a static copy of the page (no snapshot recorded yet) · $1 clicks"
+  ],
+  [
+   "(.+?) vistas medidas",
+   "$1 views measured"
+  ],
+  [
+   "(.+?) grabaciones · (.+?) posiciones",
+   "$1 recordings · $2 positions"
+  ],
+  [
+   "(.+?) en (.+?) frente a (.+?) en el periodo anterior \\((.+?) → (.+?)\\)\\.",
+   "$1 in $t2 vs. $3 in the previous period ($4 → $5)."
+  ],
+  [
+   "(.+) \\(nuevo\\)",
+   "$1 (new)"
+  ],
+  [
+   "(.+) \\(desaparece\\)",
+   "$1 (gone)"
+  ],
+  [
+   "\\(salió en (.+)\\)",
+   "(exited at $1)"
+  ],
+  [
+   "Correo listo \\((.+?)\\)\\.",
+   "Email ready ($1)."
+  ],
+  [
+   "(\\d+) aviso\\(s\\) disparado\\(s\\)",
+   "$1 alert(s) triggered"
+  ],
+  [
+   "Pico de visitas ahora: (.+?) en la última hora \\(lo normal son (.+?)\\)",
+   "Traffic spike now: $1 in the last hour (usually $2)"
+  ],
+  [
+   "Llegan desde (.+?)\\. Entran por (.+?)\\.",
+   "They're coming from $1, landing on $2."
+  ],
+  [
+   "Hoy llevas (.+?) visitas; lo normal a esta hora son (.+)",
+   "You have $1 visits so far today; by this time it's usually $2"
+  ],
+  [
+   "Error JavaScript nuevo en tu web \\((.+)\\)",
+   "New JavaScript error on your site ($1)"
+  ],
+  [
+   "Racha de errores: (.+?) en la última hora",
+   "Error burst: $1 in the last hour"
+  ],
+  [
+   "Hoy tu web ha ido lenta: (.+)",
+   "Your site was slow today: $1"
+  ],
+  [
+   "No llegan datos desde hace (.+)",
+   "No data for $1"
+  ],
+  [
+   "No llegan datos desde (.+)",
+   "No data since $1"
+  ],
+  [
+   "Esta web solía recibir unas (.+?) visitas al día\\. Puede que el script ya no esté \\(cambio de plantilla, caché, despliegue nuevo\\) o que la web esté caída\\. Verifica la instalación\\.",
+   "This site used to get about $1 visits a day. The script may be gone (template change, cache, new deployment) or the site may be down. Check the installation."
+  ],
+  [
+   "1 conversión en los últimos minutos",
+   "1 conversion in the last few minutes"
+  ],
+  [
+   "(\\d+) conversiones en los últimos minutos",
+   "$1 conversions in the last few minutes"
+  ],
+  [
+   "Prueba de alertas de (.+)",
+   "Alert test from $1"
+  ],
+  [
+   "Si lees esto, las alertas de Bytgon Analytics llegan bien por (.+?)\\.",
+   "If you're reading this, Bytgon Analytics alerts are reaching you fine via $1."
+  ],
+  [
+   "(.+?) visitas hoy · (.+?) ahora · último dato (.+?) · (.+?) eventos en total",
+   "$1 visits today · $2 now · last data $t3 · $4 events in total"
+  ],
+  [
+   "aplicación \\((.+?)\\) · ya tiene un script de Bytgon",
+   "app ($1) · already has a Bytgon script"
+  ],
+  [
+   "web estática \\((.+?)\\) · ya tiene un script de Bytgon",
+   "static site ($1) · already has a Bytgon script"
+  ],
+  [
+   "aplicación \\((.+)\\)",
+   "app ($1)"
+  ],
+  [
+   "web estática \\((.+)\\)",
+   "static site ($1)"
+  ],
+  [
+   "Instalado en (.+?): ya está midiendo",
+   "Installed on $1: it's already tracking"
+  ],
+  [
+   "Instalación · (.+)",
+   "Installation · $1"
+  ],
+  [
+   "Instalar ahora en (.+)",
+   "Install now on $1"
+  ],
+  [
+   "vhost: (.+)",
+   "vhost: $1"
+  ],
+  [
+   "Origen del script: (.+)",
+   "Script origin: $1"
+  ],
+  [
+   "Eventos propios desde tu web: (.+?) · bytgon\\('identify', 'id', \\{ plan: 'pro' \\}\\) · bytgon\\('consent', 'granted'\\|'denied'\\) · data-bytgon-event=\"nombre\" en cualquier botón\\.",
+   "Custom events from your site: $1 · bytgon('identify', 'id', { plan: 'pro' }) · bytgon('consent', 'granted'|'denied') · data-bytgon-event=\"name\" on any button."
+  ],
+  [
+   "Edita los \\.html de (.+?) con marcadores y copia de seguridad\\. Preferimos nginx porque no toca nada\\.",
+   "Edits the .html files in $1, with markers and a backup. We prefer nginx because it doesn't touch anything."
+  ],
+  [
+   "La web sirve una versión antigua del script \\(v(.+?)\\)\\. Pulsa «Actualizar» o reinstala para pasar a la v3 \\(grabaciones fieles, más datos\\)\\.",
+   "The site is serving an old version of the script (v$1). Press “Update” or reinstall to move to v3 (faithful recordings, more data)."
+  ],
+  [
+   "Hecho: (.+?) archivos cambiados, (.+?) ya lo tenían \\(simulación\\)",
+   "Done: $1 files changed, $2 already had it (simulation)"
+  ],
+  [
+   "Hecho: (.+?) archivos cambiados, (.+?) ya lo tenían",
+   "Done: $1 files changed, $2 already had it"
+  ],
+  [
+   "Hecho\\. Copia del vhost: (.+)",
+   "Done. vhost backup: $1"
+  ],
+  [
+   "Valor \\((.+?)\\)",
+   "Value ($1)"
+  ],
+  [
+   "Paso (\\d+)",
+   "Step $1"
+  ],
+  [
+   "(.+?) · (\\d+) días",
+   "$1 · $2 days"
+  ],
+  [
+   "(.+?) · queda poco: las grabaciones nuevas se pausan hasta liberar espacio",
+   "$1 · running low: new recordings are paused until space is freed"
+  ],
+  [
+   "(\\d[\\d.,]*) elementos antiguos eliminados",
+   "$1 old items deleted"
+  ],
+  [
+   "Base de países instalada \\((.+?) rangos IPv4, (.+?) IPv6, licencia CC0\\)\\. La IP solo se usa en memoria; nunca se guarda\\.",
+   "Country database installed ($1 IPv4 ranges, $2 IPv6, CC0 license). The IP is only used in memory; it's never stored."
+  ],
+  [
+   "Base instalada: (.+?) rangos",
+   "Database installed: $1 ranges"
+  ],
+  [
+   "Demo lista: (.+?) visitas",
+   "Demo ready: $1 visits"
+  ],
+  [
+   "(\\d+) eliminadas",
+   "$1 deleted"
+  ],
+  [
+   "1 tipos de error en el periodo",
+   "1 error type in this period"
+  ],
+  [
+   "(\\d[\\d.,]*) tipos de error en el periodo",
+   "$1 error types in this period"
+  ],
+  [
+   "1 tipos de error",
+   "1 error type"
+  ],
+  [
+   "(\\d[\\d.,]*) tipos de error",
+   "$1 error types"
+  ],
+  [
+   "(.+?) visitas a páginas inexistentes \\(404\\)",
+   "$1 visits to pages that don't exist (404)"
+  ],
+  [
+   "(.+?) visitantes conocidos en total · (.+?) activos en 30 días · (.+?) han vuelto alguna vez\\.",
+   "$1 known visitors in total · $2 active in the last 30 days · $3 have come back at least once."
+  ],
+  [
+   "(.+?) visitas \\((.+?)\\) llegan desde IA",
+   "$1 visits ($2) come from AI assistants"
+  ],
+  [
+   "Desde (.+?) · pulsa una página para seguir desde ella",
+   "From $1 · tap a page to continue from there"
+  ],
+  [
+   "(.+?) clics medidos",
+   "$1 clicks measured"
+  ],
+  [
+   "(.+?) clics de rabia · (.+?) sin respuesta",
+   "$1 rage clicks · $2 dead clicks"
+  ],
+  [
+   "(.+?) de las visitas · (.+?) personas",
+   "$1 of visits · $2 people"
+  ],
+  [
+   "(.+?) · tardan (.+?) de media",
+   "$1 · they take $2 on average"
+  ],
+  [
+   "tardan (.+?) de media",
+   "they take $1 on average"
+  ],
+  [
+   "Embudo: (.+)",
+   "Funnel: $1"
+  ],
+  [
+   "(.+?) entran · (.+?) completan \\((.+?)\\)",
+   "$1 enter · $2 complete ($3)"
+  ],
+  [
+   "Carga completa p75: (.+?) · DOM listo: (.+)",
+   "Full load p75: $1 · DOM ready: $2"
+  ],
+  [
+   "de (.+?) a (.+?) · (.+?) día\\(s\\)",
+   "from $1 to $2 · $3 day(s)"
+  ],
+  [
+   "Hora local de tu web \\((.+)\\)",
+   "Your site's local time ($1)"
+  ],
+  [
+   "(.+) \\(en curso\\)",
+   "$1 (in progress)"
+  ],
+  [
+   "Cohorte (.+?) · periodo (\\d+)",
+   "Cohort $1 · period $2"
+  ],
+  [
+   "(.+?) se van \\((.+?)\\) · van a (.+)",
+   "$1 leave ($2) · they go to $3"
+  ],
+  [
+   "(.+?) se van \\((.+?)\\)",
+   "$1 leave ($2)"
+  ],
+  [
+   "Página (\\d+)",
+   "Page $1"
+  ],
+  [
+   "(\\d+) ?% llegan hasta aquí",
+   "$1% reach this point"
+  ],
+  [
+   "(\\d+) ?% ven el final",
+   "$1% see the end"
+  ],
+  [
+   "mediana (.+)",
+   "median $1"
+  ],
+  [
+   "No hay sesiones registradas entre (.+?) y (.+?)\\.",
+   "No sessions recorded between $1 and $2."
+  ],
+  [
+   "Las visitas suben un (.+?) ?% \\((.+?) frente a (.+?)\\)",
+   "Visits are up $1% ($2 vs. $3)"
+  ],
+  [
+   "Las visitas bajan un (.+?) ?% \\((.+?) frente a (.+?)\\)",
+   "Visits are down $1% ($2 vs. $3)"
+  ],
+  [
+   "Lo que más explica el cambio: (.+)\\.",
+   "What explains the change most: $1."
+  ],
+  [
+   "Pico el (.+?): (.+?) visitas \\(lo normal ese día son (.+?)\\)",
+   "Spike on $1: $2 visits (usual for that day: $3)"
+  ],
+  [
+   "Llegaron sobre todo desde (.+?), entrando por (.+?)\\.",
+   "They came mostly from $1, landing on $2."
+  ],
+  [
+   "Bajón el (.+?): (.+?) visitas \\(lo normal son (.+?)\\)",
+   "Drop on $1: $2 visits (usually $3)"
+  ],
+  [
+   "(.+?) visitas llegan desde asistentes de IA \\((.+?) ?%\\)",
+   "$1 visits come from AI assistants ($2%)"
+  ],
+  [
+   "(.+?)\\. Páginas citadas: (.+?)\\. Antes: (.+?)\\.",
+   "$1. Pages cited: $2. Before: $3."
+  ],
+  [
+   "(.+?)\\. Páginas citadas: (.+?)\\.",
+   "$1. Pages cited: $2."
+  ],
+  [
+   "Webs nuevas que te enlazan: (.+)",
+   "New sites linking to you: $1"
+  ],
+  [
+   "Páginas que más crecen: (.+)",
+   "Fastest-growing pages: $1"
+  ],
+  [
+   "Páginas que pierden visitas: (.+)",
+   "Pages losing visits: $1"
+  ],
+  [
+   "En móvil rebota el (.+?) ?% frente al (.+?) ?% en ordenador",
+   "On mobile, $1% bounce vs. $2% on desktop"
+  ],
+  [
+   "Los visitantes con móvil se van mucho antes \\(atención media (.+?) s frente a (.+?) s\\)\\.",
+   "Mobile visitors leave much sooner (avg. engaged time $1 s vs. $2 s)."
+  ],
+  [
+   "(.+?) clics de rabia y (.+?) clics sin respuesta",
+   "$1 rage clicks and $2 dead clicks"
+  ],
+  [
+   "Dónde: (.+)",
+   "Where: $1"
+  ],
+  [
+   "(.+?) errores JavaScript en (.+?) visitas \\((.+?) ?%\\)",
+   "$1 JavaScript errors in $2 visits ($3%)"
+  ],
+  [
+   "El más frecuente: «(.+)» \\((.+?) veces, en (.+?)\\)\\.",
+   "The most frequent: “$1” ($2 times, on $3)."
+  ],
+  [
+   "(.+?) visitas a páginas que no existen \\(404\\)",
+   "$1 visits to pages that don't exist (404)"
+  ],
+  [
+   "Web lenta para Google: (.+)",
+   "Slow by Google's standards: $1"
+  ],
+  [
+   "Páginas peores: (.+)\\.",
+   "Worst pages: $1."
+  ],
+  [
+   "Velocidad excelente: (.+?) ?% de cargas rápidas",
+   "Excellent speed: $1% fast loads"
+  ],
+  [
+   "Ningún «(.+)» en (.+?) visitas",
+   "No “$1” in $2 visits"
+  ],
+  [
+   "(.+?) × «(.+)» \\((.+?) ?% de las visitas\\)(.*)",
+   "$1 × “$2” ($3% of visits)$4"
+  ],
+  [
+   "Convierte mejor el canal (.+?) \\((.+?) ?%\\), sobre todo (.+?)\\. Página previa: (.+?)\\. Tiempo medio hasta convertir: (.+?)\\.",
+   "The best-converting channel is $t1 ($2%), especially $3. Previous page: $4. Avg. time to convert: $5."
+  ],
+  [
+   "Convierte mejor el canal (.+?) \\((.+?) ?%\\)\\. Página previa: (.+?)\\. Tiempo medio hasta convertir: (.+?)\\.",
+   "The best-converting channel is $t1 ($2%). Previous page: $3. Avg. time to convert: $4."
+  ],
+  [
+   "Las conversiones suben un (.+?) ?%",
+   "Conversions are up $1%"
+  ],
+  [
+   "Las conversiones bajan un (.+?) ?%",
+   "Conversions are down $1%"
+  ],
+  [
+   "Tu web se visita más los (.+?) sobre las (.+)",
+   "Your site gets the most visits on $t1 around $2"
+  ],
+  [
+   "(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo): (.+?) visitas · (.+?): (.+?) visitas\\. La hora que mejor convierte: (.+?) \\((.+?) ?%\\)\\.",
+   "$t1: $2 visits · $3: $4 visits. Best-converting hour: $5 ($6%)."
+  ],
+  [
+   "(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo): (.+?) visitas · (.+?): (.+?) visitas\\.",
+   "$t1: $2 visits · $3: $4 visits."
+  ],
+  [
+   "Páginas donde la gente se va enseguida: (.+)",
+   "Pages people leave right away: $1"
+  ],
+  [
+   "Contenido que engancha: (.+)",
+   "Engaging content: $1"
+  ],
+  [
+   "(.+?) ?% de las visitas son de personas que vuelven",
+   "$1% of visits come from returning visitors"
+  ],
+  [
+   "([^·]+?): ([\\d.]+) s de atención, ([\\d.]+) ?% sale",
+   "$1: $2 s engaged, $3% leave"
+  ],
+  [
+   "([^·]+?): ([\\d.]+) s y ([\\d.]+) ?% de scroll",
+   "$1: $2 s and $3% scrolled"
+  ],
+  [
+   "(\\d+) h (\\d+) min",
+   "$1 h $2 min"
+  ],
+  [
+   "(\\d+) min (\\d+) s",
+   "$1 min $2 s"
+  ],
+  [
+   "(\\d+) min",
+   "$1 min"
+  ],
+  [
+   "(\\d[\\d.,]*) ms",
+   "$1 ms"
+  ],
+  [
+   "(\\d[\\d.,]*) (KB|MB|GB)",
+   "$1 $2"
+  ],
+  [
+   "Eliminar (.+)",
+   "Delete $1"
+  ],
+  [
+   "(.+?) · none: (sin canal configurado(?: \\(se guarda en el historial\\))?)",
+   "$1 · none: $t2"
+  ],
+  [
+   "(.+?) · (email|telegram): (ok(?: → \\S+)?|error: .+?) · (email|telegram): (ok(?: → \\S+)?|error: .+)",
+   "$1 · $2: $t3 · $4: $t5"
+  ],
+  [
+   "(.+?) · (email|telegram): (ok(?: → \\S+)?|error: .+)",
+   "$1 · $2: $t3"
+  ],
+  [
+   "error: (.+)",
+   "error: $t1"
+  ],
+  [
+   "([^:\\s][^:]*): (\\d+) visitas ayer",
+   "$1: $2 visits yesterday"
+  ],
+  [
+   "«(.+?)» · 1 veces · (.+)",
+   "“$1” · once · $2"
+  ],
+  [
+   "«(.+?)» · (\\d+) veces · (.+)",
+   "“$1” · $2 times · $3"
+  ],
+  [
+   "HTTP (\\d+) al descargar ipv([46])",
+   "HTTP $1 while downloading the IPv$2 list"
+  ],
+  [
+   "(\\d{1,2}:\\d{2}(?:\\s?[AP]M)?)",
+   "$1"
+  ],
+  [
+   "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{1,2})",
+   "$1 $2"
+  ],
+  [
+   "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{1,2}), (\\d{2,4})",
+   "$1 $2, $3"
+  ],
+  [
+   "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{4})",
+   "$1 $2"
+  ],
+  [
+   "(Mon|Tue|Wed|Thu|Fri|Sat|Sun), (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{1,2})",
+   "$1, $2 $3"
+  ],
+  [
+   "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{1,2}), (\\d{1,2}:\\d{2}(?:\\s?[AP]M)?)",
+   "$1 $2, $3"
+  ],
+  [
+   "(/\\S*(?: → /\\S*)+)",
+   "$1"
+  ],
+  [
+   "(/\\S*) \\((\\d[\\d.,]*)\\)",
+   "$1 ($2)"
+  ],
+  [
+   "([A-Z][a-z]+(?:/[A-Za-z_]+)+)",
+   "$1"
+  ],
+  [
+   "([a-z]{2}(?:-[A-Z]{2})?)",
+   "$1"
+  ],
+  [
+   "([A-Z][\\w.]*(?: [A-Z][\\w.]*)* \\d+(?:\\.\\d+)*) · (macOS|Windows|iOS|iPadOS|Android|Linux|ChromeOS|Chrome OS)",
+   "$1 · $2"
+  ],
+  [
+   "((?:[A-Z][\\w.]*(?: [A-Z][\\w.]*)* \\d+ \\(\\d+\\))(?:, [A-Z][\\w.]*(?: [A-Z][\\w.]*)* \\d+ \\(\\d+\\))*)",
+   "$1"
+  ],
+  [
+   "([A-Z][A-Za-z]*Error: .+) \\((\\d+)\\)",
+   "$1 ($2)"
+  ],
+  [
+   "([A-Z][A-Za-z]*Error: .+)",
+   "$1"
+  ],
+  [
+   "(event|form|path|click|outbound|download|scroll|duration|pages) · (.+)",
+   "$1 · $2"
+  ],
+  [
+   "(event|form|path|click|outbound|download):(.+)",
+   "$1:$2"
+  ],
+  [
+   "([^\\s/]+) / ([^\\s/]+) / ([^\\s/]+)",
+   "$1 / $2 / $3"
+  ],
+  [
+   "([a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}/\\S*)",
+   "$1"
+  ],
+  [
+   "\\(otras\\) · (\\d[\\d.,]*)",
+   "(other) · $1"
+  ],
+  [
+   "\\(salida\\) · (\\d[\\d.,]*)",
+   "(exit) · $1"
+  ],
+  [
+   "(Directo|Buscadores|Redes sociales|Asistentes de IA|Correo|Anuncios|Campañas|Otras webs|Interno|Otro|Móvil|Ordenador|Tablet|Televisor|Nuevo|Nuevos|Recurrente|Recurrentes|Desconocido) (\\d[\\d.,]*)",
+   "$t1 $2"
+  ],
+  [
+   "(/\\S*) ([+\\-−]\\d[\\d.,]*)",
+   "$1 $2"
+  ],
+  [
+   "([^/].*?) ([+\\-−]\\d[\\d.,]*)",
+   "$t1 $2"
+  ],
+  [
+   "(.+?), (.+)",
+   "$T1, $T2"
+  ],
+  [
+   "(/\\S* \\(\\d+\\)(?:, /\\S* \\(\\d+\\))+)",
+   "$1"
+  ]
+ ]
+}

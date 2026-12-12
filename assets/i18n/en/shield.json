@@ -1,0 +1,534 @@
+{
+ "_": {
+  "area": "shield",
+  "v": 255,
+  "nota": "Escudo Bytgon (/shield.html, en línea) + mensajes de api/shield.js, lib/shield-core.js, lib/shield-gate.js. Lleva también las frases de assets/shield.js (salen en el CHAT del panel cuando la protección del chat está instalada). T3 (labs de sistema).",
+  "no": [
+   ".code",
+   "#kitCodes",
+   "#auditTable tbody",
+   "#devTable tbody td:first-child",
+   "#vaultTable tbody td:first-child b",
+   "#vaultTable tbody td:nth-child(3)",
+   "#vaultTable tbody td:nth-child(4)",
+   "#who"
+  ],
+  "si": [
+   "#devTable .pill"
+  ]
+ },
+ "t": {
+  "🛡️ Confirma tu identidad (se abrirá el login de Google)…": "🛡️ Confirm your identity (Google sign-in will open)…",
+  "Confirmación cancelada": "Confirmation canceled",
+  "no se pudo enviar el código": "couldn't send the code",
+  "Sin código, sin cambios": "No code, no changes",
+  "· EN PAUSA": "· PAUSED",
+  "LIBRE": "OPEN",
+  "AVISO": "WARN",
+  "PROTEGIDO": "PROTECTED",
+  "BLINDADO": "ARMORED",
+  "almacén: OK": "storage: OK",
+  "almacén: falta GitHub": "storage: GitHub missing",
+  "APAGADO (en pausa)": "OFF (paused)",
+  "ENCENDIDO": "ON",
+  "+ código al correo": "+ a code by email",
+  "LIBRE: el Escudo no interviene en nada. Actívalo cuando tengas algo que proteger.": "OPEN: the Shield doesn't step in at all. Turn it on when you have something to protect.",
+  "✔ En este servidor las puertas están puestas: armadas, bloquean de verdad. El panel del Escudo y la recuperación jamás se bloquean.": "✔ On this server the gates are in place: when armed, they really block. The Shield panel and recovery are never blocked.",
+  "⚠ En este servidor las puertas NO están puestas (Bytgon arranca sin ellas): armarlas no bloquearía nada, y por eso no se dejan armar. Para ponerlas, arranca con «node server.shield.js» en vez de «node server.js» (o cambia el arranque del servicio).": "⚠ On this server the gates are NOT in place (Bytgon starts without them): arming them wouldn't block anything, so they can't be armed. To put them in place, start with “node server.shield.js” instead of “node server.js” (or change how the service starts).",
+  "este equipo": "this computer",
+  "¿Revocar este dispositivo?": "Revoke this device?",
+  "Dispositivo revocado": "Device revoked",
+  "✔ Este dispositivo ya está registrado": "✔ This device is already registered",
+  "⚠ Hay token local pero no está en la lista (re-registra)": "⚠ There's a local token but it isn't on the list (register again)",
+  "Este dispositivo aún no está registrado": "This device isn't registered yet",
+  "SIN CONFIRMAR": "NOT CONFIRMED",
+  "sin kit": "no kit",
+  "NO DISPONIBLE": "NOT AVAILABLE",
+  "Usas una clave maestra dedicada (env": "You're using a dedicated master key (env",
+  "). Máxima solidez.": "). Maximum strength.",
+  "Clave maestra derivada de tus secretos actuales (funciona ya, cero configuración). Para el máximo blindaje, define la env": "Master key derived from your current secrets (works now, zero setup). For maximum protection, set the env",
+  "(larga y aleatoria) ANTES de guardar llaves: si la cambias después, tendrás que re-importar el Cofre.": "(long and random) BEFORE saving keys: if you change it later, you'll have to re-import the Vault.",
+  "No hay clave maestra: define": "There's no master key: set",
+  "en el entorno.": "in the environment.",
+  "Revelar": "Reveal",
+  "frase personal": "personal passphrase",
+  "Borrada": "Deleted",
+  "Esta llave está blindada con TU frase personal. Escríbela para descifrarla aquí (solo en tu navegador):": "This key is protected with YOUR personal passphrase. Type it to decrypt it here (only in your browser):",
+  "Frase incorrecta": "Wrong passphrase",
+  "cadena íntegra ✓": "chain intact ✓",
+  "⚠ CADENA ROTA": "⚠ CHAIN BROKEN",
+  "instalada": "installed",
+  "no instalada": "not installed",
+  "ACTIVA (archivo + env)": "ACTIVE (file + env)",
+  "archivo listo · falta env SHIELD_EDGE=1": "file ready · env SHIELD_EDGE=1 missing",
+  "Actualizado": "Updated",
+  "Recuperado.": "Recovered.",
+  "🛡️ Escudo en pausa (todo vuelve a funcionar como sin Escudo; tu config se conserva)": "🛡️ Shield paused (everything works as it did without the Shield; your settings are kept)",
+  "🛡️ Escudo activo": "🛡️ Shield on",
+  "Nivel 3 BLINDADO: los cambios de seguridad pasarán a exigir confirmaciones. Tendrás que generar y confirmar un Kit de Recuperación para armar puertas. ¿Continuar?": "Level 3 ARMORED: security changes will require confirmations. You'll have to generate and confirm a Recovery Kit to arm gates. Continue?",
+  "¿Armar las puertas de acceso? Tu dispositivo/IP actual queda auto-admitido y tienes 15 minutos de gracia. Necesitas el Kit confirmado.": "Arm the access gates? Your current device/IP is automatically allowed and you get 15 minutes of grace. You need the confirmed Kit.",
+  "Puertas desarmadas": "Gates disarmed",
+  "Puertas ARMADAS": "Gates ARMED",
+  "En este servidor las puertas no están puestas: armarlas no bloquearía nada.": "On this server the gates aren't in place: arming them wouldn't block anything.",
+  "Primero genera y confirma tu Kit (pestaña Recuperación)": "First generate and confirm your Kit (Recovery tab)",
+  "Primero registra ESTE dispositivo (capa dispositivos)": "First register THIS device (devices layer)",
+  "Rutas guardadas": "Routes saved",
+  "Nombre y valor son obligatorios": "Name and value are required",
+  "🔐 Guardada cifrada en el Cofre": "🔐 Saved encrypted in the Vault",
+  "No había claves en texto plano que migrar.": "There were no plain-text keys to migrate.",
+  "No hay copia de la migración en este navegador.": "There's no migration backup in this browser.",
+  "✔ Claves restauradas a localStorage tal y como estaban (las del Cofre siguen ahí; puedes borrarlas si quieres).": "✔ Keys restored to localStorage exactly as they were (the ones in the Vault are still there; you can delete them if you want).",
+  "✔ Copia local en claro eliminada. (Ya no podrás usar «Deshacer migración» en este navegador.)": "✔ Local plain-text copy deleted. (You won't be able to use “Undo migration” in this browser anymore.)",
+  "Ya existe un Kit. Generar uno nuevo INVALIDA los códigos anteriores. ¿Continuar?": "A Kit already exists. Generating a new one INVALIDATES the previous codes. Continue?",
+  "✔ Kit confirmado: ya puedes armar puertas": "✔ Kit confirmed: you can now arm gates",
+  "El rollback consume el código y desarma las puertas restaurando la config anterior. ¿Continuar?": "The rollback uses up the code and disarms the gates, restoring the previous settings. Continue?",
+  "Ya estaba instalada": "It was already installed",
+  "✔ Línea añadida a admin.html (en Vercel tardará un redeploy)": "✔ Line added to admin.html (on Vercel it'll take a redeploy)",
+  "No estaba instalada": "It wasn't installed",
+  "✔ Línea retirada de admin.html": "✔ Line removed from admin.html",
+  "reclamación del pase": "pass claim",
+  "entrada con contraseña": "password sign-in",
+  "código pedido": "code requested",
+  "entrada con código": "code sign-in",
+  "entrada con Google": "Google sign-in",
+  "uso del pase": "pass use",
+  "seguridad": "security",
+  "acceso quitado": "access removed",
+  "pase cerrado": "pass closed",
+  "aparato emparejado": "device paired",
+  "cargando…": "loading…",
+  "Entra con tu": "Sign in with your",
+  "Pase de Casa": "House Pass",
+  "en este navegador para ver la actividad.": "in this browser to see the activity.",
+  "Solo Google activo": "Google-only mode on",
+  "Código, contraseña y Google permitidos": "Code, password and Google allowed",
+  "Dispositivo": "Device",
+  "Último uso": "Last used",
+  "IP": "IP",
+  "Alta": "Added",
+  "dispositivo": "device",
+  "este navegador": "this browser",
+  "Cuándo": "When",
+  "Qué": "What",
+  "Resultado": "Result",
+  "Navegador": "Browser",
+  "ok": "ok",
+  "fallo": "failed",
+  "Sin movimientos registrados todavía.": "No activity recorded yet.",
+  "Escudo Bytgon": "Bytgon Shield",
+  "Seguridad por capas, 100% opcional. Tú decides cuándo encenderla, apagarla o blindarla. Nivel 0 = tu Bytgon exactamente como siempre.": "Security in layers, 100% optional. You decide when to turn it on, off or lock it down. Level 0 = your Bytgon exactly as always.",
+  "volver al panel": "back to the panel",
+  "Cambiar entre modo día y modo noche": "Switch between day and night mode",
+  "Usa la misma cuenta Google de tu panel admin (whitelist ADMIN_EMAILS).": "Use the same Google account as your admin panel (ADMIN_EMAILS allowlist).",
+  "Entrar con Google": "Sign in with Google",
+  "¿Bloqueado por tus propias reglas? Recuperación de emergencia": "Locked out by your own rules? Emergency recovery",
+  "Introduce un código de tu Kit de Recuperación. Restaura tus leyes anteriores con las puertas desarmadas. Un solo uso. Nadie sin tu Kit puede hacerlo.": "Enter a code from your Recovery Kit. It restores your previous rules with the gates disarmed. Single use. Nobody without your Kit can do it.",
+  "Recuperar acceso": "Recover access",
+  "Cofre": "Vault",
+  "Reglas": "Rules",
+  "Recuperación": "Recovery",
+  "Auditoría": "Audit log",
+  "Instalación": "Installation",
+  "Interruptor del Escudo": "Shield switch",
+  "En pausa, el Escudo no actúa en nada (como nivel 0) pero conserva toda tu configuración y tu Cofre para cuando lo reactives.": "When paused, the Shield doesn't act at all (like level 0) but keeps all your settings and your Vault for when you turn it back on.",
+  "Nivel de protección": "Protection level",
+  "(haz clic para cambiar)": "(click to change)",
+  "0 · LIBRE": "0 · OPEN",
+  "Sin seguridad. Todo como siempre: instala, prueba, pega claves temporales en el chat si quieres. Cero fricción, cero condiciones.": "No security. Everything as always: install, test, paste temporary keys in the chat if you want. Zero friction, zero conditions.",
+  "1 · AVISO": "1 · WARN",
+  "Solo avisa si vas a enviar una API key por el chat. No bloquea ni cambia nada. Requiere tener instalada la protección de chat (pestaña Instalación).": "It only warns you if you're about to send an API key in the chat. It doesn't block or change anything. Requires the chat protection to be installed (Installation tab).",
+  "2 · PROTEGIDO": "2 · PROTECTED",
+  "Cofre cifrado (AES-256-GCM) para tus llaves + enmascarado automático en el chat: la clave se guarda y viaja como {{shield:nombre}}. Mismo uso, cero exposición.": "Encrypted Vault (AES-256-GCM) for your keys + automatic masking in the chat: the key is saved and travels as {{shield:name}}. Same use, zero exposure.",
+  "3 · BLINDADO": "3 · ARMORED",
+  "Todo lo anterior + confirmaciones (login fresco / código al correo) y reglas de acceso por dispositivo/IP aplicables en servidor y Edge. Con Kit anti-bloqueo obligatorio.": "Everything above + confirmations (fresh sign-in / code by email) and access rules per device/IP enforceable on the server and at the Edge. With a mandatory anti-lockout Kit.",
+  "Protección del chat": "Chat protection",
+  "Enmascarar claves automáticamente (nivel 2+)": "Mask keys automatically (level 2+)",
+  "Si lo apagas, en nivel 2+ solo se te avisará. En nivel 0-1 este ajuste no aplica. Siempre puedes decidir tú: el Escudo jamás te impide enviar lo que quieras.": "If you turn it off, at level 2+ you'll only be warned. At levels 0-1 this setting doesn't apply. You always decide: the Shield never stops you from sending whatever you want.",
+  "Cofre de llaves": "Key vault",
+  "Tus API keys viven cifradas (AES-256-GCM) en": "Your API keys live encrypted (AES-256-GCM) in",
+  ". La clave maestra NUNCA está en el repo. En el chat se usan como": ". The master key is NEVER in the repo. In the chat they're used as",
+  "— el programa y el agente las usan igual que siempre, pero nadie las ve.": "— the program and the agent use them just as always, but nobody sees them.",
+  "Tipo": "Type",
+  "Destino env": "Env target",
+  "Pista": "Hint",
+  "Añadir llave": "Add key",
+  "provider (LLM, para el chat)": "provider (LLM, for the chat)",
+  "generic": "generic",
+  "social": "social",
+  "infra": "infra",
+  "Valor (la llave)": "Value (the key)",
+  "Destino env opcional (para que el agente pueda APLICARLA sin verla)": "Optional env target (so the agent can APPLY it without seeing it)",
+  "Frase personal opcional (blindaje extra: se cifra EN tu navegador)": "Optional personal passphrase (extra protection: it's encrypted IN your browser)",
+  "(vacío = sin capa extra)": "(empty = no extra layer)",
+  "Guardar en el Cofre": "Save in the Vault",
+  "Pegar varias llaves de golpe": "Paste several keys at once",
+  "Una por línea:": "One per line:",
+  ". Se cifran todas al guardar.": ". They're all encrypted when saved.",
+  "Importar todas": "Import them all",
+  "Migrar las claves de este navegador al Cofre": "Move this browser's keys into the Vault",
+  "Mueve tus claves LLM de": "Moves your LLM keys from",
+  "al Cofre cifrado y deja en su lugar": "into the encrypted Vault and leaves",
+  ". El chat sigue funcionando igual (inyección justo-a-tiempo). Reversible con el botón Deshacer.": "in their place. The chat keeps working the same (just-in-time injection). Reversible with the Undo button.",
+  "Migrar ahora": "Migrate now",
+  "Deshacer migración": "Undo migration",
+  "Borrar copia local": "Delete local copy",
+  "Permisos del Cofre": "Vault permissions",
+  "El agente puede APLICAR llaves a su destino env (sin verlas nunca)": "The agent can APPLY keys to their env target (without ever seeing them)",
+  "Revelar/desbloquear exige login reciente (nivel 3)": "Revealing/unlocking requires a recent sign-in (level 3)",
+  "Revelar exige además código al correo (nivel 3)": "Revealing also requires a code by email (level 3)",
+  "Puertas de acceso (nivel 3)": "Access gates (level 3)",
+  "Armadas: quien no cumpla TODAS tus capas activas no puede hablar con el agente ni tocar los endpoints protegidos — ni desde fuera ni desde dentro. Anti-bloqueo: exige Kit confirmado, auto-admite tu acceso actual y abre 15 min de gracia.": "Armed: whoever doesn't meet ALL your active layers can't talk to the agent or touch the protected endpoints, whether from outside or inside. Anti-lockout: requires a confirmed Kit, automatically allows your current access and opens 15 minutes of grace.",
+  "Dónde se aplican:": "Where they apply:",
+  "VPS/Desktop": "VPS/Desktop",
+  "→ arranca con": "→ start with",
+  "→ activa la puerta Edge (pestaña Instalación). El panel del Escudo y la recuperación jamás se bloquean.": "→ turn on the Edge gate (Installation tab). The Shield panel and recovery are never blocked.",
+  "Capa: dispositivos admitidos": "Layer: allowed devices",
+  "Registrado": "Registered",
+  "nombre de ESTE dispositivo (ej: portátil casa)": "name of THIS device (e.g. home laptop)",
+  "Registrar este dispositivo": "Register this device",
+  "Capa: IPs admitidas": "Layer: allowed IPs",
+  "Una por línea. Acepta IP exacta o rango CIDR (ej:": "One per line. Accepts an exact IP or a CIDR range (e.g.",
+  "). Tu IP actual:": "). Your current IP:",
+  "añadir la mía": "add mine",
+  "Guardar lista de IPs": "Save IP list",
+  "Actividad del Pase de Casa": "House Pass activity",
+  "Dispositivos con pase, su último uso, y todos los intentos de entrar en este Bytgon (contraseña, código, Google, pases revocados). La gestión fina y el modo «solo Google» están en": "Devices with a pass, their last use, and every attempt to get into this Bytgon (password, code, Google, revoked passes). Fine-grained management and “Google only” mode are in",
+  "/pase.html": "/pase.html",
+  "Confirmaciones y modo estricto": "Confirmations and strict mode",
+  "Cambios de seguridad exigen código al correo": "Security changes require a code by email",
+  "Modo estricto (si la infraestructura falla, BLOQUEA en vez de abrir) — solo para expertos": "Strict mode (if the infrastructure fails, it BLOCKS instead of opening) — experts only",
+  "Rutas protegidas": "Protected routes",
+  "Endpoints /api que las puertas vigilan cuando están armadas. Una por línea.": "/api endpoints the gates watch when they're armed. One per line.",
+  "Guardar rutas": "Save routes",
+  "Kit de Recuperación": "Recovery Kit",
+  "5 códigos de un solo uso. Son TU salvavidas: restauran tus leyes anteriores con las puertas desarmadas, incluso si te bloqueas por completo. Solo se guardan sus huellas (scrypt): si los pierdes, genera un Kit nuevo. Nadie sin un código puede usar la recuperación.": "5 single-use codes. They're YOUR lifeline: they restore your previous rules with the gates disarmed, even if you lock yourself out completely. Only their fingerprints (scrypt) are kept: if you lose them, generate a new Kit. Nobody without a code can use recovery.",
+  "Generar Kit nuevo": "Generate a new Kit",
+  "Confirmar Kit": "Confirm Kit",
+  "Escribe UNO de tus códigos para demostrar que lo guardaste (no se consume). Obligatorio antes de armar las puertas del nivel 3.": "Type ONE of your codes to prove you saved it (it isn't used up). Required before arming the level 3 gates.",
+  "Confirmar": "Confirm",
+  "Volver a las leyes anteriores (rollback)": "Go back to the previous rules (rollback)",
+  "Usa un código del Kit (se consume). Restaura la configuración previa en modo seguro (puertas desarmadas) y te avisa al correo. También disponible sin login en la portada de esta página.": "Use a Kit code (it gets used up). It restores the previous settings in safe mode (gates disarmed) and notifies you by email. Also available without signing in, on this page's start screen.",
+  "Ejecutar rollback": "Run rollback",
+  "Todas las acciones de seguridad, encadenadas con hashes (si alguien tocara el historial, la cadena se rompe y aquí se vería).": "Every security action, chained with hashes (if anyone tampered with the history, the chain would break and you'd see it here).",
+  "Acción": "Action",
+  "Quién": "Who",
+  "Detalle": "Details",
+  "Protección del chat en admin.html": "Chat protection in admin.html",
+  "Añade UNA línea (": "Adds ONE line (",
+  ") a tu admin.html. Totalmente reversible. Sin ella, los niveles 1-2 no pueden actuar en el chat.": ") to your admin.html. Fully reversible. Without it, levels 1-2 can't act in the chat.",
+  "Instalar en admin": "Install in admin",
+  "Quitar de admin": "Remove from admin",
+  "Puerta Edge en Vercel": "Edge gate on Vercel",
+  "Copia la plantilla": "Copies the template",
+  "(commit reversible). Doble seguro: además debes poner la env": "(reversible commit). Double safety: you also have to set the env",
+  "en Vercel. Sin la env, aunque exista el archivo, no hace nada.": "on Vercel. Without the env, even if the file exists, it does nothing.",
+  "Activar puerta Edge": "Turn on Edge gate",
+  "Desactivar puerta Edge": "Turn off Edge gate",
+  "Puerta en VPS / Desktop": "Gate on VPS / Desktop",
+  "Arranca con": "Start with",
+  "en lugar de": "instead of",
+  "(o cambia ExecStart en systemd). Cero instalación, cero cambios en server.js; para volver atrás, arranca como siempre.": "(or change ExecStart in systemd). Zero installation, zero changes to server.js; to go back, start as usual.",
+  "Clave maestra": "Master key",
+  "Tus códigos de recuperación": "Your recovery codes",
+  "Guárdalos AHORA (papel o gestor de contraseñas). No se volverán a mostrar jamás.": "Save them NOW (on paper or in a password manager). They'll never be shown again.",
+  "Descargar .txt": "Download .txt",
+  "Ya los guardé": "I've saved them",
+  "formato cp1 inválido": "invalid cp1 format",
+  "🛡️ Clave(s) enmascarada(s) antes de enviar. Guardada(s) en el Cofre.": "🛡️ Masked before sending and saved in the Vault.",
+  "🛡️ Escudo (nivel AVISO): parece que envías una API key en el chat. ¿Enviar igualmente?": "🛡️ Shield (WARN level): it looks like you're sending an API key in the chat. Send it anyway?",
+  "Escudo: envío cancelado por ti": "Shield: you canceled sending",
+  "Escudo Bytgon — abrir panel": "Bytgon Shield — open panel",
+  "(en pausa)": "(paused)",
+  "🛡️ Cofre bloqueado en este dispositivo: confirma tu identidad desde /shield.html para desbloquear la sesión.": "🛡️ Vault locked on this device: confirm your identity from /shield.html to unlock the session.",
+  "no existe esa entrada blindada": "there's no such protected entry",
+  "En este servidor las puertas del Escudo no están puestas: armarlas no bloquearía nada. Arranca Bytgon con la puerta (node server.shield.js en vez de node server.js, o cambia el arranque del servicio) y vuelve a armarlas.": "On this server the Shield's gates aren't in place: arming them wouldn't block anything. Start Bytgon with the gate (node server.shield.js instead of node server.js, or change how the service starts) and arm them again.",
+  "Confirmación necesaria: vuelve a iniciar sesión (identidad fresca) para cambiar la seguridad.": "Confirmation required: sign in again (fresh identity) to change security settings.",
+  "Confirmación necesaria: introduce el código enviado a tu correo.": "Confirmation required: enter the code sent to your email.",
+  "policy: no autorizado": "policy: not authorized",
+  "Demasiados intentos. Espera una hora.": "Too many attempts. Wait an hour.",
+  "Falta el código de recuperación": "The recovery code is missing",
+  "Código de recuperación inválido o ya usado": "Invalid or already used recovery code",
+  "Reglas desarmadas. Ya tienes el control. Re-arma cuando quieras.": "Rules disarmed. You're in control. Re-arm whenever you want.",
+  "Escudo: cofre no activo (nivel <2 o en pausa)": "Shield: vault not active (level <2 or paused)",
+  "Escudo: el permiso \"el agente puede aplicar llaves\" está apagado (actívalo en /shield.html)": "Shield: the permission “the agent can apply keys” is off (turn it on in /shield.html)",
+  "Demasiadas aplicaciones seguidas": "Applied too many times in a row",
+  "Esa entrada no existe en el cofre": "That entry doesn't exist in the vault",
+  "Entrada blindada con frase personal: solo el dueño puede usarla desde su navegador": "Entry protected with a personal passphrase: only the owner can use it from their browser",
+  "Llave aplicada al entorno sin exponer su valor en la conversación.": "Key applied to the environment without exposing its value in the conversation.",
+  "ADMIN_EMAILS está vacío: cualquier cuenta Google de tu proyecto Firebase puede administrar. Defínelo para restringir a tu correo.": "ADMIN_EMAILS is empty: any Google account in your Firebase project can administer. Set it to restrict it to your email.",
+  "No hay clave maestra: define CRON_SECRET o SHIELD_MASTER_KEY para poder usar el Cofre (nivel 2+).": "There's no master key: set CRON_SECRET or SHIELD_MASTER_KEY to use the Vault (level 2+).",
+  "Puertas armadas sin Kit confirmado: genera y confirma tu Kit de Recuperación ya.": "Gates armed without a confirmed Kit: generate and confirm your Recovery Kit right away.",
+  "Tus puertas de acceso están ARMADAS, pero en este servidor la puerta no está puesta: ahora mismo NO bloquean nada. Arranca Bytgon con la puerta (node server.shield.js) o desármalas.": "Your access gates are ARMED, but the gate isn't in place on this server: right now they DON'T block anything. Start Bytgon with the gate (node server.shield.js) or disarm them.",
+  "No hay transporte de email (configura RESEND_API_KEY)": "There's no email transport (set RESEND_API_KEY)",
+  "Demasiados códigos pedidos; espera un rato": "Too many codes requested; wait a while",
+  "Para exigir código por email configura antes RESEND_API_KEY": "To require a code by email, set RESEND_API_KEY first",
+  "Las reglas de acceso son del nivel 3 BLINDADO. Sube el nivel primero.": "Access rules belong to level 3 ARMORED. Raise the level first.",
+  "Anti-bloqueo: genera y CONFIRMA tu Kit de Recuperación antes de armar las reglas.": "Anti-lockout: generate and CONFIRM your Recovery Kit before arming the rules.",
+  "Activa al menos una capa (dispositivos o IPs) antes de armar.": "Turn on at least one layer (devices or IPs) before arming.",
+  "Este dispositivo no está registrado. Regístralo en la pestaña Reglas antes de armar.": "This device isn't registered. Register it in the Rules tab before arming.",
+  "Anti-bloqueo: registra ESTE dispositivo antes de armar la capa de dispositivos.": "Anti-lockout: register THIS device before arming the devices layer.",
+  "El Cofre es del nivel 2 PROTEGIDO. Sube el nivel (o envía force:true para guardar igualmente).": "The Vault belongs to level 2 PROTECTED. Raise the level (or send force:true to save anyway).",
+  "Cofre inactivo (nivel <2 o pausa)": "Vault inactive (level <2 or paused)",
+  "Confirma tu identidad (login reciente) para desbloquear el cofre en este dispositivo.": "Confirm your identity (recent sign-in) to unlock the vault on this device.",
+  "Confirma tu identidad para revelar.": "Confirm your identity to reveal.",
+  "Introduce el código enviado a tu correo para revelar.": "Enter the code sent to your email to reveal.",
+  "No existe": "Doesn't exist",
+  "Sin clave maestra (configura CRON_SECRET o SHIELD_MASTER_KEY)": "No master key (set CRON_SECRET or SHIELD_MASTER_KEY)",
+  "Guarda este token en este dispositivo (el panel lo hace solo).": "Save this token on this device (the panel does it automatically).",
+  "Guárdalos AHORA (papel, gestor de contraseñas). No se volverán a mostrar. Después confirma uno para armar reglas.": "Save them NOW (on paper, in a password manager). They won't be shown again. Then confirm one to arm rules.",
+  "Ese código no coincide con tu Kit actual": "That code doesn't match your current Kit",
+  "Kit confirmado: ya puedes armar las reglas del nivel 3.": "Kit confirmed: you can now arm the level 3 rules.",
+  "Falta GITHUB_TOKEN/GITHUB_REPO": "GITHUB_TOKEN/GITHUB_REPO missing",
+  "admin.html sin": "admin.html without",
+  "; instala manualmente la línea del script": "; install the script line manually",
+  "Recuerda poner la env SHIELD_EDGE=1 en Vercel para encenderla (doble seguro).": "Remember to set the env SHIELD_EDGE=1 on Vercel to turn it on (double safety).",
+  "Escudo: no hay clave maestra disponible (configura CRON_SECRET o SHIELD_MASTER_KEY)": "Shield: no master key available (set CRON_SECRET or SHIELD_MASTER_KEY)",
+  "Escudo: no hay clave maestra disponible": "Shield: no master key available",
+  "Escudo: formato cifrado desconocido": "Shield: unknown encryption format",
+  "Escudo: falta GITHUB_TOKEN/GITHUB_REPO para guardar (el Escudo necesita el almacén del repo)": "Shield: GITHUB_TOKEN/GITHUB_REPO is needed to save (the Shield keeps its data in the repo)",
+  "Cifrado AES-256-GCM. La clave NO está en el repo.": "AES-256-GCM encryption. The key is NOT in the repo.",
+  "Nombre de entrada inválido": "Invalid entry name",
+  "Valor vacío": "Empty value",
+  "nombre inválido": "invalid name",
+  "valor vacío": "empty value",
+  "Si eres tú, entra desde un dispositivo/IP admitido, o usa tu Kit de Recuperación en /shield.html (pestaña Recuperación).": "If it's you, sign in from an allowed device/IP, or use your Recovery Kit at /shield.html (Recovery tab).",
+  "Correo": "Email",
+  "1 dispositivos": "1 device",
+  "1 correos": "1 email",
+  "Revocar": "Revoke",
+  "provider": "provider",
+  "ARMADAS": "ARMED",
+  "desarmadas": "disarmed",
+  "email OK": "email OK",
+  "configura RESEND_API_KEY": "set RESEND_API_KEY",
+  "dedicada": "dedicated",
+  "derivada": "derived",
+  "inactiva": "inactive",
+  "🛡️ Escudo reactivado": "🛡️ Shield back on",
+  "⚖️ Puertas ARMADAS (gracia 15 min)": "⚖️ Gates ARMED (15-minute grace period)",
+  "✔ middleware.js creado.": "✔ middleware.js created.",
+  "✔ middleware.js eliminado": "✔ middleware.js removed",
+  "1 llave(s)": "1 key",
+  "OPENAI_API_KEY": "OPENAI_API_KEY",
+  "OPENAI_API_KEY=sk-... GROQ_API_KEY=gsk_...": "OPENAI_API_KEY=sk-... GROQ_API_KEY=gsk_...",
+  "BYT-XXXX-XXXX-XXXX": "BYT-XXXX-XXXX-XXXX",
+  "local@bytgon": "local@bytgon",
+  "Confirma tu identidad (se abrirá el login de Google)…": "Confirm your identity (Google sign-in will open)…",
+  "En este servidor las puertas están puestas: armadas, bloquean de verdad. El panel del Escudo y la recuperación jamás se bloquean.": "On this server the gates are in place: when armed, they really block. The Shield panel and recovery are never blocked.",
+  "En este servidor las puertas NO están puestas (Bytgon arranca sin ellas): armarlas no bloquearía nada, y por eso no se dejan armar. Para ponerlas, arranca con «node server.shield.js» en vez de «node server.js» (o cambia el arranque del servicio).": "On this server the gates are NOT in place (Bytgon starts without them): arming them wouldn't block anything, so they can't be armed. To put them in place, start with “node server.shield.js” instead of “node server.js” (or change how the service starts).",
+  "Este dispositivo ya está registrado": "This device is already registered",
+  "Hay token local pero no está en la lista (re-registra)": "There's a local token but it isn't on the list (register again)",
+  "CADENA ROTA": "CHAIN BROKEN",
+  "Escudo en pausa (todo vuelve a funcionar como sin Escudo; tu config se conserva)": "Shield paused (everything works as it did without the Shield; your settings are kept)",
+  "Escudo activo": "Shield on",
+  "Guardada cifrada en el Cofre": "Saved encrypted in the Vault",
+  "Claves restauradas a localStorage tal y como estaban (las del Cofre siguen ahí; puedes borrarlas si quieres).": "Keys restored to localStorage exactly as they were (the ones in the Vault are still there; you can delete them if you want).",
+  "Copia local en claro eliminada. (Ya no podrás usar «Deshacer migración» en este navegador.)": "Local plain-text copy deleted. (You won't be able to use “Undo migration” in this browser anymore.)",
+  "Kit confirmado: ya puedes armar puertas": "Kit confirmed: you can now arm gates",
+  "Línea añadida a admin.html (en Vercel tardará un redeploy)": "Line added to admin.html (on Vercel it'll take a redeploy)",
+  "Línea retirada de admin.html": "Line removed from admin.html",
+  "arranca con": "start with",
+  "activa la puerta Edge (pestaña Instalación). El panel del Escudo y la recuperación jamás se bloquean.": "turn on the Edge gate (Installation tab). The Shield panel and recovery are never blocked.",
+  "Clave(s) enmascarada(s) antes de enviar. Guardada(s) en el Cofre.": "Masked before sending and saved in the Vault.",
+  "Escudo (nivel AVISO): parece que envías una API key en el chat. ¿Enviar igualmente?": "Shield (WARN level): it looks like you're sending an API key in the chat. Send it anyway?",
+  "Cofre bloqueado en este dispositivo: confirma tu identidad desde /shield.html para desbloquear la sesión.": "Vault locked on this device: confirm your identity from /shield.html to unlock the session.",
+  "Escudo reactivado": "Shield back on",
+  "Puertas ARMADAS (gracia 15 min)": "Gates ARMED (15-minute grace period)",
+  "middleware.js creado.": "middleware.js created.",
+  "middleware.js eliminado": "middleware.js removed"
+ },
+ "p": [
+  [
+   "Respuesta no válida del servidor \\((.+)\\)",
+   "Invalid response from the server ($1)"
+  ],
+  [
+   "🛡️ Escribe el código que te llegó al correo \\((.+)\\):",
+   "🛡️ Type the code we sent to your email ($1):"
+  ],
+  [
+   "Error (.+)",
+   "Error $1"
+  ],
+  [
+   "Nivel (\\d+) · (.+?)( · EN PAUSA)?",
+   "Level $1 · $t2$t3"
+  ],
+  [
+   "BLINDADO: los cambios de seguridad exigen login reciente( \\+ código al correo)?\\.",
+   "ARMORED: security changes require a recent sign-in$t1."
+  ],
+  [
+   "⏳ Gracia anti\\-bloqueo activa hasta (.+): nada se bloquea todavía\\.",
+   "⏳ Anti-lockout grace period active until $1: nothing is blocked yet."
+  ],
+  [
+   "confirmado · 1 código\\(s\\)",
+   "confirmed · 1 code"
+  ],
+  [
+   "confirmado · (\\d+) código\\(s\\)",
+   "confirmed · $1 codes"
+  ],
+  [
+   "¿Borrar «(.+)» del Cofre\\?",
+   "Delete “$1” from the Vault?"
+  ],
+  [
+   "Valor de «(.+)» \\(Ctrl\\+C para copiar\\):",
+   "Value of “$1” (Ctrl+C to copy):"
+  ],
+  [
+   "✔ (.+?) Códigos restantes: (\\d+)",
+   "✔ $t1 Codes left: $2"
+  ],
+  [
+   "Nivel cambiado a (.+)",
+   "Level changed to $1"
+  ],
+  [
+   "IPs guardadas \\((.+)\\)",
+   "IPs saved ($1)"
+  ],
+  [
+   "✔ Dispositivo registrado como «(.+)»",
+   "✔ Device registered as “$1”"
+  ],
+  [
+   "Importadas (.+?) de (.+)",
+   "Imported $1 of $2"
+  ],
+  [
+   "⚠ Solo se guardaron (.+?)/(.+) en el Cofre\\. NO se tocó tu localStorage \\(evito dejarte sin claves\\)\\. Revisa y reintenta\\.",
+   "⚠ Only $1/$2 were saved in the Vault. Your localStorage was NOT touched (so you aren't left without keys). Check and try again."
+  ],
+  [
+   "· (\\d+ dispositivos) con pase · (\\d+ correos)",
+   "· $t1 with a pass · $t2"
+  ],
+  [
+   "Intentos y entradas \\((.+)\\)",
+   "Attempts and sign-ins ($1)"
+  ],
+  [
+   "No se pudo leer la actividad: (.+)",
+   "Couldn't read the activity: $t1"
+  ],
+  [
+   "hace (\\d+) s · (.*)",
+   "$1 s ago · $2"
+  ],
+  [
+   "hace (\\d+) min · (.*)",
+   "$1 min ago · $2"
+  ],
+  [
+   "hace (\\d+) h · (.*)",
+   "$1 h ago · $2"
+  ],
+  [
+   "hace (\\d+) d · (.*)",
+   "$1 d ago · $2"
+  ],
+  [
+   "🛡️ 1 clave\\(s\\) guardada\\(s\\) cifrada\\(s\\) en el Cofre y enmascarada\\(s\\) en tu mensaje\\. El agente podrá usarlas sin verlas\\.",
+   "🛡️ 1 key saved encrypted in the Vault and masked in your message. The agent can use it without seeing it."
+  ],
+  [
+   "🛡️ (\\d+) clave\\(s\\) guardada\\(s\\) cifrada\\(s\\) en el Cofre y enmascarada\\(s\\) en tu mensaje\\. El agente podrá usarlas sin verlas\\.",
+   "🛡️ $1 keys saved encrypted in the Vault and masked in your message. The agent can use them without seeing them."
+  ],
+  [
+   "🛡️ No pude proteger la clave \\((.+)\\)\\. Se pegó sin proteger\\.",
+   "🛡️ I couldn't protect the key ($1). It was pasted unprotected."
+  ],
+  [
+   "Escudo Bytgon — nivel (\\d+)( \\(en pausa\\))? — abrir panel",
+   "Bytgon Shield — level $1$t2 — open panel"
+  ],
+  [
+   "🛡️ Aviso: 1 entrada\\(s\\) del Cofre no se pueden descifrar \\(¿cambiaste SHIELD_MASTER_KEY\\?\\)\\. Revísalas en /shield\\.html",
+   "🛡️ Warning: 1 Vault entry can't be decrypted (did you change SHIELD_MASTER_KEY?). Check it in /shield.html"
+  ],
+  [
+   "🛡️ Aviso: (\\d+) entrada\\(s\\) del Cofre no se pueden descifrar \\(¿cambiaste SHIELD_MASTER_KEY\\?\\)\\. Revísalas en /shield\\.html",
+   "🛡️ Warning: $1 Vault entries can't be decrypted (did you change SHIELD_MASTER_KEY?). Check them in /shield.html"
+  ],
+  [
+   "La entrada \"(.+)\" no tiene destino \\(envKey\\) definido\\. El dueño debe asignarlo en el cofre\\.",
+   "The entry “$1” has no target (envKey) defined. The owner has to set it in the vault."
+  ],
+  [
+   "No se pudo enviar el código \\((.+)\\)",
+   "Couldn't send the code ($1)"
+  ],
+  [
+   "Acción desconocida: (.+)",
+   "Unknown action: $1"
+  ],
+  [
+   "Escudo Bytgon: acceso bloqueado por tus reglas \\((.+)\\)\\.",
+   "Bytgon Shield: access blocked by your rules ($1)."
+  ],
+  [
+   "(\\d+) dispositivos",
+   "$1 devices"
+  ],
+  [
+   "(\\d+) correos",
+   "$1 emails"
+  ],
+  [
+   "(\\d+) llave\\(s\\)",
+   "$1 keys"
+  ],
+  [
+   "✔ middleware\\.js creado\\. (.+)",
+   "✔ middleware.js created. $t1"
+  ],
+  [
+   "Escribe el código que te llegó al correo \\((.+)\\):",
+   "Type the code we sent to your email ($1):"
+  ],
+  [
+   "Gracia anti\\-bloqueo activa hasta (.+): nada se bloquea todavía\\.",
+   "Anti-lockout grace period active until $1: nothing is blocked yet."
+  ],
+  [
+   "(.+?) Códigos restantes: (\\d+)",
+   "$t1 Codes left: $2"
+  ],
+  [
+   "Dispositivo registrado como «(.+)»",
+   "Device registered as “$1”"
+  ],
+  [
+   "Solo se guardaron (.+?)/(.+) en el Cofre\\. NO se tocó tu localStorage \\(evito dejarte sin claves\\)\\. Revisa y reintenta\\.",
+   "Only $1/$2 were saved in the Vault. Your localStorage was NOT touched (so you aren't left without keys). Check and try again."
+  ],
+  [
+   "1 clave\\(s\\) guardada\\(s\\) cifrada\\(s\\) en el Cofre y enmascarada\\(s\\) en tu mensaje\\. El agente podrá usarlas sin verlas\\.",
+   "1 key saved encrypted in the Vault and masked in your message. The agent can use it without seeing it."
+  ],
+  [
+   "(\\d+) clave\\(s\\) guardada\\(s\\) cifrada\\(s\\) en el Cofre y enmascarada\\(s\\) en tu mensaje\\. El agente podrá usarlas sin verlas\\.",
+   "$1 keys saved encrypted in the Vault and masked in your message. The agent can use them without seeing them."
+  ],
+  [
+   "No pude proteger la clave \\((.+)\\)\\. Se pegó sin proteger\\.",
+   "I couldn't protect the key ($1). It was pasted unprotected."
+  ],
+  [
+   "Aviso: 1 entrada\\(s\\) del Cofre no se pueden descifrar \\(¿cambiaste SHIELD_MASTER_KEY\\?\\)\\. Revísalas en /shield\\.html",
+   "Warning: 1 Vault entry can't be decrypted (did you change SHIELD_MASTER_KEY?). Check it in /shield.html"
+  ],
+  [
+   "Aviso: (\\d+) entrada\\(s\\) del Cofre no se pueden descifrar \\(¿cambiaste SHIELD_MASTER_KEY\\?\\)\\. Revísalas en /shield\\.html",
+   "Warning: $1 Vault entries can't be decrypted (did you change SHIELD_MASTER_KEY?). Check them in /shield.html"
+  ],
+  [
+   "middleware\\.js creado\\. (.+)",
+   "middleware.js created. $t1"
+  ]
+ ]
+}

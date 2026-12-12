@@ -1,0 +1,82 @@
+# Bytgon — qué NO se guarda en git
+# Regla: en el repositorio vive el código; lo tuyo (claves, conversaciones, memoria, archivos, lo que generas) se queda en tu equipo.
+# Sale de las categorías del manifiesto (assets/bytgon-manifest.js): secretos, datos vivos y peso muerto.
+#
+# Las CARPETAS van ancladas a la raíz (empiezan por «/»). Sin la barra, «data/» se llevaría también cualquier carpeta «data» de
+# dentro del código (la app móvil tiene una: mobile/android/app/src/main/java/com/bytgon/app/data/). Sin anclar quedan solo los
+# nombres de archivo que son un secreto o un desecho estén donde estén (.env, *.pem, token.json, node_modules/, *.log…).
+# Al construir la semilla se comprueba con git que este archivo no esconde NI UNO de los archivos que viajan.
+
+# ── secretos: jamás ──
+.env
+.env.*
+!.env.example
+/.skills/
+/memory/.desktop/
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+*.mobileprovision
+token.json
+credentials.json
+client_secret*.json
+service-account*.json
+service_account*.json
+.npmrc
+.netrc
+
+# ── tus datos (conversaciones, memoria, proyectos, lo generado) ──
+/history/
+/memory/
+/data/
+/.bytgon-sync/
+/.bytgon-video/
+/.bytgon-music/
+/.files-lab/
+/.archivo/
+/tmp/
+/temp/
+/research/
+/music/
+/3d/
+/images/
+/assets/generated/
+/assets/3d/
+/assets/music/
+/assets/avatars/
+/assets/uploads/
+/assets/dragons/
+/assets/videos/
+/bytgon-api.local.json
+/domain-auto.last.json
+
+# ── peso muerto ──
+node_modules/
+/updates/
+/_backups/
+/versiones/
+/downloads/
+/builds/
+/builds-ios/
+/ios-builds/
+/android-builds/
+/desktop/dist/
+*.zip
+*.apk
+*.aab
+*.ipa
+*.log
+*.pid
+# (la plantilla de APK que compila el flujo «Build APK Template» sí se guarda: de ella salen las apps del 3D Studio)
+!/assets/apk/bytgon-webview-template.apk
+
+# ── sistema operativo y editores ──
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

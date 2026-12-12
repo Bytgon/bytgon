@@ -1,0 +1,291 @@
+{
+ "_": {
+  "area": "diagnostico",
+  "v": 255,
+  "nota": "Diagnóstico (/diagnostico.html, assets/bytgon-diagnostico.js) + mensajes de api/transcribe.js y lib/stt.js. T3 (labs de sistema). El informe (textarea) es técnico y no se traduce."
+ },
+ "t": {
+  "Bytgon · Diagnóstico": "Bytgon · Diagnostics",
+  "Ir al panel": "Go to the panel",
+  "Diagnóstico": "Diagnostics",
+  "El Diagnóstico necesita JavaScript.": "Diagnostics needs JavaScript.",
+  "dedo": "finger",
+  "ratón": "mouse",
+  "sí": "yes",
+  "ahorro de datos": "data saver",
+  "ninguna": "none",
+  "desconocido": "unknown",
+  "Tu aparato": "Your device",
+  "Navegador": "Browser",
+  "Aparato": "Device",
+  "Pantalla (px de diseño)": "Screen (layout px)",
+  "Densidad": "Density",
+  "Se maneja con": "Input",
+  "Ampliación de la página": "Page zoom",
+  "Márgenes seguros": "Safe margins",
+  "Conexión": "Connection",
+  "Probar los toques": "Test taps",
+  "Probar el micrófono": "Test the microphone",
+  "Esta página no es segura (http)": "This page isn't secure (http)",
+  "Sin https el navegador no deja usar el micrófono, la cámara ni instalar Bytgon como aplicación. Entra por la dirección https de tu Bytgon o conéctale un dominio.": "Without https the browser won't let you use the microphone or the camera, or install Bytgon as an app. Go to your Bytgon's https address or connect a domain to it.",
+  "Con la página ampliada los botones se ven más grandes pero también se mueven: vuelve a tamaño normal juntando dos dedos antes de probar los toques.": "With the page zoomed in, buttons look bigger but they also move: pinch back to normal size before testing taps.",
+  "La capa de toque no se ha cargado": "The touch layer hasn't loaded",
+  "Vacía la caché del navegador (o recarga dos veces) y vuelve a entrar.": "Clear the browser cache (or reload twice) and come back in.",
+  "Toques": "Taps",
+  "Van a salir 12 círculos, uno cada vez, en distintos sitios y tamaños.": "12 circles will appear, one at a time, in different places and sizes.",
+  "Toca cada uno como lo harías normalmente": "Tap each one as you normally would",
+  ", sin apuntar con cuidado. Al final verás si tus toques caen donde apuntas y si algún control no los recibe.": ", without aiming carefully. At the end you'll see whether your taps land where you aim and whether any control doesn't get them.",
+  "Salir": "Exit",
+  "Toca el círculo": "Tap the circle",
+  "por debajo": "below",
+  "por encima": "above",
+  "a la derecha": "to the right",
+  "a la izquierda": "to the left",
+  "Dentro de lo normal con el dedo; con dianas de 44 px no se nota.": "Normal for a finger; with 44 px targets you won't notice.",
+  "Tus toques caen donde apuntas": "Your taps land where you aim",
+  "Algo encima del control se queda con el toque. Envía el informe.": "Something on top of the control is taking the tap. Send the report.",
+  "Los controles reciben el toque cuando cae dentro": "Controls register taps that land inside them",
+  "Las del borde de la pantalla son las que más fallan: algunos teléfonos reservan esa franja para sus gestos.": "The ones at the edge of the screen are missed most: some phones reserve that strip for their gestures.",
+  "Las dianas de 44 px, todas acertadas": "All the 44 px targets were hit",
+  "Es lo esperable: por eso los controles de Bytgon tienen que medir al menos 44 px. La capa de toque corrige los fallos por poco.": "That's expected: that's why Bytgon's controls have to be at least 44 px. The touch layer corrects near misses.",
+  "Un toque largo se toma por «mantener pulsado» y selecciona texto. Puede ser el aparato cargado.": "A long tap is taken as “press and hold” and selects text. The device may be busy.",
+  "Resultado de los toques": "Tap results",
+  "Texto que parece un botón": "Text that looks like a button",
+  "Toca las dos pastillas. Si con alguna se abre una búsqueda de Google de la palabra, márcalo.": "Tap both pills. If either one opens a Google search for the word, tick it.",
+  "Pastilla sin proteger": "Unprotected pill",
+  "Pastilla protegida": "Protected pill",
+  "La primera abrió una búsqueda": "The first one opened a search",
+  "La segunda abrió una búsqueda": "The second one opened a search",
+  "Ver el informe": "See the report",
+  "Repetir": "Repeat",
+  "El navegador tiene bloqueado el micrófono para esta página: pulsa el candado de la barra de direcciones, permite el micrófono y repite.": "The browser has blocked the microphone for this page: tap the padlock in the address bar, allow the microphone and try again.",
+  "No hay ningún micrófono disponible (o lo está usando otra aplicación).": "There's no microphone available (or another app is using it).",
+  "El dictado del navegador no ha podido conectar con su servicio de voz. Bytgon pasará solo a su propio motor.": "The browser's dictation couldn't connect to its voice service. Bytgon will switch to its own engine automatically.",
+  "Este navegador no deja usar su dictado. Bytgon usará su propio motor.": "This browser doesn't let you use its dictation. Bytgon will use its own engine.",
+  "No se oyó nada: habla más cerca del micrófono.": "Nothing was heard: speak closer to the microphone.",
+  "El dictado no admite ese idioma.": "Dictation doesn't support that language.",
+  "Micrófono": "Microphone",
+  "La página no es segura (http)": "The page isn't secure (http)",
+  "El micrófono solo funciona con https. Entra por la dirección https de tu Bytgon o conéctale un dominio. Sin esto, ninguna de las pruebas siguientes puede salir bien.": "The microphone only works with https. Go to your Bytgon's https address or connect a domain to it. Without this, none of the following tests can pass.",
+  "Página segura (https)": "Secure page (https)",
+  "Este navegador no deja grabar audio": "This browser doesn't allow recording audio",
+  "Prueba con Chrome, Edge, Firefox o Safari al día.": "Try an up-to-date Chrome, Edge, Firefox or Safari.",
+  "El micrófono está bloqueado para esta página": "The microphone is blocked for this page",
+  "Permiso de micrófono concedido": "Microphone permission granted",
+  "El navegador te pedirá permiso ahora": "The browser will ask you for permission now",
+  "No se ha podido abrir el micrófono": "Couldn't open the microphone",
+  "Micrófono abierto": "Microphone open",
+  "Di algo durante cuatro segundos…": "Say something for four seconds…",
+  "Se te oye bien": "You can be heard clearly",
+  "Se te oye muy bajo": "You can barely be heard",
+  "No llega sonido del micrófono": "No sound is coming from the microphone",
+  "Comprueba que el micrófono no está silenciado ni tapado, y que el sistema usa el micrófono correcto.": "Check that the microphone isn't muted or covered, and that the system is using the right microphone.",
+  "Ahora di una frase corta (por ejemplo: «hola Bytgon, ¿me oyes?»)…": "Now say a short sentence (for example: “hello Bytgon, can you hear me?”)…",
+  "Este navegador no trae dictado propio": "This browser has no built-in dictation",
+  "No pasa nada: Bytgon usa su propio motor de voz.": "That's fine: Bytgon uses its own voice engine.",
+  "Probando el dictado del navegador (5 s): di «probando uno dos tres»…": "Testing the browser's dictation (5 s): say “testing one two three”…",
+  "Bytgon pasará solo a su propio motor de voz.": "Bytgon will switch to its own voice engine automatically.",
+  "El dictado del navegador funciona": "The browser's dictation works",
+  "El dictado del navegador no ha escrito nada": "The browser's dictation didn't write anything",
+  "No ha dado error, pero tampoco texto.": "No error, but no text either.",
+  "Entra en tu Bytgon para probar su motor de voz": "Sign in to your Bytgon to test its voice engine",
+  "Esta parte necesita tu sesión. Abre el panel, entra, y vuelve a esta página.": "This part needs your session. Open the panel, sign in, and come back to this page.",
+  "El servidor no dice qué motores de voz tiene": "The server doesn't say which voice engines it has",
+  "Puede que falte reiniciar Bytgon tras actualizar.": "Bytgon may need a restart after updating.",
+  "Tu Bytgon no tiene todavía ningún motor de voz a texto": "Your Bytgon doesn't have any speech-to-text engine yet",
+  "Norma de gasto: solo gratis.": "Spending rule: free only.",
+  "Conecta el Bytgon Router (o una key de Groq u OpenAI) en Proveedores, o instala el motor local desde el Video Studio → Subtítulos.": "Connect the Bytgon Router (or a Groq or OpenAI key) in Providers, or install the local engine from Video Studio → Captions.",
+  "Pasando a texto lo que has grabado con el motor de tu Bytgon…": "Turning what you recorded into text with your Bytgon's engine…",
+  "El motor de tu Bytgon te ha entendido": "Your Bytgon's engine understood you",
+  "El motor de tu Bytgon no ha oído palabras": "Your Bytgon's engine didn't hear any words",
+  "La grabación llegó, pero no se distinguían palabras.": "The recording arrived, but no words could be made out.",
+  "El motor de voz de tu Bytgon ha fallado": "Your Bytgon's voice engine failed",
+  "No se ha podido llegar al servidor": "Couldn't reach the server",
+  "Informe": "Report",
+  "Esto es todo lo que se ha medido. No se ha enviado a ningún sitio: cópialo o compártelo tú con quien te esté ayudando.": "This is everything that was measured. It hasn't been sent anywhere: copy it or share it yourself with whoever is helping you.",
+  "Informe copiado": "Report copied",
+  "No se ha podido copiar: selecciónalo a mano": "Couldn't copy it: select it manually",
+  "Diagnóstico de Bytgon": "Bytgon diagnostics",
+  "acción desconocida": "unknown action",
+  "cuerpo no válido": "invalid body",
+  "audio vacío": "empty audio",
+  "whisper.cpp no está instalado": "whisper.cpp isn't installed",
+  "el motor local está ocupado con otras transcripciones": "the local engine is busy with other transcriptions",
+  "el motor local ha tardado demasiado": "the local engine took too long",
+  "sin conectar": "not connected",
+  "la norma de gasto es «solo gratis»": "the spending rule is “free only”",
+  "tu saldo del Router": "your Router balance",
+  "Groq (tu key)": "Groq (your key)",
+  "sin key": "no key",
+  "tu cuenta de Groq": "your Groq account",
+  "OpenAI (tu key)": "OpenAI (your key)",
+  "tu cuenta de OpenAI": "your OpenAI account",
+  "Motor local (whisper.cpp)": "Local engine (whisper.cpp)",
+  "no está instalado en este equipo": "isn't installed on this computer",
+  "falta ffmpeg": "ffmpeg is missing",
+  "gratis, en tu equipo": "free, on your computer",
+  "No ha llegado audio.": "No audio arrived.",
+  "El audio es demasiado largo (máximo 24 MB).": "The audio is too large (24 MB maximum).",
+  "Con la norma de gasto «solo gratis» hace falta el motor de voz local, y no está instalado en este equipo.": "With the “free only” spending rule you need the local voice engine, and it isn't installed on this computer.",
+  "Tu Bytgon todavía no tiene con qué pasar la voz a texto: conecta el Bytgon Router (o una key de Groq u OpenAI) en Proveedores.": "Your Bytgon doesn't have anything to turn voice into text yet: connect the Bytgon Router (or a Groq or OpenAI key) in Providers.",
+  "El motor de voz local está ocupado: espera unos segundos y repite.": "The local voice engine is busy: wait a few seconds and try again.",
+  "(Bytgon Router). Recarga o instala el motor de voz local, que es gratis.": "(Bytgon Router). Top up or install the local voice engine, which is free.",
+  "La clave del proveedor de voz no es válida: revísala en Proveedores.": "The voice provider's key isn't valid: check it in Providers.",
+  "Volver": "Back",
+  "Día / noche": "Day / night"
+ },
+ "p": [
+  [
+   "×(.+?) · (.+) px reales",
+   "×$1 · $2 real px"
+  ],
+  [
+   "La página está ampliada \\(×(.+)\\)",
+   "The page is zoomed in (×$1)"
+  ],
+  [
+   "Capa de toque fiable activa \\(v(.+)\\)",
+   "Reliable touch layer on (v$1)"
+  ],
+  [
+   "Diana (.+)",
+   "Target $1"
+  ],
+  [
+   "Toca el círculo · (\\d+) de (\\d+)",
+   "Tap the circle · $1 of $2"
+  ],
+  [
+   "Tus toques caen (\\d+) px por debajo de donde apuntas",
+   "Your taps land $1 px below where you aim"
+  ],
+  [
+   "Tus toques caen (\\d+) px por encima de donde apuntas",
+   "Your taps land $1 px above where you aim"
+  ],
+  [
+   "Tus toques caen (\\d+) px a la derecha de donde apuntas",
+   "Your taps land $1 px to the right of where you aim"
+  ],
+  [
+   "Tus toques caen (\\d+) px a la izquierda de donde apuntas",
+   "Your taps land $1 px to the left of where you aim"
+  ],
+  [
+   "Desviación media: (.+?) px en horizontal y (.+) px en vertical \\(en los 12 toques\\)\\. Es un desfase entre lo que se dibuja y lo que recibe el toque: copia el informe y envíalo, porque esto no debería pasar\\.",
+   "Average offset: $1 px horizontally and $2 px vertically (over the 12 taps). It's a mismatch between what's drawn and what receives the tap: copy the report and send it, because this shouldn't happen."
+  ],
+  [
+   "Tus toques se desvían un poco \\((\\d+) px (.+)\\)",
+   "Your taps drift a little ($1 px $t2)"
+  ],
+  [
+   "Desviación media: (.+?) px / (.+) px\\.",
+   "Average offset: $1 px / $2 px."
+  ],
+  [
+   "1 toque\\(s\\) cayeron DENTRO del círculo y no los recibió",
+   "1 tap landed INSIDE the circle but didn't register"
+  ],
+  [
+   "(\\d+) toque\\(s\\) cayeron DENTRO del círculo y no los recibió",
+   "$1 taps landed INSIDE the circle but didn't register"
+  ],
+  [
+   "Fallaste (.+) de las dianas grandes \\(44 px\\)",
+   "You missed $1 of the large targets (44 px)"
+  ],
+  [
+   "Fallaste (.+) de las 3 dianas pequeñas \\(24 px\\)",
+   "You missed $1 of the 3 small targets (24 px)"
+  ],
+  [
+   "1 toque\\(s\\) tardaron más de un tercio de segundo",
+   "1 tap took longer than a third of a second"
+  ],
+  [
+   "(\\d+) toque\\(s\\) tardaron más de un tercio de segundo",
+   "$1 taps took longer than a third of a second"
+  ],
+  [
+   "Nivel máximo (.+?) · voz en el (\\d+) % del tiempo\\.( .+)?",
+   "Peak level $1 · voice $2% of the time.$t3"
+  ],
+  [
+   "no arranca: (.+)",
+   "won't start: $1"
+  ],
+  [
+   "El dictado del navegador ha fallado: (.+)",
+   "The browser's dictation failed: $1"
+  ],
+  [
+   "Ha oído: «(.+)»",
+   "It heard: “$1”"
+  ],
+  [
+   "Motor de voz de tu Bytgon: (.+)",
+   "Your Bytgon's voice engine: $t1"
+  ],
+  [
+   "Se usan en ese orden\\.(?: (.+))?",
+   "They're used in that order. $t1"
+  ],
+  [
+   "«(.+)» · por (.+?)( \\([^()]+\\))? en (\\d+) ms",
+   "“$1” · by $t2$3 in $4 ms"
+  ],
+  [
+   "El servicio de voz no ha cargado: (.+)",
+   "The voice service didn't load: $1"
+  ],
+  [
+   "([^→]+) → ([^→]+) → ([^→]+) → ([^→]+)",
+   "$t1 → $t2 → $t3 → $t4"
+  ],
+  [
+   "([^→]+) → ([^→]+) → ([^→]+)",
+   "$t1 → $t2 → $t3"
+  ],
+  [
+   "([^→]+) → ([^→]+)",
+   "$t1 → $t2"
+  ],
+  [
+   "El proveedor de voz no tiene saldo ahora mismo(.+)",
+   "The voice provider has no balance right now$1"
+  ],
+  [
+   "No se ha podido transcribir(.+)",
+   "Couldn't transcribe it$1"
+  ],
+  [
+   "((?:(?:Chromium|Google Chrome|Chrome|Microsoft Edge|Edge|Edg|Firefox|Safari|Opera|OPR|Samsung Internet|SamsungBrowser|Brave|Vivaldi|YaBrowser)[/ ][\\d.]+(?:, )?)+)",
+   "$1"
+  ],
+  [
+   "(.+) · (Android [\\d.]+|iPhone OS [\\d_]+|Windows NT [\\d.]+|Mac OS X [\\d_.]+|Linux)",
+   "$1 · $2"
+  ],
+  [
+   "(\\d+)/(\\d+)/(\\d+)/(\\d+) px",
+   "$1/$2/$3/$4 px"
+  ],
+  [
+   "(slow-2g|2g|3g|4g|5g) · ([\\d.]+ Mb/s) · ahorro de datos",
+   "$1 · $2 · data saver"
+  ],
+  [
+   "(slow-2g|2g|3g|4g|5g) · ahorro de datos",
+   "$1 · data saver"
+  ],
+  [
+   "(slow-2g|2g|3g|4g|5g)( · [\\d.]+ Mb/s)?",
+   "$1$2"
+  ],
+  [
+   "whisper\\.cpp: (.+)",
+   "whisper.cpp: $t1"
+  ]
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "_": {
+  "area": "inicio",
+  "v": 255,
+  "nota": "El Inicio (home.html, assets/home/). Los nombres de los labs salen del registro (comun).",
+  "no": [
+   ".hm-res",
+   ".hm-conv .tx > b",
+   "a.hm-opt[href*='?c='] .tx > b",
+   "button.hm-opt .tx > b",
+   "a.hm-chip[href*='?c='] > span"
+  ]
+ },
+ "t": {
+  "Ir a mi chat": "Go to my chat",
+  "Busca en la web o pídele algo a Bytgon": "Search the web or ask Bytgon for anything",
+  "Buscar o preguntar": "Search or ask",
+  "Borrar": "Clear",
+  "Sugerencias": "Suggestions",
+  "Iniciar conversación": "Start a conversation",
+  "Tu escritorio": "Your desktop",
+  "Añadir accesos": "Add shortcuts",
+  "Conversaciones recientes": "Recent conversations",
+  "Resultados": "Results",
+  "Este es tu": "This is your",
+  ": busca en la web, lanza una conversación con tu agente o abre tus labs y estudios. Si prefieres entrar directo al chat como hasta ahora, marca la casilla del final de la página.": ": search the web, start a conversation with your agent or open your labs and studios. If you'd rather go straight to the chat as before, tick the box at the bottom of the page.",
+  "Entrar siempre directo al chat": "Always go straight to the chat",
+  "Tu escritorio está vacío. Pulsa": "Your desktop is empty. Press",
+  "para poner aquí los labs y estudios que más usas.": "to put the labs and studios you use most here.",
+  "Arrastra para ordenar; suelta una ficha sobre otra para hacer una carpeta.": "Drag to reorder; drop one tile onto another to make a folder.",
+  "Quitar la carpeta": "Remove the folder",
+  "No se borra nada de tu Bytgon: solo dejan de estar en el escritorio.": "Nothing is deleted from your Bytgon: they just leave the desktop.",
+  "Nombre de la carpeta": "Folder name",
+  "Deshacer carpeta": "Ungroup folder",
+  "Organizar": "Organize",
+  "Carpeta vacía. Suelta fichas sobre ella desde el escritorio.": "Empty folder. Drop tiles onto it from the desktop.",
+  "Buscar un lab, un estudio o una herramienta…": "Search for a lab, a studio or a tool…",
+  "Añadir al escritorio": "Add to desktop",
+  "Toca para poner o quitar. Lo que quites no se borra de tu Bytgon.": "Tap to add or remove. Whatever you remove stays in your Bytgon.",
+  "Añadir un enlace": "Add a link",
+  "Una web o una página de tu Bytgon que quieras tener a mano.": "A website, or a page of your Bytgon, that you want close at hand.",
+  "Mi web": "My website",
+  "Ponle un nombre.": "Give it a name.",
+  "Falta la dirección.": "The address is missing.",
+  "Esa dirección no es válida.": "That address isn't valid.",
+  "Solo direcciones http o https.": "Only http or https addresses.",
+  "Restablecer el escritorio": "Reset the desktop",
+  "¿Volver al escritorio de fábrica? Se pierden tu orden, tus carpetas y tus enlaces.": "Go back to the default desktop? Your order, folders and links will be lost.",
+  "Buscar en la web": "Search the web",
+  "Iniciar una conversación con Bytgon": "Start a conversation with Bytgon",
+  "De lo que más usas": "From what you use most",
+  "Preguntárselo a Bytgon": "Ask Bytgon",
+  "preguntárselo a Bytgon": "ask Bytgon",
+  "Buscando en la web…": "Searching the web…",
+  "resultados de la web": "web results",
+  "Resultados de DuckDuckGo. Con una clave de Brave, Serper o Tavily en": "DuckDuckGo results. With a Brave, Serper or Tavily key in",
+  "la búsqueda es más completa y más rápida.": "the search is more complete and faster.",
+  ": él también busca en internet.": ": it searches the internet too.",
+  "El buscador del Inicio aún no está en marcha en este servidor (falta reiniciar Bytgon tras actualizar).": "Home search isn't running on this server yet (Bytgon needs a restart after the update).",
+  "El buscador no ha respondido.": "The search engine didn't respond.",
+  "Solo ha respondido la enciclopedia. Con una clave de Brave, Serper o Tavily (Keys de herramientas) salen resultados de toda la web.": "Only the encyclopedia answered. With a Brave, Serper or Tavily key (Tool keys) you get results from the whole web.",
+  "Escribe al menos dos letras.": "Type at least two letters.",
+  "No he encontrado resultados para esa búsqueda.": "I couldn't find any results for that search.",
+  "Carpeta creada: suelta fichas sobre ella.": "Folder created: drop tiles onto it.",
+  "No se ha podido guardar en el servidor; en este navegador sí queda puesto.": "Couldn't save it on the server; it stays set in this browser.",
+  "Hecho: al entrar irás directo al chat. El Inicio sigue en el menú del chat.": "Done: you'll go straight to the chat when you come in. Home is still in the chat menu.",
+  "Hecho: al entrar verás el Inicio.": "Done: you'll see Home when you come in.",
+  "El Inicio aún no puede guardar tu escritorio: falta reiniciar Bytgon tras actualizar.": "Home can't save your desktop yet: Bytgon needs a restart after the update.",
+  "Sin conexión: el cambio no se ha guardado.": "Offline: the change wasn't saved.",
+  "Google (Serper)": "Google (Serper)",
+  "Brave": "Brave",
+  "Tavily": "Tavily",
+  "DuckDuckGo": "DuckDuckGo",
+  "Wikipedia": "Wikipedia",
+  "El Inicio de Bytgon necesita JavaScript.": "Bytgon's Home needs JavaScript.",
+  "Ir al chat": "Go to the chat",
+  "Alt + flechas para moverlo": "Alt + arrows to move it"
+ },
+ "p": [
+  [
+   "«(.+?)» tiene (\\d+) accesos\\. ¿Quitar la carpeta y todo lo que lleva dentro\\?",
+   "“$1” has $2 shortcuts. Remove the folder and everything in it?"
+  ],
+  [
+   "«(.+)» vuelve al escritorio\\.",
+   "“$1” is back on the desktop."
+  ],
+  [
+   "Continuar · (.+)",
+   "Continue · $t1"
+  ],
+  [
+   "Conversación · (.+)",
+   "Conversation · $t1"
+  ],
+  [
+   "resultados de la web · (.+)",
+   "web results · $1"
+  ],
+  [
+   "(.+) Puedes",
+   "$t1 You can"
+  ],
+  [
+   "No se ha podido guardar tu escritorio: (.+)",
+   "Couldn't save your desktop: $t1"
+  ],
+  [
+   "El buscador no ha respondido: (.+)",
+   "The search engine didn't respond: $1"
+  ],
+  [
+   "(.+) · carpeta con (\\d+)",
+   "$1 · folder with $2"
+  ],
+  [
+   "(.+) · carpeta con (\\d+) · Alt \\+ flechas para moverlo",
+   "$1 · folder with $2 · Alt + arrows to move it"
+  ],
+  [
+   "(.+) · Alt \\+ flechas para moverlo",
+   "$t1 · Alt + arrows to move it"
+  ],
+  [
+   "Quitar (.+)",
+   "Remove $t1"
+  ],
+  [
+   "([^·]+) · ([^·]+)",
+   "$t1 · $t2"
+  ]
+ ]
+}

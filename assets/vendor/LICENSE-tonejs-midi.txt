@@ -1,0 +1,1 @@
+@tonejs/midi 2.0.28 — licencia MIT — https://tonejs.github.com/Midi/
