@@ -98,6 +98,19 @@ your home folder. In an installation in Spanish the files are called `Desinstala
 `desinstalar.sh`; `uninstall` and `desinstalar` both work everywhere. A server installation (`sudo bash`) is a system service and
 has no uninstaller yet.
 
+### More than one Bytgon on the same server
+
+The server installer sets up **one** Bytgon per machine. Each additional Bytgon lives in its own container (Docker), with its own
+folder, port, data, owner and updates, without touching the first one:
+
+```bash
+curl -fsSL https://bytgon.com/instalar.sh | sudo bash -s -- --nombre shop --dominio shop.mydomain.com
+```
+
+Without `--dominio` it stays at `http://IP:port`. To list, stop or remove them: `sudo bash /opt/bytgon-shop/app/scripts/otro-bytgon.sh --lista`.
+Did you set one up by hand in Docker and it gets no updates? `sudo bash scripts/otro-bytgon.sh --adoptar <container or domain>`
+moves it to this layout keeping its data and its address. Details (in Spanish): [`README_VARIOS_BYTGON.md`](README_VARIOS_BYTGON.md).
+
 ### Requirements
 
 - **Node.js 22.** On your computer you do not need to have it: the installer downloads the official build from nodejs.org into

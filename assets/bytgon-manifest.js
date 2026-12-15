@@ -140,6 +140,9 @@
     'scripts/instalar-bytgon.sh', /* el instalador de servidor: lo llaman instaladores/instalar.sh, api/replica.js (?action=instalador) y las guías del Semilla Lab y de la entrada */
     'scripts/plantar-bytgon.sh', /* plantar un Bytgon en otro servidor (lib/plantar.js lo envía) */
     'scripts/aplicar-update.sh', /* el reinicio desacoplado del actualizador (lib/updater.js lo lanza) */
+    'scripts/otro-bytgon.sh', /* v271 · otro Bytgon en el mismo servidor, cada uno en su contenedor (lo llaman instaladores/instalar.sh --nombre y las guías) */
+    'scripts/contenedor-entrada.sh', /* v271 · el vigilante de un Bytgon que vive en un contenedor (lo usan los contenedores de otro-bytgon.sh y los de Bytgon Hosting) */
+    'scripts/direcciones.mjs', /* v272 · las direcciones que atiende este Bytgon, desde la consola (lo proponen la página 421 de lib/dr-hosts.js y el Pase de casa) */
     'scripts/retirar.mjs', /* «guardar aparte» desde la consola (lo proponen el Semilla Lab y lib/retirados.js) */
     'scripts/bytgon-domain.sh', /* los dominios desde la consola (envuelve lib/domain-cli.mjs; lo proponen Setup y api/domain-register.js) */
     'scripts/bytgon-add-domain.sh', /* añadir un dominio (lo ejecuta api/admin-domain-add.js) */

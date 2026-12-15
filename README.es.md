@@ -96,6 +96,19 @@ carpeta personal. En una instalación en inglés los archivos se llaman `Uninsta
 `uninstall.sh`; `desinstalar` y `uninstall` valen en todas. Una instalación en un servidor (`sudo bash`) es un servicio del sistema
 y todavía no tiene desinstalador.
 
+### Más de un Bytgon en el mismo servidor
+
+El instalador de servidor pone **un** Bytgon por máquina. Cada Bytgon de más va en su propio contenedor (Docker), con su carpeta, su
+puerto, sus datos, su dueño y sus actualizaciones, sin tocar el primero:
+
+```bash
+curl -fsSL https://bytgon.com/instalar.sh | sudo bash -s -- --nombre tienda --dominio tienda.midominio.com
+```
+
+Sin `--dominio` queda en `http://IP:puerto`. Para verlos, pararlos o quitarlos: `sudo bash /opt/bytgon-tienda/app/scripts/otro-bytgon.sh --lista`.
+¿Montaste uno a mano en Docker y no le llegan las actualizaciones? `sudo bash scripts/otro-bytgon.sh --adoptar <contenedor o dominio>`
+lo pasa a esta forma conservando sus datos y su dirección. Todo el detalle: [`README_VARIOS_BYTGON.md`](README_VARIOS_BYTGON.md).
+
 ### Requisitos
 
 - **Node.js 22.** En tu ordenador no hace falta que lo tengas: el instalador baja el oficial de nodejs.org a la carpeta de Bytgon,

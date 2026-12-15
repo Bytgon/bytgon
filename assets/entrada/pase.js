@@ -1,7 +1,8 @@
 // assets/entrada/pase.js — v222 · PASE DE CASA: la puerta de todos los días.
 //   · sin dueño        → «Crea tu acceso» (con el pase de instalación si el instalador lo dejó)
 //   · con dueño, fuera → entrar con Google, con un código al correo o con contraseña; o emparejar este aparato (#par=<código>)
-//   · dentro           → quién puede entrar: otro aparato (QR), dispositivos, correos, seguridad, actividad
+//   · dentro           → quién puede entrar: otro aparato (QR), dispositivos, correos, seguridad, actividad; y (v272) por qué
+//                        direcciones atiende este Bytgon
 // Conserva lo que ya usaban el panel y los enlaces antiguos: ?next= (solo rutas de la casa), los avisos de vuelta de Google
 // (?google=…), el pase traído de otro subdominio (#tok=…), y las marcas localStorage.bytgon_device / bytgon_owner.
 import { icon, esc, toast, confirm, prompt } from '/assets/studio-kit/kit.js?v=2550';
@@ -182,12 +183,13 @@ function viewOwner() {
     <section class="en-card" id="enCardMail"><h2>${icon('mail')} Correos de dueño</h2><div id="enMails"></div></section>
     <section class="en-card" id="enCardSec"><h2>${icon('shield')} Seguridad</h2><div id="enSec"></div></section>
     <section class="en-card" id="enCardAct"><h2>${icon('activity')} Actividad</h2><div id="enActs"></div></section>
+    <section class="en-card" id="enCardDir"><h2>${icon('globe')} Direcciones</h2><div id="enDirs"></div></section>
     <section class="en-card" id="enCardMore"><h2>${icon('settings')} Más</h2><div class="en-acts" style="margin-top:0"><a class="sk-btn" href="/setup.html">${icon('settings')} Instalador</a><button class="sk-btn" type="button" data-act="update">${icon('refresh-cw')} Buscar actualizaciones</button><a class="sk-btn" href="/diagnostico.html">${icon('activity')} Diagnóstico</a></div><div class="en-msg" id="enUpdMsg" role="status"></div>
       ${local ? '' : `<div class="en-acts"><button class="sk-btn danger" type="button" data-act="logout">${icon('lock')} Cerrar el pase en este aparato</button></div><p class="en-dim en-sm" style="margin-top:8px">Cerrarlo retira el pase de este aparato: para volver a entrar habrá que usar el correo, Google u otro aparato.</p>`}</section>`;
   if (pairUi) pairUi.stop();
   if (sum().security && sum().security.google_only) $('#enPair').innerHTML = `<p class="en-dim">Con «solo Google» activado no se emparejan aparatos: cada uno entra con «Continuar con Google».</p>`;
   else pairUi = mountPair($('#enPair'), { onPaired: () => refresh() });
-  paintDevs(); paintMails(); paintSec(); paintActs();
+  paintDevs(); paintMails(); paintSec(); paintActs(); loadDirs();
 }
 async function refresh() { const r = await ownerApi('status'); if (r.j && r.j.summary) { ST = r.j; paintDevs(); paintMails(); paintSec(); paintActs(); } else if (r.j && r.j.enabled && !r.j.is_owner) location.reload(); }
 function take(r) { if (r.j && r.j.summary) { ST.summary = r.j.summary; if (r.j.security) ST.security = r.j.security; if (r.j.mail) ST.mail = r.j.mail; paintDevs(); paintMails(); paintSec(); paintActs(); return true; } return false; }
@@ -233,6 +235,45 @@ function paintActs() {
     + (evs.length ? `<div class="en-list">${shown.map((e) => `<div class="en-item"><div class="grow">${e.ok ? '<span class="en-pill ok">bien</span>' : '<span class="en-pill bad">fallo</span>'} <b>${esc(EVK[e.kind] || e.kind)}</b>${e.email ? ` <span class="en-dim">· ${esc(e.email)}</span>` : ''}<span class="sub">${esc(uniq([agoEs(e.at), e.detail, e.ip, uaName(e.ua)]).join(' · '))}</span></div></div>`).join('')}</div>${evs.length > shown.length ? `<div class="en-acts"><button class="sk-btn sm" type="button" data-act="acts-all">Ver los ${evs.length} últimos</button></div>` : ''}` : `<p class="en-dim">Sin movimientos todavía.</p>`);
 }
 
+/* v272 · DIRECCIONES: por qué nombres atiende este Bytgon (lib/dr-hosts.js · /api/direcciones) */
+let DIR = null;
+const dayLoc = (iso) => { try { return new Date(iso).toLocaleDateString((window.BytgonI18n && window.BytgonI18n.lang === 'en') ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long' }); } catch { return ''; } };
+async function loadDirs() { paintDirs(); const r = await call('/api/direcciones'); DIR = (r.j && r.j.ok) ? r.j : { ok: false, st: r.st, error: (r.j && r.j.error) || '' }; paintDirs(); }
+function paintDirs() {
+  const el = $('#enDirs'); if (!el) return; const d = DIR;
+  if (!d) { el.innerHTML = `<p class="en-dim">Comprobando…</p>`; return; }
+  if (!d.ok) { el.innerHTML = `<p class="en-dim">${d.st === 404 ? 'Este apartado llega al reiniciar Bytgon.' : esc(d.error || 'No se ha podido leer.')}</p>`; return; }
+  const keep = ($('#enNewDir') || {}).value || '';
+  const aqui = (d.esta && d.esta.host) || '';
+  let top;
+  if (d.modo === 'apagado') top = note('warn', 'Apagado en este servidor', 'Este Bytgon atiende cualquier nombre que apunte a él: así lo dice su configuración.');
+  else if (!d.activo) top = note('warn', 'Entra en vigor al reiniciar Bytgon', 'Hasta entonces atiende cualquier nombre que apunte a este servidor, como antes.');
+  else if (d.modo === 'cerrado') top = note('ok', 'Solo atiende sus direcciones', 'A cualquier otro nombre que apunte a este servidor no le enseña tus páginas ni le deja entrar.');
+  else if (d.modo === 'aprendiendo') top = note('ok', 'Aprendiendo tus direcciones', `Atiende cualquier nombre y apunta aquellos por los que entras tú. Dejará de atender los que no estén en la lista el <b class="sel-ok">${esc(dayLoc(d.aprende_hasta))}</b>.`);
+  else top = `<p class="en-dim">Atiende cualquier nombre que apunte a este equipo. Cuando entres con tu pase desde fuera empezará a apuntar por dónde entras y, unos días después, dejará de atender los nombres que no conozca.</p>`;
+  const POR = { dueno: 'entras por ella', mano: 'añadida a mano' };
+  const SRV = { registro: 'del servidor: dominio asignado en el Instalador', nginx: 'del servidor: la atiende con nombre propio', certificado: 'del servidor: tiene certificado', blog: 'del servidor: sitio de tu Blog', analytics: 'del servidor: sitio de tu Analytics', entorno: 'del servidor: está en su configuración' };
+  const here = (h) => (h === aqui ? ' <span class="en-pill ok">estás aquí</span>' : '');
+  const fila = (c) => `<div class="en-item"><div class="grow"><b class="sel-ok">${esc(c.host)}</b>${here(c.host)}<span class="sub">${esc(POR[c.por] || 'añadida a mano')}</span></div>${c.host === aqui ? '' : `<button class="sk-btn danger" type="button" data-act="dir-rm" data-v="${esc(c.host)}">Quitar</button>`}</div>`;
+  const filaS = (c) => `<div class="en-item"><div class="grow"><b class="sel-ok">${esc(c.host)}</b>${here(c.host)}<span class="sub">${esc(SRV[c.por] || 'del servidor')}</span></div></div>`;
+  const filaO = (v) => `<div class="en-item"><div class="grow"><b class="sel-ok">${esc(v.host)}</b><span class="sub"><span class="sel-ok">${Number(v.n) || 0}</span> <span>${Number(v.n) === 1 ? 'petición' : 'peticiones'}</span>${v.ultima ? ' · <span>' + esc(agoEs(v.ultima)) + '</span>' : ''}${v.cloudflare ? ' · <span class="sel-ok">Cloudflare</span>' : ''}</span></div><button class="sk-btn" type="button" data-act="dir-add" data-v="${esc(v.host)}">Es mía</button></div>`;
+  const todas = (d.conocidas || []).map(fila).concat((d.servidor || []).map(filaS));
+  const otras = (d.modo === 'cerrado' ? d.rechazos : d.vistas) || [];
+  el.innerHTML = top
+    + `<p class="en-lab">Direcciones que conoce</p>` + (todas.length ? `<div class="en-list">${todas.join('')}</div>` : `<p class="en-dim">Todavía ningún nombre.</p>`)
+    + `<p class="en-dim en-sm" style="margin-top:8px">También valen sus subdominios. Por la IP del servidor, por «localhost» y por los nombres de tu propia red se entra siempre.</p>`
+    + (otras.length ? (d.modo === 'cerrado'
+        ? `<p class="en-lab">Nombres rechazados</p><p class="en-dim en-sm" style="margin-bottom:8px">Apuntan a este servidor y no son de esta casa. Si alguno es tuyo, pulsa «Es mía».</p>`
+        : `<p class="en-lab">Han llegado con otros nombres</p><p class="en-dim en-sm" style="margin-bottom:8px">Si alguno es tuyo, pulsa «Es mía». Los demás dejarán de atenderse.</p>`)
+      + `<div class="en-list">${otras.slice(0, 12).map(filaO).join('')}</div>` : '')
+    + `<label class="en-lab" for="enNewDir">Añadir una dirección</label><div class="en-row" style="margin-top:0"><input class="en-in" id="enNewDir" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="midominio.com"><button class="sk-btn primary" type="button" data-act="dir-add">${icon('plus')} Añadir</button></div>`
+    + `<p class="en-dim en-sm" style="margin-top:6px">En un servidor, un dominio nuevo se añade mejor en el <a href="/setup.html">Instalador</a> (Dominio y HTTPS): queda conocido y con su certificado.</p>`
+    + (d.modo === 'apagado' ? '' : `<div class="en-acts">${d.modo === 'cerrado' ? `<button class="sk-btn" type="button" data-act="dir-learn">${icon('refresh-cw')} Volver a aprender unos días</button>` : `<button class="sk-btn" type="button" data-act="dir-close">${icon('lock')} Atender ya solo estas</button>`}</div>`)
+    + `<div class="en-msg" id="enDirMsg" role="status"></div>`;
+  if (keep && $('#enNewDir')) $('#enNewDir').value = keep;
+  if ($('#enNewDir')) $('#enNewDir').onkeydown = (e) => { if (e.key === 'Enter') act('dir-add', {}); };
+}
+
 /* ─── acciones del dueño ─── */
 root.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; act(b.dataset.act, b.dataset, b); });
 async function act(a, d = {}, btn = null) {
@@ -254,6 +295,17 @@ async function act(a, d = {}, btn = null) {
     busy(true); const r = await ownerApi('security', { google_only: true, keep_devices: keep }); busy(false);
     if (r.j && r.j.ok) { if (!keep) clearDevice(); if (r.j.next) { location.href = r.j.next; return; } if (!take(r)) refresh(); if (pairUi) { pairUi.stop(); pairUi = null; } viewOwner(); } else setMsg($('#enSecMsg'), esc(errText(r.j, 'No se ha podido activar.')), 'bad'); return; }
   if (a === 'sec-off') { busy(true); const r = await ownerApi('security', { google_only: false }); busy(false); if (r.j && r.j.ok) { take(r); viewOwner(); } else setMsg($('#enSecMsg'), esc(errText(r.j, 'No se ha podido cambiar.')), 'bad'); return; }
+  if (a === 'dir-add') { const v = String(d.v || ($('#enNewDir') || {}).value || '').trim(); if (!v) { if ($('#enNewDir')) $('#enNewDir').focus(); return setMsg($('#enDirMsg'), 'Escribe un nombre, como midominio.com.', 'bad'); }
+    busy(true); const r = await call('/api/direcciones', { action: 'anadir', host: v }); busy(false);
+    if (r.j && r.j.ok) { DIR = r.j; if ($('#enNewDir')) $('#enNewDir').value = ''; paintDirs(); setMsg($('#enDirMsg'), 'Dirección añadida.', 'ok'); } else setMsg($('#enDirMsg'), esc(errText(r.j, 'No se ha podido añadir.')), 'bad'); return; }
+  if (a === 'dir-rm') { if (!(await confirm({ title: 'Quitar esta dirección', text: `Tu Bytgon dejará de conocer ${d.v}.`, detail: 'Cuando solo atienda sus direcciones, por ese nombre ya no enseñará tus páginas ni dejará entrar.', ok: 'Quitar', danger: true }))) return;
+    busy(true); const r = await call('/api/direcciones', { action: 'quitar', host: d.v }); busy(false);
+    if (r.j && r.j.ok) { DIR = r.j; paintDirs(); } else setMsg($('#enDirMsg'), esc(errText(r.j, 'No se ha podido quitar.')), 'bad'); return; }
+  if (a === 'dir-close') { if (!(await confirm({ title: 'Atender solo estas direcciones', text: 'Desde ahora, por un nombre que no esté en la lista tu Bytgon no enseñará tus páginas ni dejará entrar.', detail: 'Por la IP del servidor se entra siempre. Si te dejas fuera un dominio tuyo, entra por otra dirección y añádelo aquí.', ok: 'Atender solo estas' }))) return;
+    busy(true); const r = await call('/api/direcciones', { action: 'cerrar' }); busy(false);
+    if (r.j && r.j.ok) { DIR = r.j; paintDirs(); toast('Hecho: solo atiende sus direcciones.', { kind: 'ok' }); } else setMsg($('#enDirMsg'), esc(errText(r.j, 'No se ha podido cambiar.')), 'bad'); return; }
+  if (a === 'dir-learn') { busy(true); const r = await call('/api/direcciones', { action: 'aprender' }); busy(false);
+    if (r.j && r.j.ok) { DIR = r.j; paintDirs(); toast('Vuelve a atender cualquier nombre unos días.', { kind: 'ok' }); } else setMsg($('#enDirMsg'), esc(errText(r.j, 'No se ha podido cambiar.')), 'bad'); return; }
   if (a === 'update') { const m = $('#enUpdMsg'); busy(true); setMsg(m, 'Comprobando…');
     try { const s = await ownerApi('session'); const tok = s.j && s.j.token; if (!tok) throw new Error('No se ha podido abrir la sesión.'); const r = await fetch('/api/update?action=check', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{"force":true}' }); const j = await r.json();
       if (j.publisher) setMsg(m, 'Esta instalación es la que publica las actualizaciones: no se actualiza a sí misma.', 'ok'); else if (j.latest && j.available) setMsg(m, `Hay una actualización: la ${esc(j.latest.version)}. Abre el panel y pulsa «Actualizar ahora».`, 'ok'); else if (j.latest && j.dismissed) setMsg(m, `La ${esc(j.latest.version)} está disponible, pero la silenciaste en el panel.`); else if (j.ok === false) setMsg(m, esc(j.error || 'No se ha podido comprobar.'), 'bad'); else setMsg(m, 'Estás al día' + (j.current ? ' (versión ' + esc(j.current) + ').' : '.'), 'ok'); }

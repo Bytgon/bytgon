@@ -18,6 +18,10 @@ import url from 'node:url';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { isVercel } from './lib/vps-detect.js';
 import { noteRequestHost, autoRepairFromNginx } from './lib/domain-auto.js';
+/* v272 · direcciones conocidas (lib/dr-hosts.js). Se carga aparte: si la pieza faltara o fallara al cargar, el servidor arranca y
+   atiende igual que antes. */
+let guardaDirecciones = null;
+import('./lib/dr-hosts.js').then((m) => { guardaDirecciones = m.guarda; globalThis.__bytgonDirecciones = m.DR_BUILD; }).catch((e) => console.warn('[direcciones] la guarda no ha cargado:', e && e.message));
 /* v254 · A-8 · carga: el tope del cuerpo de cada petición a /api/ (lib/sg-body.js). Si el módulo faltara, el servidor arranca igual
    y lo dice: mejor sin tope que sin servidor. */
 let bodyGuard254 = () => false;
@@ -369,6 +373,10 @@ const server = http.createServer(async (req, res) => {
     /* v225 · lo que llega por el bucle local desde OTRA web del navegador (o preguntando por un nombre de fuera) se marca como
        llegado de fuera: ninguna comprobación de «petición local» lo dará por bueno (ver notReallyLocal) */
     try { if (notReallyLocal(req)) { req.headers['x-forwarded-for'] = 'otra-web-del-navegador'; req.headers['x-bytgon-not-local'] = '1'; } else if (req.headers['x-bytgon-not-local']) delete req.headers['x-bytgon-not-local']; } catch {}
+
+    /* v272 · a un nombre de internet que esta casa no conoce no se le sirven las páginas ni la entrada (421). Las IP, los nombres de
+       la propia red, /assets/ y el resto de /api/ siguen igual. Ante cualquier duda o fallo, la guarda deja pasar. */
+    if (guardaDirecciones && guardaDirecciones(req, res, pathname)) return;
 
     if (pathname.startsWith('/api/')) {
       applyApiCors(req, res);

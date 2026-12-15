@@ -160,6 +160,21 @@
     var bt = el('div', 'bt'); var ok = el('button', 'go', 'Entendido'); ok.type = 'button'; ok.onclick = unmount; bt.appendChild(ok); box.appendChild(bt);
     setProg(100); setTimeout(unmount, 8000);
   }
+  /* v271 · la consulta ha fallado: se dice POR QUÉ (antes se contestaba «ya está en la última versión», que era falso) */
+  function showCheckFailed(c) {
+    var root = mount(); var box = inner(); box.innerHTML = '';
+    var apagadas = !!(c && c.code === 'disabled');
+    var ic = el('div', 'ic'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>'; box.appendChild(ic);
+    var tx = el('div', 'tx'); var h = el('div');
+    h.appendChild(el('b', null, apagadas ? 'Las actualizaciones están apagadas en este Bytgon' : 'No he podido preguntar por versiones nuevas')); tx.appendChild(h);
+    tx.appendChild(el('span', 'n', apagadas
+      ? 'Tiene desactivada la conexión con Bytgon Cloud (BYTGON_CLOUD=0), así que no puede preguntar por versiones nuevas. Quita esa línea de su .env —o del entorno de su contenedor— y reinícialo.'
+      : 'No llego al servicio de actualizaciones. Inténtalo dentro de un rato.'));
+    if (!apagadas && c && c.error) { var d = el('span', 'n'); d.textContent = firstLine(c.error); d.setAttribute('data-i18n', 'no'); tx.appendChild(d); }
+    box.appendChild(tx);
+    var bt = el('div', 'bt'); var ok = el('button', 'go', 'Entendido'); ok.type = 'button'; ok.onclick = unmount; bt.appendChild(ok); box.appendChild(bt);
+    setProg(0);
+  }
   function askPassword(box, bt, l) {
     bt.innerHTML = '';
     var inp = el('input'); inp.type = 'password'; inp.placeholder = 'contraseña de la actualización'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'contraseña de la actualización');
@@ -298,7 +313,10 @@
       // v176: el aviso llega EMPUJADO por la central al publicar (cloud-notify); aquí solo se consulta el feed si la foto local es vieja (6 h)
       // o si venimos del enlace de un clic (?update=N). Mientras el panel está abierto, se mira el estado LOCAL (sin red) cada minuto.
       var stale = !!S.deep || !s.checked_at || (Date.now() - Date.parse(s.checked_at) > 6 * 60 * 60e3);
-      if (stale) call('check', S.deep ? { force: true } : {}).then(function (c) { after(c && c.ok !== false ? Object.assign({}, s, c) : s); }, function () { after(s); });
+      if (stale) call('check', S.deep ? { force: true } : {}).then(function (c) {
+        if (c && c.ok === false && S.deep) { S.deep = ''; return showCheckFailed(c); }                    // v271
+        after(c && c.ok !== false ? Object.assign({}, s, c) : s);
+      }, function (e) { if (S.deep) { S.deep = ''; return showCheckFailed({ code: e && e.code, error: e && e.message }); } after(s); });
       else after(s);
       if (!S.root) watchLocal();
     }, function () { /* sin sesión o serverless: silencio */ });

@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "entrada",
-  "v": 255,
+  "v": 272,
   "nota": "La entrada: setup.html (instalador), pase.html (House Pass), mobile-pair.html (emparejar) y assets/entrada/. Correos, nombres de dispositivos, IP y dominios son datos: van tal cual.",
   "no": [
    ".en-code",
@@ -536,7 +536,61 @@
   "const firebaseConfig = { apiKey: \"…\", authDomain: \"…\", projectId: \"…\", … };": "const firebaseConfig = { apiKey: \"…\", authDomain: \"…\", projectId: \"…\", … };",
   "día": "day",
   "días": "days",
-  ", con contraseña.": ", with a password."
+  ", con contraseña.": ", with a password.",
+  "Direcciones": "Addresses",
+  "Este apartado llega al reiniciar Bytgon.": "This section arrives when Bytgon restarts.",
+  "No se ha podido leer.": "Could not be read.",
+  "Apagado en este servidor": "Turned off on this server",
+  "Este Bytgon atiende cualquier nombre que apunte a él: así lo dice su configuración.": "This Bytgon serves any name pointing at it: its configuration says so.",
+  "Entra en vigor al reiniciar Bytgon": "Takes effect when Bytgon restarts",
+  "Hasta entonces atiende cualquier nombre que apunte a este servidor, como antes.": "Until then it serves any name pointing at this server, as before.",
+  "Solo atiende sus direcciones": "It only serves its own addresses",
+  "A cualquier otro nombre que apunte a este servidor no le enseña tus páginas ni le deja entrar.": "Any other name pointing at this server gets none of your pages and no sign-in.",
+  "Aprendiendo tus direcciones": "Learning your addresses",
+  "Atiende cualquier nombre y apunta aquellos por los que entras tú. Dejará de atender los que no estén en la lista el": "It serves any name and notes the ones you sign in through. It will stop serving those not on the list on",
+  "Atiende cualquier nombre que apunte a este equipo. Cuando entres con tu pase desde fuera empezará a apuntar por dónde entras y, unos días después, dejará de atender los nombres que no conozca.": "It serves any name pointing at this machine. Once you sign in with your pass from outside it will start noting where you come in through and, a few days later, will stop serving names it does not know.",
+  "entras por ella": "you sign in through it",
+  "añadida a mano": "added by hand",
+  "del servidor": "from the server",
+  "del servidor: dominio asignado en el Instalador": "from the server: domain assigned in the Installer",
+  "del servidor: la atiende con nombre propio": "from the server: it serves it under its own name",
+  "del servidor: tiene certificado": "from the server: it has a certificate",
+  "del servidor: sitio de tu Blog": "from the server: one of your Blog sites",
+  "del servidor: sitio de tu Analytics": "from the server: one of your Analytics sites",
+  "del servidor: está en su configuración": "from the server: it is in its configuration",
+  "estás aquí": "you are here",
+  "Es mía": "It's mine",
+  "peticiones": "requests",
+  "petición": "request",
+  "Direcciones que conoce": "Addresses it knows",
+  "Todavía ningún nombre.": "No names yet.",
+  "También valen sus subdominios. Por la IP del servidor, por «localhost» y por los nombres de tu propia red se entra siempre.": "Their subdomains count too. The server's IP, “localhost” and your own network's names always get in.",
+  "Nombres rechazados": "Rejected names",
+  "Apuntan a este servidor y no son de esta casa. Si alguno es tuyo, pulsa «Es mía».": "They point at this server and are not this house's. If one is yours, press “It's mine”.",
+  "Han llegado con otros nombres": "Other names seen",
+  "Si alguno es tuyo, pulsa «Es mía». Los demás dejarán de atenderse.": "If one is yours, press “It's mine”. The rest will stop being served.",
+  "Añadir una dirección": "Add an address",
+  "En un servidor, un dominio nuevo se añade mejor en el": "On a server, a new domain is best added in the",
+  "(Dominio y HTTPS): queda conocido y con su certificado.": "(Domain and HTTPS): it becomes known and gets its certificate.",
+  "Volver a aprender unos días": "Learn again for a few days",
+  "Atender ya solo estas": "Serve only these from now on",
+  "Escribe un nombre, como midominio.com.": "Type a name, such as yourdomain.com.",
+  "Dirección añadida.": "Address added.",
+  "No se ha podido añadir.": "Could not add it.",
+  "No se ha podido quitar.": "Could not remove it.",
+  "Quitar esta dirección": "Remove this address",
+  "Cuando solo atienda sus direcciones, por ese nombre ya no enseñará tus páginas ni dejará entrar.": "Once it only serves its addresses, that name will get none of your pages and no sign-in.",
+  "Atender solo estas direcciones": "Serve only these addresses",
+  "Desde ahora, por un nombre que no esté en la lista tu Bytgon no enseñará tus páginas ni dejará entrar.": "From now on, a name that is not on the list will get none of your pages and no sign-in.",
+  "Por la IP del servidor se entra siempre. Si te dejas fuera un dominio tuyo, entra por otra dirección y añádelo aquí.": "The server's IP always gets in. If you leave out a domain of yours, sign in through another address and add it here.",
+  "Atender solo estas": "Serve only these",
+  "Hecho: solo atiende sus direcciones.": "Done: it only serves its addresses.",
+  "Vuelve a atender cualquier nombre unos días.": "Serving any name again for a few days.",
+  "Una IP o un nombre de la propia red se atiende siempre: no hace falta añadirlo.": "An IP or a local-network name is always served: there is no need to add it.",
+  "Eso no es un nombre de dominio válido.": "That is not a valid domain name.",
+  "Ese nombre no está en la lista.": "That name is not on the list.",
+  "Estás entrando por esa dirección: no se quita desde ella misma.": "You are signing in through that address: it cannot be removed from itself.",
+  "Solo el dueño de este Bytgon puede ver o cambiar sus direcciones.": "Only the owner of this Bytgon can see or change its addresses."
  },
  "p": [
   [
@@ -814,6 +868,14 @@
   [
    "(.+) \\((\\d+) (s|min)\\)",
    "$t1 ($2 $3)"
+  ],
+  [
+   "Tu Bytgon dejará de conocer (.+)\\.",
+   "Your Bytgon will no longer know $1."
+  ],
+  [
+   "hace (\\d+) días?",
+   "$1 d ago"
   ]
  ]
 }

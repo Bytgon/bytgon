@@ -28,6 +28,8 @@
 #   --huevo ID            el huevo de tu dragón: agua (por defecto) · fuego · tierra · viento
 #   --idioma es|en        el idioma del instalador y de la interfaz (por defecto, el de tu sistema; queda en el .env como BYTGON_LANG)
 #   --dominio X           (servidor) prepara además ese dominio con HTTPS
+#   --nombre X            (servidor) instala OTRO Bytgon en esta misma máquina, en su propio contenedor, sin tocar el que ya hay
+#                         (se llama «X»; admite --dominio y --puerto). Después se manejan con  scripts/otro-bytgon.sh --lista
 #   --red                 (local) escucha también en tu red desde el principio (para entrar desde el móvil)
 #   --sin-arranque-automatico · --sin-abrir · --sin-nube (no registra la instalación ni late contra Bytgon Cloud)
 #   --ligero              no instala las dos dependencias de vídeo (ffmpeg y ffprobe, ~150 MB de descarga): se pueden poner después
@@ -49,7 +51,7 @@ BYT_I_SESION='__BYTGON_SESION__'
 BYT_I_DOMINIO='__BYTGON_SESION_DOMINIO__'
 BYT_I_HUEVO='__BYTGON_HUEVO__'
 BYT_I_LANG='__BYTGON_LANG__'
-VERSION_INSTALADOR_PUBLICO=261      # número interno de este instalador (queda en la ficha de la instalación). NO es la versión de Bytgon
+VERSION_INSTALADOR_PUBLICO=271      # número interno de este instalador (queda en la ficha de la instalación). NO es la versión de Bytgon
 
 main() {
 set -uo pipefail
@@ -211,6 +213,10 @@ s#Servicio: systemctl status bytgon · registro: journalctl -u bytgon -f · rein
 s#Proceso: pid \(.*\) · registro: #Process: pid \1 · log: #
 s#Dominio propio: apunta el DNS a \(.*\) y abre http://tudominio/ — Bytgon crea el HTTPS solo.#Your own domain: point the DNS to \1 and open http://yourdomain/ — Bytgon sets up HTTPS by itself.#
 s#Mucho amor y muchas bendiciones. 💛#Much love and many blessings. 💛#
+s#Otro Bytgon en este servidor: «\(.*\)»#Another Bytgon on this server: "\1"#
+s#^Esta versión de Bytgon todavía no sabe instalar un segundo Bytgon en el mismo servidor.$#This version of Bytgon cannot install a second Bytgon on the same server yet.#
+s#^¿quieres OTRO Bytgon en este servidor, sin tocar este? Vuelve a lanzarme con --nombre <nombre> \[--dominio X\]$#Want ANOTHER Bytgon on this server, without touching this one? Run me again with --nombre <name> [--dominio X]#
+s#En este servidor ya hay un Bytgon (servicio «bytgon» en \(.*\)). Para instalar OTRO sin tocarlo:  sudo bash \(.*\)/scripts/otro-bytgon.sh <nombre> \[--dominio X\]#This server already has a Bytgon (service "bytgon" in \1). To install ANOTHER one without touching it:  sudo bash \2/scripts/otro-bytgon.sh <name> [--dominio X]#
 # <<< TRAD_EN
 TRAD_EN_FIN
 }
@@ -220,7 +226,7 @@ dile(){ printf '%s\n' "$(tr_ "$*")" >&2; }
 
 # ───────────────────────────── argumentos ─────────────────────────────
 MODO=""; PROBAR=0; DIR_ARG="${BYTGON_DIR:-}"; PUERTO_ARG="${BYTGON_PUERTO:-}"; HUEVO="${BYTGON_HUEVO:-}"; DOMINIO=""
-RED=0; AUTOARRANQUE=1; ABRIR=1; NUBE=1; LIGERO=0; NODE_PORTABLE=0; REPARAR=0; AVISAR=1; TERMUX=0; CLAVE="${BYTGON_CLAVE:-}"
+NOMBRE_OTRO=""; RED=0; AUTOARRANQUE=1; ABRIR=1; NUBE=1; LIGERO=0; NODE_PORTABLE=0; REPARAR=0; AVISAR=1; TERMUX=0; CLAVE="${BYTGON_CLAVE:-}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --probar|--comprobar|--dry-run) PROBAR=1 ;;
@@ -232,6 +238,7 @@ while [ $# -gt 0 ]; do
     --huevo) shift; HUEVO="${1:-}" ;;            --huevo=*) HUEVO="${1#*=}" ;;
     --dominio|--domain) shift; DOMINIO="${1:-}" ;; --dominio=*|--domain=*) DOMINIO="${1#*=}" ;;
     --clave) shift; CLAVE="${1:-}" ;;            --clave=*) CLAVE="${1#*=}" ;;
+    --nombre|--name) shift; NOMBRE_OTRO="${1:-}"; MODO="servidor" ;; --nombre=*|--name=*) NOMBRE_OTRO="${1#*=}"; MODO="servidor" ;;
     --idioma|--lang) shift; _i="$(idioma_de "${1:-}")"; if [ -n "$_i" ]; then IDIOMA="$_i"; else aviso "no conozco el idioma «${1:-}» (vale es o en)"; fi ;;
     --idioma=*|--lang=*) _i="$(idioma_de "${1#*=}")"; if [ -n "$_i" ]; then IDIOMA="$_i"; else aviso "no conozco el idioma «${1#*=}» (vale es o en)"; fi ;;
     --red) RED=1 ;;
@@ -391,7 +398,27 @@ descomprimir_sin_node(){   # descomprimir_sin_node ZIP DESTINO
   elif tiene bsdtar; then bsdtar -xf "$1" -C "$2"
   else return 127; fi
 }
+otro_bytgon(){   # v271 · OTRO Bytgon en este servidor: cada uno en su contenedor (lo hace scripts/otro-bytgon.sh de la semilla)
+  [ "$SO" = Linux ] || fallo "El modo servidor es para Linux. En un Mac, lánzalo sin sudo: se instala para tu usuario."
+  if [ "$PROBAR" = 1 ]; then
+    echo "MODO=servidor"; echo "IDIOMA=$IDIOMA"; echo "OTRO_BYTGON=$NOMBRE_OTRO"; echo "DOMINIO=${DOMINIO:-}"
+    echo "PLAN=descargar la semilla de $ORIGEN y comprobar su huella; scripts/otro-bytgon.sh $NOMBRE_OTRO (contenedor propio en /opt/bytgon-$NOMBRE_OTRO, su puerto${DOMINIO:+, $DOMINIO con HTTPS}); enlace con el pase"
+    echo "NO_SE_HA_CAMBIADO_NADA=si"; exit 0
+  fi
+  titulo "Otro Bytgon en este servidor: «$NOMBRE_OTRO»"
+  tiene curl || { nota "instalando curl…"; instalar_paquetes curl ca-certificates || true; }
+  tiene curl || fallo "No tengo curl y no he podido instalarlo. Instálalo (apt install curl) y vuelve a lanzarme."
+  hacer_tmp; bajar_semilla "$TMP/semilla.zip"
+  tiene unzip || tiene python3 || tiene bsdtar || { nota "instalando unzip…"; instalar_paquetes unzip || true; }
+  mkdir -p "$TMP/semilla" && descomprimir_sin_node "$TMP/semilla.zip" "$TMP/semilla" || fallo "No he podido descomprimir la semilla (hace falta unzip o python3: apt install unzip)."
+  [ -f "$TMP/semilla/scripts/otro-bytgon.sh" ] || fallo "Esta versión de Bytgon todavía no sabe instalar un segundo Bytgon en el mismo servidor."
+  local a=("$NOMBRE_OTRO" --huevo "$HUEVO" --idioma "$IDIOMA") rc=0
+  [ -n "$DOMINIO" ] && a+=(--dominio "$DOMINIO"); [ -n "$PUERTO_ARG" ] && a+=(--puerto "$PUERTO_ARG"); [ "$LIGERO" = 1 ] && a+=(--ligero)
+  BYTGON_SEMILLA_ZIP="$TMP/semilla.zip" BYTGON_ORIGEN="$ORIGEN" bash "$TMP/semilla/scripts/otro-bytgon.sh" "${a[@]}" || rc=$?
+  limpiar_tmp; exit "$rc"
+}
 modo_servidor(){
+  [ -n "$NOMBRE_OTRO" ] && otro_bytgon
   local DIR="${DIR_ARG:-/opt/bytgon}" PUERTO="${PUERTO_ARG:-4000}" hay=0
   [ "$SO" = Linux ] || fallo "El modo servidor es para Linux. En un Mac, lánzalo sin sudo: se instala para tu usuario."
   [ -n "$EN_SITIO" ] && [ -z "$DIR_ARG" ] && DIR="$EN_SITIO"
@@ -413,6 +440,7 @@ modo_servidor(){
   ok "$NOMBRE_SO · $ARQ_RAW · ${L:-?} MB libres"
   if [ $hay = 1 ] && [ "$REPARAR" = 0 ]; then
     ok "ya hay un Bytgon en $DIR: no descargo nada (para volver a poner el código de la semilla: --reparar)"
+    nota "¿quieres OTRO Bytgon en este servidor, sin tocar este? Vuelve a lanzarme con --nombre <nombre> [--dominio X]"
   else
     titulo "Descarga de Bytgon"
     avisa descarga "Descargando Bytgon"

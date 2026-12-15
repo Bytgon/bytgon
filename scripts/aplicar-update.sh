@@ -77,6 +77,7 @@ reiniciar(){
   local PIDF=".bytgon-sync/bytgon.pid"
   if [ -f "$PIDF" ]; then
     MODO="nohup"
+    : > .bytgon-sync/reiniciando 2>/dev/null || true     # v271 · «estoy cambiando el proceso»: el vigilante de un contenedor espera
     local pid; pid="$(cat "$PIDF" 2>/dev/null || true)"
     if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && [ "$(readlink -f "/proc/$pid/cwd" 2>/dev/null)" = "$RAIZ" ]; then
       log "parando el proceso $pid (nohup)"; kill "$pid" 2>/dev/null || true
@@ -87,6 +88,7 @@ reiniciar(){
     log "arrancando de nuevo con nohup ($NB server.js en :$PUERTO)"
     PORT="$PUERTO" BYTGON_PROJECT_ROOT="$RAIZ" nohup "$NB" server.js >> .bytgon-sync/bytgon.log 2>&1 </dev/null &
     echo $! > "$PIDF"
+    rm -f .bytgon-sync/reiniciando 2>/dev/null || true
     return 0
   fi
   MODO="ninguno"; return 1
@@ -122,6 +124,12 @@ restaurar(){
 log "🚀 v$VERSION · raíz $RAIZ · puerto $PUERTO"
 escribir_resultado null restarting ""
 if ! reiniciar; then
+  # v271 · dentro de un contenedor montado a mano, quien reinicia es Docker: se dice con su orden
+  if [ -f /.dockerenv ] || grep -qsE 'docker|containerd|kubepods' /proc/1/cgroup 2>/dev/null; then
+    log "estoy dentro de un contenedor que no trae el vigilante de Bytgon: los archivos están aplicados; reinicia el contenedor (docker restart <nombre>)"
+    escribir_resultado true done "" ', "restarted": false, "container": true, "warning": "los archivos de la versión nueva ya están puestos, pero este Bytgon vive en un contenedor que no sé reiniciar desde dentro: reinícialo tú (docker restart <su nombre>) y quedará actualizado"'
+    exit 0
+  fi
   log "no sé cómo reiniciar Bytgon aquí (ni unidad systemd de esta raíz ni .bytgon-sync/bytgon.pid): reinícialo a mano"
   escribir_resultado true done "" ', "restarted": false, "warning": "los archivos están aplicados pero no pude reiniciar el servicio: reinícialo a mano (systemctl restart bytgon)"'
   exit 0

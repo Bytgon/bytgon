@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "panel",
-  "v": 255,
+  "v": 271,
   "nota": "El panel del chat: admin.html y sus módulos (sidebar, actividad, llamada, medios, conectores, redes, modelos locales…). Lo que escribe el usuario o el agente no se traduce: \"_\".no; las piezas de interfaz dentro de esas zonas: \"_\".si.",
   "no": [
    ".msg-row.user .msg-bubble",
@@ -2203,7 +2203,11 @@
   "Gratuito · proveedor sin verificar": "Free · unverified provider",
   "Privacidad sin verificar": "Unverified privacy",
   "Ojos: blancos de serie. Elige aquí otro color si lo prefieres.": "Eyes: white by default. Pick another color here if you prefer.",
-  "Tomar de la imagen actual del avatar los colores del pixel-dragon. Los ojos (el 7.º color) no cambian: son blancos mientras no elijas otro a mano.": "Take the pixel-dragon's colors from the avatar's current image. The eyes (the 7th color) don't change: they stay white until you pick another color by hand."
+  "Tomar de la imagen actual del avatar los colores del pixel-dragon. Los ojos (el 7.º color) no cambian: son blancos mientras no elijas otro a mano.": "Take the pixel-dragon's colors from the avatar's current image. The eyes (the 7th color) don't change: they stay white until you pick another color by hand.",
+  "Las actualizaciones están apagadas en este Bytgon": "Updates are turned off on this Bytgon",
+  "Tiene desactivada la conexión con Bytgon Cloud (BYTGON_CLOUD=0), así que no puede preguntar por versiones nuevas. Quita esa línea de su .env —o del entorno de su contenedor— y reinícialo.": "Its connection to Bytgon Cloud is disabled (BYTGON_CLOUD=0), so it cannot ask for new versions. Remove that line from its .env —or from its container environment— and restart it.",
+  "No he podido preguntar por versiones nuevas": "I could not check for new versions",
+  "No llego al servicio de actualizaciones. Inténtalo dentro de un rato.": "I cannot reach the update service. Try again in a while."
  },
  "p": [
   [

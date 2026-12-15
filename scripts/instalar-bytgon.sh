@@ -189,6 +189,21 @@ if [ "$MODO" = "comprobar" ]; then
   exit 0
 fi
 
+# ────────────────────────── v271 · ¿ya hay OTRO Bytgon en este servidor? ──────────────────────────
+# El servicio se llama «bytgon» y la puerta de nginx «bytgon.conf»: una segunda instalación en otra carpeta se los quedaría y
+# dejaría sin servicio a la primera. Los Bytgon de más van cada uno en su contenedor: scripts/otro-bytgon.sh.
+if [ "$MODO" = "completo" ] && [ "$SOY_ROOT" = 1 ] && tiene systemctl && [ -d /run/systemd/system ] && [ "${BYTGON_SEGUNDO_A_LA_FUERZA:-}" != 1 ]; then
+  _u="$(systemctl show bytgon -p LoadState -p WorkingDirectory -p ExecStart 2>/dev/null || true)"
+  if printf '%s' "$_u" | grep -q 'LoadState=loaded'; then
+    _wd="$(printf '%s\n' "$_u" | sed -n 's/^WorkingDirectory=//p' | head -n1)"
+    _real="$(cd "$_wd" 2>/dev/null && pwd -P || true)"
+    if [ -n "$_real" ] && [ "$_real" != "$RAIZ" ] && [ -f "$_real/server.js" ] && ! printf '%s' "$_u" | grep -qF "$RAIZ/server.js"; then
+      printf '\n%s✕ %s%s\n' "$C3" "En este servidor ya hay un Bytgon (servicio «bytgon» en $_real). Para instalar OTRO sin tocarlo:  sudo bash $RAIZ/scripts/otro-bytgon.sh <nombre> [--dominio X]" "$C0"
+      exit 3
+    fi
+  fi
+fi
+
 # ────────────────────────── herramientas base ──────────────────────────
 instalar_paquetes(){   # instala paquetes del sistema sin bloquear nunca
   [ "$SOY_ROOT" = 1 ] || return 1
