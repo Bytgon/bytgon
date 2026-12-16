@@ -2,7 +2,7 @@
 # scripts/plantar-bytgon.sh — 🌱 BYTGON · SIEMBRA EN UN PASO (v166)
 # ============================================================================
 # Planta una semilla de Bytgon en un servidor VACÍO con UNA sola línea, pegada
-# en la consola web del proveedor (Hetzner, DigitalOcean, Contabo, OVH,
+# en la consola web del proveedor (Hetzner, DigitalOcean, OVH,
 # Vultr, Linode…) o en cualquier terminal SSH:
 #
 #   curl -fsSL "https://TU-CENTRAL/api/replica?action=plantar&t=TICKET" | sudo bash

@@ -54,6 +54,13 @@ se quedó con `BYTGON_CLOUD=0`, o al actualizar no sabe reiniciarse. Se arregla 
 sudo bash scripts/otro-bytgon.sh --adoptar a.midominio.com      # o el nombre del contenedor
 ```
 
+Con el dominio, mira en la configuración que nginx tiene en uso a qué contenedor lo manda. Si no lo encuentra, no adivina: te dice
+por qué, te enseña los contenedores del servidor que llevan un Bytgon dentro y te da la orden exacta para el tuyo:
+
+```bash
+sudo bash scripts/otro-bytgon.sh --adoptar <contenedor> --dominio a.midominio.com
+```
+
 Para el contenedor de antes, **copia** su carpeta con todos sus datos, la arranca en el **mismo puerto** con las actualizaciones
 encendidas y deja el contenedor de antes parado, sin borrarlo. Si el nuevo no responde, vuelve a arrancar el de antes y todo sigue
 como estaba. Lo que el contenedor de antes recibía por su entorno (claves, ajustes) pasa a su `.env`.

@@ -157,7 +157,7 @@
   "dominio (opcional)": "domain (optional)",
   "ssh/scp en la central": "ssh/scp on the server",
   "A · Una sola línea": "A · One line",
-  "Para quien tiene la consola web del proveedor (Hetzner, DigitalOcean, Contabo, OVH…) o un SSH abierto: pegar, Enter, esperar 2-4 min. Al final el propio VPS escribe su URL.": "For anyone with the provider's web console (Hetzner, DigitalOcean, Contabo, OVH…) or an open SSH session: paste, press Enter, wait 2-4 min. At the end the VPS itself prints its URL.",
+  "Para quien tiene la consola web del proveedor (Hetzner, DigitalOcean, OVH…) o un SSH abierto: pegar, Enter, esperar 2-4 min. Al final el propio VPS escribe su URL.": "For anyone with the provider's web console (Hetzner, DigitalOcean, OVH…) or an open SSH session: paste, press Enter, wait 2-4 min. At the end the VPS itself prints its URL.",
   "Crear enlace de siembra": "Create a seeding link",
   "Copiar comando": "Copy command",
   "B · Sin terminal: cloud-init": "B · No terminal: cloud-init",
