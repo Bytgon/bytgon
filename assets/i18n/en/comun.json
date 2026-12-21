@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "comun",
-  "v": 255,
+  "v": 276,
   "nota": "Lo común a todas las páginas: palabras de interfaz, el kit de los estudios (assets/studio-kit), el registro de labs (assets/bytgon-apps.js), fechas y tiempos relativos. Glosario: GLOSARIO.md de la v255."
  },
  "t": {
@@ -447,9 +447,29 @@
   "Abrir la versión clásica": "Open the classic version",
   "moverse": "move",
   "ejecutar": "run",
-  "Filtrar": "Filter"
+  "Filtrar": "Filter",
+  "Chat": "Chat",
+  "Tus accesos": "Your shortcuts",
+  "Estás aquí": "You are here",
+  "Conversaciones recientes": "Recent conversations",
+  "Todo Bytgon": "All of Bytgon",
+  "Ir a": "Go to",
+  "Tu enlace": "Your link",
+  "Ordenarlos en el Inicio": "Arrange them on Home",
+  "Busca un estudio, un lab o una conversación": "Search for a studio, a lab or a conversation",
+  "Buscar en tus accesos": "Search your shortcuts",
+  "Tus accesos: ir a otro estudio o lab": "Your shortcuts: go to another studio or lab",
+  "Abriendo tus accesos…": "Opening your shortcuts…"
  },
  "p": [
+  [
+   "hoy (\\d{1,2}:\\d{2}.*)",
+   "today $1"
+  ],
+  [
+   "ayer (\\d{1,2}:\\d{2}.*)",
+   "yesterday $1"
+  ],
   [
    "Comando desconocido: (.+)",
    "Unknown command: $1"

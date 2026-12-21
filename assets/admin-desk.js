@@ -615,6 +615,7 @@
     }
     function arrange(mode) {
       if (phone()) return; var fl = floating(); if (!fl.length) return;
+      try { if (window.BytgonLateral && window.BytgonLateral.cerrar) window.BytgonLateral.cerrar(); } catch (e) {}   /* v278: al organizar las ventanas se cierra el subsidebar (les deja el sitio) */
       var o = origin(), i;
       if (mode === 'tile') {
         var n = fl.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
@@ -657,7 +658,7 @@
     }
     function winsPaint() {
       try { if (!activo() || phone()) { if (winsEl) winsEl.classList.remove('on', 'open'); return; }
-        var fl = floating(); var el = ensureWins(); el.classList.toggle('on', fl.length > 0); var n = q('.adk-wn', el); if (n) n.textContent = String(fl.length);
+        var fl = floating(); var el = ensureWins(); el.classList.toggle('on', fl.length > 0); var n = q('.adk-wn', el); if (n && n.textContent !== String(fl.length)) n.textContent = String(fl.length);   /* v278: solo si cambia */
         if (!fl.length) el.classList.remove('open'); else if (el.classList.contains('open')) winsPop(); } catch (e) {}
     }
     function onEsc(e) {

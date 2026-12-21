@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "panel",
-  "v": 271,
+  "v": 278,
   "nota": "El panel del chat: admin.html y sus módulos (sidebar, actividad, llamada, medios, conectores, redes, modelos locales…). Lo que escribe el usuario o el agente no se traduce: \"_\".no; las piezas de interfaz dentro de esas zonas: \"_\".si.",
   "no": [
    ".msg-row.user .msg-bubble",
@@ -2207,9 +2207,91 @@
   "Las actualizaciones están apagadas en este Bytgon": "Updates are turned off on this Bytgon",
   "Tiene desactivada la conexión con Bytgon Cloud (BYTGON_CLOUD=0), así que no puede preguntar por versiones nuevas. Quita esa línea de su .env —o del entorno de su contenedor— y reinícialo.": "Its connection to Bytgon Cloud is disabled (BYTGON_CLOUD=0), so it cannot ask for new versions. Remove that line from its .env —or from its container environment— and restart it.",
   "No he podido preguntar por versiones nuevas": "I could not check for new versions",
-  "No llego al servicio de actualizaciones. Inténtalo dentro de un rato.": "I cannot reach the update service. Try again in a while."
+  "No llego al servicio de actualizaciones. Inténtalo dentro de un rato.": "I cannot reach the update service. Try again in a while.",
+  "Sin duplicados": "No duplicates",
+  "Todas": "All",
+  "Buscar una conversación": "Search a conversation",
+  "Cargando tus conversaciones…": "Loading your conversations…",
+  "Ninguna conversación coincide.": "No conversation matches.",
+  "Preparando la lista de tus conversaciones…": "Preparing your conversation list…",
+  "Ver más": "Show more",
+  "1 conversación": "1 conversation",
+  "1 mensaje": "1 message",
+  "1 copia": "1 copy",
+  "1 oculta · mostrar": "1 hidden · show",
+  "en tu central": "on your server",
+  "en este navegador": "in this browser",
+  "importada": "imported",
+  "copia diaria": "daily copy",
+  "copia": "copy",
+  "copia al empezar otra": "copy made when starting another",
+  "copia al cambiar de conversación": "copy made when switching conversation",
+  "copia al limpiar el chat": "copy made when clearing the chat",
+  "guardada a mano": "saved by hand",
+  "copia en reposo": "copy made while idle",
+  "Una fila por conversación: sus copias guardadas van dentro": "One row per conversation: its saved copies go inside",
+  "Cada archivo guardado, con sus copias por día": "Every saved file, with its daily copies",
+  "Qué conversaciones enseñar": "Which conversations to show",
+  "Ocultar de la lista (no se borra nada)": "Hide from the list (nothing is deleted)",
+  "Ocultar de la lista": "Hide from the list",
+  "Volver a enseñar las que ocultaste": "Show the ones you hid again",
+  "Se quedaron en el saludo: no llegaste a escribir nada con contenido": "They stopped at the greeting: you never wrote anything with content",
+  "Conversación abierta": "Conversation opened",
+  "Abriendo la conversación…": "Opening the conversation…",
+  "Volver al menú": "Back to the menu",
+  "Menú": "Menu",
+  "Apartado abierto": "Open section",
+  "Arrastra para ajustar el ancho del menú": "Drag to adjust the menu width",
+  "Ocultar el menú (el chat ocupa toda la pantalla)": "Hide the menu (the chat takes the whole screen)",
+  "Ocultar el menú": "Hide the menu",
+  "Recargar la lista": "Reload the list",
+  "Abrir una conversación por su dirección": "Open a conversation by its address",
+  "Desplegar el menú": "Expand the menu",
+  "Reducir el menú a iconos": "Shrink the menu to icons",
+  "Buscar en Bytgon": "Search Bytgon",
+  "Buscar en Bytgon: herramientas, apartados y conversaciones": "Search Bytgon: tools, sections and conversations",
+  "Resultados": "Results",
+  "Herramientas y apartados": "Tools and sections",
+  "Ver todas": "See all",
+  "Conversaciones": "Conversations"
  },
  "p": [
+  [
+   "Ver las (\\d+) conversaciones",
+   "See all $1 conversations"
+  ],
+  [
+   "(\\d+) conversaciones muy cortas",
+   "$1 very short conversations"
+  ],
+  [
+   "(\\d+) conversaciones",
+   "$1 conversations"
+  ],
+  [
+   "(\\d+) archivos",
+   "$1 files"
+  ],
+  [
+   "(\\d+) mensajes",
+   "$1 messages"
+  ],
+  [
+   "(\\d+) copias",
+   "$1 copies"
+  ],
+  [
+   "(\\d+) ocultas · mostrar",
+   "$1 hidden · show"
+  ],
+  [
+   "Conversación abierta \\((\\d+) mensajes\\)",
+   "Conversation opened ($1 messages)"
+  ],
+  [
+   "Conversación abierta · recuperados (\\d+) mensajes que faltaban",
+   "Conversation opened · $1 missing messages recovered"
+  ],
   [
    "En este navegador queda puesto; no se ha podido guardar en el servidor \\((.+)\\)\\.",
    "It's set in this browser; it couldn't be saved on the server ($1)."

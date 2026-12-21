@@ -101,7 +101,10 @@ export default async function handler(req, res) {
         const id = cleanId(url.searchParams.get('id')); if (!id) return res.status(400).json({ error: 'missing id' });
         const since = Math.max(0, parseInt(url.searchParams.get('since') || '0', 10) || 0);
         const ss = url.searchParams.get('since_seq');
-        const r = await store.load(id, { since, since_seq: ss != null && ss !== '' ? (parseInt(ss, 10) || 0) : null });
+        /* v277 · las imágenes guardadas aparte llegan como direcciones con un pase de lectura (lib/cx-slim.js); `tramo` = un tramo antiguo de una conversación muy larga */
+        let tk = ''; try { tk = (await import('../lib/fl-sign.js')).default.sign('conv-media', 7 * 86400); } catch { tk = ''; }
+        const tr = url.searchParams.get('tramo');
+        const r = await store.load(id, { since, since_seq: ss != null && ss !== '' ? (parseInt(ss, 10) || 0) : null, tk, tramo: tr != null && tr !== '' ? (parseInt(tr, 10) || 0) : null });
         return res.status(200).json(r);
       }
       if (qa === 'conv-index') {

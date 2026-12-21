@@ -32,6 +32,9 @@
  *     (/api/panel?action=side · prefs { side }), con un perfil por tipo de pantalla («wide»: escritorio · «narrow»: cajón del
  *     teléfono y la tableta): lo que abres en el teléfono no cambia el del ordenador. Manda lo último que se cambió.
  *   · Los accesos son los del escritorio del Inicio (/home.html), en rejilla; se eligen y se ordenan allí.
+ * v278 «SIDEBAR 3» — con assets/panel/lateral.js cargado, pulsar la cabecera de un apartado ya no lo abre DEBAJO: lo abre a la derecha, en el
+ *   subsidebar (BytgonLateral.pulsar / .abrir). Aquí solo van los enganches (clic, teclado, «section:…», set, el repaso al final de cada
+ *   barrido, y que «abierto» sea «el que se enseña a la derecha»: BytgonLateral.quiere); sin ese guion todo sigue como en la v238.
  * Lo carga admin.html (?v=184) y lo llama initSidebarSections() al pintar el chat; estilos en la zona v180-sidebar de admin.html. */
 (function () {
   'use strict';
@@ -177,10 +180,10 @@
     ensureBody(sec, h4); try { titleize(h4); pills(h4); minisIcons(h4); } catch (e) {}
     if (h4.getAttribute('role') !== 'button') { h4.setAttribute('role', 'button'); h4.setAttribute('tabindex', '0'); }
     if (sec.__csWired) { /* ya cableada: la MEMORIA manda. Si un módulo o el escritorio (al devolver una ventana) quitan «collapsed», se restaura lo que el usuario dejó; solo sus gestos cambian la memoria */
-      if (!floating(sec)) { var want = wantOpen(keyOf(sec)); if (isOpen(sec) !== want) setOpen(sec, want, false); else attr(h4, 'aria-expanded', want ? 'true' : 'false'); }
+      if (!floating(sec)) { var want = wantOpen(keyOf(sec)); if (window.BytgonLateral && BytgonLateral.quiere) { var q278 = BytgonLateral.quiere(sec.id); if (q278 != null) want = q278; } /* v278 */ if (isOpen(sec) !== want) setOpen(sec, want, false); else attr(h4, 'aria-expanded', want ? 'true' : 'false'); }
       dragWire(sec, h4); return; }
     sec.__csWired = true; h4.onclick = null;
-    setOpen(sec, wantOpen(keyOf(sec)), false);
+    setOpen(sec, (window.BytgonLateral && BytgonLateral.quiere && BytgonLateral.quiere(sec.id) != null) ? BytgonLateral.quiere(sec.id) : wantOpen(keyOf(sec)), false);   /* v278 */
     var px = 0, py = 0;
     sec.addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; }, true);
     sec.addEventListener('click', function (e) {
@@ -189,6 +192,7 @@
       e.stopPropagation();
       if (floating(sec)) return; /* en ventana, la cabecera es el título: no pliega */
       if (e.detail >= 2) return; /* segundo clic de un doble clic: lo resuelve dblclick */
+      if (window.BytgonLateral && BytgonLateral.pulsar(sec)) return;   /* v278: se abre a la derecha, en el subsidebar */
       sec.__csPrev = isOpen(sec); toggle(sec);
     }, true);
     sec.addEventListener('dblclick', function (e) {
@@ -198,7 +202,7 @@
       if (typeof sec.__csPrev === 'boolean') setOpen(sec, sec.__csPrev, true); /* el primer clic del doble clic no cuenta */
       floatSec(sec);
     }, true);
-    sec.addEventListener('keydown', function (e) { var h = sec.querySelector(':scope > h4'); if (e.target !== h) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(sec); } }, true);
+    sec.addEventListener('keydown', function (e) { var h = sec.querySelector(':scope > h4'); if (e.target !== h) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (window.BytgonLateral && BytgonLateral.pulsar(sec)) return; toggle(sec); } }, true);
     dragWire(sec, h4);
   }
   function wireDetails(det) {
@@ -242,7 +246,7 @@
       if (act === 'ctx') { if (window.CtxPanel && CtxPanel.open) CtxPanel.open(); return; }
       if (act === 'search') { if (window.BySearch && BySearch.toggle) BySearch.toggle(); return; }
       if (act.indexOf('click:') === 0) { var b = document.querySelector(act.slice(6)); if (b) b.click(); else if (window.toast) toast('Esa función no está disponible en esta vista'); return; }
-      if (act.indexOf('section:') === 0) { var id = act.slice(8), s = document.getElementById(id); if (!s) { if (window.toast) toast('Ese apartado aún no está cargado'); return; } if (floating(s)) { if (AdminDesk.focus) AdminDesk.focus(s.__adkKey); return; } setOpen(s, true, true); setTimeout(function () { try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); return; }
+      if (act.indexOf('section:') === 0) { var id = act.slice(8), s = document.getElementById(id); if (!s) { if (window.toast) toast('Ese apartado aún no está cargado'); return; } if (floating(s)) { if (AdminDesk.focus) AdminDesk.focus(s.__adkKey); return; } if (window.BytgonLateral && BytgonLateral.abrir(id)) return; /* v278 */ setOpen(s, true, true); setTimeout(function () { try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); return; }
     } catch (e) {}
   }
   function goTab(id) {
@@ -444,6 +448,7 @@
     try { hub(); } catch (e) {}
     try { if (!bd.classList.contains('cs-reordering')) applyOrder(bd); } catch (e) {}
     try { loose(bd); groupLabel(bd); avatarFoot(bd); keysHint(bd); } catch (e) {}
+    try { if (window.BytgonLateral) BytgonLateral.scan(); } catch (e) {}   /* v278: el subsidebar, el menú en iconos y la barra de buscar */
   }
   var raf = 0; function queue() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; scan(); }); }
   var observed = null;
@@ -457,7 +462,7 @@
   function init() { scan(); observe(); setTimeout(function () { try { pull(); } catch (e) {} }, 700); }
   window.BytgonSidebar = {
     init: init, scan: scan, run: run, refreshAll: rebuildAll, state: function () { return JSON.parse(JSON.stringify(open)); },
-    set: function (id, on) { var s = document.getElementById(id); if (s) setOpen(s, !!on, true); },
+    set: function (id, on) { var s = document.getElementById(id); if (s && on && !floating(s) && window.BytgonLateral && BytgonLateral.abrir(id)) return; if (s) setOpen(s, !!on, true); },
     ui: function () { return { cfg: cfgOpen(), av: ui.av, avSize: ui.avSize, avPos: ui.avPos, at: ui.at }; }, setGroup: function (on) { setCfg(!!on, true); }, setAvatar: function (m) { setAv(m, true); }, pull: function () { return pull(); },
     order: function () { return order.slice(); }, resetOrder: function () { order = []; saveOrder(); touch(); var bd = body(); if (bd) applyOrder(bd); },
     collapseAll: function () { var bd = body(); if (!bd) return; bd.querySelectorAll('.cs-section').forEach(function (s) { setOpen(s, false, false); }); bd.querySelectorAll(':scope > details').forEach(function (d) { d.open = false; }); open = {}; for (var k in DEFAULT_OPEN) open[k] = false; save(); touch(); },

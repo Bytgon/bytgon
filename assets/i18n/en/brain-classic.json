@@ -206,7 +206,8 @@
   "2. Memoria 4 capas": "2. 4-layer memory",
   ": consolida episodic → semantic.": ": consolidates episodic → semantic.",
   "(full-text real),": "(real full-text),",
-  "markdown/texto se abre con editor visual con barra de formato (negrita/cursiva/listas), código con su editor (CodeMirror, dracula, line numbers, fold).": "markdown/text opens in a visual editor with a formatting toolbar (bold/italic/lists), code in its own editor (CodeMirror, dracula, line numbers, fold)."
+  "markdown/texto se abre con editor visual con barra de formato (negrita/cursiva/listas), código con su editor (CodeMirror, dracula, line numbers, fold).": "markdown/text opens in a visual editor with a formatting toolbar (bold/italic/lists), code in its own editor (CodeMirror, dracula, line numbers, fold).",
+  "Memoria (versión clásica) · Bytgon": "Memory (classic version) · Bytgon"
  },
  "p": [
   [

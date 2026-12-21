@@ -3,9 +3,11 @@
 <head>
 <script src="/assets/bytgon-emoji.js?v=200"></script>
 <meta charset="UTF-8">
-<script src="/assets/bytgon-i18n.js?v=255"></script>
+<script src="/assets/bytgon-i18n.js?v=276"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bytgon 3D Studio</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=216">
 <script src="/assets/bytgon-migra.js?v=256"></script><!-- v256 · nombres de la casa: pasa lo guardado con los nombres de antes (una vez por navegador) -->
 <style>
 /* ============================================================
@@ -478,12 +480,13 @@ window.byToggleTheme=function(){try{
 <style id="bgi-css">.bgi{width:1em;height:1em;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;pointer-events:none}.bgi-g{display:none!important}.bgi-fill{fill:currentColor;stroke:none}.bgi-brand{fill:currentColor;stroke:none}.bgi-e{margin-right:.28em}.bgi-t{width:1.05em;height:1.05em;vertical-align:-.2em;margin:0 .12em}.bgi-spin{animation:bgi-spin 1s linear infinite}@keyframes bgi-spin{to{transform:rotate(360deg)}}.bfi.bfi-ln{font-family:inherit!important;line-height:1}.bfi.bfi-ln>.bgi{display:block;width:1em;height:1em;vertical-align:0}.sic.bgi-done{background-image:none!important;display:inline-flex;align-items:center;justify-content:center}.bgi-green{color:#22c55e}.bgi-red{color:#ef4444}.bgi-amber{color:#f59e0b}.bgi-gray{color:#9ca3af}.bgi-blue{color:#3b82f6}.bgi-violet{color:#8b5cf6}</style>
 <link rel="stylesheet" href="/assets/bytgon-skin.css?v=183"><!-- v183: piel minimal de la casa (sin bordes), siempre la última -->
 <script src="/assets/bytgon-touch.js?v=215"></script>
+<script defer src="/assets/bytgon-casa.js?v=276"></script>
 </head>
 <body>
 
 <div id="loginView">
   <div id="loginBox">
-    <div class="big"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-snowflake"/></svg><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div>
+    <div class="big"><img src="/assets/bytgon-mark.svg?v=216" alt="" width="56" height="57"></div>
     <h1>Bytgon 3D Studio</h1>
     <p>Tu estudio 3D: tú y tu agente construís el mismo mundo 3D a la vez.<br>Modelado, personajes riggeados, animación, generador procedural, IA texto/imagen→3D y export GLB.</p>
     <button id="loginBtn" class="primary" style="font-size:14px;padding:10px 22px">Entrar con Google</button>
@@ -494,7 +497,7 @@ window.byToggleTheme=function(){try{
 <div id="app" class="hidden">
   <!-- ======== TOPBAR ======== -->
   <div id="topbar">
-    <span class="logo"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-snowflake"/></svg> <span>Bytgon <span class="b">3D Studio</span></span></span>
+    <span class="logo" data-by-casa><img class="byc-mark" src="/assets/bytgon-mark.svg?v=216" alt="" width="26" height="26"> <span>Bytgon <span class="b">3D Studio</span></span></span>
     <input id="projName" value="Escena sin título" title="Nombre del proyecto">
     <span class="savedot" id="saveDot" title="Estado de guardado"></span>
     <button id="btnProjects" title="Proyectos (abrir / nuevo)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-folder-open"/></svg> Proyectos</button>

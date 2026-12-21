@@ -103,9 +103,14 @@
     var btns = qa(':scope > .ct-btn', acts).filter(function (b) { return !b.classList.contains('byui-more'); });
     if (!btns.length) return;
     var more = ensureMoreTop(acts);
+    /* v278 · si nada ha cambiado (mismo ancho, mismos botones, lo escondido sigue escondido) NO se toca el DOM. Un repaso entero, como
+       mucho cada 1,5 s (por si un botón escondido por nosotros dejó de existir para la página). */
+    var sig0 = function () { return bar.clientWidth + '|' + btns.length + '|' + btns.map(function (b) { return nativeHidden(b) ? 0 : 1; }).join(''); };
+    if (acts.__byuiDone && acts.__byuiSig0 === sig0() && Date.now() - (acts.__byuiAt || 0) < 1500 && btns.every(function (b) { return b.hasAttribute('data-byui-hidden') === (acts.__byuiDone.indexOf(b) >= 0); }) && more.hasAttribute('data-byui-hidden') === !acts.__byuiDone.length) { laTop(); return; }
+    acts.__byuiAt = Date.now();
     btns.forEach(function (b) { b.removeAttribute('data-byui-hidden'); }); more.setAttribute('data-byui-hidden', '1');
     var sig = bar.clientWidth + '|' + btns.length + '|' + btns.map(function (b) { return nativeHidden(b) ? 0 : 1; }).join('');
-    if (acts.__byuiSig === sig && acts.__byuiDone) { acts.__byuiDone.forEach(function (b) { if (b.isConnected) b.setAttribute('data-byui-hidden', '1'); }); if (acts.__byuiDone.length) more.removeAttribute('data-byui-hidden'); laTop(); return; }
+    if (acts.__byuiSig === sig && acts.__byuiDone) { acts.__byuiDone.forEach(function (b) { if (b.isConnected) b.setAttribute('data-byui-hidden', '1'); }); if (acts.__byuiDone.length) more.removeAttribute('data-byui-hidden'); acts.__byuiSig0 = sig0(); laTop(); return; }
     var id = q('.ct-id', bar), toggle = q('.cs-mobile-toggle', bar);
     var cs = getComputedStyle(bar); var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); var gap = parseFloat(cs.columnGap || cs.gap) || 10;
     var titleMin = Math.min(id ? Math.max(120, Math.min(width(id), 260)) : 120, Math.round(window.innerWidth * 0.36));
@@ -120,7 +125,7 @@
     while (need > budget && order.length && guard--) { var victim = order.shift(); hidden.push(victim); kept = kept.filter(function (b) { return b !== victim; }); need = total(kept) + moreW; }
     hidden.forEach(function (b) { b.setAttribute('data-byui-hidden', '1'); });
     if (hidden.length) more.removeAttribute('data-byui-hidden'); else more.setAttribute('data-byui-hidden', '1');
-    acts.__byuiSig = sig; acts.__byuiDone = hidden;
+    acts.__byuiSig = sig; acts.__byuiDone = hidden; acts.__byuiSig0 = sig0();
     laTop();
   }
   /* la pastilla flotante «Actividad» sobra cuando el botón de la barra está a la vista */
@@ -139,11 +144,15 @@
     var btns = qa(':scope > .cc-btn', row).filter(function (b) { return !b.classList.contains('byui-plus') && !b.classList.contains('send') && b.id !== 'ccMic'; });
     var plus = ensurePlus(row); var ph = phone();
     plus.classList.toggle('byui-main', ph); var pi = q('[data-bi]', plus); if (pi) { var want = ph ? 'plus' : 'ellipsis'; if (pi.getAttribute('data-bi') !== want) { pi.setAttribute('data-bi', want); pi.innerHTML = ic(want); } }
+    /* v278 · lo mismo que en la barra: sin cambios, no se toca el DOM */
+    var sigC = function () { return (ph ? 'p' : 'd') + row.clientWidth + '|' + btns.length + '|' + btns.map(function (b) { return nativeHidden(b) ? 0 : 1; }).join('') + '|' + qa(':scope > .cc-btn', row).length; };
+    if (row.__byuiDone && row.__byuiSig0 === sigC() && Date.now() - (row.__byuiAt || 0) < 1500 && btns.every(function (b) { return b.hasAttribute('data-byui-hidden') === (row.__byuiDone.indexOf(b) >= 0); }) && plus.hasAttribute('data-byui-hidden') === !(ph || row.__byuiDone.length)) return;
+    row.__byuiAt = Date.now();
     btns.forEach(function (b) { b.removeAttribute('data-byui-hidden'); });
-    if (ph) { btns.forEach(function (b) { if (!nativeHidden(b)) b.setAttribute('data-byui-hidden', '1'); }); plus.removeAttribute('data-byui-hidden'); row.__byuiSig = 'phone'; return; }
+    if (ph) { var hp = []; btns.forEach(function (b) { if (!nativeHidden(b)) { b.setAttribute('data-byui-hidden', '1'); hp.push(b); } }); plus.removeAttribute('data-byui-hidden'); row.__byuiSig = 'phone'; row.__byuiDone = hp; row.__byuiSig0 = sigC(); return; }
     var live = btns.filter(function (b) { return !nativeHidden(b); }); var others = qa(':scope > .cc-btn', row).filter(function (b) { return (b.classList.contains('send') || b.id === 'ccMic') && !nativeHidden(b); });
     var sig = row.clientWidth + '|' + live.length + '|' + others.length;
-    if (row.__byuiSig === sig && row.__byuiDone) { row.__byuiDone.forEach(function (b) { if (b.isConnected) b.setAttribute('data-byui-hidden', '1'); }); if (row.__byuiDone.length) plus.removeAttribute('data-byui-hidden'); else plus.setAttribute('data-byui-hidden', '1'); return; }
+    if (row.__byuiSig === sig && row.__byuiDone) { row.__byuiDone.forEach(function (b) { if (b.isConnected) b.setAttribute('data-byui-hidden', '1'); }); if (row.__byuiDone.length) plus.removeAttribute('data-byui-hidden'); else plus.setAttribute('data-byui-hidden', '1'); row.__byuiSig0 = sigC(); return; }
     plus.setAttribute('data-byui-hidden', '1');
     var gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 8;
     function total(list) { var t = 0; list.forEach(function (b) { t += width(b) + gap; }); return t; }
@@ -153,7 +162,7 @@
     while (need > budget && order.length && guard--) { var v = order.shift(); hidden.push(v); kept = kept.filter(function (b) { return b !== v; }); need = base + total(kept) + 48; }
     hidden.forEach(function (b) { b.setAttribute('data-byui-hidden', '1'); });
     if (hidden.length) plus.removeAttribute('data-byui-hidden'); else plus.setAttribute('data-byui-hidden', '1');
-    row.__byuiSig = sig; row.__byuiDone = hidden;
+    row.__byuiSig = sig; row.__byuiDone = hidden; row.__byuiSig0 = sigC();
   }
   function placeholder() {
     var ta = q('#aiText'); if (!ta) return; var ph = (window.BytgonI18n ? window.BytgonI18n.origAttr(ta, 'placeholder') : ta.getAttribute('placeholder')); if (!ta.__byuiPh) ta.__byuiPh = ph || '';   /* v255 */

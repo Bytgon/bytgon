@@ -3,10 +3,12 @@
 <head>
 <script src="/assets/bytgon-emoji.js?v=200"></script>
 <meta charset="UTF-8">
-<script src="/assets/bytgon-i18n.js?v=255"></script>
+<script src="/assets/bytgon-i18n.js?v=276"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Bytgon · Browser</title>
+<link rel="icon" type="image/png" href="/assets/bytgon-favicon.png?v=216">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=216">
 <script src="/assets/api-base.js?v=185"></script>
 <script>
 /* ═══ v144 ☀️🌙 TEMA AUTOSUFICIENTE (patrón v100 · atributo data-bytheme) ═══ */
@@ -159,7 +161,7 @@ input{font-family:inherit}
 .qcard:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel3)}
 .qcard .ic{font-size:24px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--grad-soft)}
 .qcard img.ic{padding:0;object-fit:cover}
-.qcard .ic.ic-g::before{content:'🌐'}.qcard .ic.ic-s::before{content:'⭐'} /* v200: el emoji vivía dentro del atributo onerror y el convertidor de iconos rompía la comilla (salía un «'\">» suelto) */
+.qcard .ic.ic-g::before,.qcard .ic.ic-s::before{content:'';width:22px;height:22px;background:currentColor;opacity:.75;-webkit-mask:var(--qm) center/contain no-repeat;mask:var(--qm) center/contain no-repeat}.qcard .ic.ic-g{--qm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E")}.qcard .ic.ic-s{--qm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z'/%3E%3C/svg%3E")} /* v200: el emoji vivía dentro del atributo onerror y el convertidor de iconos rompía la comilla (salía un «'\">» suelto) */
 .qcard .lb{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* agent panel */
@@ -260,13 +262,14 @@ html[data-bytheme="day"] #app #start{background:radial-gradient(900px 480px at 5
 }
 </style>
 <script src="/assets/bytgon-touch.js?v=215"></script>
+<script defer src="/assets/bytgon-casa.js?v=276"></script>
 </head>
 <body>
 
 <!-- ░░░ LOGIN ░░░ -->
 <div id="login">
   <div class="box">
-    <div style="font-size:38px;margin-bottom:8px"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg><svg class="bgi bgi-t" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-globe"/></svg></div>
+    <div style="margin-bottom:8px"><img src="/assets/bytgon-mark.svg?v=216" alt="" width="52" height="53"></div>
     <h1>Bytgon Browser</h1>
     <p>Tu navegador propio, en armonía con el agente.</p>
     <button id="loginBtn" class="btn primary">Entrar con Google</button>
@@ -282,6 +285,7 @@ html[data-bytheme="day"] #app #start{background:radial-gradient(900px 480px at 5
 
   <!-- chrome -->
   <div id="chrome">
+    <span data-by-casa="hueco" class="byc-slot"></span>
     <button class="nav" id="bBack" title="Atrás (Alt+←)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-chevron-left"/></svg></button>
     <button class="nav" id="bFwd" title="Adelante (Alt+→)"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-play"/></svg></button>
     <button class="nav" id="bReload" title="Recargar (Ctrl+R)">⟳</button>
@@ -316,7 +320,7 @@ html[data-bytheme="day"] #app #start{background:radial-gradient(900px 480px at 5
     <section id="stage">
       <div id="loadbar"></div>
       <div id="start" class="on">
-        <div class="drg"><svg class="bgi bgi-e" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/bytgon-icons.svg?v=200#bgi-bytgon-dragon"/></svg></div>
+        <div class="drg"><img src="/assets/bytgon-mark.svg?v=216" alt="" width="72" height="73"></div>
         <h1>Bytgon Browser</h1>
         <div class="sub">Navega tú, navega el agente — a la vez, en el mismo cristal.</div>
         <div id="bigsearch">
