@@ -168,6 +168,24 @@ minutos, caduca. La lista dice cuáles están conectadas, esperando, caducadas o
 incluido—; el pase de instalación, el freno y la revocación al cerrar entran con el reinicio. `api/owner.js` toma lo nuevo
 de sus módulos comunes con repuesto, para poder cargarse junto a los de antes sin romperse.
 
+## La portada (v275)
+
+La página de inicio (`/`, `index.html`) es **del dueño**: ahí va su web si publica una, y por eso no viaja en las actualizaciones.
+Mientras no la tenga, una instalación nace con la **portada de la casa**: logotipo, «Bytgon», el lema y las puertas que tocan según
+quién mira —la casa aún sin dueño: «Crear mi acceso»; el dueño: «Abrir mi Bytgon», «Pase de casa», «Instalación y ajustes»; otra
+persona: «Entrar con mi pase de casa»—. Día y noche, español e inglés, iconos propios (ningún emoji), y sin guiones sigue valiendo
+(tres enlaces). Solo pregunta el estado público de la casa (`/api/owner?action=status`).
+
+- **Plantilla:** `assets/entrada/portada.html` (una página completa: su hoja y su guion van dentro, para no depender de archivos de
+  una versión concreta). La semilla la usa al generar `index.html` (`lib/replica-engine.js` → `genIndexGeneric()`).
+- **Instalaciones que ya existían:** al arrancar, `lib/pt-portada.js` → `ponerAlDia()` mira el `index.html`. Si es EXACTAMENTE la
+  portada genérica que repartió una semilla anterior (se reconoce por su huella: la tarjeta con emojis), la sustituye por la de hoy y
+  guarda la de antes en `.bytgon-sync/portada-anterior.html`. **Una web propia no se toca nunca** (basta una letra distinta). No
+  corre en la central que publica. Se apaga con `BYTGON_PORTADA_OFF=1`.
+- **Al cambiar la plantilla** en una versión futura: añadir a `ANTERIORES` (en `lib/pt-portada.js`) la huella de la que deja de valer
+  (`node scripts/pt-test.mjs --huella`), para que quien la tenga intacta reciba la nueva.
+- Banco: `scripts/pt-test.mjs` (A · piezas, B · una semilla recién instalada por HTTP, C · Chrome).
+
 ## Bancos
 
 Con producción de solo lectura y sin red:

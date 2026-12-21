@@ -11,6 +11,16 @@
   "panel",
   "pedidos"
  ],
+ "/index.html": [
+  "comun",
+  "servidor",
+  "entrada"
+ ],
+ "/assets/entrada/portada.html": [
+  "comun",
+  "servidor",
+  "entrada"
+ ],
  "/setup.html": [
   "comun",
   "servidor",

@@ -1,8 +1,8 @@
 {
  "_": {
   "area": "entrada",
-  "v": 272,
-  "nota": "La entrada: setup.html (instalador), pase.html (House Pass), mobile-pair.html (emparejar) y assets/entrada/. Correos, nombres de dispositivos, IP y dominios son datos: van tal cual.",
+  "v": 275,
+  "nota": "La entrada: la portada (index.html genérico: assets/entrada/portada.html), setup.html (instalador), pase.html (House Pass), mobile-pair.html (emparejar) y assets/entrada/. Correos, nombres de dispositivos, IP y dominios son datos: van tal cual.",
   "no": [
    ".en-code",
    "#enShortCode",
@@ -590,7 +590,18 @@
   "Eso no es un nombre de dominio válido.": "That is not a valid domain name.",
   "Ese nombre no está en la lista.": "That name is not on the list.",
   "Estás entrando por esa dirección: no se quita desde ella misma.": "You are signing in through that address: it cannot be removed from itself.",
-  "Solo el dueño de este Bytgon puede ver o cambiar sus direcciones.": "Only the owner of this Bytgon can see or change its addresses."
+  "Solo el dueño de este Bytgon puede ver o cambiar sus direcciones.": "Only the owner of this Bytgon can see or change its addresses.",
+  "Tu agente personal de IA.": "Your personal AI agent.",
+  "Abierto. Privado. Tuyo.": "Open. Private. Yours.",
+  "Crear mi acceso": "Create my access",
+  "Entrar con mi pase de casa": "Sign in with my House Pass",
+  "Abrir mi Bytgon": "Open my Bytgon",
+  "Instalación y ajustes": "Setup and settings",
+  "Recién instalado.": "Just installed.",
+  "Crea tu acceso para empezar: es un momento.": "Create your access to get started: it only takes a moment.",
+  "Este Bytgon es privado.": "This Bytgon is private.",
+  "Si es el tuyo, entra con tu pase de casa.": "If it's yours, sign in with your House Pass.",
+  "Código abierto": "Open source"
  },
  "p": [
   [
