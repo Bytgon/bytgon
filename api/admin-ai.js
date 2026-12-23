@@ -1347,6 +1347,7 @@ async function doDownloadToRepo({ url, path, message, repo, branch, token }) {
    happens in /tmp (the only writable path on Vercel). Inputs can be repo paths,
    public URLs, or inline base64. Outputs can be returned as base64, committed
    to the repo, and/or uploaded to Google Drive in a single call. */
+import * as cpHerramientas from '../lib/cp-herramientas.js';   // cp · Companion 2
 import { spawn } from 'node:child_process';
 import { AsyncLocalStorage } from 'node:async_hooks';   /* v204 · estado del turno por petición */
 import { existsSync as __fsExists } from 'node:fs';
@@ -2689,6 +2690,8 @@ async function doGenerateVideo(args, ctx) {
 
 /* ===================== Tool execution ===================== */
 async function execTool(name, args, ctx) {
+  /* cp · Companion 2: en una pregunta del Companion solo se ejecuta lo de CONSULTAR, pida lo que pida el modelo */
+  if (ctx && ctx._cpSolo && !cpHerramientas.permite(name)) return { error: cpHerramientas.NEGADA };
   const { repo, branch, token, email, userKeys, aiProvider, aiModel, aiApiKey, disableLovable } = ctx;
   args = args || {};
   // Only block WRITES/DELETES on protected paths. READS are always allowed —
@@ -6287,7 +6290,11 @@ The admin panel relays it to the extension automatically (or shows a one-click c
   /* v202 — un turno desatendido del planificador no puede usar las herramientas del PC del usuario (viven en su navegador):
      no viajan en el catálogo → menos tokens por llamada y ningún turno que se quede esperando a un panel que no está abierto. */
   const _unattended = !!(claims && claims.sub === 'cron' && body?._cron);
-  const ALL_TOOLS = _unattended ? [...TOOLS.filter(t => !/^game_/.test(t.name)), ...customToolDefs] : [...TOOLS, ...PC_TOOLS, ...SYS_TOOLS, ...customToolDefs];
+  /* cp · Companion 2: una pregunta de la extensión (companion:true) lleva dentro texto de una web cualquiera → solo herramientas de CONSULTAR
+     (lib/cp-herramientas.js). Antes tenía el catálogo entero: consola, archivos, despliegues. */
+  const _cpSolo = cpHerramientas.esCompanion(body); if (_cpSolo) ctx._cpSolo = true;
+  if (_cpSolo) { try { inboundKeys.auto_memory = false; } catch {} }   /* cp · su «mensaje del usuario» lleva el texto de una web: nada de memoria automática en este turno */
+  const ALL_TOOLS = _cpSolo ? cpHerramientas.paraCompanion([...TOOLS, ...customToolDefs]) : (_unattended ? [...TOOLS.filter(t => !/^game_/.test(t.name)), ...customToolDefs] : [...TOOLS, ...PC_TOOLS, ...SYS_TOOLS, ...customToolDefs]);
   /* ============================================================
    * v54 · RUN_TOOL — ejecutar UNA herramienta del arsenal completo.
    * Lo usa Bytgon CC (modelos locales) para tener las MISMAS
@@ -6596,7 +6603,7 @@ The admin panel relays it to the extension automatically (or shows a one-click c
      notas que dejó desde el Cerebro mientras el agente estaba en reposo. No depende de que la evocación automática esté activa. */
   let _mmGuideNotes = [];
   let _inLangNotes = []; try { const _IN = await import('../lib/in-lang.js'); const _n = _IN.noteFor(req); if (_n) { _inLangNotes = [_n]; if (!_useEngine && Array.isArray(convo) && convo[0] && typeof convo[0].content === 'string') convo[0].content += '\n\n' + _n; } } catch { /* sin capa de idiomas: como siempre */ }   /* v255 · IDIOMAS: interfaz en inglés → nota del turno «contesta en inglés salvo que el usuario escriba en otro idioma» */
-  if (MM_ON && !body?.run_tool) {
+  if (MM_ON && !_cpSolo && !body?.run_tool) {   /* cp · una pregunta del Companion no empieza turno en el Cerebro: no gasta las notas del dueño */
     try {
       const _lm0 = Array.isArray(messages) && messages.length ? messages[messages.length - 1] : null;
       const _ut0 = _lm0 && _lm0.role === 'user' ? (typeof _lm0.content === 'string' ? _lm0.content : (Array.isArray(_lm0.content) ? _lm0.content.filter(p => p?.type === 'text').map(p => p.text).join(' ') : '')) : '';
@@ -6740,7 +6747,7 @@ The admin panel relays it to the extension automatically (or shows a one-click c
   const finish = (payload) => {
     /* v205 — MEMORIA 2: si el usuario pidió recordar algo y el agente no lo guardó, lo guarda el sistema (o lo deja propuesto) */
     try {
-      if (MM_ON && body?.action !== 'context_preview' && !body?.run_tool && !payload?.memory) {
+      if (MM_ON && !_cpSolo && body?.action !== 'context_preview' && !body?.run_tool && !payload?.memory) {   /* cp · una pregunta del Companion no alimenta la memoria */
         const _cap = MME.afterTurn({ conv: convId || '', userText: _ctxUserText, unattended: _unattended });
         if (_cap && (_cap.saved.length || _cap.suggested.length)) {
           payload.memory = { saved: _cap.saved.map(x => ({ where: x.where, text: String(x.text).slice(0, 200) })), suggested: _cap.suggested.map(x => ({ text: String(x.text).slice(0, 200) })) };

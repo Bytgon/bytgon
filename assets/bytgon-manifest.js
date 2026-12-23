@@ -237,6 +237,7 @@
     'assets/base', /* v230 · Base Lab 2 (la página nueva; los datos de cada proyecto viven en data/base) */
     'assets/launch', /* v229 · Launch Lab 2 (la página nueva; las apps viven fuera del árbol) */
     'assets/panel', /* v234 · Panel 2 (la hoja del sidebar del chat; sus preferencias viven en data/panel) */
+    'assets/companion', /* v280 · Companion 2: el puente del panel con la extensión (assets/companion/puente.js; lo carga admin.html). La extensión en sí es el grupo opcional «companion» */
     'assets/i18n', /* v255 · Idiomas: diccionarios de la capa de traducción (assets/i18n/en/*.json); el idioma elegido vive en data/i18n */
     'assets/plataformas', /* v236 · Mis plataformas (la página; la clave del chat vive en el .env y las miniaturas en data/plataformas) */
     'assets/llamada', /* v235 · Llamada (hablar con el agente dentro del chat: núcleo de audio, barra y capturador) */

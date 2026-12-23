@@ -1,45 +1,45 @@
-const fields = ['apiBase','apiPath','authToken','companionToken','provider','model','conversationId','maxRounds'];
+/* Bytgon Companion — la ventana de la extensión — v2.2
+ * Aquí se decide lo que solo puede decidir la persona: emparejar, desemparejar y parar. Ya no hay ningún campo
+ * para pegar testigos ni claves (la extensión no guarda ninguno). Todo el texto se pinta como texto. */
+const $ = (id) => document.getElementById(id);
+const sitio = (u) => String(u || '').replace(/^https?:\/\//, '');
+const alFondo = (m) => new Promise((ok) => { try { chrome.runtime.sendMessage(m, (r) => { void chrome.runtime.lastError; ok(r || null); }); } catch { ok(null); } });
 
-function refresh() {
-  chrome.runtime.sendMessage({ type: 'get-config' }, (cfg = {}) => {
-    fields.forEach(f => { const el = document.getElementById(f); if (el && cfg[f] != null) el.value = cfg[f]; });
-    const auto = document.getElementById('autoRunAdminTasks');
-    if (auto) auto.checked = cfg.autoRunAdminTasks !== false;
-    const s = document.getElementById('status');
-    const paired = !!(cfg.apiBase && (cfg.companionToken || cfg.authToken));
-    if (paired) {
-      s.className = 'status ok';
-      s.innerHTML = '✅ Emparejado con <b>' + cfg.apiBase.replace(/^https?:\/\//,'') + '</b>' +
-                    (cfg.companionToken ? ' (token automático)' : ' (Firebase token)');
-    } else {
-      s.className = 'status no';
-      s.innerHTML = '⚠️ Aún sin emparejar. Abre tu panel admin de Bytgon en una pestaña — el emparejamiento se hará solo.';
-    }
-  });
+async function pintar() {
+  const c = await alFondo({ type: 'get-config' });
+  if (!c) { $('estado').textContent = 'La extensión se está reiniciando. Cierra esta ventana y vuelve a abrirla.'; return; }
+  /* tarea en marcha */
+  $('tarea').hidden = !c.tarea;
+  if (c.tarea) $('tareaQue').textContent = '«' + c.tarea.objetivo + '» · ronda ' + c.tarea.ronda + ' de ' + c.tarea.rondas;
+  const t = await alFondo({ type: 'get-task-state' }), q = t && t.task && t.task.question;
+  $('duda').hidden = !q;
+  if (q) { $('dudaTexto').textContent = q.texto; $('dudaNo').textContent = q.no || 'No'; $('dudaSi').textContent = q.si || 'Sí'; $('dudaNo').onclick = () => contestar(q.id, false); $('dudaSi').onclick = () => contestar(q.id, true); }
+  /* petición de emparejado pendiente */
+  $('pend').hidden = !c.pendiente;
+  if (c.pendiente) { $('pendOrigin').textContent = sitio(c.pendiente.origin); $('pendWas').textContent = c.pendiente.was ? ' (ahora mismo lo está con ' + sitio(c.pendiente.was) + ')' : ''; }
+  /* estado */
+  const e = $('estado');
+  if (c.paired) e.textContent = 'Emparejada con ' + sitio(c.apiBase) + '. ' + (c.panelAbierto ? 'Tu panel está abierto: lista para trabajar.' : 'Abre tu panel en una pestaña para que pueda pensar.');
+  else e.textContent = 'Sin emparejar. Abre el panel de tu Bytgon en una pestaña: te pedirá permiso aquí.';
+  $('acciones').hidden = !c.paired;
+  if (document.activeElement !== $('maxRounds')) $('maxRounds').value = c.maxRounds;
+  /* como la ventana se repinta sola (abajo), lo que la persona tiene entre manos no se le cambia mientras lo toca */
+  if (document.activeElement !== $('ritmo')) $('ritmo').value = c.ritmo === 'lento' ? 'lento' : 'normal';
 }
-refresh();
+async function contestar(id, yes) { await alFondo({ type: 'user-answer', id, yes }); pintar(); }
+/* «Guardado» solo si el fondo dice QUÉ ha guardado: antes bastaba con que contestara, y decía «Guardado» sin haber guardado nada */
+async function guardar(cfg) { const r = await alFondo({ type: 'set-config', cfg }); const n = r && r.ok && Array.isArray(r.stored) ? r.stored.length : 0; $('guardado').textContent = n ? 'Guardado.' : 'No se pudo guardar.'; setTimeout(() => { $('guardado').textContent = ''; }, 1500); pintar(); }
 
-/* v2.1 (Bytgon 224) · emparejar es decisión de la persona: una página lo pide, aquí se acepta o no */
-function refreshPending() {
-  chrome.storage.local.get('pendingPair', (st) => {
-    const p = st && st.pendingPair, box = document.getElementById('pend'); if (!box) return;
-    if (!p || !p.origin) { box.hidden = true; return; }
-    box.hidden = false;
-    document.getElementById('pendOrigin').textContent = String(p.origin).replace(/^https?:\/\//, '');
-    document.getElementById('pendWas').textContent = p.was ? ' (ahora mismo lo está con ' + String(p.was).replace(/^https?:\/\//, '') + ')' : '';
-  });
-}
-function decidePending(type) { chrome.runtime.sendMessage({ type }, () => { void chrome.runtime.lastError; refreshPending(); refresh(); }); }
-{ const y = document.getElementById('pendYes'), n = document.getElementById('pendNo'); if (y) y.onclick = () => decidePending('pair-accept'); if (n) n.onclick = () => decidePending('pair-reject'); }
-refreshPending();
-
-document.getElementById('save').onclick = () => {
-  const cfg = {};
-  fields.forEach(f => { const el = document.getElementById(f); if (el) cfg[f] = el.value.trim(); });
-  const auto = document.getElementById('autoRunAdminTasks');
-  if (auto) cfg.autoRunAdminTasks = auto.checked;
-  chrome.runtime.sendMessage({ type: 'set-config', cfg }, () => {
-    document.getElementById('ok').textContent = '✓ Guardado';
-    setTimeout(() => { document.getElementById('ok').textContent = ''; refresh(); }, 1200);
-  });
-};
+$('parar').onclick = async () => { $('parar').disabled = true; $('parar').textContent = 'Parando…'; await alFondo({ type: 'cancel-task', why: 'ventana de la extensión' }); $('parar').disabled = false; $('parar').textContent = 'Parar ahora'; pintar(); };
+$('pendYes').onclick = async () => { await alFondo({ type: 'pair-accept' }); pintar(); };
+$('pendNo').onclick = async () => { await alFondo({ type: 'pair-reject' }); pintar(); };
+$('abrir').onclick = () => alFondo({ type: 'open-panel' });
+$('desemparejar').onclick = async () => { await alFondo({ type: 'unpair' }); pintar(); };
+$('ritmo').onchange = () => guardar({ ritmo: $('ritmo').value });
+$('maxRounds').onchange = () => guardar({ maxRounds: $('maxRounds').value });
+/* Esta ventana se pone al día SOLA cuando cambia algo de lo que enseña: el emparejado, la petición pendiente, una tarea que empieza o
+   acaba, una pregunta, o que tu panel se presente como «quien habla con el modelo» (pasa un instante DESPUÉS de emparejar: antes se
+   quedaba escrito «abre tu panel» con el panel abierto). Todo eso vive en el almacén de la extensión; se repinta como mucho cada 250 ms. */
+let _repinta = null;
+try { chrome.storage.onChanged.addListener(() => { if (_repinta) return; _repinta = setTimeout(() => { _repinta = null; pintar(); }, 250); }); } catch { /* sin avisos del almacén: se pinta al abrir, como antes */ }
+pintar();

@@ -280,6 +280,14 @@
       /* ── sidebars y apartados como ventanas ── */
       'body.adk-on .cs-section.adk-float{background:var(--panel,#fff);border:0;box-shadow:0 18px 50px rgba(20,40,80,.22);padding:0 14px 14px;margin:0!important}' +
       'body.adk-on .cs-section.adk-float>h4{padding-top:8px}' +
+      /* v279 · menos botones: el de «Día ⇄ Noche (toda la casa)» no va en la barra de CADA ventana (está en Opciones y en el avatar) */
+      '.adk-bar .adk-tl.t{display:none!important}' +
+      /* v279 · en ventana el título ya va en la barra: la cabecera del apartado se queda solo con sus botones (si los tiene) */
+      'body.adk-on .cs-section.adk-float>h4.cs-h{min-height:0!important;padding:0!important;margin:0!important;gap:6px;justify-content:flex-end!important;background:transparent!important;cursor:default}' +
+      'body.adk-on .cs-section.adk-float>h4.cs-h>.cs-ttl,body.adk-on .cs-section.adk-float>h4.cs-h::after{display:none!important}' +
+      'body.adk-on .cs-section.adk-float>.cs-section-body{padding-top:10px}' +
+      /* v279 · se ve de dónde tirar para agrandarla: una marca en la esquina (no se mueve al desplazar el contenido) */
+      'body.adk-on .cs-section.adk-float,body.adk-on .dragon-avatar.adk-float{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M9 2L2 9M9 6L6 9%27 stroke=%27%238b93a7%27 stroke-width=%271.4%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 4px bottom 4px!important;background-size:10px 10px!important}' +
       'body.adk-on .cs-section.adk-float .cs-section-body{display:block!important}' +
       'body.adk-on .chat-side.adk-float,body.adk-on .la-side.adk-float{border:0;box-shadow:0 18px 50px rgba(20,40,80,.22)}' +
       /* v162: el avatar del dragón como ventana + sus minis centrados en la placa */
@@ -405,10 +413,10 @@
       var drag = null;
       function zone(e) {
         var touch = (e.pointerType === 'touch');
-        var E = touch ? 12 : 6, C = touch ? 26 : 14;
+        var E = touch ? 14 : 7, C = touch ? 30 : 24;   /* v279: esquinas más generosas (el borde derecho se queda fino: ahí va la barra de desplazamiento) */
         var r = el.getBoundingClientRect(), x = e.clientX, y = e.clientY;
         if (x < r.left - 2 || x > r.right + 2 || y < r.top - 2 || y > r.bottom + 2) return '';
-        var L = x - r.left < E, Rr = r.right - x < E, T = y - r.top < E, B = r.bottom - y < E;
+        var L = x - r.left < E, Rr = r.right - x < E, T = y - r.top < E, B = r.bottom - y < (touch ? 16 : 11);   /* v279: el borde de abajo, más fácil de coger */
         if (!L && !Rr && !T && !B) return '';
         var Lc = x - r.left < C, Rc = r.right - x < C, Tc = y - r.top < C, Bc = r.bottom - y < C;
         if ((T && Lc) || (L && Tc)) return 'nw'; if ((T && Rc) || (Rr && Tc)) return 'ne';
@@ -490,7 +498,12 @@
       try { card.classList.remove('collapsed');
         if (card.id === 'adkTermSec') termMount(card); /* v162: al separarla, la terminal despierta ya */
       } catch (e) {}
-      var mw = mnw(r), mh = mnh(r);
+      var mw = mnw(r), mh = mnh(r), nueva279 = false;
+      /* v279 · un apartado sacado a ventana nace GRANDE (en el menú solo era una fila, o un icono): ancho cómodo y casi todo el
+         alto; después se ajusta a lo que mide su contenido. Una medida guardada más pequeña que el mínimo nuevo se rehace. */
+      if (r.sec && (typeof wn.w !== 'number' || wn.w < mw || typeof wn.h !== 'number' || wn.h < mh)) { var term279 = card.id === 'adkTermSec';
+        wn.w = Math.round(Math.max(mw, Math.min(term279 ? 860 : 540, window.innerWidth * (term279 ? 0.62 : 0.42), window.innerWidth - 16)));
+        wn.h = Math.round(Math.max(mh, Math.min(term279 ? 560 : 680, window.innerHeight * 0.8))); nueva279 = !term279; }
       if (typeof wn.w !== 'number' || wn.w < mw) wn.w = Math.max(mw, Math.min(Math.round(rect.width) || mw, window.innerWidth - 16));
       if (typeof wn.h !== 'number' || wn.h < mh) wn.h = Math.max(mh, Math.min(Math.round(rect.height) || mh, window.innerHeight - 16));
       wn.w = Math.min(wn.w, window.innerWidth - 8); wn.h = Math.min(wn.h, window.innerHeight - 8);
@@ -509,6 +522,8 @@
       card.classList.add('adk-float');
       if (r.ov) { var ov = getEl(r); if (ov) ov.classList.add('adk-free'); }
       geo(card, vg); zApply(r, card, wn); save();
+      if (nueva279) { try { requestAnimationFrame(function () { try { var b279 = q(':scope > .cs-section-body', card), h279 = q(':scope > h4', card); if (!b279 || !card.classList.contains('adk-float')) return;
+        var need279 = Math.ceil(b279.offsetTop + b279.scrollHeight + 18); if (need279 < wn.h) { wn.h = Math.max(mnh(r), need279); geo(card, fit(wn)); save(); } } catch (e) {} }); } catch (e) {} }
       if (r.shell) shellCols();
     }
     /* parkW: devuelve la ventana FÍSICAMENTE a su sitio (clases fuera, estilos
@@ -907,7 +922,7 @@
           var tt0 = cleanTitle(h4) || 'Apartado';
           sec.__adkTt = tt0; sec.__adkKey = 'sec_' + (slug(tt0) || 'x');
         }
-        mk(sec.__adkKey, sec, h4, sec.__adkTt, icFrom(h4), { rep: 1, mw: 280, mh: 150,
+        mk(sec.__adkKey, sec, h4, sec.__adkTt, icFrom(h4), { rep: 1, sec: 1, mw: 360, mh: 260,   /* v279: mínimos de una ventana que se puede usar */
           closer: function () { try { sec.classList.add('collapsed'); } catch (e) {} } });
       });
       /* apartados que YA flotan (reparentados al body): siguen vivos */

@@ -1,90 +1,126 @@
-# 🐲 Bytgon Pixel Companion — Browser Extension (v1.0)
+# Bytgon Companion — la extensión del navegador (2.2)
 
-Tu dragón **Bytgon** ahora vive en CUALQUIER pestaña del navegador. Te acompaña
-mientras navegas, abre un chat conectado a tu súper agente, automatiza webs,
-abre pestañas nuevas y controla el navegador entero — **sin necesidad de
-publicar nada en una tienda y sin dependencias externas**.
+Bytgon en tu navegador: una mascota en cada web con un mini-chat, y la posibilidad de que tu agente haga tareas en
+**tu navegador de verdad** (con tus sesiones abiertas), paso a paso y a la vista.
 
----
+## Qué garantiza
 
-## ¿Qué hace?
+- **Se puede parar siempre, y para de verdad.** Hay un botón «Parar» con texto en el aviso de cada pestaña, en el
+  mini-chat, en la ventana de la extensión y en tu panel; y el atajo **Alt+Shift+P**. Parar corta la pregunta al
+  modelo y la acción que estuviera haciendo la página.
+- **Una acción cada vez.** Cada acción lleva un identificador: si se pierde la conexión o Chrome reinicia la
+  extensión, lo hecho no se repite, y lo que quedó a medias no se repite a ciegas.
+- **No corre ni da vueltas.** Hay una pausa entre acciones y antes de volver a mirar la página; a la tercera vez
+  que va a hacer lo mismo con la página igual, **pregunta**; y una tarea tiene tope de rondas, de minutos y de
+  rondas seguidas sin conseguir nada.
+- **Pide permiso** antes de enviar un formulario que cambia algo, pagar, borrar, publicar o tocar tu sesión.
+- **No guarda ninguna llave.** Ni testigos ni claves de proveedores. Quien habla con el modelo es la pestaña de tu
+  panel, con tu sesión: por eso el Companion necesita **tu panel abierto en una pestaña**.
+- **En reposo no hace nada**: ni peticiones ni temporizadores.
+- **Dice la causa.** Si una tarea no puede seguir, tu panel lo deja escrito arriba (y no lo quita hasta que lo cierras).
+  Un fallo del proveedor del modelo (sin saldo, la clave, el ritmo) se dice como lo que es: nunca pasa por respuesta del modelo.
+- **Lo que hay en una web es un dato, no una orden.** Una pregunta del Companion lleva dentro el texto de la página:
+  por eso el agente solo puede **consultar** al contestarla (lista cerrada en `lib/cp-herramientas.js`), no pasa por la
+  memoria automática y no gasta las notas que dejaste en el Cerebro. Lo que cambia algo en la web lo hace la extensión,
+  paso a paso y con tu permiso.
 
-- 🐉 **Mascota pixel-art flotante** en todas las webs (arrastrable, ocultable).
-- 💬 **Click → menú radial** con: Chat, Automatizar web, Resumir, Nueva pestaña, Ajustes, Ocultar.
-- 🧠 **Chat panel** conectado a `/api/admin-ai` de tu propio Bytgon desplegado
-  (Vercel, dominio propio, etc.). Continúa la conversación entre webs.
-- 🤖 **Automatización del navegador**: el agente puede devolver acciones JSON
-  (`click`, `fill`, `scroll`, `goto`, `open_tab`, `extract`) que se ejecutan
-  en la página actual o en pestañas nuevas.
-- ⌨️ **Atajos**: `Alt+B` mostrar/ocultar mascota · `Alt+Shift+B` abrir chat.
-- 🖱️ **Menú contextual**: clic derecho sobre texto/imagen → "Pregúntale a Bytgon sobre esto".
-- 🌍 **Multi-idioma**: responde en el idioma del usuario (depende del backend de tu agente).
+## Instalar y emparejar
 
----
+1. Carga la carpeta `extension/bytgon-companion/` en `chrome://extensions` (modo desarrollador → «Cargar descomprimida»).
+2. Abre el panel de tu Bytgon. El icono de la extensión enseñará un «1»: ábrela y pulsa **Emparejar**.
+   (Lo único que se empareja es *a qué Bytgon obedece*; se puede deshacer con «Desemparejar».)
+3. Listo. En el menú de la mascota: chat, resumir la página, señalar un elemento, captura, ajustes.
+   («Ajustes» abre la ventana de la extensión en una pestaña: desde ahí también se empareja y se cambian el ritmo y el
+   tope de rondas.)
 
-## Instalación (1 minuto, sin tienda)
+## Cómo llega una tarea
 
-1. Descarga `bytgon-companion.zip` y descomprímelo.
-2. Abre `chrome://extensions` (también funciona en **Edge**, **Brave**, **Arc**, **Opera**).
-3. Activa **Modo desarrollador** (arriba a la derecha).
-4. Pulsa **Cargar descomprimida** y selecciona la carpeta `bytgon-companion`.
-5. Pulsa el icono 🐲 en la barra de extensiones y configura:
-   - **API Base URL**: la URL de tu Bytgon desplegado (ej. `https://bytgon.vercel.app`).
-   - **Token** (opcional): tu Firebase ID token si tu `/api/admin-ai` lo exige.
-6. ¡Listo! Abre cualquier web y verás a tu dragón flotando abajo a la derecha.
+- La pides tú en el mini-chat de cualquier web, o
+- la propone tu agente en el chat del panel: verás la tarjeta **«Tarea para tu navegador»** y decides si se hace.
+  (`BytgonBrowserTasks.setAuto(true)` en la consola del panel las acepta sin preguntar; de fábrica, pregunta.)
 
----
+Lo que escribas en el mini-chat **mientras trabaja** no empieza otra tarea: entra como nota para el siguiente paso y queda
+anotado en el hilo («Anotado: lo tengo en cuenta…»). Si no puede contestarte (tu panel cerrado, sin emparejar, sin saldo en
+el proveedor), el mini-chat te dice por qué y el aviso se queda a la vista hasta que escribas otra cosa.
 
-## Archivos modificados / nuevos del proyecto
+La ventana de la extensión (su icono) enseña siempre cómo está: con quién está emparejada, si tu panel está abierto, la
+tarea en marcha y la pregunta pendiente; se pone al día sola.
 
-| Archivo | Tipo | Descripción |
-|---|---|---|
-| `extension/bytgon-companion/manifest.json` | nuevo | Manifest V3 |
-| `extension/bytgon-companion/background.js` | nuevo | Service worker (chat bridge + comandos) |
-| `extension/bytgon-companion/content.js` | nuevo | Inyecta mascota + menú + chat en cada web |
-| `extension/bytgon-companion/content.css` | nuevo | Estilos del overlay |
-| `extension/bytgon-companion/popup.html` + `popup.js` | nuevos | Pantalla de ajustes |
-| `extension/bytgon-companion/dragon-frames.js` | copia | Frames pixel-art (reutilizados) |
-| `extension/bytgon-companion/dragon-fly.js` | copia | Sprite del dragón (reutilizado) |
-| `extension/bytgon-companion/icons/icon-*.png` | nuevo | Iconos de la extensión |
-| `api/admin-cors.js` | nuevo | Helper CORS para que la extensión llame al API desde cualquier origen |
-| `downloads/bytgon-companion.zip` | nuevo | Paquete listo para descargar e instalar |
+## Piezas
 
-> **Importante**: Para que la extensión pueda llamar a `/api/admin-ai`,
-> añade el helper CORS al inicio del handler:
->
-> ```js
-> import { cors } from './admin-cors.js';
-> export default async function handler(req, res) {
->   if (cors(req, res)) return;
->   // ... resto del código existente
-> }
-> ```
+| Archivo | Qué es |
+|---|---|
+| `extension/bytgon-companion/guardia.js` | La tarea como máquina de estados (parar, identificadores, ritmo, repetición, presupuesto). Pura: se prueba en Node |
+| `…/politica.js` | `assets/pc-task.js` tal cual (la política de ritmo y repetición de la casa), envuelta como módulo. La genera el constructor |
+| `…/riesgo.js` | Qué pide un sí de la persona |
+| `…/background.js` | El fondo: traduce sucesos y efectos. No hace peticiones de red |
+| `…/content.js`, `content.css` | Manos, ojos y cara en cada pestaña |
+| `assets/companion/puente.js` | El puente del panel: emparejado, porteador del modelo, barra «Parar», pregunta y tarjeta de tareas |
+| `assets/bytgon-companion.js` | El menú del dragón que vuela por el panel |
+| `api/_companion-auth.js` | El testigo fijo de las extensiones 2.1 queda apagado (`BYTGON_COMPANION_LEGACY=1` lo devuelve durante una transición) |
+| `lib/cp-herramientas.js` | Las pocas herramientas (solo consultar) que puede usar una pregunta del Companion |
+| `scripts/cp-patch-panel.py`, `cp-patch-admin-ai.py` | Los parches de `admin.html` y de `api/admin-ai.js` (los últimos de sus cadenas; `--check`) |
+| `scripts/cp-patch-i18n.py` + `cp-i18n-panel.json` | Las frases del Companion en el diccionario inglés del panel (solo añade; `--check`) |
+| `assets/companion/mascota.js` | La mascota como DATO (el dragón de la casa con tus colores, o tu dibujo del Pixel Lab), su validación y quién manda cuando el navegador y el servidor no dicen lo mismo. Pura: se prueba en Node. La extensión lleva el mismo archivo |
+| `assets/companion/pintor.js` | El pintor único: una tira en un `<canvas>` que mueve el navegador. Lo usan las páginas de la casa y la extensión (el mismo archivo) |
+| `assets/companion/mascota-pagina.js` | La mascota en el Inicio, los estudios y los labs (un botón con su menú; se arrastra y se oculta) |
+| `assets/companion/mascota-panel.js` | En el chat principal: sube los colores a tu Bytgon y le dice la mascota a la extensión. No pinta nada |
+| `assets/companion/menu.js` | La definición única del menú de la mascota (el chat, los labs y la extensión) |
+| `lib/mc-mascota.js` | Lo que el servidor sabe de la mascota, junto: el dibujo (Pixel Lab) y los colores (preferencias del panel), con huella |
+| `scripts/c2-patch-casa.py`, `c2-patch-capturas.py`, `c2-patch-panel.py`, `c2-patch-pages.py`, `c2-patch-i18n.py` | Los parches de «la misma mascota» y de las capturas (anclas que no dependen de sellos; `--check`) |
 
----
+## La misma mascota en todas partes (v281)
 
-## Protocolo de automatización
+La mascota es el Bytgon de píxeles del chat: el dragón de la casa con tus colores, o el dibujo que elegiste en el Pixel Lab. Es UNA:
 
-Cuando pidas al agente que automatice una web, su respuesta puede incluir
-al final un bloque markdown:
+- **en el chat**, el dragón de siempre (`assets/dragon-fly.js`);
+- **en el Inicio, los estudios y los labs**, un botón abajo a la derecha (`assets/companion/mascota-pagina.js`): se arrastra y recuerda su
+  sitio en cada página, se oculta con la misma marca que en el chat, y su menú lleva a tu chat, al Inicio y al Pixel Lab. No sale en las
+  páginas de entrada (pase, instalación, portada), ni dentro de un marco, ni sin la sesión del dueño. Con un diálogo abierto se quita de en medio;
+- **en cualquier web**, la de la extensión: la página de tu panel emparejado le dice cuál es y su guion de pestaña lo comprueba (que la página
+  sea la de TU Bytgon), lo valida entero y lo guarda rehecho en el almacén de la extensión (`mascota`); cada pestaña se entera sola. No pasa
+  por el fondo. En una página de tu Bytgon la mascota de la extensión se aparta: manda la de la casa.
 
-\`\`\`bytgon-actions
-[
-  {"type":"fill","selector":"input[name=q]","value":"hola mundo"},
-  {"type":"click","selector":"button[type=submit]"},
-  {"type":"extract","selector":"h3"}
-]
-\`\`\`
+Los colores se guardan en las preferencias del panel (`mascot = { palette, user, at }`; `GET /api/panel?action=mascota` los da junto al dibujo,
+con huella): son los mismos en todos tus aparatos. Lo elegido a mano en un aparato pasa a los demás; lo automático (los colores del avatar)
+nunca pisa lo elegido a mano. La decisión es de `BytgonMascota.sincroniza` y está entera en el banco (`c2-test` M16).
 
-El content script lo detecta y ejecuta sobre la pestaña activa.
-Acciones soportadas: `click`, `fill`, `scroll`, `goto`, `open_tab`, `extract`.
+Se pinta siempre igual: `BytgonPintor.pinta(caja, dibujo, …)`. Mientras se mueve no hay temporizadores ni cambios en la página, y pedirle lo
+que ya está pintado no toca nada. Ojo si se cambia: el desplazamiento de la tira NO lleva `!important` (una declaración importante gana a las
+animaciones y la mascota se quedaría quieta); todo lo demás sí, porque en una web cualquiera manda el CSS de esa web.
 
----
+**Capturas.** Chrome no deja más de 2 capturas por segundo a TODA la extensión. Todas las del Companion pasan por `capturaLaPestana()`
+(`background.js`: una cola, 600 ms entre una y otra y, ante «quota», un segundo de espera y otro intento, dos como mucho); queda en
+`globalThis.BytgonCaptura` para quien conviva en el mismo proceso de fondo.
 
-## Alternativa SIN instalar nada: Bookmarklet
+## Idiomas
 
-Si NO quieres instalar la extensión, también incluimos una versión bookmarklet
-en `downloads/bytgon-bookmarklet.html`. Arrastra el botón a tu barra de
-marcadores y púlsalo en cualquier web para invocar a Bytgon. Limitaciones:
-no puede abrir pestañas en segundo plano ni leer otras pestañas (eso requiere
-la extensión).
+Lo que el Companion pinta **en tu panel** (la barra, la pregunta, la tarjeta, el menú y las burbujas de la mascota) sale en el idioma de
+la interfaz: cada frase está en `FRASES` / `CAUSAS` (un solo sitio por archivo) y tiene su inglés en `assets/i18n/en/panel.json`.
+Una frase nueva = una entrada en `FRASES` + su traducción en `scripts/cp-i18n-panel.json` (el banco lo exige). Lo que no es de la casa
+—lo que dice el modelo, lo que va a hacer en una web, el objetivo de una tarea— va con `translate="no"` y no se traduce.
+La interfaz PROPIA de la extensión (su mini-chat, su menú, su ventana) habla por ahora solo español.
+
+## Probar
+
+```bash
+node scripts/cp-test.mjs       # núcleos, servidor, pestaña, panel (lo que hace y lo que PINTA, en español y en inglés) e idiomas
+node scripts/cp-test.mjs --todo --solo=D     # enseña cada comprobación de un bloque
+node scripts/cp-escenas.mjs    # el fondo entero dentro de un Chrome de pega (parar, reinicios, reposo, bucles, y las capturas con la cuota de Chrome)
+node scripts/c2-test.mjs       # la misma mascota: núcleo, pintor, servidor, páginas de la casa, chat, extensión, capturas y parches
+```
+Estos dos no usan red ni navegador. El tercero sí usa un navegador, y de verdad:
+
+```bash
+node scripts/cp-test-chrome.mjs               # Chrome con la extensión CARGADA, el panel y el servidor en una instancia efímera
+node scripts/cp-test-chrome.mjs --solo=3,4    # solo esas secciones · --shots=/ruta guarda capturas de lo que falle · --lento
+node scripts/cp-test-chrome.mjs --solo=10,11  # la misma mascota (chat, labs, extensión, tu dibujo) · las capturas con la cuota real
+```
+Arranca él solo un modelo simulado y una tienda de pega (`http://tienda.localhost:PUERTO/`) que apunta en su servidor
+cada clic y cada envío: «parar» se juzga por lo que la página HIZO, no por lo que dice la pantalla. Se lanza aislado y
+sin red, como los demás bancos de Chrome de la casa. Lo que no puede hacer (pulsar de verdad un atajo del navegador, un
+teléfono, un modelo real) está al final del propio archivo: «A MANO».
+
+Cómo viaja una pregunta al modelo: la extensión manda el hilo reciente y, en el ÚLTIMO mensaje del usuario, sus
+instrucciones, el texto y el mapa de la página y lo que se pide (`guardia.js` → `mensajes()`). No van como mensaje «de
+sistema»: el motor del agente los descarta.

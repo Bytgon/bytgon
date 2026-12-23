@@ -2,69 +2,70 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<title>Bytgon · Ajustes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bytgon Companion</title>
 <style>
-  body{font:14px/1.5 system-ui,sans-serif;background:#0e1120;color:#fff;margin:0;padding:16px;width:340px}
-  h1{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  label{display:block;font-size:12px;color:#9aa3c8;margin:10px 0 4px}
-  input,select,textarea{width:100%;box-sizing:border-box;background:#15192e;color:#fff;border:1px solid #2a3052;border-radius:8px;padding:7px 9px;font:inherit}
-  button{margin-top:14px;background:linear-gradient(135deg,#03a9f4,#7c4dff);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
-  .hint{font-size:11px;color:#7a83a8;margin-top:6px}
-  .ok{color:#4ade80;font-size:12px;margin-top:8px}
-  .warn{color:#fbbf24;font-size:12px;margin-top:8px}
-  .row{display:flex;gap:8px}.row>*{flex:1}
-  .status{padding:8px 10px;border-radius:8px;background:#15192e;border:1px solid #2a3052;font-size:12px;margin-bottom:10px}
-  .status.ok{background:#0f2a1c;border-color:#1f6b3e;color:#86efac}
-  .status.no{background:#2a1414;border-color:#6b1f1f;color:#fca5a5}
-  details{margin-top:14px}summary{cursor:pointer;color:#9aa3c8;font-size:12px}
+  /* la ventana de la extensión: identidad de la casa (azul Bytgon, sin emojis), día y noche, botones de 44 px */
+  :root { --papel:#fff; --tinta:#0C1B33; --suave:#5B6B85; --linea:rgba(12,54,173,.16); --fondo2:#F3F6FC; --marca:#0C36AD; --sobre:#fff; --rojo:#E5484D; --foco:#FFDA40; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --papel:#12233F; --tinta:#EAF1FB; --suave:#A9B8D2; --linea:rgba(255,255,255,.16); --fondo2:#0C1B33; --marca:#7FA6FF; --sobre:#0C1B33; } }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--papel); color: var(--tinta); margin: 0; padding: 16px; width: 360px; }
+  h1 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 28px; height: 28px; }
+  h2 { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  .caja { padding: 12px; border-radius: 14px; background: var(--fondo2); border: 1px solid var(--linea); margin-bottom: 10px; overflow-wrap: anywhere; }
+  .caja.aviso { border-color: var(--rojo); }
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linea); background: transparent; color: var(--tinta); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  button.principal { background: var(--marca); border-color: var(--marca); color: var(--sobre); }
+  button.parar { background: var(--rojo); border-color: var(--rojo); color: #fff; width: 100%; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  label { display: block; font-size: 13px; margin: 10px 0 4px; }
+  select, input[type=number] { width: 100%; min-height: 44px; background: var(--papel); color: var(--tinta); border: 1px solid var(--linea); border-radius: 12px; padding: 0 12px; font: inherit; }
+  .nota { font-size: 12px; color: var(--suave); }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-  <h1>🐲 Bytgon Companion</h1>
+  <h1><img src="icons/bytgon-mark.svg" alt="" />Bytgon Companion</h1>
 
-  <div id="pend" class="status no" hidden>
-    <b id="pendOrigin"></b> quiere emparejarse con esta extensión<span id="pendWas"></span>.
-    Acéptalo solo si es TU Bytgon: desde ese momento ese servidor podrá manejar este navegador.
-    <div style="margin-top:8px;display:flex;gap:8px"><button id="pendYes" type="button">Emparejar</button><button id="pendNo" type="button">No</button></div>
-  </div>
-  <div id="status" class="status">Comprobando emparejamiento…</div>
-  <p class="hint">El emparejamiento es automático: abre tu panel admin de Bytgon en cualquier pestaña y la extensión se conectará sola. Los campos de abajo son sólo para configuración manual opcional.</p>
-
-  <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer">
-    <input type="checkbox" id="autoRunAdminTasks" style="width:auto" checked />
-    <span>🤖 Ejecutar automáticamente tareas de navegador enviadas desde el chat admin</span>
-  </label>
-  <div class="row" style="margin-top:8px;align-items:center">
-    <div><label>Rondas máximas por tarea autónoma</label><input id="maxRounds" type="number" min="5" max="120" placeholder="40" /></div>
-  </div>
-
-  <details>
-    <summary>Configuración manual (opcional)</summary>
-    <label>API Base URL</label>
-    <input id="apiBase" placeholder="https://tu-bytgon.vercel.app" />
-
-    <label>Ruta del endpoint</label>
-    <input id="apiPath" placeholder="/api/admin-ai" />
-
-    <label>Companion token (auto-emparejado)</label>
-    <input id="companionToken" placeholder="bcx_..." />
-
-    <label>Firebase ID token (opcional)</label>
-    <textarea id="authToken" rows="2" placeholder="eyJhbGciOi..."></textarea>
-
-    <div class="row">
-      <div><label>Proveedor</label><input id="provider" placeholder="gemini, openai…" /></div>
-      <div><label>Modelo</label><input id="model" placeholder="opcional" /></div>
+  <!-- una tarea en marcha: lo primero que se ve es cómo PARARLA -->
+  <div id="tarea" class="caja" hidden>
+    <b>Bytgon está trabajando en este navegador</b>
+    <div id="tareaQue" class="nota"></div>
+    <div class="fila"><button id="parar" class="parar" type="button">Parar ahora</button></div>
+    <div id="duda" hidden>
+      <p id="dudaTexto" style="margin-top:12px"></p>
+      <div class="fila"><button id="dudaNo" type="button"></button><button id="dudaSi" class="principal" type="button"></button></div>
     </div>
+  </div>
 
-    <label>ID de conversación a continuar</label>
-    <input id="conversationId" placeholder="(en blanco = nueva)" />
+  <!-- una página pide emparejarse: lo decide la persona, aquí -->
+  <div id="pend" class="caja aviso" hidden>
+    <b id="pendOrigin"></b> quiere emparejarse con esta extensión<span id="pendWas"></span>.
+    <p class="nota" style="margin-top:6px">Acéptalo solo si es TU Bytgon: desde ese momento, lo que tú pidas desde ese panel podrá hacerse en este navegador.</p>
+    <div class="fila"><button id="pendNo" type="button">No</button><button id="pendYes" class="principal" type="button">Emparejar</button></div>
+  </div>
 
-    <button id="save">Guardar</button>
-    <div class="ok" id="ok"></div>
-  </details>
+  <div id="estado" class="caja" role="status" aria-live="polite">Comprobando…</div>
+  <div class="fila" id="acciones" hidden>
+    <button id="abrir" class="principal" type="button">Abrir mi Bytgon</button>
+    <button id="desemparejar" type="button">Desemparejar</button>
+  </div>
 
-  <p class="hint" style="margin-top:14px">Atajos: <b>Alt+B</b> mostrar/ocultar · <b>Alt+Shift+B</b> abrir chat.</p>
+  <h2>Cómo trabaja</h2>
+  <label for="ritmo">Ritmo</label>
+  <select id="ritmo">
+    <option value="normal">Normal</option>
+    <option value="lento">Pausado (más tiempo entre un paso y el siguiente)</option>
+  </select>
+  <label for="maxRounds">Rondas como mucho por tarea (5 a 60)</label>
+  <input id="maxRounds" type="number" min="5" max="60" step="1" inputmode="numeric" />
+  <p class="nota" id="guardado" role="status" aria-live="polite" style="min-height:18px;margin-top:6px"></p>
+
+  <p class="nota">Esta extensión no guarda ninguna llave: quien habla con el modelo es la pestaña de tu panel, con tu sesión. Por eso necesita tu panel abierto en una pestaña.</p>
+  <p class="nota">Atajos: <b>Alt+Shift+P</b> parar · <b>Alt+B</b> mostrar u ocultar · <b>Alt+Shift+B</b> abrir el chat.</p>
 
 <script src="popup.js"></script>
 </body>

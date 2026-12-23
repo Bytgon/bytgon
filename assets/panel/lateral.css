@@ -109,7 +109,6 @@ aside.chat-side.csx.csx-sub #adkTermSec.csx-on:not(.adk-float) #adkTermMount ifr
   aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h{font-size:0!important}
   aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl .bgi,aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl svg{width:19px;height:19px}
   aside.chat-side.csx.csx-rail .cs-body>.cs-grp{justify-content:center;padding:0;min-height:44px;margin-top:8px}
-  aside.chat-side.csx.csx-rail .cs-body.cs-cfg-closed>[data-cs-group="config"]:not(.adk-float){display:block!important}   /* en iconos se ven todos */
   /* el avatar, pequeño y a ese ancho (arriba o al pie, donde lo tenga el dueño) */
   aside.chat-side.csx.csx-rail .cs-body>.dragon-avatar{flex-direction:column!important;align-items:center!important;padding:4px 0 8px!important;margin:0 -8px!important;gap:0!important;border:0!important;position:static!important;cursor:default}
   aside.chat-side.csx.csx-rail .cs-body>.dragon-avatar::before{display:none!important}
@@ -135,3 +134,75 @@ aside.chat-side.csx.csx-sub #adkTermSec.csx-on:not(.adk-float) #adkTermMount ifr
   .csx-rec-l .cx-row{min-height:44px}
   .csx-rec-m{min-height:44px;font-size:13.5px}
 }
+
+/* ═════════════ v279 · pulido: iconos centrados y que crecen · asomar al pasar el ratón · botones de la casa ═════════════ */
+.csx-oculto{display:none!important}
+@keyframes csxIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+aside.chat-side.csx.csx-sub>#csSub,aside.chat-side.csx.csx-sub .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{animation:csxIn .16s ease-out}
+@media (prefers-reduced-motion:reduce){aside.chat-side.csx.csx-sub>#csSub,aside.chat-side.csx.csx-sub .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{animation:none}}
+
+@media (min-width:1181px){
+  /* cambios de ancho hechos con un clic (plegar a iconos, fijar, cerrar): suaves. Arrastrando o por código (el mosaico de ventanas), al instante */
+  .chat-shell.csx-anim{transition:grid-template-columns .2s cubic-bezier(.2,.7,.2,1)}
+  .chat-shell.csx-anim>aside.chat-side.csx>.cs-head,.chat-shell.csx-anim>aside.chat-side.csx>.cs-body,.chat-shell.csx-anim>aside.chat-side.csx>.cs-foot{transition:width .2s cubic-bezier(.2,.7,.2,1),max-width .2s cubic-bezier(.2,.7,.2,1)}
+  body.cs-dragging .chat-shell.csx-anim,body.cs-dragging .chat-shell.csx-anim>aside.chat-side.csx>*{transition:none!important}
+  @media (prefers-reduced-motion:reduce){.chat-shell.csx-anim,.chat-shell.csx-anim>aside.chat-side.csx>*{transition:none!important}}
+
+  .chat-shell.csx-salto{transition:grid-template-columns .16s ease-out}
+  .chat-shell.csx-salto>aside.chat-side.csx>.cs-head,.chat-shell.csx-salto>aside.chat-side.csx>.cs-body,.chat-shell.csx-salto>aside.chat-side.csx>.cs-foot{transition:width .16s ease-out,max-width .16s ease-out}
+  @media (prefers-reduced-motion:reduce){.chat-shell.csx-salto,.chat-shell.csx-salto>aside.chat-side.csx>*{transition:none!important}}
+  /* menos botones sueltos: «abrir como ventana» va en la cabecera del subsidebar (y arrastrando la fila hacia un lado), no en cada fila */
+  aside.chat-side.csx .cs-sec:not(.adk-float)>h4.cs-h>.adk-minis{display:none!important}
+
+  /* el subsidebar mide SIEMPRE su ancho (no «lo que quede»): al fijarlo o cerrarlo, el chat se desliza y el panel no se encoge ni se
+     vuelve a abrir por el camino. Mientras dura ese deslizamiento el panel se pinta por encima del chat */
+  aside.chat-side.csx.csx-sub>#csSub{right:auto;width:var(--csx-s);box-sizing:border-box}
+  aside.chat-side.csx.csx-sub .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{right:auto;width:var(--csx-s);box-sizing:border-box}
+  .chat-shell.csx-anim>aside.chat-side.csx.csx-sub{overflow:visible!important;z-index:40}
+  /* asoma al pasar el ratón: flota sobre el chat (no lo mueve), con su sombra */
+  .chat-shell>aside.chat-side.csx.csx-peek{overflow:visible!important;z-index:40}
+  aside.chat-side.csx.csx-peek>#csSub{border-radius:0 18px 18px 0;box-shadow:0 22px 56px rgba(12,54,173,.20),0 3px 10px rgba(12,54,173,.10)}
+  aside.chat-side.csx.csx-peek .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{border-radius:0 0 18px 0}
+  html[data-bytheme="night"] aside.chat-side.csx.csx-peek>#csSub{box-shadow:0 22px 56px rgba(0,0,0,.55),0 0 0 1px rgba(120,165,255,.16)}
+  aside.chat-side.csx.csx-peek>#csSubSplit{display:none}
+  aside.chat-side.csx.csx-peek.csx-out>#csSub,aside.chat-side.csx.csx-peek.csx-out .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{opacity:0;transform:translateX(-6px);transition:opacity .12s ease-in,transform .12s ease-in;animation:none}
+  @media (prefers-reduced-motion:reduce){aside.chat-side.csx.csx-peek.csx-out>#csSub,aside.chat-side.csx.csx-peek.csx-out .cs-body>.cs-section.csx-on:not(.adk-float)>.cs-section-body{transition:none}}
+
+  /* ── el menú en iconos: TODO centrado (hay cabeceras con su propio «justify-content» en línea) y a la medida de su ancho ── */
+  aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h{justify-content:center!important;align-items:center!important;min-height:var(--csx-row,44px);margin:0 auto;width:100%;box-sizing:border-box;border-radius:14px}
+  aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h>.cs-ttl{flex:0 0 auto!important;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;min-width:0}
+  aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h>:not(.cs-ttl){display:none!important}
+  aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl>span:not(.cs-ttl-t),aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl>.bfi,aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl>i{display:inline-flex;align-items:center;justify-content:center;margin:0!important;padding:0!important}
+  aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl .bgi,aside.chat-side.csx.csx-rail .cs-sec>h4.cs-h .cs-ttl svg{width:var(--csx-ic,19px)!important;height:var(--csx-ic,19px)!important;margin:0!important;flex:none}
+  aside.chat-side.csx.csx-rail .cs-act,aside.chat-side.csx.csx-rail #csNew{width:var(--csx-btn,44px)!important;height:var(--csx-btn,44px);border-radius:16px}
+  aside.chat-side.csx.csx-rail .cs-act .bgi,aside.chat-side.csx.csx-rail .cs-act svg{width:var(--csx-ic,19px);height:var(--csx-ic,19px)}
+  aside.chat-side.csx.csx-rail .dragon-avatar>.dragon-stage{width:var(--csx-av,44px)!important;max-width:var(--csx-av,44px)!important}
+  /* el rótulo «Configuración» en iconos: un botón centrado con su flecha (abajo = desplegada); pliega y despliega de verdad */
+  aside.chat-side.csx.csx-rail .cs-body>.cs-grp{display:flex!important;justify-content:center;align-items:center;padding:0;min-height:var(--csx-row,44px);margin:8px 0 0;gap:0}
+  aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-ic,aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-t,aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-n{display:none!important}
+  aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-ch{display:inline-flex!important;opacity:.8}
+  aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-ch .bgi,aside.chat-side.csx.csx-rail .cs-body>.cs-grp>.cs-grp-ch svg{width:var(--csx-ic,19px);height:var(--csx-ic,19px)}
+  /* desde 104 px, cada icono lleva su nombre debajo (letra pequeña, hasta dos líneas): el paso intermedio antes del menú con texto */
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-sec>h4.cs-h{padding:6px 2px!important}
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-sec>h4.cs-h>.cs-ttl{flex-direction:column;gap:4px;font-size:10.5px!important;font-weight:650;line-height:1.15;white-space:normal;text-align:center;color:var(--muted);max-width:100%}
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-sec>h4.cs-h .cs-ttl-t{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;max-width:calc(var(--csx-m) - 20px);word-break:break-word}
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-sec>h4.cs-h[aria-current="true"]>.cs-ttl{color:var(--ink)}
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-body>.cs-grp{flex-direction:column;gap:2px}
+  aside.chat-side.csx.csx-rail.csx-rail-t .cs-body>.cs-grp>.cs-grp-t{display:block!important;flex:none;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--muted);max-width:calc(var(--csx-m) - 16px);overflow:hidden;text-overflow:ellipsis}
+}
+
+/* a 288 px de ancho el selector de idioma se cortaba: su fila reparte y, si no cabe, baja */
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .by-lang{display:flex;flex-wrap:wrap;white-space:normal}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .by-lang select{flex:1 1 104px;min-width:104px}
+@media (max-width:1180px){.csx-win{display:none!important}}
+
+/* ── los botones de dentro de un apartado, con la identidad de la casa: píldora plana, sin borde ni degradado. UNO principal en el
+   azul de la casa; los demás, discretos (fondo suave). Vale igual en el subsidebar y en el apartado sacado a ventana (que el escritorio de ventanas cuelga de <body>, fuera del sidebar: por eso el «:is()»). El amarillo queda solo para «Nueva conversación». No se tocan sus medidas. ── */
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn{background:var(--soft)!important;background-image:none!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;text-shadow:none!important;font-weight:650;transition:background .15s ease,filter .15s ease}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn:hover,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn:hover{background:var(--soft-2)!important;filter:none}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn:focus-visible,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn:focus-visible{outline:0;box-shadow:0 0 0 2px var(--ring)!important}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn:not(.btn-ghost),:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn.ok{color:var(--blue)!important;font-weight:700}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.btn-primary,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.primary,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn[data-primary],:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn.pri,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.bgg-hatch{background:var(--blue)!important;color:#fff!important}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.btn-primary:hover,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.primary:hover,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn[data-primary]:hover,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn.pri:hover,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.bgg-hatch:hover{background:var(--blue)!important;filter:brightness(1.1)}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.btn-danger,:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn.danger{color:#c0392b!important}
+:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .btn[disabled],:is(aside.chat-side.csx .cs-body>.cs-section,.cs-section.adk-float)>.cs-section-body .nx-btn[disabled]{opacity:.5}

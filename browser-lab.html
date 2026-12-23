@@ -3,7 +3,7 @@
 <head>
 <script src="/assets/bytgon-emoji.js?v=200"></script>
 <meta charset="UTF-8">
-<script src="/assets/bytgon-i18n.js?v=276"></script>
+<script src="/assets/bytgon-i18n.js?v=281"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Bytgon · Browser</title>
@@ -263,6 +263,20 @@ html[data-bytheme="day"] #app #start{background:radial-gradient(900px 480px at 5
 </style>
 <script src="/assets/bytgon-touch.js?v=215"></script>
 <script defer src="/assets/bytgon-casa.js?v=276"></script>
+<style id="piel-casa">
+/* v279 · la piel de la casa: los colores y las formas del kit de los estudios (azul de la casa, superficies suaves, sin bordes
+   marcados), de día y de noche. Va al final para ganar por orden; lo de antes no se toca. */
+
+:root{--cyan:#8ab4ff;--blue:#8ab4ff;--violet:#8ab4ff;--grad:linear-gradient(135deg,#1d5cff,#1d5cff);--grad-soft:linear-gradient(135deg,rgba(120,165,255,.18),rgba(120,165,255,.18))}
+html[data-bytheme="day"]{--bg:#f3f6fc;--bg2:#f3f6fc;--panel2:#eef2fa;--panel3:#eef2fa;--line:rgba(12,54,173,.12);--line2:rgba(12,54,173,.20);--ink:#0c0d0d;--dim:#5a6170;--cyan:#0c36ad;--blue:#0c36ad;--violet:#0c36ad;--grad:linear-gradient(135deg,#0c36ad,#0c36ad);--grad-soft:linear-gradient(135deg,rgba(12,54,173,.13),rgba(12,54,173,.13))}
+html[data-bytheme="day"] body{background:var(--bg)}
+#start h1{background:none;-webkit-text-fill-color:currentColor;color:var(--blue)}
+.btn.primary,#bigsearch button{box-shadow:none}
+#loadbar{box-shadow:none}
+.tool.on{box-shadow:none}
+.railhd button.on,.afi.sys,#status .sello{border-color:transparent}
+.tst.agent{background:var(--grad-soft);border-color:transparent}
+</style>
 </head>
 <body>
 
@@ -414,6 +428,7 @@ if(!window.firebase){document.write('<scr'+'ipt src="/assets/firebase/firebase-a
 <script>/* v149 RESCATE FIREBASE — si el archivo anterior no llegó bien (404, HTML por error, red caída), carga la copia alternativa ANTES de seguir. Sin esto, un solo archivo perdido dejaba la página EN BLANCO para siempre. */
 if(!(window.firebase && firebase.auth)){document.write('<scr'+'ipt src="/assets/firebase/firebase-auth-compat.js"><\/scr'+'ipt>');}</script>
 <script src="/assets/local-session.js"></script>
+<script defer src="/assets/companion/mascota-pagina.js?v=281"></script>
 <script src="/assets/auth-watchdog.js?v=182"></script><script src="/api/firebase-config?js=1"></script><!-- v167: 🔥 Firebase del servidor (Setup → un clic) --><!-- v147: el vigía --><!-- v146: pase de casa -->
 <script>
 'use strict';

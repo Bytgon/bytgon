@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "comun",
-  "v": 276,
+  "v": 281,
   "nota": "Lo común a todas las páginas: palabras de interfaz, el kit de los estudios (assets/studio-kit), el registro de labs (assets/bytgon-apps.js), fechas y tiempos relativos. Glosario: GLOSARIO.md de la v255."
  },
  "t": {
@@ -459,7 +459,27 @@
   "Busca un estudio, un lab o una conversación": "Search for a studio, a lab or a conversation",
   "Buscar en tus accesos": "Search your shortcuts",
   "Tus accesos: ir a otro estudio o lab": "Your shortcuts: go to another studio or lab",
-  "Abriendo tus accesos…": "Opening your shortcuts…"
+  "Abriendo tus accesos…": "Opening your shortcuts…",
+  "Bytgon Companion": "Bytgon Companion",
+  "Bytgon Companion: abrir el menú": "Bytgon Companion: open the menu",
+  "Mostrar a Bytgon": "Show Bytgon",
+  "Parar a Bytgon": "Stop Bytgon",
+  "Hablar con Bytgon": "Talk to Bytgon",
+  "Escribir a Bytgon": "Write to Bytgon",
+  "Seguir mi conversación aquí": "Continue my conversation here",
+  "Abrir mi chat": "Open my chat",
+  "En esta página": "On this page",
+  "Resumir esta página": "Summarize this page",
+  "Señalar algo de la pantalla": "Point at something on the screen",
+  "Enseñarle lo que veo": "Show it what I see",
+  "Copiar el texto de la página": "Copy the text of the page",
+  "Que lo haga Bytgon por mí": "Have Bytgon do it for me",
+  "Mis accesos": "My shortcuts",
+  "Inicio y todas las herramientas": "Home and all the tools",
+  "Abrir mi Bytgon": "Open my Bytgon",
+  "La mascota": "The mascot",
+  "Dibujar esta mascota": "Draw this mascot",
+  "Ocultar la mascota": "Hide the mascot"
  },
  "p": [
   [

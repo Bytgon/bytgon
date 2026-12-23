@@ -19,16 +19,25 @@
  * clases y tres variables (--csx-m: ancho del menú · --csx-s: ancho del subsidebar · --cs-w: la suma, que es la columna de la
  * rejilla del chat). Como bytgon-sidebar.js se observa a sí mismo, aquí se escribe SOLO lo que cambia (cls / attr / setVar).
  * Lo recuerda este navegador (bytgon_sidebar_lat_v1); el ancho del menú es el de siempre (bytgon_chat_sidebar_w).
- * API: BytgonLateral.abrir(id) · .cerrar() · .pulsar(sección) · .riel(sí|no) · .scan() · .estado() · .buscar(texto) · .quiere(id)
+ * v279 — pasar el ratón por una fila (o un icono) hace ASOMAR su apartado sobre el chat, sin moverlo; un clic en la fila, tocar
+ *   dentro o la chincheta lo dejan FIJADO (entonces sí aparta el chat). El menú en iconos se ensancha poco a poco (56–152 px: los
+ *   iconos crecen y, desde 104, llevan su nombre debajo) y pasados 160 px vuelve a ser el menú con texto. Subsidebar: 288 de fábrica,
+ *   mínimo 200. El rótulo «Configuración» también funciona en iconos (antes se enseñaban todos y no hacía nada).
+ * API: BytgonLateral.abrir(id) · .cerrar() · .pulsar(sección) · .riel(sí|no) · .scan() · .estado() · .buscar(texto) · .quiere(id) · .asomar(id) · .fijar(id)
  * ===================================================================================================================== */
 (function () {
   'use strict';
   var W = window, D = document;
   if (W.BytgonLateral) return;
-  var BUILD = '278.0', LS = 'bytgon_sidebar_lat_v1', LS_W = 'bytgon_chat_sidebar_w';
-  var MIN_M = 200, MAX_M = 560, DEF_M = 280, RAIL = 64, MIN_S = 260, MAX_S = 760, DEF_S = 360, A_RIEL = 132, MIN_CHAT = 420, MIN_S_DURO = 220;
+  var BUILD = '279.0', LS = 'bytgon_sidebar_lat_v1', LS_W = 'bytgon_chat_sidebar_w';
+  /* v279 · el menú en iconos se ensancha (56–152 px: los iconos crecen y, desde 104, llevan su nombre debajo) hasta que, pasados
+     160 px, pasa a ser el menú con texto: sin saltos. El subsidebar nace más estrecho (288) y baja hasta 200. */
+  var MIN_M = 176, MAX_M = 560, DEF_M = 280, RAIL = 64, RAIL_MIN = 56, RAIL_MAX = 152, RAIL_T = 104, A_MENU = 160, MIN_S = 200, MAX_S = 760, DEF_S = 288, MIN_CHAT = 420, MIN_S_DURO = 190;
+  var T_ABRE = 180, T_CAMBIA = 110, T_APUNTA = 380, T_CIERRA = 340, T_SALE = 130;   /* asomar al pasar el ratón: cuánto hay que quedarse encima (más si el ratón va hacia el panel abierto), cuánto tarda en irse y cuánto dura el desvanecido */
+  var SOLO_CLIC = { adkTermSec: 1 };                           /* no asoma al pasar por encima: montarla abre una sesión de terminal */
   var INLINE = { csPinsSection: 'csAllSection' };            /* el apartado que sigue abierto en el menú → lo que abre en el subsidebar */
-  var st = { rail: false, sub: '', sw: DEF_S }; try { var j0 = JSON.parse(localStorage.getItem(LS) || 'null'); if (j0 && typeof j0 === 'object') { st.rail = !!j0.rail; st.sub = typeof j0.sub === 'string' ? j0.sub.slice(0, 60) : ''; var w0 = Number(j0.sw); if (w0 >= MIN_S && w0 <= MAX_S) st.sw = Math.round(w0); } } catch (e) {}
+  var st = { rail: false, sub: '', sw: DEF_S, rw: RAIL, v: 2 }; try { var j0 = JSON.parse(localStorage.getItem(LS) || 'null'); if (j0 && typeof j0 === 'object') { st.rail = !!j0.rail; st.sub = typeof j0.sub === 'string' ? j0.sub.slice(0, 60) : ''; var w0 = Number(j0.sw); if (w0 >= MIN_S_DURO && w0 <= MAX_S) st.sw = Math.round(w0); if (j0.v !== 2 && st.sw === 360) st.sw = DEF_S; /* 360 era el ancho de fábrica de la v278 */ var r0 = Number(j0.rw); if (r0 >= RAIL_MIN && r0 <= RAIL_MAX) st.rw = Math.round(r0); } } catch (e) {}
+  var peek = '', peekT = 0, cierraT = 0, sinPeek = '', animT = 0, saltoT = 0, saleT = 0, lanzaT = 0, lanzo = 0, mx0 = 0, mt0 = 0, mx1 = 0, mt1 = 0;   /* lo que asoma al pasar el ratón (no se guarda) */
   var Q = { q: '', sel: 0 };
   function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -58,9 +67,16 @@
       sub = D.createElement('section'); sub.id = 'csSub'; sub.className = 'csx-subp'; sub.setAttribute('aria-label', 'Apartado abierto');
       sub.innerHTML = html('<header class="csx-sh"><button type="button" class="csx-ib csx-back" id="csSubBack" title="Volver al menú" aria-label="Volver al menú">' + ic('chevron-left') + '<span>Menú</span></button>' +
         '<span class="csx-st" id="csSubT"></span><span class="csx-sa" id="csSubA"></span>' +
+        '<button type="button" class="csx-ib csx-oculto" id="csSubPin" title="Dejarlo abierto" aria-label="Dejarlo abierto">' + ic('pin') + '</button>' +
+        '<button type="button" class="csx-ib csx-win" id="csSubWin" title="Abrir como ventana" aria-label="Abrir como ventana">' + ic('maximize-2') + '</button>' +
         '<button type="button" class="csx-ib" id="csSubX" title="Cerrar" aria-label="Cerrar">' + ic('x') + '</button></header>');
       as.appendChild(sub);
-      sub.querySelector('#csSubX').addEventListener('click', function () { cerrar(true); });
+      sub.querySelector('#csSubX').addEventListener('click', function () { cerrar(true, true); });
+      sub.querySelector('#csSubPin').addEventListener('click', function () { if (peek) fijar(peek); });
+      sub.querySelector('#csSubWin').addEventListener('click', aVentana);
+      /* asomar al pasar el ratón por una fila (o un icono) del menú; se va al salir del menú y del subsidebar */
+      as.addEventListener('pointerover', alEntrar); as.addEventListener('pointerout', alSalirFila); as.addEventListener('pointermove', alMover, { passive: true });
+      as.addEventListener('pointerleave', function (e) { if (!e.pointerType || e.pointerType === 'mouse') alSalir(); }); as.addEventListener('pointerenter', function () { clearTimeout(cierraT); sinSalida(); });
       sub.querySelector('#csSubBack').addEventListener('click', function () { cerrar(true); });
       sub.querySelector('#csSubA').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pulsa]'); if (!b) return; var o = D.querySelector(b.getAttribute('data-pulsa')); if (o) o.click(); });
     }
@@ -93,52 +109,102 @@
   /** Lo que cabe: { rail, m, s }. El chat conserva siempre MIN_CHAT px: si el menú y el subsidebar no caben a la vez, el menú se
    *  queda en iconos mientras el subsidebar esté abierto (sin cambiar lo que el dueño eligió), y el subsidebar se estrecha. */
   function medidas(sh, wide, sub) {
-    var rail = wide && st.rail, m = rail ? RAIL : menuW(), s = st.sw, auto = false;
+    var rail = wide && st.rail, m = rail ? st.rw : menuW(), s = st.sw, auto = false;
     if (wide && sub) { var libre = W.innerWidth - actividadW(sh) - 6 - MIN_CHAT; if (!rail && m + MIN_S > libre) { rail = true; auto = true; m = RAIL; } s = Math.max(MIN_S_DURO, Math.min(s, libre - m)); }
     return { rail: rail, m: m, s: Math.round(s), auto: auto };
   }
   function subValido() { if (!st.sub) return ''; if (seccion(st.sub)) return st.sub; var s = D.getElementById(st.sub); if (s && s.classList.contains('adk-float')) { st.sub = ''; save(); } return ''; }   /* sacado a una ventana: ya no es «el abierto» */
+  /** Lo que se enseña a la derecha: lo que asoma al pasar el ratón o, si no, lo fijado con un clic. */
+  function mostrado() { var f = subValido(); if (peek && peek !== f && ancho() && seccion(peek)) return peek; return f; }
   function aplicar() {
     var sh = shell(), as = aside(), bd = body(); if (!sh || !as || !bd) return;
     piezas();
-    var wide = ancho(), sub = subValido(), md = medidas(sh, wide, sub), rail = md.rail, m = md.m;
-    cls(as, 'csx', true); cls(as, 'csx-rail', rail); cls(as, 'csx-sub', !!sub); cls(sh, 'csx-con-sub', !!sub && wide);
-    setVar(as, '--csx-m', m + 'px'); setVar(as, '--csx-s', md.s + 'px');
-    if (wide) setVar(sh, '--cs-w', (m + (sub ? md.s : 0)) + 'px');
+    var wide = ancho(), fijo = subValido(), sub = mostrado(), md = medidas(sh, wide, fijo), rail = md.rail, m = md.m;
+    var flota = !!sub && !fijo;                                  /* solo asoma: FLOTA sobre el chat, sin moverlo */
+    var sv = flota ? Math.max(MIN_S_DURO, Math.min(st.sw, W.innerWidth - m - 24)) : md.s;
+    cls(as, 'csx', true); cls(as, 'csx-rail', rail); cls(as, 'csx-rail-t', rail && m >= RAIL_T); cls(as, 'csx-sub', !!sub); cls(as, 'csx-peek', flota); cls(sh, 'csx-con-sub', !!fijo && wide);
+    setVar(as, '--csx-m', m + 'px'); setVar(as, '--csx-s', sv + 'px');
+    if (rail) { setVar(as, '--csx-ic', Math.round(Math.max(19, Math.min(34, m * 0.3))) + 'px'); setVar(as, '--csx-row', Math.round(Math.max(44, Math.min(78, m * 0.66))) + 'px'); setVar(as, '--csx-av', Math.round(Math.max(40, Math.min(108, m - 20))) + 'px'); setVar(as, '--csx-btn', Math.round(Math.max(44, Math.min(60, m - 20))) + 'px'); }
+    if (wide) setVar(sh, '--cs-w', (m + (fijo ? md.s : 0)) + 'px');
     var secs = bd.querySelectorAll(':scope > .cs-section');
     for (var i = 0; i < secs.length; i++) { var s = secs[i], on = !!sub && s.id === sub; cls(s, 'csx-on', on); var h4 = s.querySelector(':scope > h4'); if (h4) { var act = on || (INLINE[s.id] === sub && !!sub); attr(h4, 'aria-current', act ? 'true' : 'false'); if (!h4.hasAttribute('title') && s.id !== 'csPinsSection') { var nm = tituloDe(s); if (nm) h4.setAttribute('title', nm); } } }
     if (sub) cabecera(seccion(sub), sub);
+    var pin = D.getElementById('csSubPin'); if (pin) cls(pin, 'csx-oculto', !flota);
+    var win = D.getElementById('csSubWin'); if (win) { var sw0 = sub ? D.getElementById(sub) : null; cls(win, 'csx-oculto', !(wide && sw0 && sw0.__adkKey && W.AdminDesk && AdminDesk.float && D.body.classList.contains('adk-on'))); }
     var tg = D.getElementById('csToggle'); if (tg) { var tt = rail ? 'Desplegar el menú' : 'Reducir el menú a iconos'; attr(tg, 'title', tt); attr(tg, 'aria-label', tt); attr(tg, 'aria-pressed', rail ? 'true' : 'false'); }
   }
 
-  /* ───────────────────────── abrir y cerrar ───────────────────────── */
-  function abrir(id, foco) {
+  /* ───────────────────────── abrir (fijar), asomar y cerrar ───────────────────────── */
+  function animar() { var sh = shell(); if (!sh) return; cls(sh, 'csx-anim', true); clearTimeout(animT); animT = setTimeout(function () { cls(sh, 'csx-anim', false); }, 280); }
+  function pintaConv(id) { if (id === 'csConversationsSection') { try { if (W.BytgonConvs) BytgonConvs.pintar(); else if (typeof W.renderConversationsList === 'function') W.renderConversationsList(); } catch (e) {} } }
+  /** Abre un apartado a la derecha y lo deja FIJADO (un clic, la búsqueda, un botón, el agente). */
+  function abrir(id, foco, anim) {
     id = INLINE[id] || id; if (!seccion(id)) return false;
     var sh = shell(); if (sh) { if (sh.classList.contains('collapsed') && ancho()) { sh.classList.remove('collapsed'); try { localStorage.setItem('bytgon_chat_sidebar_collapsed', '0'); } catch (e) {} } if (!ancho()) cls(sh, 'mobile-open', true); }
-    /* un apartado de «Configuración» con su grupo plegado no se ve (ni su fila ni su contenido): se despliega el grupo */
-    try { var s0 = D.getElementById(id), bd0 = body(); if (s0 && bd0 && s0.getAttribute('data-cs-group') === 'config' && bd0.classList.contains('cs-cfg-closed') && !(ancho() && st.rail) && W.BytgonSidebar && BytgonSidebar.setGroup) BytgonSidebar.setGroup(true); } catch (e) {}
-    st.sub = id; save(); repasar();
+    /* un apartado de «Configuración» con su grupo plegado no se ve en el menú: se despliega el grupo */
+    try { var s0 = D.getElementById(id), bd0 = body(); if (s0 && bd0 && s0.getAttribute('data-cs-group') === 'config' && bd0.classList.contains('cs-cfg-closed') && W.BytgonSidebar && BytgonSidebar.setGroup) BytgonSidebar.setGroup(true); } catch (e) {}
+    clearTimeout(peekT); sinSalida(); peek = ''; st.sub = id; save(); if (anim) animar(); repasar();
     if (foco !== false) { var b = D.getElementById('csSubX'); if (b && ancho()) { try { b.focus({ preventScroll: true }); } catch (e) {} } }
     try { W.dispatchEvent(new CustomEvent('bytgon:lateral', { detail: { sub: id } })); } catch (e) {}
-    if (id === 'csConversationsSection') { try { if (W.BytgonConvs) BytgonConvs.pintar(); else if (typeof W.renderConversationsList === 'function') W.renderConversationsList(); } catch (e) {} }
+    pintaConv(id);
     return true;
   }
-  function cerrar(foco) {
-    var era = st.sub; if (!era) return; st.sub = ''; save(); repasar();
+  /** El apartado que se enseña pasa a ser una VENTANA (donde estaba el subsidebar): el botón de su cabecera. */
+  function aVentana() {
+    var id = mostrado(), sec = id ? D.getElementById(id) : null, sub = D.getElementById('csSub'); if (!sec || !sec.__adkKey || !W.AdminDesk || !AdminDesk.float) return;
+    var r = sub ? sub.getBoundingClientRect() : { left: 80 }, k = sec.__adkKey;
+    clearTimeout(peekT); sinSalida(); peek = ''; if (st.sub === id) { st.sub = ''; save(); }
+    try { AdminDesk.float(k, Math.max(8, Math.round(r.left + 14)), 56); if (AdminDesk.focus) AdminDesk.focus(k); } catch (e) {}
+    repasar();
+  }
+  /** Lo que asomaba queda fijado (clic en su fila, clic dentro, o la chincheta). */
+  function fijar(id) { if (!id || !seccion(id)) return; clearTimeout(peekT); sinSalida(); peek = ''; st.sub = id; save(); animar(); repasar(); try { W.dispatchEvent(new CustomEvent('bytgon:lateral', { detail: { sub: id } })); } catch (e) {} }
+  function sinSalida() { clearTimeout(saleT); var as = aside(); if (as) cls(as, 'csx-out', false); }
+  /** Enseña un apartado sin fijarlo (al pasar el ratón); '' lo retira (si flotaba sobre el chat, se desvanece y después se quita). */
+  function asomar(id) {
+    sinSalida(); if (peek === id) return;
+    var as = aside();
+    if (!id && as && as.classList.contains('csx-peek')) { cls(as, 'csx-out', true); saleT = setTimeout(function () { cls(as, 'csx-out', false); peek = ''; repasar(); }, T_SALE); return; }
+    peek = id; repasar(); if (id) pintaConv(id);
+  }
+  function cerrar(foco, anim) {
+    var era = st.sub || peek; clearTimeout(peekT); sinSalida(); if (!era) return; var fijado = !!st.sub; st.sub = ''; peek = ''; if (fijado) save(); if (anim && fijado) animar(); repasar();
     if (foco) { var s = D.getElementById(era); var h = s && s.querySelector(':scope > h4'); if (era === 'csAllSection') { var p = D.getElementById('csPinsSection'); h = p && p.querySelector(':scope > h4'); } if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} } }
     try { W.dispatchEvent(new CustomEvent('bytgon:lateral', { detail: { sub: '' } })); } catch (e) {}
   }
-  /** Pulsar la fila de un apartado (lo llama bytgon-sidebar.js en vez de plegar/desplegar). */
+  /** Pulsar la fila de un apartado (lo llama bytgon-sidebar.js en vez de plegar/desplegar): lo fija; si ya estaba fijado, lo cierra. */
   function pulsar(sec) {
     if (!sec || !sec.id) return false; var id = INLINE[sec.id] || sec.id;
     if (!seccion(id)) return false;
-    if (st.sub === id) cerrar(false); else abrir(id, false);
+    clearTimeout(peekT);
+    if (st.sub === id) { sinPeek = id; cerrar(false, true); }      /* no vuelve a asomar hasta que el ratón salga de esa fila */
+    else abrir(id, false, true);
     return true;
   }
-  function riel(on) { st.rail = on == null ? !st.rail : !!on; save(); aplicar(); if (st.rail) limpiarBusca(); }
+  function riel(on) { st.rail = on == null ? !st.rail : !!on; save(); animar(); aplicar(); if (st.rail) limpiarBusca(); }
+  /* ── asomar al pasar el ratón (solo con ratón de verdad —lo dice el propio evento— y en escritorio; con el dedo no asoma nada) ── */
+  function filaDe(t) { var h = t && t.closest ? t.closest('aside.chat-side.csx .cs-body > .cs-section:not(.adk-float) > h4') : null; return h ? h.parentNode : null; }
+  function alEntrar(e) {
+    clearTimeout(cierraT);
+    if ((e.pointerType && e.pointerType !== 'mouse') || !ancho() || e.buttons || Q.q || D.body.classList.contains('cs-dragging')) return;   /* con un botón pulsado se está arrastrando (reordenar, sacar a ventana) */
+    var sec = filaDe(e.target); if (!sec) return;
+    var id = INLINE[sec.id] || sec.id; if (!seccion(id) || SOLO_CLIC[id] || sinPeek === id) return;
+    clearTimeout(peekT); if (id === mostrado()) { sinSalida(); return; }
+    /* con un apartado ya a la vista, si el ratón va HACIA él (a la derecha) y solo cruza otras filas de camino, no se cambia: haría falta pararse */
+    var hacia = !!mostrado() && mt0 && (e.timeStamp - mt0) < 420 && (e.clientX - mx0) > 6;
+    peekT = setTimeout(function () { if (D.body.classList.contains('cs-dragging') || D.querySelector('.cs-body.cs-reordering')) return; asomar(id); }, mostrado() ? (hacia ? T_APUNTA : T_CAMBIA) : T_ABRE);
+  }
+  function alMover(e) { if (e.pointerType && e.pointerType !== 'mouse') return; var t = e.timeStamp; if (t - mt1 > 50) { mx0 = mx1; mt0 = mt1; mx1 = e.clientX; mt1 = t; } }
+  function alSalirFila(e) { if (e.pointerType && e.pointerType !== 'mouse') return; var sec = filaDe(e.target); if (!sec || filaDe(e.relatedTarget) === sec) return; clearTimeout(peekT); if (sinPeek === (INLINE[sec.id] || sec.id)) sinPeek = ''; }
+  function alSalir() {
+    clearTimeout(peekT); clearTimeout(cierraT); sinPeek = ''; if (!peek) return;
+    cierraT = setTimeout(function () { var as = aside(), a = D.activeElement; if (as && as.matches(':hover')) return;
+      if (a && a.closest && a.closest('.cs-section.csx-on > .cs-section-body') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   /* está escribiendo dentro: no se le quita */
+      asomar(''); }, T_CIERRA);
+  }
   /** ¿Cuenta este apartado como «abierto»? Con el subsidebar: solo el que se enseña a la derecha (así se monta lo que espera a
    *  abrirse, como la Terminal). Lo pregunta bytgon-sidebar.js; la memoria de lo que estaba abierto no se toca. */
-  function quiere(id) { var as = aside(); if (!as || !as.classList.contains('csx')) return null; return !!id && id === subValido(); }
+  function quiere(id) { var as = aside(); if (!as || !as.classList.contains('csx')) return null; return !!id && id === mostrado(); }
   function repasar() { try { if (W.BytgonSidebar && BytgonSidebar.scan) BytgonSidebar.scan(); else aplicar(); } catch (e) { try { aplicar(); } catch (_) {} } }
 
   /* ───────────────────────── arrastrar los bordes ───────────────────────── */
@@ -151,8 +217,10 @@
     function mover(ev) {
       var dx = px(ev) - x0;
       if (cual === 'sub') { var tope = Math.min(MAX_S, Math.max(MIN_S_DURO, W.innerWidth - actividadW(sh) - 6 - MIN_CHAT - m0)); st.sw = Math.round(Math.min(tope, Math.max(Math.min(MIN_S, tope), s0 + dx))); }
-      else if (px(ev) - left < A_RIEL) { st.rail = true; if (!md0.rail) setMenuW(m0); }   /* arrastrado hasta la izquierda: a iconos (y al desplegarlo vuelve con el ancho que tenía) */
-      else { st.rail = false; setMenuW(Math.min(MAX_M, Math.max(MIN_M, (md0.rail ? px(ev) - left : m0 + dx)))); }
+      else { var obj = m0 + dx, eraRiel = !!st.rail;               /* el ancho que pide el arrastre */
+        if (obj < A_MENU) { st.rail = true; st.rw = Math.round(Math.max(RAIL_MIN, Math.min(RAIL_MAX, obj))); if (!md0.rail) setMenuW(Math.max(MIN_M, m0)); }   /* en iconos: crecen con el ancho (al desplegarlo vuelve con el ancho que tenía) */
+        else { st.rail = false; setMenuW(Math.min(MAX_M, Math.max(MIN_M, obj))); }
+        if (eraRiel !== !!st.rail) { var sh2 = shell(); if (sh2) { cls(sh2, 'csx-salto', true); clearTimeout(saltoT); saltoT = setTimeout(function () { cls(sh2, 'csx-salto', false); }, 220); } } }   /* cambia de forma: el ancho se desliza, no salta */
       aplicar(); if (ev.cancelable) ev.preventDefault();
     }
     function soltar() { W.removeEventListener('mousemove', mover); W.removeEventListener('mouseup', soltar); W.removeEventListener('touchmove', mover); W.removeEventListener('touchend', soltar); if (el) el.classList.remove('dragging'); D.body.classList.remove('cs-dragging'); save(); }
@@ -165,7 +233,7 @@
   }
   function alDoble(e) {
     var t = e.target; if (!t || !t.closest || !ancho()) return;
-    if (t.closest('#csSubSplit') || (t.closest('#csSplit') && !subValido())) { e.preventDefault(); e.stopPropagation(); st.rail = false; setMenuW(DEF_M); save(); aplicar(); }
+    if (t.closest('#csSubSplit') || (t.closest('#csSplit') && !subValido())) { e.preventDefault(); e.stopPropagation(); if (st.rail) st.rw = RAIL; else setMenuW(DEF_M); save(); aplicar(); }
     else if (t.closest('#csSplit')) { e.preventDefault(); e.stopPropagation(); st.sw = DEF_S; save(); aplicar(); }
   }
 
@@ -254,15 +322,34 @@
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest('#csToggle') && ancho() && aside() && aside().classList.contains('csx')) { e.preventDefault(); e.stopPropagation(); riel(); return; }   /* el botón de plegar: a iconos (ocultar del todo, con el ojo) */
     if (t.closest('#csReopen')) { setTimeout(aplicar, 0); return; }
-    if (t.closest('.cs-pin-all') && seccion('csAllSection')) { e.preventDefault(); e.stopPropagation(); if (st.sub === 'csAllSection') cerrar(false); else { abrir('csAllSection'); setTimeout(function () { var f = D.getElementById('csAllFind'); if (f && ancho()) { try { f.focus({ preventScroll: true }); } catch (_) {} } }, 60); } return; }
+    if (t.closest('.cs-pin-all') && seccion('csAllSection')) { e.preventDefault(); e.stopPropagation(); if (st.sub === 'csAllSection') cerrar(false, true); else { abrir('csAllSection', true, true); setTimeout(function () { var f = D.getElementById('csAllFind'); if (f && ancho()) { try { f.focus({ preventScroll: true }); } catch (_) {} } }, 60); } return; }
     if (t.closest('a.cs-pins-edit') && t.closest('#csSubA')) return;
   }, true);
-  D.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !st.sub || e.defaultPrevented) return; var t = e.target; var en = t === D.body || (t && t.closest && (t.closest('#csSub') || t.closest('.cs-section.csx-on') || t.closest('aside.chat-side .cs-sec > h4'))); if (!en) return; if (t.matches && t.matches('input,textarea,select') && t.value) return; if (D.querySelector('.sk-dialog, dialog[open], .adk-modal')) return; cerrar(true); });
+  /* tocar dentro de lo que asoma = quedarse con ello (queda fijado)… salvo en lo que es «elegir y marcharse»: una conversación de la
+     lista o una herramienta de «Todo Bytgon»: eso se abre y lo que asomaba se retira, como un menú */
+  var LANZA = '.cx-row, .cs-all-row';
+  function esLanzar(t) { return !!(t.closest(LANZA) && !t.closest('.cx-x, .cx-me, button:not(.cx-row):not(.cs-all-row)')); }
+  D.addEventListener('pointerdown', function (e) { lanzo = 0; if (!peek) return; var t = e.target; if (!t || !t.closest || t.closest('#csSubX') || t.closest('#csSubPin') || t.closest('#csSubWin')) return; if (!(t.closest('#csSub') || t.closest('aside.chat-side .cs-section.csx-on > .cs-section-body'))) return; if (esLanzar(t)) { lanzo = Date.now(); return; } if (!st.sub || st.sub !== peek) fijar(peek); }, true);
+  /* (se decide al BAJAR el botón: la lista se repinta al abrir la conversación y, cuando llega el clic, la fila pulsada ya no está en el documento) */
+  D.addEventListener('click', function () { if (!lanzo) return; var hace = Date.now() - lanzo; lanzo = 0; if (hace > 1500 || !peek) return; clearTimeout(lanzaT); lanzaT = setTimeout(function () { if (peek) asomar(''); }, 160); }, true);
+  D.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !(st.sub || peek) || e.defaultPrevented) return; var t = e.target; var en = t === D.body || (t && t.closest && (t.closest('#csSub') || t.closest('.cs-section.csx-on') || t.closest('aside.chat-side .cs-sec > h4'))); if (!en) return; if (t.matches && t.matches('input,textarea,select') && t.value) return; if (D.querySelector('.sk-dialog, dialog[open], .adk-modal')) return; cerrar(true, true); });
   W.addEventListener('resize', function () { try { aplicar(); } catch (e) {} });
+  /* v279 · el icono del dragón dibujado pasó a ser el logotipo, pero el navegador guarda la hoja de iconos una semana: si la que tiene
+     guardada es la de antes, se renueva (UNA vez por navegador; «force-cache» lee la copia guardada sin ir a la red y, si no hay
+     copia, no da error) y al recargar ya se ve el logotipo */
+  setTimeout(function () { try {
+    if (!W.fetch || localStorage.getItem('bytgon_iconos_v') === '279') return;
+    var u = (W.BytgonEmoji && BytgonEmoji.sprite) || '/assets/bytgon-icons.svg?v=200', hecho = function () { try { localStorage.setItem('bytgon_iconos_v', '279'); } catch (e) {} };
+    fetch(u, { cache: 'force-cache', mode: 'same-origin' }).then(function (r) { return r && r.ok ? r.text() : ''; }).then(function (tx) {
+      if (tx && tx.indexOf('M4 20c0-6 2-9 6-10') >= 0) return fetch(u, { cache: 'reload', mode: 'same-origin' }).then(function (r2) { if (r2 && r2.ok) hecho(); });
+      if (tx) hecho();
+    }).catch(function () {});
+  } catch (e) {} }, 5000);
   W.addEventListener('bytgon:convs', function () { try { recientes(); } catch (e) {} });
 
   W.BytgonLateral = { build: BUILD, abrir: function (id) { return abrir(id); }, cerrar: function () { cerrar(false); }, pulsar: pulsar, riel: riel, scan: scan, buscar: buscar, quiere: quiere,
-    estado: function () { var sh = shell(), md = sh ? medidas(sh, ancho(), subValido()) : { rail: !!st.rail, m: menuW(), s: st.sw }; return { rail: !!st.rail, sub: subValido(), sw: st.sw, menu: menuW(), ancho: ancho(), ve: { rail: md.rail, m: md.m, s: md.s } }; } };
+    asomar: function (id) { asomar(id ? (INLINE[id] || id) : ''); }, fijar: fijar,
+    estado: function () { var sh = shell(), md = sh ? medidas(sh, ancho(), subValido()) : { rail: !!st.rail, m: menuW(), s: st.sw }; return { rail: !!st.rail, sub: subValido(), asoma: peek && peek !== subValido() ? peek : '', sw: st.sw, rw: st.rw, menu: menuW(), ancho: ancho(), ve: { rail: md.rail, m: md.m, s: md.s } }; } };
   function arrancar() { scan(); try { if (W.BytgonSidebar && BytgonSidebar.scan) BytgonSidebar.scan(); } catch (e) {} }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', arrancar); else setTimeout(arrancar, 0);
 })();

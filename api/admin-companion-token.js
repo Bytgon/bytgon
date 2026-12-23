@@ -1,64 +1,47 @@
-// /api/admin-companion-token.js — Authenticated endpoint: returns the derived
-// companion token so the admin page can postMessage it to the installed
-// Bytgon Pixel Companion extension (zero-setup pairing).
+// /api/admin-companion-token.js — v2 · ya no reparte ninguna llave
+// ============================================================================================================
+// Antes: el panel pedía aquí el testigo fijo del Companion en CADA carga (hubiera extensión o no) y lo publicaba
+// con window.postMessage a toda la página. Además solo entendía sesiones de Google: en una casa con Pase de casa
+// contestaba 500 y la extensión no se podía emparejar.
 //
-// Reuses the same Firebase verification logic as admin-ai.js but kept tiny
-// here so the extension never needs to touch admin-ai for pairing.
-import { setCors, getCompanionToken } from './_companion-auth.js';
+// Ahora la extensión no lleva credencial (ver api/_companion-auth.js). Esta ruta contesta:
+//   · de fábrica → 410 { ok:false, code:'retirado', … }: el panel nuevo ni la llama; uno antiguo lo toma por «sin testigo».
+//   · con BYTGON_COMPANION_LEGACY=1 → el testigo de antes, pero SOLO al dueño, con la sesión de la casa
+//     (Google, Pase de casa o sesión local), que es lo que usan todas las demás rutas.
+// ============================================================================================================
+/* Se importa el módulo ENTERO y se piden sus nombres con repuesto: si este archivo se carga en un servidor que aún no se ha
+   reiniciado, el `_companion-auth.js` que hay en memoria es el de antes y no tiene `legacyOn` ni `BUILD`. Un `import { … }`
+   con un nombre que no existe no enlaza y la ruta daría 500 (regla de la v222). Sin `legacyOn` = transición apagada. */
+import * as CA from './_companion-auth.js';
+const setCors = CA.setCors, getCompanionToken = CA.getCompanionToken;
+const legacyOn = typeof CA.legacyOn === 'function' ? CA.legacyOn : () => false;
+const BUILD = CA.BUILD || '2.0';
 
 export const config = { runtime: 'nodejs' };
 
-let _keysCache = { at: 0, keys: null };
-async function getGoogleKeys() {
-  const now = Date.now();
-  if (_keysCache.keys && now - _keysCache.at < 60 * 60 * 1000) return _keysCache.keys;
-  const r = await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
-  if (!r.ok) throw new Error('Cannot fetch Google public keys');
-  const keys = await r.json();
-  _keysCache = { at: now, keys };
-  return keys;
-}
-function b64urlToBuf(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Buffer.from(s, 'base64'); }
-async function verify(idToken, projectId) {
-  const parts = idToken.split('.');
-  if (parts.length !== 3) throw new Error('Malformed token');
-  const header = JSON.parse(b64urlToBuf(parts[0]).toString('utf8'));
-  const payload = JSON.parse(b64urlToBuf(parts[1]).toString('utf8'));
-  const sig = b64urlToBuf(parts[2]);
-  const keys = await getGoogleKeys();
-  const certPem = keys[header.kid];
-  if (!certPem) throw new Error('Unknown key id');
-  const { createPublicKey, createVerify } = await import('node:crypto');
-  const pub = createPublicKey(certPem);
-  const v = createVerify('RSA-SHA256');
-  v.update(parts[0] + '.' + parts[1]); v.end();
-  if (!v.verify(pub, sig)) throw new Error('Bad signature');
-  const now = Math.floor(Date.now() / 1000);
-  if (payload.exp < now) throw new Error('Token expired');
-  if (payload.aud !== projectId) throw new Error('Bad audience');
-  return payload;
+function json(res, code, obj) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('x-companion-build', BUILD);
+  res.status(code).json(obj);
 }
 
 export default async function handler(req, res) {
   if (setCors(req, res)) return;
-  try {
-    const projectId = process.env.FIREBASE_PROJECT_ID;
-    const allowed = (process.env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-    if (!projectId || !allowed.length) return res.status(500).json({ error: 'Server not configured' });
-    const authH = req.headers.authorization || '';
-    const m = authH.match(/^Bearer\s+(.+)$/i);
-    if (!m) return res.status(401).json({ error: 'Missing bearer token' });
-    const claims = await verify(m[1], projectId);
-    const email = (claims.email || '').toLowerCase();
-    if (!claims.email_verified || !allowed.includes(email)) {
-      return res.status(403).json({ error: 'Not allowed' });
-    }
-    const token = getCompanionToken();
-    if (!token) return res.status(500).json({ error: 'Cannot derive companion token (set CRON_SECRET or BYTGON_COMPANION_TOKEN env var)' });
-    const host = req.headers['x-forwarded-host'] || req.headers.host || process.env.VERCEL_URL || '';
-    const proto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-    res.status(200).json({ ok: true, companionToken: token, apiBase: host ? `${proto}://${host}` : '' });
-  } catch (e) {
-    res.status(401).json({ error: String(e.message || e) });
+  if (!legacyOn()) {
+    return json(res, 410, { ok: false, code: 'retirado', error: 'El Companion ya no usa un testigo: actualiza la extensión a la 2.2 y emparéjala desde su ventana.' });
   }
+  let who;
+  try {
+    const A = await import('./_bytgon_auth.js');
+    who = await A.verifyFirebaseHeaderOrThrow(req);
+  } catch (e) {
+    return json(res, 401, { ok: false, code: 'sin-sesion', error: 'Solo el dueño de este Bytgon, con su sesión, puede pedir el testigo antiguo.' });
+  }
+  const token = getCompanionToken();
+  if (!token) {
+    return json(res, 409, { ok: false, code: 'sin-secreto', error: 'No hay testigo antiguo: esta casa no tiene un secreto propio del que derivarlo (define BYTGON_COMPANION_TOKEN).' });
+  }
+  const host = req.headers['x-forwarded-host'] || req.headers.host || '';
+  const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  return json(res, 200, { ok: true, legacy: true, companionToken: token, apiBase: host ? `${proto}://${host}` : '', email: who && who.email ? String(who.email) : '' });
 }

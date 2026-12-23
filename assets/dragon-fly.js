@@ -136,10 +136,11 @@
   const INTERACTIVE_SEL='input,textarea,select,button,a,label,[contenteditable],[role="button"],.cc-btn,.ct-btn,.la-hbtn,.chat-sugg,video,audio,summary,iframe';
   function isInteractive(el){ try { return !!(el && el.closest && el.closest(INTERACTIVE_SEL)); } catch(_){ return false; } }
   function overSprite(x,y){
-    // La caja VISUAL: el sprite escala desde su centro (transform-origin 50%),
-    // así que el dibujo ocupa un sub-cuadro centrado dentro del box de 180px.
+    // La caja VISUAL. Desde la v216 (st.x, st.y) YA es la esquina de lo que se ve (render() descuenta lo que desplaza el escalado).
+    // v281 · aquí se seguía sumando ese desplazamiento: la zona de agarre quedaba 40 px a la derecha y abajo del dibujo (por su mitad
+    // izquierda no se le podía arrastrar, y se le «agarraba» en el aire).
     const s=spriteSize();
-    const ox=st.x+(SPRITE_BASE-s)/2, oy=st.y+(SPRITE_BASE-s)/2;
+    const ox=st.x, oy=st.y;
     return x>=ox && x<=ox+s && y>=oy && y<=oy+s;
   }
 
