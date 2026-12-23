@@ -401,6 +401,11 @@
     { p: 'skills/tripo-studio-mcp/references/generation.md', v: 258, w: 'skill de otro servicio, sin licencia para redistribuirla: se instala al conectar ese servicio', h: ['2cf18ec5d536dbfa560885d9cc9a99dfb0b9e1eca6fe7da444f767a60178a7bb'] },
     { p: 'skills/tripo-studio-mcp/references/model-processing.md', v: 258, w: 'skill de otro servicio, sin licencia para redistribuirla: se instala al conectar ese servicio', h: ['f96673aea609642c3084fae859d81b73439bb5d4e9eb5b1bd4e48401ff08c839'] },
     { p: 'skills/tripo-studio-mcp/references/recovery.md', v: 258, w: 'skill de otro servicio, sin licencia para redistribuirla: se instala al conectar ese servicio', h: ['9a1feb17ecf89f8f540b68185b7b503256a5cb841dd42ba3a7edf2be4b53b6af'] },
+    { p: 'bytgon-logo.png', v: 282, w: 'logotipo anterior de la casa: el de ahora es assets/bytgon-mark.svg', h: ['9805826597bfea51e1c4cad4b356295d66a3442f25f5ff767cc1490019b9b25e'] },
+    { p: 'assets/branding/bytgon-logo.png', v: 282, w: 'logotipo anterior de la casa: el de ahora es assets/bytgon-mark.svg', h: ['9805826597bfea51e1c4cad4b356295d66a3442f25f5ff767cc1490019b9b25e'] },
+    { p: 'assets/branding/bytgon_256.png', v: 282, w: 'logotipo anterior de la casa: el de ahora es assets/bytgon-mark.svg', h: ['9a6a40171ea0dbc832fbfff04e95326bc3962be2bf3c608867fd313defe45327'] },
+    { p: 'assets/branding/bytgon_icon.svg', v: 282, w: 'logotipo anterior de la casa: el de ahora es assets/bytgon-mark.svg', h: ['ed6189ab20dca2174a0a6c9ec6fc8fad48a02985f2050f09b5c6201593ad65b8'] },
+    { p: 'assets/branding/favicon.ico', v: 282, w: 'logotipo anterior de la casa: el de ahora es assets/bytgon-mark.svg', h: ['c42bf1fdd53d5824a6392f9b4680c6e1b8f681b57546168ca6709ed1088c7c06'] },
   ];
   var RETIRED_MAP = {};
   (function () { for (var i = 0; i < RETIRED.length; i++) RETIRED_MAP[RETIRED[i].p] = RETIRED[i]; })();
