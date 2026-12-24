@@ -545,12 +545,17 @@ export const HACIENDO = [...DE_PAGINA, ...DE_NAVEGADOR, ''].map((tipo) => hacien
  *     las ventanas de las extensiones algunos navegadores de móvil— llega con `tab`, pero con la dirección de la extensión.
  * Hasta la 2.2.0 solo se miraba «no viene de una pestaña»: en la pestaña de Ajustes no se podía emparejar y los ajustes no se
  * guardaban (decía «Guardado» sin guardar nada).
+ * (Desde la 2.3 hay algo más nuestro dentro de las webs: el marco del chat. Tiene dirección de la extensión, pero no es la página
+ * entera de la pestaña —`frameId` distinto de 0—: tampoco cuenta.)
  * Un guion de contenido —lo único nuestro que corre dentro de una web— llega con la dirección DE ESA WEB, que la pone el navegador
  * y no la página: no puede pasar por una página de la extensión. Se mira el PRINCIPIO de la dirección, no que la contenga.
  *   raiz = chrome.runtime.getURL('') («chrome-extension://<id>/») · yo = chrome.runtime.id
  */
 export function deLaExtension(sender, raiz, yo) {
   if (!sender || !sender.tab) return true;
+  /* 2.3 · desde que el chat es un marco PROPIO de la extensión metido en las webs (hilo.html), «viene de una página de la extensión» ya no
+     basta: ese marco está dentro de una página ajena, que puede colocarlo y taparlo como quiera. Solo cuenta la página entera (marco 0). */
+  if (sender.frameId) return false;
   const u = String(sender.url || (sender.origin ? sender.origin + '/' : ''));
   if (!raiz || u.indexOf(String(raiz)) !== 0) return false;
   return !sender.id || !yo || sender.id === yo;

@@ -1,0 +1,167 @@
+/* assets/bytgon-casa.css — v283 · LA PIEL DE LA CASA (el estilo de bytgon.com en toda la aplicación)
+   ============================================================================================================
+   Una sola hoja, enlazada LA ÚLTIMA en cada página, que pone de acuerdo a todas las demás:
+     · la letra de la web (Inter, aquí con el nombre «Bytgon Sans» para no mezclarse con las tipografías de los estudios, que
+       tienen que pintar igual en el editor y en la exportación) y su tinta azul marino;
+     · los azules de la casa en vez del amarillo de acento (el oro queda para marcas y avisos);
+     · TODOS los botones en píldora: el principal, azul; cuando hay varias opciones fuertes juntas, las demás van con
+       degradado para que se distingan; lo secundario, píldora suave con texto azul;
+     · segmentos y pestañas en píldora, campos y tarjetas redondeados como en la web.
+   Trabaja sobre las variables que ya comparten el kit de estudios, Analytics, Blog y el panel (--accent, --ink, --r…), así que
+   casi todo cambia por las variables; lo demás son las familias de botones, por su nombre.
+   Para un botón nuevo: clase `by-btn` (+ `fuego` · `mar` · `cielo` · `oro` · `claro` · `suave` · `peligro`).
+   ============================================================================================================ */
+@font-face{font-family:'Bytgon Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bytgon Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter/400-latin.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ─── 1 · las variables de la casa, con los valores de bytgon.com ─── */
+:root{
+  --by-b5:#1d5cff;--by-b6:#1247d9;--by-b7:#0c36ad;--by-b8:#0a2a82;--by-b9:#071f5c;
+  --by-azul:#1247d9;--by-azul-2:#1d5cff;--by-azul-tinta:#0c36ad;
+  --by-fuego:linear-gradient(118deg,#5b1fb0 0%,#b4249b 34%,#f0447a 62%,#ff7a3d 100%);
+  --by-mar:linear-gradient(135deg,#1d5cff 0%,#0c36ad 100%);
+  --by-cielo:linear-gradient(135deg,#19b0f0 0%,#1d5cff 100%);
+  --by-oro:#FFDA40;--by-oro-suave:rgba(255,218,64,.42);--by-oro-tinta:#5c4300;
+  --by-sombra:0 1px 3px rgba(12,54,173,.08),0 10px 34px rgba(12,54,173,.10);
+  --by-sombra-alta:0 2px 6px rgba(12,54,173,.08),0 26px 70px -18px rgba(12,54,173,.28);
+  --by-brillo:0 8px 22px -10px rgba(18,71,217,.55);
+  --by-brillo-fuego:0 10px 26px -10px rgba(224,51,138,.6),0 2px 6px rgba(122,31,162,.2);
+  --by-fuente:'Bytgon Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --accent:#1247d9;--accent-2:#1d5cff;--accent-ink:#ffffff;--blue:#0c36ad;--blue-ink:#0c36ad;--sel:#1247d9;
+  --r:20px;--r-sm:14px;--r-xs:10px;
+  --font:var(--by-fuente);
+}
+/* superficies, tinta y grises: solo de DÍA y con el peso de un :root normal (gana al kit; no pisa el modo noche de nadie —hay
+   páginas que lo tienen en :root— ni el bloque de día propio de una página) */
+:root:where(:not([data-bytheme="night"])){
+  --bg:#f5f8ff;--panel:#ffffff;--panel-2:#ecf1fd;--soft:rgba(12,54,173,.07);--soft-2:rgba(12,54,173,.13);--ring:rgba(29,92,255,.32);
+  --ink:#0b1a3a;--muted:#4b5b7e;--dim:#7986a3;
+}
+html[data-bytheme="night"]{
+  --by-azul:#2f66ff;--by-azul-2:#4f7fff;--by-azul-tinta:#a9c4ff;
+  --by-oro-suave:rgba(255,218,64,.22);--by-oro-tinta:#ffe27a;
+  --by-sombra:0 1px 3px rgba(0,0,0,.35),0 10px 34px rgba(0,0,0,.35);--by-sombra-alta:0 26px 70px -18px rgba(0,0,0,.7);
+  /* las superficies y los grises de noche son los de cada página (los del kit): aquí no se redefinen */
+  --accent:#2f66ff;--accent-2:#4f7fff;--accent-ink:#ffffff;--blue:#8ab4ff;--blue-ink:#a9c4ff;--sel:#8ab4ff;
+}
+
+/* ─── 2 · la letra ─── */
+html,body,button,input,select,textarea,.sk-btn,.btn{font-family:var(--by-fuente)}
+code,kbd,pre,samp,.mono,.sk-kbd,.xterm,.xterm *{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace)}
+::selection{background:rgba(29,92,255,.22)}
+
+/* ─── 3 · botones de la casa (para lo nuevo) ─── */
+.by-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:0 20px;border:0;border-radius:999px;font:700 15px/1.2 var(--by-fuente);letter-spacing:-.005em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;text-decoration:none;white-space:nowrap;color:#fff;background:var(--by-azul);transition:transform .16s,box-shadow .2s,filter .2s,background .2s}
+.by-btn:hover{filter:brightness(1.08);text-decoration:none}.by-btn:active{transform:scale(.98)}.by-btn:disabled,.by-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.by-btn.fuego{background:var(--by-fuego) #b4249b;box-shadow:var(--by-brillo-fuego);text-shadow:0 1px 1px rgba(70,12,100,.32)}.by-btn.mar{background:var(--by-mar) #1247d9;box-shadow:var(--by-brillo)}.by-btn.cielo{background:var(--by-cielo) #1d5cff}
+.by-btn.oro{background:var(--by-oro);color:#0b1a3a}.by-btn.claro{background:var(--panel);color:var(--by-azul-tinta);box-shadow:var(--by-sombra)}
+.by-btn.suave{background:var(--soft);color:var(--by-azul-tinta)}.by-btn.suave:hover{background:var(--soft-2);filter:none}
+.by-btn.peligro{background:#d92d20}.by-btn.peq{min-height:36px;padding:0 14px;font-size:13.5px}.by-btn.grande{min-height:54px;padding:0 28px;font-size:17px}
+
+/* ─── 4 · TODAS las familias de botones, en píldora ─── */
+.sk-btn,.sm-btn,.ll-btn,.bs-btn,.pt-btn,.px-btn,.fl-b,.hm-b,.lm-btn,.btn,.range-btn,.ms-bigbtn,.en-btn,.av-ver button,.cv-art button:not(.pose),.px-new button,.fl-intro button,.vs-presets button,.vs-platforms button,.vs-mask-shapes button,.tm-chip button,.tm-find button,.tm-stop,.mm-quick .hint button,.px-selbar button,.fl-selbar button,.hm-editbar .hm-b,.hm-intro .hm-b,.av .sk-btn,.vs-name,.ms-name,.ims-name,.px-name,.vs-format,.ms-pos,.ms-bpm,.ims-zoomval{border-radius:999px!important}
+.sk-btn,.sm-btn,.ll-btn,.bs-btn,.pt-btn,.px-btn,.fl-b,.hm-b,.btn{font-weight:700;letter-spacing:-.005em}
+.sk-btn{padding-inline:14px}.sk-btn.sm{padding-inline:11px}.sk-btn.xs{padding-inline:9px}
+/* lo secundario (el botón «a secas»): píldora suave con el texto azul de la casa */
+.sk-btn:not(.primary):not(.blue):not(.danger):not(.on):not(.warnpill),.sm-btn:not(.pri):not(.go),.ll-btn:not(.pri):not(.go),.bs-btn:not(.pri):not(.go),.pt-btn:not(.pri):not(.go),.px-btn:not(.pri):not(.on):not([aria-pressed="true"]),.fl-b:not(.primary),.hm-b:not(.primary){color:var(--by-azul-tinta)}
+/* iconos sueltos: redondos */
+.sk-ib,.sm-ib,.ll-ib,.bs-ib,.pt-ib,.av-ib,.fl-ib,.px-ib,.tm-ib,.en-ib,.hm-ib,.csx-ib,.byc-btn,.icon-btn,.px-zoom button,.px-sw button,.px-tool,.ims-tool,.adk-mini,.tm-tab .x{border-radius:999px!important}
+
+/* ─── 5 · el botón PRINCIPAL: azul de la casa, texto blanco ─── */
+.sk-btn.primary,.sk-btn.blue,.sm-btn.pri,.ll-btn.pri,.bs-btn.pri,.pt-btn.pri,.px-btn.pri,.fl-b.primary,.btn.primary,.btn.blue,.ms-bigbtn.alt{background:var(--by-azul)!important;color:#fff!important;box-shadow:var(--by-brillo)}
+.sk-btn.primary:hover,.sk-btn.blue:hover,.sm-btn.pri:hover,.ll-btn.pri:hover,.bs-btn.pri:hover,.pt-btn.pri:hover,.px-btn.pri:hover,.fl-b.primary:hover,.btn.primary:hover,.btn.blue:hover,.ms-bigbtn.alt:hover{background:var(--by-azul-2)!important;filter:none}
+.sk-btn:disabled,.sm-btn:disabled,.ll-btn:disabled,.bs-btn:disabled,.pt-btn:disabled,.px-btn:disabled,.fl-b:disabled,.btn:disabled,.hm-b:disabled{box-shadow:none!important}
+/* la acción ESTRELLA (lanzar, publicar, empezar) y, cuando hay varias opciones fuertes juntas, las demás: con degradado */
+.sm-btn.go,.ll-btn.go,.bs-btn.go,.pt-btn.go,.hm-b.primary,.by-estrella{background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);color:#fff!important;box-shadow:var(--by-brillo-fuego)}
+.sm-btn.go:hover,.ll-btn.go:hover,.bs-btn.go:hover,.pt-btn.go:hover,.hm-b.primary:hover,.by-estrella:hover{filter:saturate(1.1) brightness(1.06)}
+:is(.sk-btn.primary,.sk-btn.blue)~:is(.sk-btn.primary,.sk-btn.blue),:is(.sm-btn.pri)~:is(.sm-btn.pri),:is(.ll-btn.pri)~:is(.ll-btn.pri),:is(.bs-btn.pri)~:is(.bs-btn.pri),:is(.pt-btn.pri)~:is(.pt-btn.pri),:is(.btn.primary,.btn.blue)~:is(.btn.primary,.btn.blue),:is(.fl-b.primary)~:is(.fl-b.primary){background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);box-shadow:var(--by-brillo-fuego)}
+:is(.sk-btn.primary,.sk-btn.blue)~:is(.sk-btn.primary,.sk-btn.blue)~:is(.sk-btn.primary,.sk-btn.blue),:is(.sm-btn.pri)~:is(.sm-btn.pri)~:is(.sm-btn.pri),:is(.ll-btn.pri)~:is(.ll-btn.pri)~:is(.ll-btn.pri),:is(.bs-btn.pri)~:is(.bs-btn.pri)~:is(.bs-btn.pri),:is(.pt-btn.pri)~:is(.pt-btn.pri)~:is(.pt-btn.pri),:is(.btn.primary,.btn.blue)~:is(.btn.primary,.btn.blue)~:is(.btn.primary,.btn.blue){background:var(--by-cielo) #1d5cff!important;box-shadow:none}
+
+/* ─── 6 · segmentos, pestañas, fichas ─── */
+.sk-seg,.sm-seg,.ll-seg,.bs-seg,.pt-seg,.av-seg,.en-seg,.pv-seg,.seg{border-radius:999px!important;padding:3px}
+.sk-seg button,.sm-seg button,.ll-seg button,.bs-seg button,.pt-seg button,.av-seg button,.en-seg button,.pv-seg button,.seg button{border-radius:999px!important}
+.sk-seg button.on,.sm-seg button[aria-pressed="true"],.ll-seg button[aria-pressed="true"],.bs-seg button[aria-pressed="true"],.pt-seg button[aria-pressed="true"],.av-seg button[aria-pressed="true"],.en-seg button[aria-selected="true"],.seg button.on{color:var(--by-azul-tinta);box-shadow:0 1px 3px rgba(12,54,173,.16)}
+.sk-tabs button{border-radius:999px}.sk-tabs button.on{color:var(--by-azul-tinta)}.sk-tabs button.on::after{left:12px;right:12px}
+.sm-nav a,.ll-nav a,.bs-nav a,.pt-nav a,.sm-tabs a,.ll-tabs a,.bs-tabs a,.pt-tabs a,.av-nav a,.av-tabs a,.fl-tabs a,.fl-tabs button,.fl-crumbs a,.fl-crumbs span.cur,.fl-nav a,.fl-nav button,.vs-lefttabs button,.ms-lefttabs button,.ms-mobilebar button,.ims-mobilebar button,.tm-tab,.mm-rail button,.pv-rail button,.tl-rail button,.vs-history button,.fl-pick .list button{border-radius:999px!important}
+.sm-nav a[aria-current="page"],.ll-nav a[aria-current="page"],.bs-nav a[aria-current="page"],.pt-nav a[aria-current="page"],.sm-tabs a[aria-current="page"],.ll-tabs a[aria-current="page"],.bs-tabs a[aria-current="page"],.pt-tabs a[aria-current="page"],.av-nav a[aria-current="page"],.av-tabs a[aria-current="page"]{color:var(--by-azul-tinta)}
+.tl-chip,.ge-pills .sk-chip{border-radius:999px}
+
+/* ─── 7 · campos ─── */
+.sk-in,.sk-num{border-radius:var(--r-xs)}.sm-in,.ll-in,.bs-in,.pt-in,.av-in,.en-in,.hm-cat-find input{border-radius:14px}
+.sk-in:focus,.sk-num:focus-within{box-shadow:0 0 0 2px var(--ring)}
+select.sk-in{padding-right:28px}
+.sk-check input{accent-color:var(--by-azul)}.sk-switch.on{background:var(--by-azul)}.sk-range::-webkit-slider-thumb{background:var(--by-azul)}.sk-range::-moz-range-thumb{background:var(--by-azul)}
+
+/* ─── 8 · tarjetas, diálogos y menús, redondeados como en la web ─── */
+.sm-card,.ll-card,.bs-card,.pt-card,.av-card,.en-card,.avp,.hm-tile,.hm-conv,.hm-res,.hm-intro,.hm-empty,.fl-loc,.fl-intro,.fl-empty,.mm-stat,.pv-stat{border-radius:22px}
+.sm-note,.ll-note,.bs-note,.pt-note,.sm-stat,.ll-stat,.bs-stat,.pt-stat,.sm-item,.ll-item,.bs-item,.pt-item,.sm-way,.ll-way,.bs-way,.pt-way,.av-note,.en-note,.en-item,.hm-note,.fl-note,.fl-chip,.fl-it,.fl-row{border-radius:16px}
+.sk-dialog{border-radius:26px}.sk-dialog.sheet{border-radius:26px 26px 0 0}.sk-dialog>.hd h3{letter-spacing:-.015em}
+@media (max-width:640px){.sk-dialog{border-radius:26px 26px 0 0}}
+.sk-menu{border-radius:18px;padding:7px}.sk-menu .it{border-radius:12px}.sk-palette{border-radius:22px}.sk-palette .it{border-radius:12px}
+.sk-toast{border-radius:999px;padding:10px 18px}.sk-toast .act{border-radius:999px}.sk-toast .bar{left:22px;right:22px}.sk-toast .bar i{background:var(--by-oro)}
+.sk-tip{border-radius:10px}
+
+/* ─── 9 · lo que el código pintaba pensando en el amarillo: se queda en oro, con su tinta ─── */
+.pv-chip.gold{background:var(--by-oro-suave);color:var(--by-oro-tinta)}
+mark,.bs-row mark{background:var(--by-oro-suave);color:inherit}
+.sk-pill.acc,.pill.acc{background:var(--by-azul);color:#fff}
+.lm-bar .lm-btn.lm-voice[aria-pressed="true"]{background:var(--by-azul);color:#fff}
+.tm-chip button{background:var(--by-azul);color:#fff}
+html[data-bytheme="night"] .pv-pill.gold.off{background:var(--by-azul);color:#fff}
+.login-logo,.ge-login-logo,.ms-login-logo,.ims-login-logo,.vs-login-logo{color:#fff}
+/* el aviso emergente del panel: tinta fija (de noche salía blanco sobre claro) */
+#__toast{background:#0b1a3a!important;color:#fff!important;border-radius:999px!important;padding:10px 18px!important;box-shadow:var(--by-sombra-alta)!important}
+html[data-bytheme="night"] #__toast{background:#1c2b52!important}
+
+/* ─── 10 · EL PANEL (admin.html) ─── */
+body[data-chatmode],body[data-chatmode] button,body[data-chatmode] input,body[data-chatmode] select,body[data-chatmode] textarea{font-family:var(--by-fuente)}
+body[data-chatmode] .btn{padding-inline:16px}
+body[data-chatmode] .btn:not(.btn-ghost):not(.btn-danger):not(.active){background:var(--by-azul);color:#fff}
+body[data-chatmode] .btn:not(.btn-ghost):not(.btn-danger):hover{background:var(--by-azul-2);color:#fff}
+body[data-chatmode] .btn-ghost{background:var(--soft);border-color:transparent;color:var(--by-azul-tinta)}
+body[data-chatmode] .btn-ghost:hover{background:var(--soft-2)}
+body[data-chatmode] .btn-danger{background:#d92d20;color:#fff}
+body[data-chatmode] .btn-ai-go{background:var(--by-fuego) #b4249b;color:#fff;text-shadow:0 1px 1px rgba(70,12,100,.32);border-radius:999px;box-shadow:var(--by-brillo-fuego)}
+body[data-chatmode] .nav button{border-radius:999px}body[data-chatmode] .nav button.active{color:#fff}
+body[data-chatmode] .repo-tabs .btn.active{color:#fff}
+body[data-chatmode] .chat-topbar .ct-btn,body[data-chatmode] .chat-side .cs-head-btn,body[data-chatmode] .msg-image .mi-bar button{border-radius:999px;border-color:transparent;color:var(--by-azul-tinta)}
+body[data-chatmode] .chat-topbar .ct-btn:hover,body[data-chatmode] .chat-side .cs-head-btn:hover,body[data-chatmode] .msg-image .mi-bar button:hover{background:var(--soft-2)}
+body[data-chatmode] .cc-btn,body[data-chatmode] .chat-composer .cc-row .cc-btn{border-radius:999px}
+body[data-chatmode] .cc-btn.send,body[data-chatmode] .chat-composer .cc-btn.send{background:var(--by-azul);border-color:var(--by-azul);color:#fff;border-radius:999px;box-shadow:0 6px 18px rgba(18,71,217,.32)}
+body[data-chatmode] .cc-btn.send:hover,body[data-chatmode] .chat-composer .cc-btn.send:hover{background:var(--by-azul-2)}
+body[data-chatmode] .msg-action.tts.playing{color:#fff}
+body[data-chatmode] .cs-pill-warn,body[data-chatmode] .cs-pill-info,body[data-chatmode] .msg-attach-chip{border-radius:999px}
+body[data-chatmode] .skill-card .sk-actions button{border-radius:999px}body[data-chatmode] .skill-card .sk-actions button.primary{color:#fff}
+body[data-chatmode] .modal,body[data-chatmode] .modal-card{border-radius:26px}
+body[data-chatmode] .chat-sugg{border-radius:18px;padding:12px 14px;box-shadow:0 1px 2px rgba(12,54,173,.06)}
+body[data-chatmode] .chat-sugg:hover{border-color:transparent;background:var(--panel);box-shadow:var(--by-sombra);transform:translateY(-1px)}
+/* el menú lateral: «Nueva conversación» es la acción estrella del panel */
+.chat-side .cs-act{border-radius:999px!important}
+.chat-side .cs-act.cs-act-new{background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);color:#fff!important;box-shadow:var(--by-brillo-fuego)}
+.chat-side .cs-act.cs-act-new:hover{filter:saturate(1.1) brightness(1.06)}
+/* el aviso de primer arranque («Conecta tu cuenta gratuita…») */
+.pa-btn,.pa-btn2{border-radius:999px!important;border:0!important}.pa-cerrar{border-radius:999px!important}
+.pa-btn.pa-conectar{background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);color:#fff!important;box-shadow:var(--by-brillo-fuego)}
+/* el cuadro de texto del chat sigue siendo el buscador del Inicio (v266) también con la piel nueva: de DÍA, mismo anillo y mismo
+   color de ayuda por las variables de la casa (de noche se queda como lo dejó la v266: ya son los valores del Inicio de noche) */
+html:not([data-bytheme="night"]) body:not(.cc-doc) .chat-composer #aiText.cc-textarea::placeholder{color:var(--dim)}
+@media (min-width:701px){
+  html:not([data-bytheme="night"]) body:not(.cc-doc) .chat-composer #aiText.cc-textarea:focus{box-shadow:0 0 0 2px var(--ring),0 10px 34px rgba(12,54,173,.14)!important}
+}
+@media (max-width:700px){
+  html:not([data-bytheme="night"]) body:not(.cc-doc) .chat-composer .cc-row:focus-within{box-shadow:0 0 0 2px var(--ring),0 10px 34px rgba(12,54,173,.14)}
+}
+/* las burbujas del chat, redondas como las del compañero de bytgon.com (con su esquina de «cola») y los enlaces en el azul de la casa */
+body[data-chatmode] .msg-bubble{border-radius:18px}
+body[data-chatmode] .msg-row.user .msg-bubble{border-bottom-right-radius:6px}
+body[data-chatmode] .msg-row.assistant .msg-bubble{border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(12,54,173,.06)}
+body[data-chatmode] .msg-bubble a{color:var(--by-azul)}
+html[data-bytheme="night"] body[data-chatmode] .msg-bubble a{color:var(--by-azul-tinta)}
+/* apartados del sidebar del panel: el selector «Sin duplicados / Todas» de las conversaciones, en píldora como los demás segmentos;
+   las filas-enlace («Avatar Lab», «Hub de Conexiones», «Todo Bytgon») con el radio de la casa */
+body[data-chatmode] .cx-seg{border-radius:999px}
+body[data-chatmode] .cx-seg button{border-radius:999px}
+body[data-chatmode] .cx-seg button[aria-selected="true"]{color:var(--by-azul-tinta)}
+html[data-bytheme="night"] body[data-chatmode] .cx-seg button[aria-selected="true"]{color:var(--by-azul-tinta)}
+body[data-chatmode] .cs-link{border-radius:14px}
+body[data-chatmode] .cs-all-row{border-radius:12px}

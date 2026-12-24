@@ -1,0 +1,26 @@
+/* assets/bytgon-casa-clasica.css — v283 · la piel de la casa en las páginas de ANTES (las «clásicas», el Escudo, el Navegador y
+   el 3D Studio), que llevan sus estilos y sus colores escritos dentro y no cuelgan del kit de estudios.
+   Se basta sola: trae la letra y los azules de la casa. Las «clásicas» llevan SOLO esta hoja (conservan su paleta, para no dejar
+   texto oscuro sobre azul); el Escudo, el Navegador y el 3D Studio la llevan detrás de bytgon-casa.css.
+   Aquí todo botón va en píldora y los campos, redondeados. */
+@font-face{font-family:'Bytgon Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bytgon Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter/400-latin.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--by-azul:#1247d9;--by-azul-2:#1d5cff;--by-azul-tinta:#0c36ad;--by-fuente:'Bytgon Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html[data-bytheme="night"]{--by-azul:#2f66ff;--by-azul-2:#4f7fff;--by-azul-tinta:#a9c4ff}
+html:not([data-bytheme="night"]){--faint:#66748f}
+html,body,button,input,select,textarea,.btn{font-family:var(--by-fuente)}
+code,kbd,pre,samp,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,.tab,.chip,.pill,.tag,.badge{border-radius:999px!important}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="file"]),select,textarea{border-radius:14px!important}
+button,.btn{font-weight:700;letter-spacing:-.005em}
+.card,.panel,.box,.sec,.section,.modal,.dialog,details{border-radius:20px}
+/* el botón principal de estas páginas */
+button.primary,.btn.primary,.btn-primary,button.pri,button.go,button.ok,button[type="submit"]{background:var(--by-azul)!important;color:#fff!important;border-color:transparent!important}
+button.primary:hover,.btn.primary:hover,.btn-primary:hover,button.pri:hover,button.go:hover,button.ok:hover{background:var(--by-azul-2)!important}
+button.on,button.active,.tab.on,.tab.active,.tgl.on{background:var(--by-azul)!important;color:#fff!important;border-color:transparent!important}
+button.danger,.btn.danger,.btn-danger{border-radius:999px!important}
+/* lo que NO es un botón de texto: muestras de color, miniaturas y celdas del lienzo conservan su forma */
+button.sw,button.swatch,.swatch,.sw button,.palette button,.px-sw button,canvas+button,button.thumb,.thumb{border-radius:8px!important}
+/* dos textos que de día quedaban sin contraste: el sello de estado del Navegador y la etiqueta que flota sobre el visor del 3D */
+html:not([data-bytheme="night"]) #status .sello{color:var(--by-azul-tinta)}
+html:not([data-bytheme="night"]) #axisTag{color:#9fb3d6}

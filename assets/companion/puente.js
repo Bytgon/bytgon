@@ -23,6 +23,15 @@
  *    (BytgonI18n.orig / origAttr) y no con lo que hay en pantalla: en inglés la capa ya lo tradujo, y compararlo con el texto
  *    del DOM lo reescribiría una y otra vez.
  *
+ * EL ENLACE (extensión 2.3 · «enlace/2»): además de llamar al modelo, esta pestaña le dice a la extensión QUÉ conversación tienes abierta
+ *  (con su título, y cuándo cambia) y le lee y le guarda mensajes de CUALQUIER conversación tuya por el servidor (/api/conv-sync), con tu
+ *  sesión. Así lo que escribes en el Companion va a la conversación que dice, tenga esta pestaña abierta la que tenga. El reflejo de antes
+ *  (meterlo en la memoria de este chat) se queda solo para la extensión 2.2.
+ *
+ * ELEGIR CONVERSACIÓN (extensión 2.4): la extensión puede pedir la LISTA de tus conversaciones (el catálogo de tu servidor,
+ *  /api/conversaciones; sin él, el índice de siempre) y que este panel ABRA una (solo desde un botón del Companion, y nunca con el chat
+ *  trabajando). La lista se le da al marco propio del chat de la extensión: no se guarda ni pasa por la página que estés visitando.
+ *
  * La parte de arriba (NUCLEO) no toca el navegador: se prueba tal cual en Node.
  * ========================================================================================================== */
 (function (raiz, fabrica) {
@@ -194,14 +203,41 @@
     return v;
   }
 
+  /* ── EL ENLACE (extensión 2.3): lo que este puente sabe hacer por la extensión con tus conversaciones ── */
+  var ENLACE = 2;
+  /** El contenido de un mensaje dicho como texto. Una imagen o un archivo se nombran: su contenido no viaja a la extensión. */
+  function aTexto(c) {
+    if (typeof c === 'string') return c;
+    if (!Array.isArray(c)) return c && typeof c === 'object' && typeof c.text === 'string' ? c.text : '';
+    return c.map(function (p) { if (typeof p === 'string') return p; if (!p || typeof p !== 'object') return ''; if (p.type === 'text' || typeof p.text === 'string') return String(p.text || ''); if (/image/.test(String(p.type))) return '[imagen]'; if (/file|audio|video|document/.test(String(p.type))) return '[archivo]'; return ''; }).filter(Boolean).join('\n');
+  }
+  /** Un mensaje de una conversación, ligero, para el hilo del Companion: solo lo que se lee (ni pasos internos ni resultados de herramientas). */
+  function ligero(m) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant' && m.role !== 'system') || (m.meta && m.meta.synthetic)) return null;
+    var c = aTexto(m.content); if (!String(c || '').trim() && m.role === 'assistant' && m.error) c = 'Error: ' + String(m.error);
+    c = String(c || '').trim(); if (!c) return null;
+    return { role: m.role, content: c.slice(0, 8000), ts: Number(m.ts) || 0, mid: m.mid ? String(m.mid).slice(0, 80) : '' };
+  }
+  function ligeros(ms, n) { var out = []; (Array.isArray(ms) ? ms : []).forEach(function (m) { var l = ligero(m); if (l) out.push(l); }); return out.slice(-(n || 40)); }
+  /** Lo que la extensión puede guardar en una conversación: texto de la persona, del asistente o de registro, con su identificador. Nada más pasa. */
+  function paraGuardar(ms) {
+    var out = [];
+    (Array.isArray(ms) ? ms : []).slice(0, 60).forEach(function (m) {
+      if (!m || (m.role !== 'user' && m.role !== 'assistant' && m.role !== 'system') || typeof m.content !== 'string' || !m.content.trim()) return;
+      var mid = String(m.mid || ''); if (!/^[\w.:-]{1,80}$/.test(mid)) return;
+      out.push({ role: m.role, content: m.content.slice(0, 20000), ts: Number(m.ts) || Date.now(), mid: mid });
+    });
+    return out;
+  }
+
   var nucleo = { MIN_EXT: MIN_EXT, ACTIVO_MS: ACTIVO_MS, CALMA_MS: CALMA_MS, FRASES: FRASES, CAUSAS: CAUSAS, fraseAntigua: fraseAntigua, fraseRonda: fraseRonda, fraseRelevoRaro: fraseRelevoRaro,
-    extVale: extVale, clave: clave, leerTarea: leerTarea, siguienteEspera: siguienteEspera, causaHttp: causaHttp, causaTurno: causaTurno, limpio: limpio, leerRespuesta: leerRespuesta, Recuerdo: Recuerdo, motivoRelevo: motivoRelevo, vistaTarea: vistaTarea };
+    extVale: extVale, clave: clave, leerTarea: leerTarea, siguienteEspera: siguienteEspera, causaHttp: causaHttp, causaTurno: causaTurno, limpio: limpio, leerRespuesta: leerRespuesta, Recuerdo: Recuerdo, motivoRelevo: motivoRelevo, vistaTarea: vistaTarea, ENLACE: ENLACE, aTexto: aTexto, ligero: ligero, ligeros: ligeros, paraGuardar: paraGuardar };
   if (!raiz || !raiz.document) return nucleo;
 
   /* ══════════════════════════════ EN EL PANEL ══════════════════════════════ */
   var doc = raiz.document, AQUI = raiz.location.origin;
   var LSAUTO = 'bytgon_auto_browser_tasks', LSVISTAS = 'bytgon_browser_tasks_done_v1';
-  var E = { ext: null, emparejada: false, pendiente: false, iniciado: false, reloj: null, ultimaActividad: 0, tarea: null };
+  var E = { ext: null, emparejada: false, pendiente: false, iniciado: false, reloj: null, ultimaActividad: 0, tarea: null, convDicha: null, nacio: Date.now() };
   var enviados = new Set(), vistas = null, esperas = new Map(), vuelos = new Map(), recuerdo = new Recuerdo(30);
 
   /* escribir SOLO si cambia, comparando con el ORIGINAL en español (en inglés, lo que hay en pantalla ya es la traducción) */
@@ -257,6 +293,132 @@
       /* una pregunta cortada por «Parar» NO se recuerda: si la tarea siguiera, tendría que poder volver a hacerse */
       alBus('model-reply', { data: { id: id, ok: false, error: { code: cortada ? 'cortado' : 'red', message: cortada ? '' : String((e && e.message) || ''), retry_s: 0 } } });
     });
+  }
+
+  /* ── EL ENLACE (extensión 2.3): leer y guardar en CUALQUIER conversación tuya, por el servidor y con tu sesión ──
+   * Hasta la 2.2, lo que se escribía en el Companion se metía en la memoria del chat de ESTA pestaña («el reflejo»), con el identificador de
+   * conversación que la extensión creía que tenías abierta; si no era esa, se tiraba sin avisar. Ahora la extensión dice EN QUÉ conversación y
+   * esta página se lo pide al servidor: da igual lo que haya abierto aquí, y los aparatos que la tengan abierta lo ven en vivo.
+   *   hilo    { modo: 'panel' | 'fija', conv, tengo, desde, n } → { ok, conv, de, titulo, mensajes, seq, total, igual? }
+   *   anexar  { conv, mensajes, crear }                        → { ok, seq, total }
+   * Por aquí no pasa ninguna llave: la sesión es la de la página y se usa en SUS peticiones. */
+  function idioma() { try { var I = raiz.BytgonI18n; return I && I.lang === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } }
+  /* el título con el que la persona ve esa conversación en su lista (assets/panel/conversaciones.js); '' si aún no está en ella */
+  function tituloDe(id) {
+    if (!id) return '';
+    try {
+      var C = raiz.BytgonConvs; if (!C || typeof C.filas !== 'function') return '';
+      var ref = 'c:' + String(id).replace(/[^A-Za-z0-9_\-:.]/g, '').slice(0, 80), fs = C.filas({ modo: 'grupos', conOcultas: true }) || [];
+      if (String(id).indexOf('repo:') === 0) for (var j = 0; j < fs.length; j++) { if (fs[j] && fs[j].ruta && id === 'repo:' + fs[j].ruta) return String(fs[j].ti || '').slice(0, 120); }
+      for (var i = 0; i < fs.length; i++) { var f = fs[i]; if (f && (f.id === id || f.ref === ref || (f.m && f.m.indexOf(ref) >= 0))) return String(f.ti || '').slice(0, 120); }
+    } catch (e) {}
+    return '';
+  }
+  /* recién cargada la página la sesión tarda (entrando con Google, más): se espera un poco antes de decir «sin sesión» */
+  function sesionPaciente() {
+    return sesion().then(function (tok) {
+      if (tok || Date.now() - E.nacio > 20000) return tok;
+      return new Promise(function (ok) { var n = 0; (function otra() { sesion().then(function (t) { if (t || ++n >= 8) return ok(t); setTimeout(otra, 700); }, function () { ok(null); }); })(); });
+    });
+  }
+  function pide(metodo, url, tok, cuerpo) {
+    return raiz.fetch(url, { method: metodo, cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'X-Bytgon-Source': 'companion-extension' }, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
+      .then(function (r) { if (!r.ok) { var e = new Error('http ' + r.status); e.estado = r.status; throw e; } return r.json(); });
+  }
+  function contesta(id, r) { r.id = id; if (r && typeof r.chat === 'string') r.chat = conv(); alBus('conv-reply', { data: r }); }      /* (si cambió de conversación mientras contestaba, la extensión lo nota y vuelve a pedir) */
+  function opHilo(id, q, tok) {
+    var mio = conv(), n = Math.max(1, Math.min(80, +q.n || 40));
+    function sigue(cid, de) {
+      if (!cid) return contesta(id, { ok: true, conv: '', de: '', titulo: '', mensajes: [], seq: 0, total: 0, chat: mio });
+      return pide('GET', '/api/conv-sync?action=state&id=' + encodeURIComponent(cid), tok).then(function (st) {
+        var total = (st && st.count) || 0, seq = (st && st.last_seq) || 0, tengo = q.tengo === cid, desde = Number(q.desde) || 0;
+        var base = { ok: true, conv: cid, de: de, titulo: tituloDe(cid), seq: seq, total: total, chat: mio };
+        if (tengo && desde === seq) { base.igual = true; return contesta(id, base); }            /* nada nuevo: no se trae nada */
+        /* ¿es la que ESTE chat tiene abierta? Entonces este chat puede saber más que la central: una reanudada del archivo aún no está allí,
+           o solo está lo que se ha escrito después. En ese caso (y solo al traer el hilo entero) vale lo que este chat enseña. */
+        var deAqui = misma(cid, mio) ? ligeros(historial(), 100000) : null;
+        if (!total) { base.mensajes = deAqui ? deAqui.slice(-n) : []; if (base.mensajes.length) base.local = 1; return contesta(id, base); }      /* aún no existe en el servidor */
+        if (deAqui && deAqui.length > total && !(tengo && desde > 0 && desde < seq)) { base.mensajes = deAqui.slice(-n); base.local = 1; return contesta(id, base); }
+        /* lo nuevo desde la última vez; o la COLA: se traen bastantes más de los que se enseñan, porque entre ellos hay pasos internos y resultados
+           de herramientas que no se leen (un turno del agente puede dejar decenas) */
+        var crudos = Math.max(160, n * 4);
+        var url = '/api/conv-sync?action=load&id=' + encodeURIComponent(cid) + (tengo && desde > 0 && desde < seq ? '&since_seq=' + desde : (total > crudos ? '&since=' + (total - crudos) : ''));
+        return pide('GET', url, tok).then(function (j) { base.mensajes = ligeros(j && j.messages, n); if (!base.titulo && j && j.summary) base.titulo = String(j.summary).slice(0, 120); contesta(id, base); });
+      });
+    }
+    if (q.modo === 'fija' && q.conv) return sigue(String(q.conv), q.de === 'panel' || q.de === 'activa' ? q.de : 'fija');
+    if (mio) return sigue(mio, 'panel');                                                          /* la que tienes abierta en ESTE chat */
+    return pide('GET', '/api/conv-sync?action=conv-index', tok).then(function (ix) { return sigue((ix && ix.active && ix.active.id) || '', 'activa'); });   /* o donde lo dejaste */
+  }
+  function opAnexar(id, q, tok) {
+    var cid = String(q.conv || ''), ms = paraGuardar(q.mensajes);
+    if (!cid || !ms.length) return contesta(id, { ok: false, error: 'vacio' });
+    return pide('POST', '/api/conv-sync', tok, { action: 'append', id: cid, messages: ms, meta: { device: 'bytgon-companion', source: 'companion-extension' } }).then(function (j) {
+      ms.forEach(function (m) { enviados.add(clave(m)); });                                       /* para que el vigía no se lo devuelva a la extensión como eco */
+      try { if (raiz.ConvSync && typeof raiz.ConvSync.mergeInto === 'function') raiz.ConvSync.mergeInto(ms, cid, { fromServer: true }); } catch (e) {}   /* si ES la que tienes abierta aquí, se ve al instante */
+      if (q.crear) pide('POST', '/api/conv-sync', tok, { action: 'set-active', id: cid }).catch(function () {});   /* nacida en el Companion: que tu panel sepa que es «donde lo dejaste» */
+      E.ultimaActividad = Date.now(); programar();
+      contesta(id, { ok: !!(j && j.ok), seq: (j && j.last_seq) || 0, total: (j && j.message_count) || 0 });
+    });
+  }
+  /* ── ELEGIR CONVERSACIÓN (extensión 2.4): la lista de tus conversaciones y «ábrela en este panel» ── */
+  function limpiaId(s) { return String(s == null ? '' : s).replace(/[^A-Za-z0-9_\-:.]/g, '').slice(0, 80); }
+  /** ¿La misma conversación? (el identificador que usa este chat y el que guarda la central no se escriben igual en una reanudada del archivo) */
+  function misma(a, b) { var x = limpiaId(a), y = limpiaId(b); return !!x && x === y; }
+  function ocultasDelPanel() { try { var j = JSON.parse(raiz.localStorage.getItem('bytgon_conv_ocultas_v2') || '{}'); return j && typeof j === 'object' ? j : {}; } catch (e) { return {}; } }
+  /** Una fila del catálogo de tu Bytgon, ligera: lo justo para elegirla. k: 'v' = viva en la central (se puede seguir desde fuera del panel) · 'c' = solo en el archivo. */
+  function filaLigera(f) {
+    if (!f || typeof f !== 'object') return null;
+    var viva = f.k === 'viva', cid = viva ? f.id : (f.ruta ? 'repo:' + f.ruta : f.id);
+    if (!cid) return null;
+    return { ref: String(f.ref || (viva ? 'c:' + cid : '')).slice(0, 400), conv: String(cid).slice(0, 200), k: viva ? 'v' : 'c', ti: String(f.ti || '').slice(0, 120), t2: f.t2 ? String(f.t2).slice(0, 80) : '', n: Number(f.n) || 0, up: Number(f.up) || 0, br: f.br ? 1 : 0 };
+  }
+  /** La lista de tus conversaciones, como la ves en este panel (una fila por conversación, sin las que ocultaste). Se pide al servidor con tu sesión. */
+  function opLista(id, q, tok) {
+    var max = Math.max(20, Math.min(600, +q.max || 400)), mio = conv();
+    function delIndice() {      /* un Bytgon sin el catálogo (anterior a él, o con el historial fuera del disco): las últimas, del índice de siempre */
+      return pide('GET', '/api/conv-sync?action=conv-index', tok).then(function (ix) {
+        var cs = ((ix && ix.conversations) || []).filter(function (c) { return c && c.id; });
+        cs.sort(function (a, b) { return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0); });
+        contesta(id, { ok: true, fuente: 'indice', panel: mio, total: cs.length, filas: cs.slice(0, max).map(function (c) { return { ref: 'c:' + c.id, conv: String(c.id).slice(0, 200), k: 'v', ti: String(c.summary || '').slice(0, 120), t2: '', n: Number(c.count) || 0, up: Number(c.updatedAt) || 0, br: 0 }; }) });
+      });
+    }
+    return pide('GET', '/api/conversaciones?action=lista', tok).then(function (j) {
+      if (!j || !j.ok || !Array.isArray(j.filas)) return delIndice();
+      var hid = ocultasDelPanel(), fs = [];
+      j.filas.forEach(function (f) { if (f && !hid[f.ref]) { var l = filaLigera(f); if (l) fs.push(l); } });
+      contesta(id, { ok: true, fuente: 'catalogo', preparando: !!j.preparando, panel: mio, total: fs.length, filas: fs.slice(0, max) });
+    }, function (e) {
+      if (e && e.estado === 401) throw e;                        /* la sesión: lo dice operar() */
+      return delIndice();                                        /* 404 (un Bytgon anterior al catálogo) u otro fallo: el índice de siempre */
+    });
+  }
+  /** «Ábrela en este panel»: lo mismo que pulsarla en la lista de conversaciones del chat. Lo pide un botón del Companion, nunca solo; y no
+   *  con el chat trabajando (no se le cambia la conversación a un turno a medias). */
+  function opAbrir(id, q) {
+    var ref = String(q.ref || ''), cid = String(q.conv || ''), antes = conv(), liado = false;
+    if (!cid) return contesta(id, { ok: false, error: 'vacio' });
+    try { liado = !!raiz.aiBusy; } catch (e) {}
+    if (liado || ocupado()) return contesta(id, { ok: false, error: 'ocupado' });
+    if (misma(cid, antes)) return contesta(id, { ok: true, conv: antes, ya: 1 });
+    if (typeof raiz.loadConversationFromSession !== 'function') return contesta(id, { ok: false, error: 'no-se' });
+    var p; try { p = raiz.loadConversationFromSession(cid, { id: cid }, { ref: ref || ('c:' + limpiaId(cid)) }); } catch (e) { return contesta(id, { ok: false, error: 'no-abre' }); }
+    return Promise.resolve(p).then(function () {
+      var ahora = conv(), ok = !!ahora && (misma(ahora, cid) || ahora !== antes);
+      if (ok) portador('cambio');                                /* la extensión lo sabe ya (no al volver a la pestaña) */
+      contesta(id, ok ? { ok: true, conv: ahora } : { ok: false, error: 'no-abre' });
+    }, function () { contesta(id, { ok: false, error: 'no-abre' }); });
+  }
+  function operar(q) {
+    var id = String((q && q.id) || ''); if (!id) return;
+    sesionPaciente().then(function (tok) {
+      if (!tok) return contesta(id, { ok: false, error: 'sin-sesion' });
+      if (q.op === 'hilo') return opHilo(id, q, tok);
+      if (q.op === 'anexar') return opAnexar(id, q, tok);
+      if (q.op === 'lista') return opLista(id, q, tok);
+      if (q.op === 'abrir') return opAbrir(id, q);
+      return contesta(id, { ok: false, error: 'no-se' });
+    }).catch(function (e) { var st = e && e.estado; contesta(id, { ok: false, error: st === 401 ? 'sin-sesion' : (st >= 500 ? 'servidor' : (st ? 'no-permitido' : 'red')), message: String((e && e.message) || '').slice(0, 120) }); });
   }
 
   /* ── la barra «Parar» del panel (misma cara que la del Control del PC) y las preguntas de la tarea ── */
@@ -386,6 +548,7 @@
   /* ── EL VIGÍA: uno solo, y solo cuando hace falta ── */
   function mirar() {
     var h = historial(), nuevos = [];
+    if (conv() !== E.convDicha) portador('cambio');            /* has cambiado de conversación en este chat: la extensión lo sabe ya (no al volver a la pestaña) */
     for (var i = Math.max(0, h.length - 12); i < h.length; i++) {
       var m = h[i]; if (!m || !m.content || (m.role !== 'user' && m.role !== 'assistant' && m.role !== 'system')) continue;
       if (!m.mid) { try { m.mid = 'm' + (m.ts || Date.now()).toString(36) + Math.random().toString(36).slice(2, 8); } catch (e) {} }
@@ -408,7 +571,9 @@
     if (!ms) return;                                            /* sin extensión, sin emparejar u oculta: NADA corre */
     E.reloj = setTimeout(function () { try { mirar(); } catch (e) {} programar(); }, ms);
   }
-  function portador() { alBus('carrier-ready', { data: { convId: conv() } }); }
+  /* «yo porto», y con qué: la conversación abierta en este chat (y su título), el idioma de tu Bytgon, si esta pestaña está a la vista y POR QUÉ
+     se anuncia (inicio · visible · cambio · pregunta): con varias pestañas del panel, la extensión se queda con la última que usaste. */
+  function portador(porque) { var c = conv(); E.convDicha = c; alBus('carrier-ready', { data: { convId: c, enlace: ENLACE, titulo: tituloDe(c), idioma: idioma(), visible: !doc.hidden, porque: porque || '' } }); }
   /* emparejar = decirle a la extensión cuál es NUESTRO origen. Nada más viaja por aquí. La persona lo acepta en la ventana de la extensión. */
   function pedirEmparejar() { try { raiz.postMessage({ source: 'bytgon-admin-pair', apiBase: AQUI }, AQUI); } catch (e) {} }
 
@@ -426,9 +591,9 @@
     switch (d.type) {
       case 'pair-state':
         E.emparejada = !!d.paired; E.pendiente = !!d.pending;
-        if (E.emparejada) { historial().forEach(function (m) { enviados.add(clave(m)); if (m && m.role === 'assistant' && leerTarea(m.content)) yaVistas().add(clave(m)); }); portador(); }   /* lo que ya había NO se reenvía ni se vuelve a proponer */
+        if (E.emparejada) { historial().forEach(function (m) { enviados.add(clave(m)); if (m && m.role === 'assistant' && leerTarea(m.content)) yaVistas().add(clave(m)); }); portador('inicio'); }   /* lo que ya había NO se reenvía ni se vuelve a proponer */
         programar(); break;
-      case 'who-carries': if (E.emparejada) portador(); else if (E.ext) pedirEmparejar(); break;
+      case 'who-carries': if (E.emparejada) portador('pregunta'); else if (E.ext) pedirEmparejar(); break;
       case 'history-appended':
         if (Array.isArray(d.messages)) {
           var mio = conv(); if (d.convId && mio && d.convId !== mio) break;         /* es de otra conversación */
@@ -437,7 +602,15 @@
           E.ultimaActividad = Date.now(); programar();
         }
         break;
-      case 'relay-ack': { var fn = esperas.get(d.replyTo); if (fn) { esperas.delete(d.replyTo); try { fn(d); } catch (e) {} } break; }
+      case 'relay-ack': {
+        /* si la extensión se recargó, en esta página puede seguir el guion de pestaña de ANTES, huérfano: contesta «sin-fondo» al instante,
+           por delante del de verdad. A ese «no» se le dan 600 ms por si llega la respuesta buena. */
+        var fn = esperas.get(d.replyTo); if (!fn) break;
+        if (!d.ok && d.error === 'sin-fondo' && !fn.dudando) { fn.dudando = setTimeout(function () { if (esperas.get(d.replyTo) === fn) { esperas.delete(d.replyTo); try { fn(d); } catch (e) {} } }, 600); break; }
+        clearTimeout(fn.dudando); esperas.delete(d.replyTo); try { fn(d); } catch (e) {}
+        break;
+      }
+      case 'conv-op': operar(d); break;
       case 'ask-model': preguntar(d); break;
       case 'abort-model': { var c = vuelos.get(String(d.id || '')); if (c) { try { c.abort(); } catch (e) {} } break; }
       case 'task-state': estadoTarea(d); break;
@@ -450,7 +623,12 @@
   function iniciar() {
     if (E.iniciado) return true; E.iniciado = true;
     raiz.addEventListener('message', alLlegar);
-    doc.addEventListener('visibilitychange', function () { alCambiarVista(); if (doc.hidden) { clearTimeout(E.reloj); E.reloj = null; } else if (E.emparejada) { portador(); programar(); } });
+    doc.addEventListener('visibilitychange', function () {
+      alCambiarVista();
+      /* al irte de esta pestaña: si cambiaste de conversación y el vigía aún no lo había contado, se cuenta AHORA (después ya no corre nada aquí) */
+      if (doc.hidden) { clearTimeout(E.reloj); E.reloj = null; if (E.emparejada && conv() !== E.convDicha) portador('cambio'); }
+      else if (E.emparejada) { portador('visible'); programar(); }
+    });
     raiz.BytgonBrowserTasks = {
       setAuto: function (v) { try { raiz.localStorage.setItem(LSAUTO, v ? '1' : '0'); } catch (e) {} decir(v ? FRASES.autoSi : FRASES.autoNo); },
       isAuto: auto
@@ -458,7 +636,7 @@
     return true;
   }
 
-  var api = { iniciar: iniciar, parar: parar, estado: function () { return { extension: E.ext ? E.ext.v : '', emparejada: E.emparejada, pendiente: E.pendiente, tarea: E.tarea, vigia: !!E.reloj }; }, nucleo: nucleo, _pon: pon, _ponAttr: ponAttr };
+  var api = { iniciar: iniciar, parar: parar, estado: function () { return { extension: E.ext ? E.ext.v : '', emparejada: E.emparejada, pendiente: E.pendiente, tarea: E.tarea, vigia: !!E.reloj, enlace: ENLACE, lista: 1, conv: E.convDicha }; }, nucleo: nucleo, _pon: pon, _ponAttr: ponAttr };
   for (var k in nucleo) if (!(k in api)) api[k] = nucleo[k];
   return api;
 });

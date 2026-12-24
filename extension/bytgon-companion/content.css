@@ -1,4 +1,4 @@
-/* Bytgon Companion — la cara en cualquier web — v2.2
+/* Bytgon Companion — la cara en cualquier web — v2.3
  * Identidad de la casa: azul Bytgon, tinta oscura, sin degradados ni emojis; día y noche según el sistema;
  * todo lo que se pulsa mide 44 px o más; «Parar» siempre con texto y en rojo. */
 #bytgon-root, #bytgon-menu, #bytgon-panel, #bytgon-hud, #bytgon-duda, #bytgonPairNotice {
@@ -32,34 +32,25 @@
 #bytgon-menu button:hover { background: var(--byt-fondo2); }
 #bytgon-menu button:focus-visible { outline: 3px solid var(--byt-foco); outline-offset: -3px; }
 
-/* ── el mini-chat ── */
-#bytgon-panel { position: fixed; z-index: 2147483647; bottom: 24px; right: 24px; width: 420px; max-width: calc(100vw - 16px); height: 620px; max-height: calc(100vh - 32px); display: none; flex-direction: column; background: var(--byt-papel); color: var(--byt-tinta); border: 1px solid var(--byt-linea); border-radius: 20px; box-shadow: var(--byt-sombra); overflow: hidden; font-size: 14px; line-height: 1.5; }
-#bytgon-panel.open { display: flex; }
-#bytgon-panel header { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--byt-linea); }
-#bytgon-panel header > div:first-child { flex: 1; min-width: 0; }
-#bytgon-panel header .title { font-weight: 700; font-size: 15px; color: var(--byt-marca); }
-#bytgon-panel header .sub { font-size: 12px; color: var(--byt-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#bytgon-panel .redondo { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer; color: var(--byt-suave); touch-action: manipulation; }
-#bytgon-panel .redondo:hover { background: var(--byt-fondo2); color: var(--byt-tinta); }
-#bytgon-panel .redondo:focus-visible, #bytgon-panel .parar:focus-visible, #bytgon-hud .parar:focus-visible { outline: 3px solid var(--byt-foco); outline-offset: 2px; }
-#bytgon-panel .parar, #bytgon-hud .parar { all: unset; box-sizing: border-box; min-height: 44px; min-width: 88px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--byt-rojo); color: #fff; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-#bytgon-panel .parar[hidden], #bytgon-hud .parar[hidden] { display: none; }
-#bytgon-msgs { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; background: var(--byt-fondo2); }
-#bytgon-msgs .m { max-width: 100%; padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
-#bytgon-msgs .m.user { align-self: flex-end; max-width: 92%; background: var(--byt-marca); color: var(--byt-sobre-marca); }
-#bytgon-msgs .m.assistant { align-self: flex-start; max-width: 96%; background: var(--byt-papel); color: var(--byt-tinta); border: 1px solid var(--byt-linea); }
-#bytgon-msgs .m.system { align-self: center; font-size: 12px; color: var(--byt-suave); background: transparent; text-align: center; }
-#bytgon-msgs .m.tool { align-self: flex-start; max-width: 96%; background: transparent; border: 1px dashed var(--byt-linea); color: var(--byt-suave); font-size: 12.5px; }
-#bytgon-msgs .m img { display: block; max-width: 100%; border-radius: 8px; margin-top: 6px; }
-#bytgon-actions { display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--byt-linea); flex-wrap: wrap; }
-#bytgon-actions button { all: unset; box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 0 14px; border-radius: 999px; border: 1px solid var(--byt-linea); cursor: pointer; color: var(--byt-tinta); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-#bytgon-actions button:hover { background: var(--byt-fondo2); }
-#bytgon-actions button:focus-visible, #bytgon-input button:focus-visible { outline: 3px solid var(--byt-foco); outline-offset: 2px; }
-#bytgon-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--byt-linea); align-items: flex-end; }
-#bytgon-input textarea { flex: 1; resize: none; box-sizing: border-box; background: var(--byt-papel); color: var(--byt-tinta); border: 0; border-radius: 22px; padding: 12px 16px; font: 400 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 44px; max-height: 120px; box-shadow: 0 1px 3px rgba(12, 54, 173, .10), 0 4px 14px rgba(12, 54, 173, .08); }
-#bytgon-input textarea:focus { outline: none; box-shadow: 0 0 0 2px rgba(12, 54, 173, .32); }
-#bytgon-input button { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: var(--byt-marca); color: var(--byt-sobre-marca); border-radius: 999px; cursor: pointer; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-#bytgon-input button:disabled { opacity: .45; cursor: wait; }
+/* ── el chat: una caja con el MARCO propio de la extensión dentro (2.3) ──
+ * El chat ya no se pinta en la página (su hilo es tu conversación con tu Bytgon): es hilo.html, de la extensión, dentro de esta caja. */
+#bytgon-panel { position: fixed; z-index: 2147483647; bottom: 24px; right: 24px; width: 420px; max-width: calc(100vw - 16px); height: 620px; max-height: calc(100vh - 32px); display: none; background: var(--byt-papel); color: var(--byt-tinta); border: 1px solid var(--byt-linea); border-radius: 20px; box-shadow: var(--byt-sombra); overflow: hidden; font-size: 14px; line-height: 1.5; }
+#bytgon-panel.open { display: block; }
+#bytgon-panel iframe { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color-scheme: light dark; }
+/* si la página no deja cargar el marco: dos frases fijas y el botón que abre el chat en una ventana aparte */
+#bytgon-panel .sin-marco { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 24px; }
+#bytgon-panel .sin-marco p { margin: 0; color: var(--byt-tinta); font: 500 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#bytgon-panel .sin-marco .principal { all: unset; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: var(--byt-marca); color: var(--byt-sobre-marca); border-radius: 999px; cursor: pointer; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#bytgon-panel .sin-marco .redondo { all: unset; box-sizing: border-box; position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; cursor: pointer; color: var(--byt-suave); touch-action: manipulation; }
+#bytgon-panel .sin-marco .redondo:hover { background: var(--byt-fondo2); color: var(--byt-tinta); }
+#bytgon-panel .sin-marco button:focus-visible, #bytgon-hud .parar:focus-visible { outline: 3px solid var(--byt-foco); outline-offset: 2px; }
+#bytgon-hud .parar { all: unset; box-sizing: border-box; min-height: 44px; min-width: 88px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--byt-rojo); color: #fff; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#bytgon-hud .parar[hidden] { display: none; }
+/* el estado del enlace con tu Bytgon, a la vista en la propia mascota: verde (enlazada), ámbar (falta algo), latiendo (abriendo tu Bytgon) */
+#bytgon-root[data-enlace="ok"]::after, #bytgon-root[data-enlace="falta"]::after, #bytgon-root[data-enlace="espera"]::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: #1F9D55; box-shadow: 0 1px 3px rgba(8, 24, 56, .35); pointer-events: none; }
+#bytgon-root[data-enlace="falta"]::after, #bytgon-root[data-enlace="espera"]::after { background: #F5A524; }
+#bytgon-root[data-enlace="espera"]::after { animation: bytgon-latido 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #bytgon-root[data-enlace="espera"]::after { animation: none; } }
 
 /* ── el aviso de tarea (arriba, centrado, igual que el del Control del PC del panel) ── */
 #bytgon-hud { position: fixed; z-index: 2147483647; left: 50%; top: 10px; transform: translateX(-50%) translateY(-8px); max-width: min(680px, calc(100vw - 16px)); display: flex; align-items: center; gap: 10px; background: #0C1B33; color: #fff; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 8px 8px 8px 14px; font-size: 13px; font-weight: 600; line-height: 1.25; box-shadow: 0 8px 28px rgba(8, 24, 56, .35); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bytgon Companion",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "description": "Bytgon en tu navegador: chatea con tu agente desde cualquier web y deja que haga tareas paso a paso. Lo que envía o paga algo te lo pregunta antes, y lo puedes parar cuando quieras.",
   "permissions": [
     "storage",
@@ -13,6 +13,16 @@
   ],
   "host_permissions": [
     "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "hilo.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
   ],
   "action": {
     "default_popup": "popup.html",

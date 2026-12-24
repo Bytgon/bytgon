@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bytgon</title>
+<link rel="stylesheet" href="hilo.css">
+</head>
+<body>
+<!-- El chat del Companion (extensión 2.4). Esta página es de la EXTENSIÓN: cuando va dentro de una web, esa web no puede leerla ni pulsar en ella. -->
+<header id="cab">
+<img id="logo" src="icons/bytgon-mark.svg" alt="" width="26" height="26">
+<div id="tit"><b id="marca">Bytgon</b><span id="sub" role="status" aria-live="polite"></span></div>
+<button type="button" id="parar" class="parar" hidden></button>
+<button type="button" id="nueva" class="redondo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" id="cerrar" class="redondo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<section id="enlace" class="falta" role="status" aria-live="polite">
+<span class="pto" aria-hidden="true"></span>
+<div class="txt"><b id="enlaceTit"></b><span id="enlaceSub" translate="no"></span></div>
+<button type="button" id="enlaceBtn" class="principal" hidden></button>
+<button type="button" id="enlaceCambiar" class="suave conIcono" aria-expanded="false" aria-controls="lista" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8h12l-3-3M17 16H5l3 3"/></svg><span id="enlaceCambiarTxt"></span></button>
+<button type="button" id="enlaceOtro" class="suave menor" hidden></button>
+<button type="button" id="enlaceOtro2" class="suave menor" hidden></button>
+</section>
+<section id="lista" aria-labelledby="listaTit" hidden>
+<div id="listaCab">
+<b id="listaTit"></b>
+<button type="button" id="listaCerrar" class="redondo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div id="listaBusca">
+<svg class="ic lupa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
+<input id="listaBuscar" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+</div>
+<div id="listaAviso" role="status" aria-live="polite" hidden><span id="listaAvisoTxt"></span><button type="button" id="listaReintentar" class="suave menor" hidden></button></div>
+<div id="listaCuerpo">
+<button type="button" id="listaNueva" class="fila nueva" data-nav="1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span id="listaNuevaTxt"></span></button>
+<div id="listaFilas" translate="no"></div>
+</div>
+<div id="listaPie"><span id="listaCuenta"></span><span id="listaNota"></span></div>
+</section>
+<main id="hilo" aria-live="polite"></main>
+<div id="atajos"></div>
+<div id="caja">
+<textarea id="texto" rows="1"></textarea>
+<button type="button" id="enviar" class="principal"></button>
+</div>
+<script type="module" src="hilo-arranque.js"></script>
+</body>
+</html>

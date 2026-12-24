@@ -1,4 +1,4 @@
-/* Bytgon Companion — la ventana de la extensión — v2.2
+/* Bytgon Companion — la ventana de la extensión — v2.3
  * Aquí se decide lo que solo puede decidir la persona: emparejar, desemparejar y parar. Ya no hay ningún campo
  * para pegar testigos ni claves (la extensión no guarda ninguno). Todo el texto se pinta como texto. */
 const $ = (id) => document.getElementById(id);
@@ -17,10 +17,14 @@ async function pintar() {
   /* petición de emparejado pendiente */
   $('pend').hidden = !c.pendiente;
   if (c.pendiente) { $('pendOrigin').textContent = sitio(c.pendiente.origin); $('pendWas').textContent = c.pendiente.was ? ' (ahora mismo lo está con ' + sitio(c.pendiente.was) + ')' : ''; }
-  /* estado */
-  const e = $('estado');
-  if (c.paired) e.textContent = 'Emparejada con ' + sitio(c.apiBase) + '. ' + (c.panelAbierto ? 'Tu panel está abierto: lista para trabajar.' : 'Abre tu panel en una pestaña para que pueda pensar.');
-  else e.textContent = 'Sin emparejar. Abre el panel de tu Bytgon en una pestaña: te pedirá permiso aquí.';
+  /* estado: emparejada o no y, desde la 2.3, EL ENLACE: con qué conversación de tu Bytgon habla el Companion, o qué falta y el botón que lo arregla */
+  const e = $('estado'), L = c.paired ? (c.enlace || null) : null, bien = !!(L && (L.codigo === 'enlazado' || L.codigo === 'antiguo'));
+  if (!c.paired) e.textContent = 'Sin emparejar. Abre el panel de tu Bytgon en una pestaña: te pedirá permiso aquí.';
+  else if (L && !bien) e.textContent = 'Emparejada con ' + sitio(c.apiBase) + '. ' + L.titulo + '.';
+  else e.textContent = 'Emparejada con ' + sitio(c.apiBase) + '. ' + (c.panelAbierto ? 'Tu panel está abierto: lista para trabajar.' : 'Abre tu panel en una pestaña para que pueda pensar.');
+  const le = $('enlaceLinea'), be = $('enlazar');
+  if (le) { const x = !L ? '' : (bien ? L.titulo + (L.sub ? ' · ' + L.sub : '') : L.sub); if (le.textContent !== x) le.textContent = x; le.hidden = !x; }
+  if (be) { const x = L && !bien ? (L.boton || '') : ''; if (be.textContent !== x) be.textContent = x; be.hidden = !x; }
   $('acciones').hidden = !c.paired;
   if (document.activeElement !== $('maxRounds')) $('maxRounds').value = c.maxRounds;
   /* como la ventana se repinta sola (abajo), lo que la persona tiene entre manos no se le cambia mientras lo toca */
@@ -34,6 +38,8 @@ $('parar').onclick = async () => { $('parar').disabled = true; $('parar').textCo
 $('pendYes').onclick = async () => { await alFondo({ type: 'pair-accept' }); pintar(); };
 $('pendNo').onclick = async () => { await alFondo({ type: 'pair-reject' }); pintar(); };
 $('abrir').onclick = () => alFondo({ type: 'open-panel' });
+/* EL botón del enlace: hace lo que falte (abrir tu Bytgon al fondo, despertar su pestaña, llevarte a entrar) */
+{ const be = $('enlazar'); if (be) be.onclick = async () => { be.disabled = true; await alFondo({ type: 'enlazar' }); be.disabled = false; pintar(); }; }
 $('desemparejar').onclick = async () => { await alFondo({ type: 'unpair' }); pintar(); };
 $('ritmo').onchange = () => guardar({ ritmo: $('ritmo').value });
 $('maxRounds').onchange = () => guardar({ maxRounds: $('maxRounds').value });
@@ -43,3 +49,5 @@ $('maxRounds').onchange = () => guardar({ maxRounds: $('maxRounds').value });
 let _repinta = null;
 try { chrome.storage.onChanged.addListener(() => { if (_repinta) return; _repinta = setTimeout(() => { _repinta = null; pintar(); }, 250); }); } catch { /* sin avisos del almacén: se pinta al abrir, como antes */ }
 pintar();
+/* al abrir la ventana se pone al día el enlace (sin despertar ni abrir nada: eso es cosa del botón); cuando llega, se repinta sola */
+alFondo({ type: 'enlace-ahora' }).then(() => pintar());

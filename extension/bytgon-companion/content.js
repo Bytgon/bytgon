@@ -1,4 +1,4 @@
-/* Bytgon Companion — guion de cada pestaña — v2.2
+/* Bytgon Companion — guion de cada pestaña — v2.3
  * ============================================================================================================
  * Es las MANOS y los OJOS: hace en la página lo que el fondo le pide y le cuenta qué pasó. No decide nada.
  *
@@ -12,13 +12,24 @@
  *  · Por la página ya no pasa ningún testigo ni clave. Y se va el temporizador de 8 s que había en cada pestaña.
  *  · La cara: logotipo e iconos de línea propios (ni un emoji), día y noche, botones de 44 px, «Parar» con texto.
  *
+ * LA 2.3: el CHAT ya no se pinta dentro de la página (lo podía leer y pulsar la web): es un marco propio de la extensión (hilo.html).
+ *  Por este guion no pasa el hilo. Los botones que deciden algo (el «Sí» de un permiso, el menú) no aceptan clics fabricados por la
+ *  página. Y si la extensión se recarga, lo que dejó pintado el guion anterior se retira y el huérfano deja de contestar.
+ *
  * Los trozos marcados «de la 2.1, sin cambios» los copia el constructor byte a byte desde la versión instalada.
  * ========================================================================================================== */
 (function () {
   if (window.__BYTGON_COMPANION_LOADED__) return;
   window.__BYTGON_COMPANION_LOADED__ = true;
+  /* 2.3 · si la extensión se recargó o se actualizó, en esta página puede quedar la cara del guion ANTERIOR (ya huérfano: no puede hablar con
+     el fondo, y este guion corre en un mundo nuevo). Se retira lo que dejó pintado; este pone lo suyo. */
+  for (const id of ['bytgon-root', 'bytgon-menu', 'bytgon-panel', 'bytgon-hud', 'bytgon-duda', 'bytgonPairNotice', 'bytgon-sprite-css']) { try { const viejo = document.getElementById(id); if (viejo) viejo.remove(); } catch {} }
+  /* ¿sigue este guion unido a la extensión? Si la recargan, NO (su `chrome.runtime.id` desaparece): entonces calla —un huérfano que contesta
+     «no» por el bus confunde al panel—. Donde nunca hubo identificador (un banco sin navegador) se da por vivo. */
+  const NACIO_UNIDO = (() => { try { return !!chrome.runtime.id; } catch { return false; } })();
+  const vivo = () => { if (!NACIO_UNIDO) return true; try { return !!chrome.runtime.id; } catch { return false; } };
 
-  const VERSION = '2.2.0';
+  const VERSION = '2.4.0';
   const CARGADA = Date.now();                 /* cuándo nació este guion en esta página (para saber si una acción pudo llegar) */
   const PARADO = '__bytgon_parado__';
   const trim = (s, n) => { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -70,7 +81,7 @@
    * entera sola cuando cambia: no pasa por el fondo ni lo despierta. Si llega solo la huella: «¿la tengo ya?» (un dibujo grande no viaja dos veces). */
   window.addEventListener('message', (ev) => {
     if (ev.source !== window) return;
-    const d = ev.data; if (!d || typeof d !== 'object' || d.source !== 'bytgon-admin-mascota') return;
+    const d = ev.data; if (!d || typeof d !== 'object' || d.source !== 'bytgon-admin-mascota' || !vivo()) return;
     const fin = (r) => { try { window.postMessage({ source: 'bytgon-ext-bus', type: 'mascota-ack', replyTo: String(d.replyTo || '').slice(0, 60), ok: !!r.ok, igual: !!r.igual, error: r.error || '' }, location.origin); } catch {} };
     try {
       const MM = window.BytgonMascota; if (!MM) return fin({ ok: false, error: 'mascota-sin-nucleo' });
@@ -89,7 +100,7 @@
   });
   const DEL_PANEL = { 'bytgon-admin-bus': 1, 'bytgon-admin-relay': 1 };
   window.addEventListener('message', (ev) => {
-    if (ev.source !== window) return;
+    if (ev.source !== window || !vivo()) return;
     const d = ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.source === 'bytgon-admin-pair') {
@@ -556,7 +567,9 @@
         try { window.postMessage({ source: 'bytgon-ext-bus', type: msg.kind, ...(msg.data || {}) }, location.origin); } catch {}
         sendResponse && sendResponse({ ok: true }); return;
       case 'task-event': onTaskEvent(msg); sendResponse && sendResponse({ ok: true }); return;
-      case 'remote-history-update': onRemoteHistory(msg); sendResponse && sendResponse({ ok: true }); return;
+      case 'remote-history-update': sendResponse && sendResponse({ ok: true }); return;      /* 2.3: el hilo no pasa por aquí (lo pinta el marco propio del chat) */
+      case 'hilo-listo': marcoListo(); sendResponse && sendResponse({ ok: true }); return;
+      case 'hilo-cerrar': if (!hasNativePet) closePanel(); sendResponse && sendResponse({ ok: true }); return;
       case 'toggle-pet': if (root) root.style.display = root.style.display === 'none' ? '' : 'none'; return;
       case 'open-chat': if (!hasNativePet) ensurePanel(true); return;
     }
@@ -586,14 +599,11 @@
   const NO_TRADUCIR = 'data-i18n';
   const hasNativePet = !!(document.getElementById('bytgon-pet') || document.getElementById(['nar', 'tion'].join('') + '-dragon'));
   let root = null, menu = null, panel = null, hud = null, duda = null;
-  let msgs, input, sendBtn, sub, stopBtn;
-  let _lastPaintFp = '';
+  let marco = null, _marcoListo = false, _marcoReloj = null;      /* el marco propio del chat (2.3) */
 
-  function panelToolMsg(text) {
-    if (!panel || !msgs) return;
-    const out = document.createElement('div'); out.className = 'm tool'; out.setAttribute('translate', 'no'); out.textContent = text;
-    msgs.appendChild(out); msgs.scrollTop = msgs.scrollHeight;
-  }
+  /* lo que se enseña en el chat de ESTA pestaña y no es conversación (lo leído, lo apuntado, un aviso): lo pinta el marco; aquí solo se le manda al fondo */
+  function nota(clase, texto) { alFondo({ type: 'hilo-nota', clase, texto: String(texto == null ? '' : texto).slice(0, 4000) }); }
+  function panelToolMsg(text) { if (panel && panel.classList.contains('open')) nota('t', text); }
 
   /* ── el aviso de tarea: en TODAS las pestañas, con «Parar» escrito y de 44 px ── */
   let _hudTaskId = null, _hudFuera = null;
@@ -619,21 +629,17 @@
 
   const FINAL = { hecha: 'Tarea terminada', vacia: 'Terminó sin hacer nada en la página', parada: 'Parado: no hace nada más', fallo: 'No ha podido seguir' };
   function onTaskEvent(ev) {
-    const mine = MY_TAB_ID == null || ev.tabId === MY_TAB_ID || ev.tabId == null;
-    const abierto = mine && panel && panel.classList.contains('open');
+    /* el aviso de arriba y la mascota; lo que el chat dice de la tarea lo pinta su marco (se lo da el fondo) */
     const ronda = ev.round ? ' · ronda ' + ev.round + ' de ' + ev.max : '';
-    if (ev.kind === 'empieza') { hudShow('Bytgon está trabajando en tu navegador', ev.taskId); if (root) root.classList.add('working'); if (stopBtn) stopBtn.hidden = false; }
-    else if (ev.kind === 'pensando') { hudShow('Bytgon está pensando el siguiente paso' + ronda, ev.taskId); if (root) root.classList.add('working'); if (abierto && sub) sub.textContent = 'Pensando' + ronda; }
-    else if (ev.kind === 'paso') { hudShow('Bytgon está ' + (ev.text || 'trabajando') + ronda, ev.taskId); if (abierto && sub) sub.textContent = (ev.text || 'trabajando') + ronda; }
-    else if (ev.kind === 'esperandote') { hudShow('Bytgon está ' + (ev.text || 'esperándote'), ev.taskId, 'espera'); if (abierto && sub) sub.textContent = ev.text || 'esperándote'; }
-    else if (ev.kind === 'captura' && abierto && ev.dataUrl) { const w = addMsg('tool', 'Captura:'); const img = document.createElement('img'); img.src = ev.dataUrl; img.alt = 'Captura de la pestaña'; w.appendChild(img); }
+    if (ev.kind === 'empieza') { hudShow('Bytgon está trabajando en tu navegador', ev.taskId); if (root) root.classList.add('working'); }
+    else if (ev.kind === 'pensando') { hudShow('Bytgon está pensando el siguiente paso' + ronda, ev.taskId); if (root) root.classList.add('working'); }
+    else if (ev.kind === 'paso') hudShow('Bytgon está ' + (ev.text || 'trabajando') + ronda, ev.taskId);
+    else if (ev.kind === 'esperandote') hudShow('Bytgon está ' + (ev.text || 'esperándote'), ev.taskId, 'espera');
     else if (FINAL[ev.kind]) {
       if (root) root.classList.remove('working');
-      if (stopBtn) stopBtn.hidden = true;
       cerrarDuda('*');
       hudShow(FINAL[ev.kind] + (ev.text && ev.kind !== 'parada' ? ': ' + trim(ev.text, 80) : ''), null, 'fin');
       _hudFuera = setTimeout(hudHide, 6000);
-      if (abierto && sub) sub.textContent = FINAL[ev.kind];
     }
   }
 
@@ -650,48 +656,14 @@
     duda.querySelector('#bytDudaD').textContent = q.texto || '';
     const bn = duda.querySelector('.no'), bs = duda.querySelector('.si'); bn.textContent = q.no || 'No'; bs.textContent = q.si || 'Sí';
     const id = _dudaId, contestar = (yes) => { cerrarDuda(id); alFondo({ type: 'user-answer', id, yes }); };
-    bn.addEventListener('click', () => contestar(false)); bs.addEventListener('click', () => contestar(true));
+    bn.addEventListener('click', () => contestar(false));
+    bs.addEventListener('click', (e) => { if (e && e.isTrusted === false) return; contestar(true); });      /* «No» lo puede decir cualquiera; «Sí», solo la persona */
     duda.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); contestar(false); } }, true);
     document.documentElement.appendChild(duda);
     try { bn.focus(); } catch {}                    /* el foco nace en «No»: un Enter sin mirar nunca da permiso */
   }
 
-  function onRemoteHistory(msg) {
-    if (!Array.isArray(msg.messages)) return;
-    if (!panel || !panel.classList.contains('open') || !msgs) return;
-    const fp = msg.messages.length + ':' + trim(msg.messages.slice(-1)[0]?.content, 60);
-    if (fp === _lastPaintFp) return;
-    _lastPaintFp = fp;
-    repaint(msg.messages);
-  }
-  function repaint(lista) {
-    msgs.textContent = ''; _aireEl = null;
-    lista.slice(-70).forEach((m) => {
-      if (m.meta && m.meta.synthetic) return;       /* las observaciones internas no son conversación */
-      addMsg(m.role === 'user' ? 'user' : (m.role === 'assistant' ? 'assistant' : 'system'), String(m.content || ''));
-    });
-    if (_aire && _aire.fin && yaEnElHilo(_aire.texto)) _aire = null;     /* la respuesta ya ha llegado por el hilo: no se pinta dos veces */
-    ponAire();
-  }
-  /* ── lo que el mini-chat tiene «en el aire» ──────────────────────────────────────────────────────────────
-   * El hilo se repinta ENTERO cada vez que la extensión reparte el historial, y eso pasa también al apuntar lo que acabas de escribir.
-   * Lo que no es historial —los puntos suspensivos mientras piensa, o el aviso de por qué no ha podido contestar— se quedaba fuera:
-   * la respuesta (o el error) se escribía en una burbuja que ya no estaba en pantalla, y con el panel cerrado no se llegaba a leer
-   * «Abre tu panel…». Ahora vive aparte y se vuelve a poner al final después de cada repintado.
-   * Una RESPUESTA (fin: true) se quita en cuanto el hilo la trae —el fondo la apunta en el historial—: da igual qué llegue antes, si la
-   * respuesta o el reparto del historial; nunca sale dos veces y nunca se pierde. */
-  let _aire = null, _aireEl = null;               /* { clase, texto, fin? } · su burbuja */
-  function ponAire() {
-    if (_aireEl && _aireEl.isConnected) _aireEl.remove();
-    _aireEl = (_aire && msgs) ? addMsg(_aire.clase, _aire.texto) : null;
-  }
-  /* ¿ha llegado ya por el hilo lo que el agente acaba de contestar? Se mira lo que hay DESPUÉS de lo último que escribió la persona
-     (así, dos respuestas iguales seguidas —«Voy.» y otra vez «Voy.»— no se confunden) */
-  function yaEnElHilo(texto) {
-    const l = msgs ? Array.prototype.filter.call(msgs.children, (x) => x !== _aireEl) : [];
-    for (let i = l.length - 1; i >= 0; i--) { const c = ' ' + l[i].className + ' '; if (c.indexOf(' user ') >= 0) return false; if (c.indexOf(' assistant ') >= 0 && l[i].textContent === texto) return true; }
-    return false;
-  }
+  /* (2.3) aquí estaba el pintado del hilo dentro de la página —repaint, «lo que está en el aire»—: ahora lo hace el marco propio del chat. */
 
   if (hasNativePet) return;                         /* en tu panel manda su propia mascota; el bus y las manos de arriba ya están puestos */
 
@@ -709,23 +681,17 @@
   menu.innerHTML = OPC.map((o) => '<button type="button" role="menuitem" data-act="' + o[0] + '">' + ic(o[1]) + '<span>' + o[2] + '</span></button>').join('');
   document.documentElement.appendChild(menu);
 
+  /* ---------- EL CHAT: un marco PROPIO de la extensión (2.3) ----------
+   * Hasta la 2.2 el chat se pintaba dentro de la página visitada: cualquier guion de esa web podía leer el hilo (que trae tu conversación
+   * con tu Bytgon), leer lo que tecleabas y pulsar «Enviar» por ti. Ahora la página solo tiene una caja vacía (#bytgon-panel) con un marco
+   * de la extensión dentro (hilo.html): otro origen. La web no puede leerlo, ni teclear en él, ni pulsar dentro. Lo que el marco enseña
+   * se lo da el fondo por su propio puerto: por este guion no pasa ni una frase del hilo.
+   * El marco existe solo mientras el chat está abierto (al cerrar se quita): en reposo no hay nada cargado ni trabajando. */
   function ensurePanel(open) {
     if (!panel) {
       panel = document.createElement('div');
       panel.id = 'bytgon-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Chat con Bytgon'); panel.setAttribute(NO_TRADUCIR, 'no');
-      panel.innerHTML =
-        '<header><div><div class="title">Bytgon</div><div class="sub" id="byt-sub" aria-live="polite">Listo</div></div>' +
-        '<button type="button" id="byt-stop" class="parar" hidden aria-label="Parar a Bytgon: corta lo que esté haciendo en tu navegador">Parar</button>' +
-        '<button type="button" id="byt-newconv" class="redondo" aria-label="Conversación nueva" title="Conversación nueva">' + ic('mas') + '</button>' +
-        '<button type="button" id="byt-close" class="redondo" aria-label="Cerrar el chat" title="Cerrar">' + ic('x') + '</button></header>' +
-        '<div id="bytgon-msgs" aria-live="polite"></div>' +
-        '<div id="bytgon-actions">' +
-        '<button type="button" data-quick="¿Qué puedes hacer en esta página?">Qué puedes hacer aquí</button>' +
-        '<button type="button" data-quick="Resume el contenido principal de esta página.">Resumir</button>' +
-        '<button type="button" data-quick="Saca los enlaces importantes de esta página.">Sacar enlaces</button></div>' +
-        '<div id="bytgon-input"><textarea id="byt-text" rows="1" aria-label="Escribe a Bytgon" placeholder="Pídele algo a Bytgon…"></textarea><button type="button" id="byt-send">Enviar</button></div>';
       document.documentElement.appendChild(panel);
-      wirePanel();
     }
     if (open) openPanel();
     return panel;
@@ -847,15 +813,16 @@
     cursorMode = true;
     document.body.style.cursor = 'crosshair';
     ensurePanel(true);
-    addMsg('system', 'Modo de señalar: haz clic en cualquier elemento para enseñárselo a Bytgon (Esc para salir).');
+    nota('s', 'Modo de señalar: haz clic en cualquier elemento para enseñárselo a Bytgon (Esc para salir).');
     const onClick = (ev) => {
       if (root.contains(ev.target) || (panel && panel.contains(ev.target)) || menu.contains(ev.target)) return;
+      if (ev.isTrusted === false) return;                        /* la página no puede «señalar» por la persona */
       ev.preventDefault(); ev.stopPropagation();
       const el = ev.target;
       buildRegistry();
       const bid = el.getAttribute('data-bytgon-id') || (el.closest('[data-bytgon-id]')?.getAttribute('data-bytgon-id')) || '';
       flash(el);
-      send('He seleccionado este elemento de la página: ' + (bid ? '[' + bid + '] ' : '') + '`' + computeSelector(el) + '`\nTexto/valor: ' + trim(el.innerText || el.value || '', 200) + '\n¿Qué quieres hacer con él?');
+      pide('He seleccionado este elemento de la página: ' + (bid ? '[' + bid + '] ' : '') + '`' + computeSelector(el) + '`\nTexto/valor: ' + trim(el.innerText || el.value || '', 200) + '\n¿Qué quieres hacer con él?');
       exitCursor();
     };
     const onKey = (ev) => { if (ev.key === 'Escape') exitCursor(); };
@@ -864,7 +831,7 @@
       document.body.style.cursor = '';
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('keydown', onKey, true);
-      addMsg('system', 'Modo de señalar desactivado.');
+      nota('s', 'Modo de señalar desactivado.');
     }
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKey, true);
@@ -895,84 +862,74 @@
 
   /* ---------- menú ---------- */
   menu.addEventListener('click', (e) => {
+    if (e.isTrusted === false) return;                         /* un clic fabricado por la página no cuenta: este menú puede escribir en TU conversación */
     const b = e.target.closest('button'); if (!b) return;
-    const act = b.dataset.act;
+    const act = b.getAttribute('data-act');
     menu.classList.remove('open');
     if (act === 'chat') ensurePanel(true);
     else if (act === 'cursor') enableCursorMode();
-    else if (act === 'capture') {
-      ensurePanel(true);
-      alFondo({ type: 'capture-tab' }, (resp) => {
-        if (resp?.ok && resp.dataUrl) { const w = addMsg('tool', 'Captura de la pestaña:'); const img = document.createElement('img'); img.src = resp.dataUrl; img.alt = 'Captura de la pestaña'; w.appendChild(img); }
-        else addMsg('tool', 'No se pudo hacer la captura: ' + (resp?.error || 'el navegador no ha dado permiso para esta página.'));
-      });
-    }
+    else if (act === 'capture') { ensurePanel(true); alFondo({ type: 'hilo-captura' }); }     /* la imagen la enseña el marco del chat: no vuelve a la página */
     else if (act === 'copy') {
       const text = (document.body?.innerText || '').slice(0, 100000);
       navigator.clipboard.writeText(text).then(
-        () => { ensurePanel(true); addMsg('system', 'Texto de la página copiado (' + text.length + ' caracteres).'); },
-        (e2) => { ensurePanel(true); addMsg('tool', 'No se pudo copiar: ' + (e2 && e2.message ? e2.message : 'el navegador no lo ha permitido') + '.'); }
+        () => { ensurePanel(true); nota('s', 'Texto de la página copiado (' + text.length + ' caracteres).'); },
+        (e2) => { ensurePanel(true); nota('t', 'No se pudo copiar: ' + (e2 && e2.message ? e2.message : 'el navegador no lo ha permitido') + '.'); }
       );
     }
-    else if (act === 'summarize') { ensurePanel(true); send('Resume el contenido principal de la página actual: ' + document.title); }
-    else if (act === 'home') alFondo({ type: 'open-panel' }, (r) => { if (!r || !r.ok) { ensurePanel(true); addMsg('system', 'Esta extensión aún no está emparejada con tu Bytgon. Abre tu panel en una pestaña y acéptalo en la ventana de la extensión.'); } });
+    else if (act === 'summarize') { ensurePanel(true); pide('Resume el contenido principal de la página actual: ' + document.title); }
+    else if (act === 'home') alFondo({ type: 'open-panel' }, (r) => { if (!r || !r.ok) ensurePanel(true); });      /* sin emparejar: el chat dice qué falta y qué botón lo arregla */
     else if (act === 'settings') alFondo({ type: 'open-options' });
     else if (act === 'hide') { root.style.display = 'none'; alFondo({ type: 'set-config', cfg: { hidden: true } }); }
   });
 
-  /* ---------- mini-chat ---------- */
-  function wirePanel() {
-    msgs = panel.querySelector('#bytgon-msgs');
-    input = panel.querySelector('#byt-text');
-    sendBtn = panel.querySelector('#byt-send');
-    sub = panel.querySelector('#byt-sub');
-    stopBtn = panel.querySelector('#byt-stop');
-    panel.querySelector('#byt-close').addEventListener('click', () => panel.classList.remove('open'));
-    stopBtn.addEventListener('click', () => { alto(); alFondo({ type: 'cancel-task', why: 'botón Parar del chat' }); stopBtn.hidden = true; sub.textContent = 'Parando…'; });
-    panel.querySelector('#byt-newconv').addEventListener('click', () => { alFondo({ type: 'new-conversation' }, () => { _aire = null; _aireEl = null; msgs.textContent = ''; _lastPaintFp = ''; addMsg('system', 'Conversación nueva.'); }); });
-    panel.querySelectorAll('#bytgon-actions button').forEach((b) => { b.addEventListener('click', () => { input.value = b.dataset.quick; send(); }); });
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-    sendBtn.addEventListener('click', () => send());
-    alFondo({ type: 'get-task-state' }, (r) => { if (r?.task) { stopBtn.hidden = false; sub.textContent = 'Tarea en marcha (ronda ' + r.task.round + ' de ' + r.task.max + ')'; } });
+  /* ---------- el chat: poner y quitar el marco ---------- */
+  function ponMarco() {
+    if (marco && marco.isConnected) return;
+    _marcoListo = false; panel.textContent = '';
+    marco = document.createElement('iframe'); marco.id = 'bytgon-hilo'; marco.setAttribute('title', 'Bytgon'); marco.setAttribute('allow', 'clipboard-write');
+    try { marco.src = chrome.runtime.getURL('hilo.html'); } catch { marco = null; sinMarco(); return; }
+    panel.appendChild(marco);
+    /* el fondo avisa («hilo-listo») cuando el marco ha cargado y ha llamado. Si la página no lo deja cargar se nota de dos maneras: el marco
+       «carga» (una página de error) y nadie llama → 4 s; o no llega ni a cargar → 12 s (con margen: en una máquina lenta, lo que solo tarda
+       no se da por roto) */
+    const este = marco;
+    try { este.addEventListener('load', () => { if (marco !== este || _marcoListo) return; clearTimeout(_marcoReloj); _marcoReloj = setTimeout(() => { if (marco === este && !_marcoListo) sinMarco(); }, 4000); }); } catch {}
+    clearTimeout(_marcoReloj); _marcoReloj = setTimeout(() => { if (marco === este && !_marcoListo) sinMarco(); }, 12000);
   }
-  function openPanel() { panel.classList.add('open'); loadHistory(); setTimeout(() => input && input.focus(), 100); }
-  function addMsg(role, content) {
-    const d = document.createElement('div'); d.className = 'm ' + role; d.setAttribute('translate', 'no'); d.textContent = content;      /* SIEMPRE como texto: nada de lo que llega se interpreta; y es conversación: no se traduce */
-    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
-    return d;
+  function marcoListo() { _marcoListo = true; clearTimeout(_marcoReloj); }
+  /* si la página no deja cargar el marco (muy pocas: las que aíslan todo lo que no es suyo), se dice y se ofrece el chat en una ventana
+     aparte de la extensión. Lo que se pinta aquí no lleva nada tuyo: dos frases fijas y un botón. */
+  function sinMarco() {
+    if (!panel || _marcoListo) return;
+    if (marco) { try { marco.remove(); } catch {} marco = null; }
+    const es = /^es\b/i.test(String(navigator.language || 'es'));
+    const caja = document.createElement('div'); caja.className = 'sin-marco';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'redondo'; x.setAttribute('aria-label', es ? 'Cerrar el chat' : 'Close the chat'); x.innerHTML = ic('x');
+    x.addEventListener('click', () => closePanel());
+    const p = document.createElement('p'); p.textContent = es ? 'En esta página el chat de Bytgon no puede abrirse dentro. Ábrelo en una ventana aparte.' : 'On this page the Bytgon chat cannot open inside it. Open it in a separate window.';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'principal'; b.textContent = es ? 'Abrir el chat en una ventana' : 'Open the chat in a window';
+    b.addEventListener('click', (e) => { if (e.isTrusted === false) return; alFondo({ type: 'hilo-ventana' }); closePanel(); });
+    panel.textContent = ''; caja.appendChild(x); caja.appendChild(p); caja.appendChild(b); panel.appendChild(caja);
   }
-  function loadHistory() {
-    if (msgs.children.length) return;
-    alFondo({ type: 'load-remote-history' }, (remote) => {
-      if (remote?.ok && Array.isArray(remote.messages) && remote.messages.length) { _lastPaintFp = remote.messages.length + ':' + trim(remote.messages.slice(-1)[0]?.content, 60); repaint(remote.messages); return; }
-      addMsg('assistant', 'Hola, soy Bytgon. Puedo resumir esta página, sacar datos y hacer tareas en tu navegador paso a paso; lo que envíe o pague algo te lo pregunto antes, y me puedes parar cuando quieras. ¿Qué hacemos?');
-    });
+  function openPanel() { ponMarco(); panel.classList.add('open'); setTimeout(() => { try { if (marco) marco.focus(); } catch {} }, 120); }
+  function closePanel() {
+    if (!panel) return;
+    panel.classList.remove('open'); clearTimeout(_marcoReloj);
+    if (marco) { try { marco.remove(); } catch {} marco = null; }
+    panel.textContent = '';
+    try { if (root) root.focus(); } catch {}
   }
-  function send(text) {
-    const value = (text ?? input.value).trim();
-    if (!value) return;
-    input.value = '';
-    _aire = null; ponAire();                        /* un aviso anterior ya no viene a cuento */
-    addMsg('user', value);
-    sub.textContent = 'Pensando…'; sendBtn.disabled = true;
-    _aire = { clase: 'assistant', texto: '…' }; ponAire();
-    alFondo({ type: 'chat', text: value, ctx: collectCtx() }, (resp) => {
-      if (resp && resp.ok) {
-        const dicho = resp.reply || '(sin respuesta)';
-        /* si el reparto del hilo ya ha traído la respuesta, no se pinta dos veces; si aún no, se queda a la vista hasta que llegue */
-        _aire = yaEnElHilo(dicho) ? null : { clase: 'assistant', texto: dicho, fin: true };
-        if (resp.taskId) { stopBtn.hidden = false; sub.textContent = 'Trabajando en la página…'; } else sub.textContent = 'Listo';
-      } else {
-        /* el PORQUÉ se queda a la vista (también si el hilo se repinta) hasta que escribas otra cosa */
-        _aire = { clase: 'tool', texto: (resp && resp.error) || 'La extensión se ha reiniciado mientras pensaba. Vuelve a pedírmelo.' };
-        sub.textContent = 'No se pudo';
-      }
-      ponAire();
-      sendBtn.disabled = false; if (input) input.focus();
-    });
-  }
+  /** Pedirle algo a Bytgon desde el menú de la mascota (resumir, lo señalado): lo manda el fondo al chat de ESTA pestaña. */
+  function pide(texto) { alFondo({ type: 'hilo-pedir', text: String(texto == null ? '' : texto) }); }
 
   chrome.storage.local.get('hidden', ({ hidden }) => { if (hidden) root.style.display = 'none'; });
+  /* 2.3 · el estado del enlace con tu Bytgon, a la vista en la propia mascota: un punto verde (enlazada), ámbar (falta algo: ábrela y te dice
+     qué) o latiendo (abriendo tu Bytgon). Lo apunta el fondo cuando lo sabe; aquí no viaja nada tuyo: solo «ok», «espera» o «falta». */
+  const ponEnlace = (v) => { const e = v === 'ok' || v === 'espera' || v === 'falta' ? v : ''; if ((root.getAttribute('data-enlace') || '') !== e) root.setAttribute('data-enlace', e); };
+  try {
+    chrome.storage.local.get('enlaceEstado', (o) => { void chrome.runtime.lastError; ponEnlace(o && o.enlaceEstado); });
+    chrome.storage.onChanged.addListener((c, zona) => { if (zona === 'local' && c && c.enlaceEstado) ponEnlace(c.enlaceEstado.newValue); });
+  } catch (e) { /* sin almacén: sin punto */ }
   /* Al tocar o arrastrar la mascota, su sitio pasa a ser fijo en píxeles. Si después la ventana se estrecha (girar el teléfono, cambiar el
      tamaño), se quedaba FUERA de la pantalla hasta recargar: aquí se la devuelve dentro. Solo escribe si hace falta. */
   window.addEventListener('resize', () => {

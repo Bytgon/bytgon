@@ -1,0 +1,105 @@
+/* Bytgon Companion — el chat, en su marco propio — v2.4 (con la lista para elegir conversación)
+ * Identidad de la casa: azul Bytgon, botones en píldora, sin emojis; día y noche según el sistema; todo lo que se pulsa mide 44 px o más. */
+:root {
+  --papel: #ffffff; --tinta: #0C1B33; --suave: #5B6B85; --linea: rgba(12, 54, 173, .16); --fondo2: #F3F6FC;
+  --marca: #0C36AD; --sobre: #ffffff; --rojo: #D13438; --foco: #FFDA40; --verde: #1F9D55; --ambar: #B7791F; --ambar-t: #8A5A00;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --papel: #12233F; --tinta: #EAF1FB; --suave: #A9B8D2; --linea: rgba(255, 255, 255, .16); --fondo2: #0C1B33; --marca: #7FA6FF; --sobre: #0C1B33; --verde: #3DDC84; --ambar: #FFC857; --ambar-t: #FFC857; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; -webkit-user-select: none; user-select: none; touch-action: manipulation; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* ── cabecera ── */
+#cab { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--linea); flex: none; }
+#logo { width: 26px; height: 26px; flex: none; }
+#tit { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#marca { font-size: 15px; font-weight: 700; color: var(--marca); line-height: 1.2; }
+#sub { font-size: 12px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 0; }
+#sub:empty { display: none; }
+.redondo { width: 44px; height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: var(--suave); }
+.redondo:hover { background: var(--fondo2); color: var(--tinta); }
+.parar { min-height: 44px; min-width: 88px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--rojo); color: #fff; font-weight: 700; flex: none; }
+.principal { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--marca); color: var(--sobre); font-weight: 700; flex: none; }
+.principal:disabled { opacity: .45; cursor: default; }
+.suave { min-height: 44px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--tinta); font-weight: 600; flex: none; }
+.suave:hover { background: var(--fondo2); }
+.suave.menor { padding: 0 12px; font-size: 13px; }
+.suave.conIcono { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; background: var(--papel); color: var(--marca); }
+.suave.conIcono .ic { width: 18px; height: 18px; }
+.suave.conIcono[aria-expanded="true"] { background: var(--marca); color: var(--sobre); border-color: transparent; }
+
+/* ── el enlace: siempre a la vista ── */
+#enlace { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 8px 12px 8px 14px; border-bottom: 1px solid var(--linea); background: var(--fondo2); flex: none; }
+#enlace .pto { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--ambar); }
+#enlace.ok .pto { background: var(--verde); }
+#enlace.espera .pto { animation: latido 1.2s ease-in-out infinite; }
+#enlace .txt { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; }
+#enlaceTit { font-size: 13px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+#enlaceSub { font-size: 12.5px; color: var(--suave); line-height: 1.35; overflow-wrap: anywhere; }
+#enlaceSub:empty { display: none; }
+#enlace.ok #enlaceSub { color: var(--tinta); }
+@keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { #enlace.espera .pto { animation: none; } }
+
+/* ── elegir conversación: la lista ocupa el sitio del hilo mientras está abierta ── */
+#lista { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--fondo2); }
+#listaCab { display: flex; align-items: center; gap: 6px; padding: 6px 6px 0 14px; flex: none; }
+#listaTit { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; }
+#listaBusca { position: relative; margin: 4px 12px 8px; flex: none; }
+#listaBusca .lupa { position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; color: var(--suave); pointer-events: none; }
+#listaBuscar { width: 100%; height: 44px; padding: 0 16px 0 40px; border: 0; border-radius: 999px; background: var(--papel); color: var(--tinta); font: 400 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 1px 3px rgba(12, 54, 173, .10), 0 4px 14px rgba(12, 54, 173, .08); -webkit-appearance: none; appearance: none; }
+#listaBuscar:focus { outline: none; box-shadow: 0 0 0 2px rgba(12, 54, 173, .32); }
+#listaBuscar::-webkit-search-cancel-button { -webkit-appearance: none; }
+#listaBuscar::placeholder { color: var(--suave); opacity: 1; }
+#listaAviso { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 12px 8px; padding: 10px 12px; border-radius: 14px; background: var(--papel); border: 1px solid var(--linea); font-size: 13px; color: var(--tinta); flex: none; }
+#listaAviso.mal { border-color: var(--rojo); }
+#listaAvisoTxt { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+#listaCuerpo { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 2px; }
+#listaFilas { display: flex; flex-direction: column; gap: 2px; }
+.fila { display: flex; flex-direction: column; align-items: stretch; gap: 2px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 14px; background: transparent; color: var(--tinta); text-align: left; flex: none; }
+.fila:hover { background: var(--papel); }
+.fila.es { background: var(--papel); box-shadow: inset 3px 0 0 var(--marca); }
+.fila.nueva { flex-direction: row; align-items: center; gap: 8px; color: var(--marca); font-weight: 700; }
+.fila .ft { font-size: 14px; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.fila .f2 { font-size: 12.5px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila .fm { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; color: var(--suave); }
+.fila .sello { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--linea); font-weight: 600; color: var(--tinta); white-space: nowrap; }
+.fila .sello.on { background: var(--marca); border-color: transparent; color: var(--sobre); }
+.pliegue { min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent; color: var(--suave); font-weight: 600; font-size: 13px; text-align: left; flex: none; }
+.pliegue:hover { background: var(--papel); color: var(--tinta); }
+.confirma { margin: 0 4px 6px 12px; padding: 10px 12px; border-radius: 14px; background: var(--papel); border: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.confirma p { margin: 0; flex: 1 1 100%; white-space: normal; overflow-wrap: anywhere; }
+#listaPie { display: flex; flex-direction: column; gap: 2px; padding: 6px 14px 8px; border-top: 1px solid var(--linea); font-size: 12px; color: var(--suave); flex: none; }
+#listaPie span:empty { display: none; }
+@media (prefers-color-scheme: dark) { #listaBuscar { box-shadow: 0 0 0 1px var(--linea); } #listaBuscar:focus { box-shadow: 0 0 0 2px rgba(127, 166, 255, .6); } }
+
+/* ── el hilo ── */
+#hilo { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--fondo2); }
+#hilo .m { max-width: 100%; padding: 9px 12px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+#hilo .m.u { align-self: flex-end; max-width: 92%; background: var(--marca); color: var(--sobre); }
+#hilo .m.a { align-self: flex-start; max-width: 96%; background: var(--papel); border: 1px solid var(--linea); }
+#hilo .m.s { align-self: center; font-size: 12px; color: var(--suave); text-align: center; padding: 2px 8px; }
+#hilo .m.t { align-self: flex-start; max-width: 96%; border: 1px dashed var(--linea); color: var(--suave); font-size: 12.5px; }
+#hilo .m.e { align-self: flex-start; max-width: 96%; border: 1px solid var(--rojo); background: var(--papel); }
+#hilo .m.p { align-self: flex-start; color: var(--suave); background: var(--papel); border: 1px solid var(--linea); }
+#hilo .m img { display: block; max-width: 100%; border-radius: 10px; margin-top: 6px; }
+#hilo .g { align-self: flex-end; margin-top: -6px; font-size: 11.5px; color: var(--suave); }
+#hilo .g.no { color: var(--ambar-t); font-weight: 600; }
+#hilo .ver { align-self: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 999px; background: var(--papel); color: var(--marca); font-weight: 600; font-size: 13px; }
+
+/* ── atajos y caja ── */
+#atajos { display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--linea); flex-wrap: wrap; flex: none; }
+#atajos button { min-height: 44px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; font-weight: 500; font-size: 13px; }
+#atajos button:hover { background: var(--fondo2); }
+#caja { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--linea); align-items: flex-end; flex: none; }
+#texto { flex: 1; min-width: 0; resize: none; min-height: 44px; max-height: 120px; padding: 12px 16px; border: 0; border-radius: 22px; background: var(--papel); color: var(--tinta); font: 400 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 1px 3px rgba(12, 54, 173, .10), 0 4px 14px rgba(12, 54, 173, .08); }
+#texto:focus { outline: none; box-shadow: 0 0 0 2px rgba(12, 54, 173, .32); }
+@media (prefers-color-scheme: dark) { #texto { background: var(--fondo2); box-shadow: 0 0 0 1px var(--linea); } #texto:focus { box-shadow: 0 0 0 2px rgba(127, 166, 255, .6); } }
+@media (max-height: 420px) { #atajos { display: none; } }

@@ -1,4 +1,4 @@
-# Bytgon Companion — la extensión del navegador (2.2)
+# Bytgon Companion — la extensión del navegador (2.4)
 
 Bytgon en tu navegador: una mascota en cada web con un mini-chat, y la posibilidad de que tu agente haga tareas en
 **tu navegador de verdad** (con tus sesiones abiertas), paso a paso y a la vista.
@@ -93,6 +93,62 @@ animaciones y la mascota se quedaría quieta); todo lo demás sí, porque en una
 (`background.js`: una cola, 600 ms entre una y otra y, ante «quota», un segundo de espera y otro intento, dos como mucho); queda en
 `globalThis.BytgonCaptura` para quien conviva en el mismo proceso de fondo.
 
+## El enlace con tu conversación (v284 · extensión 2.3)
+
+El Companion habla con UNA conversación de tu Bytgon, y lo dice arriba de su chat: «Enlazado con tu Bytgon · «título» · la que tienes abierta
+en tu panel». De fábrica sigue la conversación abierta en el chat de tu Bytgon (y cambia con él); «Conversación nueva» crea otra y se queda
+con ella hasta que pulses «Volver a la de mi panel».
+
+- **Lo que escribes se guarda en esa conversación por el servidor de tu Bytgon** (`/api/conv-sync`, que guarda por identificador de mensaje y
+  avisa en vivo a los aparatos que la tengan abierta). Lo pide la pestaña de tu panel, con tu sesión: la extensión sigue sin llaves.
+- **El hilo del chat ES esa conversación**: sus últimos mensajes, traídos del servidor; se pone al día solo mientras el chat está abierto y
+  a la vista (4 s con movimiento, 20 s en calma; cerrado u oculto, nada). Es también lo que lee el modelo.
+- **Si falta algo, una frase y UN botón**: tu Bytgon no está abierto · está abierto pero no en el chat · no contesta · la sesión ha caducado.
+  La pestaña buena se elige sola (la última que usaste), se despierta si Chrome la descargó y se le reinyecta el guion si la extensión se
+  recargó. La mascota lleva un punto: verde (enlazada) o ámbar (falta algo).
+- **El chat es un marco propio de la extensión** (`hilo.html`): la página que visitas no puede leerlo ni pulsar en él. Por los guiones de
+  pestaña no pasa el hilo. Ese marco no puede emparejar ni cambiar ajustes (eso es solo de la ventana de la extensión).
+
+| Pieza | Qué hace |
+|---|---|
+| `extension/bytgon-companion/enlace.js` | El núcleo puro: qué falta y qué botón lo arregla, qué pestaña porta, con qué conversación se habla, el hilo y las frases (español e inglés) |
+| `extension/bytgon-companion/hilo.html` · `hilo.css` · `hilo.js` · `hilo-arranque.js` | El chat en su marco: pinta la «vista» que le manda el fondo por un puerto (`bytgon-hilo`) |
+| `assets/companion/puente.js` («enlace/2») | Le dice a la extensión qué conversación tienes abierta y lee y guarda en cualquiera de las tuyas (`conv-op` → `conv-reply`: `hilo`, `anexar`) |
+| `scripts/c3-patch-casa.py`, `c3-patch-panel.py` | Los parches de esta versión sobre los archivos que comparten varios frentes (`--check`) |
+
+Con un Bytgon anterior a la v284 la extensión 2.3 trabaja como la 2.2 (lo refleja en el chat de la pestaña del panel) y lo dice; un Bytgon
+con la v284 sigue atendiendo a la extensión 2.2.
+
+## Elegir conversación (v285 · extensión 2.4)
+
+En el chat del Companion, junto a la línea que dice con qué conversación hablas, hay un botón: **«Cambiar»**. Abre la lista de TODAS las
+conversaciones de tu Bytgon —la misma que ves en tu panel: una fila por conversación, con su título, cuándo fue y cuántos mensajes tiene—
+con un buscador por título. La que tienes enlazada va marcada («Hablas con esta») y se señala cuál tiene abierta tu panel («La de tu
+panel»). Elegir una = el Companion pasa a hablar con ESA: lo dice arriba («…» · la que has elegido), enseña su hilo, y lo que escribas se
+guarda en ella. «Volver a la de mi panel» sigue ahí.
+
+- **De dónde sale la lista.** La pide la pestaña del chat de tu Bytgon, con tu sesión, al catálogo de su servidor
+  (`/api/conversaciones?action=lista`, solo lectura); la extensión sigue sin llaves. Un Bytgon sin ese catálogo da las últimas (el
+  índice de siempre) y el chat lo dice; uno cuyo puente aún no sabe dar la lista, «actualiza tu Bytgon».
+- **Es privada.** Se pinta solo en el marco propio de la extensión (la página que visitas no puede leerla ni colar filas), el fondo de
+  la extensión no la guarda (pasa de tu Bytgon al marco que la pidió) y al cerrarla se tira. Lo único que queda guardado es lo de
+  siempre: el identificador y el título de la conversación elegida.
+- **«Abrirla en mi panel» es un botón, nunca algo que pase solo.** Sale cuando hablas con una que tu panel no tiene abierta: tu panel la
+  abre (como si la pulsaras en su lista) y el Companion pasa a seguir la de tu panel. Con el chat del panel trabajando no se hace, y lo dice.
+- **Las que solo están en el archivo** (sin copia viva en la central) llevan su sello, «En el archivo». Para seguirlas hay que reanudarlas en
+  tu panel, que es quien las tiene enteras: la fila lo explica y ofrece «Abrirla en mi panel y seguirla aquí».
+- **Con una tarea en marcha no se cambia de conversación** (el hilo es su memoria): lo dice.
+- Teclado: flechas para recorrer la lista desde el buscador, Intro para elegir, Escape cierra la lista (no el chat). En español y en
+  inglés, de día y de noche, y todo lo que se pulsa mide 44 px.
+
+| Pieza | Qué hace |
+|---|---|
+| `extension/bytgon-companion/enlace.js` | además: la lista saneada, buscada y ordenada (`filaValida`, `listaVista`), cuándo fue cada una (`cuando`) y si dos identificadores son la misma conversación (`mismaConv`) |
+| `extension/bytgon-companion/hilo.html` · `hilo.css` · `hilo.js` | la lista dentro del chat (ocupa el sitio del hilo mientras está abierta) |
+| `extension/bytgon-companion/background.js` | tres operaciones del marco: `lista` (no la guarda), `elegir`, `enPanel` |
+| `assets/companion/puente.js` | dos operaciones más para la extensión: `lista` (el catálogo, ligero) y `abrir` (esa conversación, en este panel) |
+| `scripts/c4-patch-casa.py`, `c4-patch-panel.py` | los parches de esta versión (`--check`) |
+
 ## Idiomas
 
 Lo que el Companion pinta **en tu panel** (la barra, la pregunta, la tarjeta, el menú y las burbujas de la mascota) sale en el idioma de
@@ -102,6 +158,12 @@ Una frase nueva = una entrada en `FRASES` + su traducción en `scripts/cp-i18n-p
 La interfaz PROPIA de la extensión (su mini-chat, su menú, su ventana) habla por ahora solo español.
 
 ## Probar
+
+El enlace (v284): `node scripts/c3-test.mjs` (las piezas) y `node scripts/c3-escenas.mjs` (el fondo, el puente y el marco de verdad en un
+mundo de pega: veinte casos de «no sé con qué conversación está enlazado»); la sección 12 del banco de Chrome.
+
+Elegir conversación (v285): `node scripts/c4-test.mjs` (las piezas) y `node scripts/c4-escenas.mjs` (la lista, buscar, elegir, abrirla en el
+panel, las del archivo, un Bytgon sin catálogo, el teclado…, con el fondo, el puente y el marco de verdad); la sección 13 del banco de Chrome.
 
 ```bash
 node scripts/cp-test.mjs       # núcleos, servidor, pestaña, panel (lo que hace y lo que PINTA, en español y en inglés) e idiomas
