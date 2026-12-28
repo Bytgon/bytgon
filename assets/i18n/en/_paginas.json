@@ -185,5 +185,10 @@
   "comun",
   "servidor",
   "video-studio"
+ ],
+ "/pc2.html": [
+  "comun",
+  "servidor",
+  "pc2"
  ]
 }

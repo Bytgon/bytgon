@@ -229,6 +229,9 @@ function heard(text, info = {}) {
   if (C.isHallucination(t)) { falseAlarm(over); settle(); noise(); return 'ruido'; }
   if (isEcho(t, over)) { falseAlarm(over); settle(); return 'eco'; }
   S.heard++; S.lastAct = now(); S.note = ''; S.noise = 0; if (over) { S.falseBarge = 0; }
+  /* v287 · Control 2: quien esté manejando algo «en directo» puede quedarse con la frase (un sí o un no a un permiso, pausa, sigue, una
+     corrección). Devuelve null si no es suya. «Para» no se la queda nadie: sigue a order('stop'), que pausa el turno y lo dice. */
+  if (!info.nohook) { const mine = hooked(t, { busy: busyNow(), overlap: over }); if (mine) { S.utt = null; if (mine.hush) shush(); if (mine.say) speak(String(mine.say)); return 'control'; } }
   const cmd = C.command(t);
   if (cmd) { S.utt = null; return order(cmd); }
   if (!S.utt) S.utt = { parts: [], over: false, readyAt: 0 };
@@ -238,6 +241,9 @@ function heard(text, info = {}) {
 }
 /* lo transcrito no era nada: a la sexta vez seguida se silencia el micrófono (cada intento es una transcripción) y se dice por qué */
 function noise() { S.noise++; if (S.noise >= 6 && S.on && !S.muted) { S.noise = 0; S.note = T.noisy; setMuted(true); set('listening', ''); } }
+/* v287 · ganchos de «lo oído»: fn(texto, { busy, overlap }) → null (no es mío) | { say?, hush? } (me lo quedo). Uno roto no rompe la llamada. */
+const HOOKS = new Set();
+function hooked(t, info) { for (const fn of HOOKS) { try { const r = fn(t, info); if (r) return r; } catch {} } return null; }
 function order(cmd) {
   if (cmd === 'hangup') { stop(); return 'hangup'; }
   if (cmd === 'stop') {   /* corta lo que haya en marcha —el turno de este panel o una tarea remota— y lo confirma de viva voz */
@@ -439,6 +445,8 @@ window.BytgonCall = {
   get speaker() { return speaker; }, set speaker(s) { speaker = s && typeof s.say === 'function' ? s : browserSpeaker; },
   get voice() { try { return localStorage.getItem('bytgon_call_voice') || ''; } catch { return ''; } }, set voice(n) { try { if (n) localStorage.setItem('bytgon_call_voice', String(n)); else localStorage.removeItem('bytgon_call_voice'); } catch {} },
   mute: (m) => setMuted(m !== false),
+  onHeard: (fn) => { if (typeof fn === 'function') HOOKS.add(fn); return () => HOOKS.delete(fn); },   /* v287 · apuntar un gancho de «lo oído» (ver hooked) */
+  say: (text) => { if (S.on && text) speak(String(text)); },   /* v287 · decir algo por la voz de la llamada (cuenta para su detector de eco) */
   voz: VOZ, get voiceMode() { return speaker === nat ? 'natural' : 'browser'; }, setVoiceMode: (m) => setVoice(m),   /* v239 · 'browser' | 'natural' */
   get idleMs() { return IDLE_MS; }, set idleMs(n) { const v = Number(n); if (v >= 1000) IDLE_MS = v; },   /* cuánto silencio aguanta antes de colgar sola */
   /* ganchos de prueba (los usa el banco; no hacen nada sin una llamada abierta) */

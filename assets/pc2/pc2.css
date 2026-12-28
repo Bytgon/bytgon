@@ -1,0 +1,311 @@
+/* assets/semilla/semilla.css — v227 · CONTROL. Sobre los tokens del kit (assets/studio-kit/kit.css): día y noche por
+   data-bytheme, sin bordes (separan el fondo y el espacio), una sola familia de iconos. Pensado primero para el teléfono: todo lo
+   que se toca mide 44 px o más; lo que se COPIA (comandos, enlaces, registros) sí se puede seleccionar; lo demás, no. */
+html,body{height:100%}
+body.pc2{min-height:100dvh;display:flex;flex-direction:column;font-size:15px;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+.pc2 a{color:inherit}
+.pc2 [hidden]{display:none!important}
+.pc2 :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:10px}
+.pc2 button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pc2 button[disabled]{opacity:.42;cursor:default}
+.pc2 h2{font-size:19px;letter-spacing:-.02em;margin:0;font-weight:800}
+.pc2 h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0}
+.pc2 p{margin:0;line-height:1.5}
+.pc2 .muted{color:var(--muted)}
+.pc2 .mono{font-family:var(--mono);font-size:.92em}
+.pc2 code{font-family:var(--mono);font-size:.9em;background:var(--soft);border-radius:6px;padding:2px 6px;user-select:text;-webkit-user-select:text;word-break:break-word}
+
+/* ── barra de arriba y pestañas ── */
+.pc2-top{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:60px;flex:none;position:sticky;top:0;z-index:30;background:var(--bg);user-select:none;-webkit-user-select:none}
+.pc2-top .sp{flex:1 1 0;min-width:0}
+.pc2-brand{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;padding:0 8px;border-radius:14px;font-weight:800;font-size:17px;letter-spacing:-.02em;flex:none;text-decoration:none}
+.pc2-brand:hover{background:var(--soft)}
+.pc2-brand img{width:28px;height:28px;display:block}
+.pc2-ib{width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);flex:none}
+.pc2-ib:hover,.pc2-ib[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+.pc2-where{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-right:4px}
+.pc2-nav{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:6px}
+.pc2-nav::-webkit-scrollbar{display:none}
+.pc2-nav a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;color:var(--muted);font-weight:650;white-space:nowrap;text-decoration:none}
+.pc2-nav a:hover{background:var(--soft);color:var(--ink)}
+.pc2-nav a[aria-current="page"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.pc2-tabs{display:none;position:sticky;bottom:0;z-index:30;background:var(--panel);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -1px 0 var(--soft);user-select:none;-webkit-user-select:none}
+.pc2-tabs a{flex:1 1 0;min-width:0;min-height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:10.5px;font-weight:650;text-decoration:none;letter-spacing:-.01em}
+.pc2-tabs a span{display:block;max-width:100%;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc2-tabs a .bgi{font-size:21px}
+.pc2-tabs a[aria-current="page"]{color:var(--blue-ink);background:var(--soft)}
+
+/* ── cuerpo ── */
+.pc2-main{flex:1 1 auto;min-width:0;width:100%;max-width:1040px;margin:0 auto;padding:6px 16px 48px;outline:0}
+.pc2-load{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-weight:600;padding:80px 20px;text-align:center;flex-wrap:wrap}
+.pc2-view > .lead{color:var(--muted);line-height:1.5;margin:4px 2px 16px;max-width:780px}
+.pc2-view > h2{margin:10px 2px 4px}
+.pc2-card{background:var(--panel);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.pc2-card + .pc2-card{margin-top:14px}
+.pc2-card > h3{margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pc2-card > h3 .sp{flex:1}
+.pc2-card > h3 .n{text-transform:none;letter-spacing:0;font-weight:650}
+.pc2-card > .sub{color:var(--muted);line-height:1.5;margin:-4px 0 14px;font-size:14px}
+.pc2-note{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;line-height:1.45;margin-bottom:14px}
+.pc2-note .bgi{font-size:18px;color:var(--blue-ink);margin-top:1px;flex:none}
+.pc2-note.warn{background:rgba(250,178,25,.16)}.pc2-note.warn .bgi{color:var(--warn-ink)}
+.pc2-note.bad{background:rgba(229,72,77,.13)}.pc2-note.bad .bgi{color:var(--bad-ink)}
+.pc2-note.ok{background:rgba(12,163,12,.11)}.pc2-note.ok .bgi{color:var(--ok-ink)}
+.pc2-note > div{min-width:0;flex:1}
+.pc2-note b{font-weight:750}
+
+/* cifras de estado */
+.pc2-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pc2-stat{background:var(--soft);border-radius:14px;padding:12px 14px;min-width:0}
+.pc2-stat small{display:block;color:var(--muted);font-weight:650;font-size:12px;margin-bottom:3px}
+.pc2-stat b{font-size:22px;font-weight:800;letter-spacing:-.02em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc2-stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.35}
+
+/* botones y campos */
+.pc2-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pc2-row .sp{flex:1 1 0}
+.pc2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:13px;font-weight:650;background:var(--soft);white-space:nowrap;text-decoration:none}
+.pc2-btn:hover:not([disabled]){background:var(--soft-2)}
+.pc2-btn.pri{background:var(--blue);color:#fff}
+html[data-bytheme="night"] .pc2-btn.pri{color:#0A1122}
+.pc2-btn.go{background:var(--accent);color:var(--accent-ink)}
+.pc2-btn.danger{color:var(--bad-ink)}
+.pc2-btn.ic{padding:0;width:44px;font-size:19px;color:var(--muted)}
+.pc2-btn.ic:hover:not([disabled]){color:var(--ink)}
+.pc2-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pc2-f > label,.pc2-f > .lbl{font-size:12.5px;font-weight:650;color:var(--muted)}
+.pc2-f .help{font-size:12.5px;color:var(--muted);line-height:1.4}
+.pc2-in{min-height:44px;border-radius:13px;background:var(--soft);border:0;padding:0 13px;font:inherit;font-size:16px;color:var(--ink);width:100%;min-width:0;user-select:text;-webkit-user-select:text}
+textarea.pc2-in{padding:11px 13px;line-height:1.45;resize:vertical;min-height:96px}
+select.pc2-in{padding-right:8px}
+.pc2-in:focus{outline:2px solid var(--ring);outline-offset:1px}
+.pc2-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.pc2-seg{display:inline-flex;background:var(--soft);border-radius:13px;padding:3px;gap:2px;max-width:100%}
+.pc2-seg button{min-height:44px;min-width:48px;border-radius:10px;font-weight:650;color:var(--muted);padding:0 12px}
+.pc2-seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+
+/* interruptores (grupos opcionales, opciones) */
+.pc2-sw{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;border-radius:14px;background:var(--soft);width:100%;text-align:left}
+.pc2-sw + .pc2-sw{margin-top:6px}
+.pc2-sw .t{flex:1;min-width:0}
+.pc2-sw .t b{display:block;font-weight:700}
+.pc2-sw .t small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:1px}
+.pc2-sw .m{color:var(--muted);font-size:12px;white-space:nowrap;font-family:var(--mono)}
+.pc2-sw i{flex:none;width:44px;height:26px;border-radius:999px;background:var(--soft-2);position:relative;transition:background .15s}
+.pc2-sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);transition:transform .15s}
+.pc2-sw[aria-checked="true"] i{background:var(--blue)}
+.pc2-sw[aria-checked="true"] i::after{transform:translateX(18px)}
+.pc2-sw .warnt{color:var(--warn-ink);font-weight:650}
+
+/* preajustes (crear semilla) */
+.pc2-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.pc2-preset{text-align:left;background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.pc2-preset b{display:flex;align-items:center;gap:8px;font-weight:750}
+.pc2-preset small{color:var(--muted);line-height:1.4;font-size:13px}
+.pc2-preset[aria-checked="true"]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--blue)}
+
+/* progreso y registro */
+.pc2-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:14px 0 8px}
+.pc2-bar i{display:block;height:100%;width:6%;border-radius:99px;background:var(--blue);transition:width .5s}
+.pc2-log{font:12.5px/1.5 var(--mono);background:var(--work);color:var(--ink);border-radius:12px;padding:10px 12px;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+.pc2-copy{font:13px/1.5 var(--mono);background:var(--soft);border-radius:12px;padding:10px 12px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;max-height:220px;overflow:auto}
+
+/* filas (versiones, semillas, enlaces, instalaciones) */
+.pc2-list{display:flex;flex-direction:column;gap:8px}
+.pc2-item{background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.pc2-item > .bgi{font-size:20px;margin-top:2px;color:var(--muted);flex:none}
+.pc2-item.ok > .bgi{color:var(--ok-ink)}
+.pc2-item .b{flex:1;min-width:0}
+.pc2-item .b b{font-weight:750;word-break:break-word}
+.pc2-item .b small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px;word-break:break-word}
+.pc2-item .b .notes{white-space:pre-wrap;color:var(--muted);font-size:13px;line-height:1.45;margin-top:6px;max-height:86px;overflow:hidden}
+.pc2-item .acts{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.pc2-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--soft-2);padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.pc2-pill.ok{background:rgba(12,163,12,.14);color:var(--ok-ink)}
+.pc2-pill.warn{background:rgba(250,178,25,.2);color:var(--warn-ink)}
+.pc2-pill.bad{background:rgba(229,72,77,.15);color:var(--bad-ink)}
+.pc2-pill.blue{background:var(--sel);color:var(--blue-ink)}
+.pc2-empty{color:var(--muted);padding:14px 4px;line-height:1.5}
+.pc2 details{border-radius:12px}
+.pc2 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:650;color:var(--blue-ink);user-select:none;-webkit-user-select:none;list-style:none}
+.pc2 summary::-webkit-details-marker{display:none}
+.pc2 summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s;flex:none}
+.pc2 details[open] > summary::before{transform:rotate(45deg)}
+.pc2-files{font:12.5px/1.55 var(--mono);background:var(--soft);border-radius:12px;padding:10px 12px;max-height:280px;overflow:auto;white-space:pre;user-select:text;-webkit-user-select:text}
+
+/* diferencias con la versión anterior */
+.pc2-diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0 4px}
+.pc2-diff div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.pc2-diff b{display:block;font-size:20px;font-weight:800}
+.pc2-diff small{color:var(--muted);font-weight:650;font-size:12px}
+.pc2-diff .add b{color:var(--ok-ink)} .pc2-diff .chg b{color:var(--blue-ink)} .pc2-diff .rem b{color:var(--warn-ink)}
+
+/* inventario */
+.pc2-cat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(60px,1fr) auto;gap:10px;align-items:center;padding:8px 0}
+.pc2-cat .nm b{display:block;font-weight:700}
+.pc2-cat .nm small{color:var(--muted);font-size:12.5px}
+.pc2-cat .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pc2-cat .bar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.pc2-cat .nn{font:12px var(--mono);color:var(--muted);white-space:nowrap;text-align:right}
+
+/* plantar: tres caminos */
+.pc2-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pc2-way{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pc2-way > b{font-weight:750}
+.pc2-way > p{color:var(--muted);font-size:13.5px}
+.pc2-way .pc2-in,.pc2-way .pc2-copy{background:var(--panel)}
+.pc2-way .pc2-btn{background:var(--panel)}
+.pc2-way .pc2-btn.pri{background:var(--blue)}
+
+/* instalaciones */
+.pc2-inst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pc2-inst .pc2-item{flex-direction:column;gap:6px}
+.pc2-inst dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13px}
+.pc2-inst dt{color:var(--muted)}
+.pc2-inst dd{margin:0;min-width:0;word-break:break-word}
+.pc2-guide p{margin:0 0 12px;line-height:1.6}
+.pc2-guide ol{margin:0 0 12px;padding-left:22px;line-height:1.7}
+.pc2-guide code{white-space:normal}
+
+.only-narrow{display:none}
+@media (max-width:860px){
+  .pc2-nav{display:none}
+  .pc2-tabs{display:flex}
+  .pc2-main{padding:2px 12px 28px}
+  .only-wide{display:none!important}
+  .only-narrow{display:inline-flex}
+  .pc2-card{padding:14px;border-radius:16px}
+  .pc2-item{flex-wrap:wrap}
+  .pc2-item .acts{width:100%;justify-content:flex-start}
+  body.pc2 .sk-toasts{left:12px;right:12px;transform:none;max-width:none;bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media (max-width:560px){ .pc2-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .pc2-stat{padding:10px 10px 9px} .pc2-stat small{font-size:11px;line-height:1.25;min-height:28px} .pc2-stat b{font-size:19px} .pc2-stat span{display:none} }
+@media (max-width:380px){ .pc2-tabs a{font-size:9.6px;letter-spacing:-.03em} .pc2-tabs a span{padding:0} }
+@media (max-width:430px){ .pc2-where{display:none} .pc2-cat{grid-template-columns:minmax(0,1fr) auto} .pc2-cat .bar{display:none} }
+@media (prefers-reduced-motion:reduce){ .pc2 *{transition:none!important;animation:none!important} }
+
+/* ═══ v229 · añadidos del Launch Lab (lo de arriba es el estilo común de los labs nuevos, con prefijo pc2-) ═══ */
+.pc2-kv{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:6px 14px;font-size:14px;align-items:baseline}
+.pc2-kv dt{color:var(--sk-muted,#667);font-size:12.5px}.pc2-kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.pc2-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pc2-head h1{font-size:20px;margin:0;min-width:0;overflow-wrap:anywhere}.pc2-head .sp{flex:1}
+.pc2-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.pc2-log.live{max-height:min(56vh,520px);min-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.pc2-vars{display:flex;flex-direction:column;gap:8px}.pc2-var{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pc2-var code{flex:1;min-width:120px;overflow-wrap:anywhere}
+.pc2-item .url{display:block;font-size:13px;overflow-wrap:anywhere}.pc2-item .url a{font-family:var(--sk-mono,ui-monospace,monospace)}
+@media (max-width:560px){.pc2-kv{grid-template-columns:1fr}.pc2-kv dt{margin-top:6px}.pc2-head h1{font-size:18px}}
+/* la tira de secciones de la ficha: cinco botones que en un teléfono estrecho no caben holgados → no se encogen (el texto se salía 2 px
+   y ensanchaba la página): se compactan y, si aun así no caben, la tira se desliza */
+#shSecs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}#shSecs::-webkit-scrollbar{display:none}
+#shSecs button{flex:1 0 auto;white-space:nowrap}
+@media (max-width:400px){#shSecs{padding-left:2px;padding-right:2px;gap:0}#shSecs button{padding-left:4px;padding-right:4px;font-size:12px;letter-spacing:-.01em;min-width:44px}}
+.pc2-head h2{margin:0}.pc2-acts{display:flex;gap:8px;align-items:center}
+@media (max-width:560px){.pc2-head .pc2-acts{width:100%}.pc2-head .pc2-acts > .pc2-btn:first-child{flex:1;justify-content:center}}
+
+/* ═══════════════════════ LA PIEL DE LA CASA para esta familia (v283) ═══════════════════════
+   La hoja de la casa (assets/bytgon-casa.css, enlazada la última) viste a las familias de botones POR SU NOMBRE; la de esta página
+   (pc2-) sale de la del Launch Lab (ll-) y no está en esa hoja. Estas 19 reglas son las suyas para .ll-, con el prefijo cambiado:
+   botones en píldora, el principal en el azul de la casa con texto blanco, la acción estrella con degradado, pestañas y segmentos
+   en píldora, campos y tarjetas redondeados. DERIVADAS (work-src/construir-pagina.py): no se tocan a mano. */
+.pc2-btn{border-radius:999px!important}
+.pc2-btn{font-weight:700;letter-spacing:-.005em}
+.pc2-btn:not(.pri):not(.go){color:var(--by-azul-tinta)}
+.pc2-ib{border-radius:999px!important}
+.pc2-btn.pri{background:var(--by-azul)!important;color:#fff!important;box-shadow:var(--by-brillo)}
+.pc2-btn.pri:hover{background:var(--by-azul-2)!important;filter:none}
+.pc2-btn:disabled{box-shadow:none!important}
+.pc2-btn.go{background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);color:#fff!important;box-shadow:var(--by-brillo-fuego)}
+.pc2-btn.go:hover{filter:saturate(1.1) brightness(1.06)}
+:is(.pc2-btn.pri)~:is(.pc2-btn.pri){background:var(--by-fuego) #b4249b!important;text-shadow:0 1px 1px rgba(70,12,100,.32);box-shadow:var(--by-brillo-fuego)}
+:is(.pc2-btn.pri)~:is(.pc2-btn.pri)~:is(.pc2-btn.pri){background:var(--by-cielo) #1d5cff!important;box-shadow:none}
+.pc2-seg{border-radius:999px!important;padding:3px}
+.pc2-seg button{border-radius:999px!important}
+.pc2-seg button[aria-pressed="true"]{color:var(--by-azul-tinta);box-shadow:0 1px 3px rgba(12,54,173,.16)}
+.pc2-nav a,.pc2-tabs a{border-radius:999px!important}
+.pc2-nav a[aria-current="page"],.pc2-tabs a[aria-current="page"]{color:var(--by-azul-tinta)}
+.pc2-in{border-radius:14px}
+.pc2-card{border-radius:22px}
+.pc2-note,.pc2-stat,.pc2-item,.pc2-way{border-radius:16px}
+
+
+/* ═══════════════════════ CONTROL 2 · lo propio de esta página (lo de arriba es el estilo común de los labs) ═══════════════════════
+   «En directo»: la barra con PARAR siempre a la vista, la pregunta (con su cuenta atrás hecha en CSS: sin temporizadores),
+   la pantalla del aparato con el punto donde va a actuar, y la lista de pasos. Día y noche salen de las variables del kit, con los
+   valores de LA PIEL DE LA CASA (assets/bytgon-casa.css, enlazada detrás de esta hoja). Todo lo que se pulsa mide 44 px o más.
+   Criterios de la piel que se cumplen aquí: lo que se pulsa va en píldora; «Parar» sigue siendo ROJO; ningún fondo usa el acento
+   (`--accent` es ahora azul con tinta blanca); las tarjetas van a 22 px; todo texto se lee con contraste ≥ 4,5 de día y de noche
+   (lo mide el banco del núcleo de Control, en su sección Y). */
+.pc2-stopbar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border-radius:22px;padding:10px 12px;box-shadow:var(--shadow-2);margin-bottom:14px}
+.pc2-stopbar .who{display:flex;flex-direction:column;min-width:0;flex:1}
+.pc2-stopbar .who b{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc2-stopbar .who small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* (con `.pc2 button.` delante: el estilo común trae `.pc2 button{background:transparent;color:inherit}`, que pesa MÁS que una clase sola;
+   con `.pc2-stop` a secas el botón salía sin fondo y con la tinta del texto: «Parar» no era rojo. Se vio en la primera captura real.) */
+.pc2 button.pc2-stop{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:112px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;background:var(--bad);color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pc2 button.pc2-stop:active{transform:scale(.98)}
+.pc2 button.pc2-stop[disabled]{opacity:.55}
+.pc2-dot{width:10px;height:10px;border-radius:50%;background:var(--dim);flex:none}
+.pc2-dot.on{background:var(--ok)}
+.pc2-dot.busy{background:var(--warn);animation:pc2-beat 1.2s ease-in-out infinite}
+@keyframes pc2-beat{50%{opacity:.35}}
+
+.pc2-live{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:14px;align-items:start}
+.pc2-screen{position:relative;background:var(--work);border-radius:16px;overflow:hidden;min-height:140px;display:flex;align-items:center;justify-content:center}
+.pc2-screen img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.pc2-screen .none{color:var(--muted);padding:38px 18px;text-align:center;line-height:1.5}
+.pc2-mark{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid var(--guide);box-shadow:0 0 0 3px rgba(255,255,255,.75);pointer-events:none;animation:pc2-ring 1s ease-out infinite}
+@keyframes pc2-ring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:.25}}
+.pc2-doing{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;min-height:28px;margin-top:8px}
+
+.pc2-confirm{background:var(--panel);border-radius:22px;padding:16px;box-shadow:var(--shadow-2);margin-bottom:14px;border-left:6px solid var(--warn)}
+.pc2-confirm.l3{border-left-color:var(--bad)}
+.pc2-confirm h2{margin:0 0 6px;font-size:18px;line-height:1.3}
+.pc2-confirm .what{font-size:17px;font-weight:700;line-height:1.35;margin:4px 0 8px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.pc2-confirm ul{margin:0 0 10px 18px;padding:0;color:var(--muted);line-height:1.5}
+.pc2-confirm .why{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.pc2-confirm .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pc2-confirm .acts .pc2-btn{min-height:48px;flex:1 1 150px}
+/* con una pregunta de permiso abierta, la mascota de la casa (flota abajo a la derecha, por encima de todo) se quita de en medio, como hace
+   ella sola con los diálogos: en un teléfono las cuatro respuestas van apiladas a todo lo ancho y les taparía una esquina */
+html:has(.pc2-confirm) #byt-masc,html:has(.pc2-confirm) #byt-masc-menu{visibility:hidden!important;pointer-events:none!important}
+.pc2-drain{height:4px;border-radius:99px;background:var(--soft-2);overflow:hidden;margin-top:12px}
+.pc2-drain i{display:block;height:100%;width:100%;background:var(--warn);transform-origin:left center;animation:pc2-drain linear forwards}
+@keyframes pc2-drain{to{transform:scaleX(0)}}
+
+.pc2-steps{display:flex;flex-direction:column;gap:6px;max-height:min(62vh,640px);overflow:auto;padding-right:2px}
+.pc2-step{display:flex;gap:9px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:9px 11px;font-size:14px;line-height:1.4;min-width:0}
+.pc2-step .bgi{flex:none;margin-top:1px;color:var(--muted)}
+.pc2-step.ok .bgi{color:var(--ok-ink)} .pc2-step.warn .bgi{color:var(--warn-ink)} .pc2-step.bad .bgi{color:var(--bad-ink)} .pc2-step.stop .bgi{color:var(--bad-ink)}
+.pc2-step .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.pc2-step .tx small{display:block;color:var(--muted);font-size:12px}
+/* (lo que tardó cada paso: en `--muted`, no en `--dim` —el gris más claro del kit no llega a 4,5 sobre el fondo suave de día—) */
+.pc2-step .ms{color:var(--muted);font:12px var(--mono);white-space:nowrap}
+
+.pc2-code{font:800 34px/1.1 var(--mono);letter-spacing:.14em;text-align:center;padding:16px 8px;border-radius:16px;background:var(--soft);user-select:all;-webkit-user-select:all}
+.pc2-qr{display:flex;justify-content:center;padding:12px}
+.pc2-qr svg,.pc2-qr img{width:196px;height:196px;background:#fff;border-radius:12px;padding:8px}
+.pc2-dev{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.pc2-dev .ic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.pc2-dev .bd{flex:1;min-width:0}
+/* el nombre del aparato es texto del DUEÑO: se enseña como lo escribió (el estilo común pone los `h3` en mayúsculas, espaciados y en gris) */
+.pc2-dev .bd h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:750}
+/* la etiqueta azul: tinta azul sobre azul SUAVE (el estilo común le pone de fondo el azul entero de «seleccionado»: azul sobre azul, no se leía) */
+.pc2-pill.blue{background:var(--sel-soft);color:var(--blue-ink)}
+/* «Quitar» y «No, y para» conservan su tinta ROJA: la piel pone en azul el texto de todo botón secundario
+   (`.pc2-btn:not(.pri):not(.go)`, que pesa más que `.pc2-btn.danger` a secas); esta regla pesa más que esa */
+.pc2-btn.danger:not(.pri):not(.go){color:var(--bad-ink)}
+/* lo secundario es una píldora SUAVE de verdad: el estilo común deja sin fondo a todo `<button>` (`.pc2 button{background:transparent}`, peso
+   0,1,1) y eso le gana a `.pc2-btn{background:var(--soft)}` (0,1,0): «No», «Pausar» o «Cancelar» se quedaban en letras sueltas, sin forma de
+   botón hasta pasar por encima. En una pregunta de permiso las respuestas tienen que verse como botones. (El principal y la acción estrella
+   llevan su fondo con !important; al pasar por encima sigue mandando `.pc2-btn:hover`, que pesa más.) */
+.pc2 button.pc2-btn{background:var(--soft);font-weight:700;letter-spacing:-.005em}
+/* (esa misma regla común lleva `font:inherit`, que le quitaba a la familia el peso de la letra que le da la piel: va con ella arriba.)
+   Y lo mismo con las filas de los interruptores de un aparato, que también son botones: su fondo suave se perdía */
+.pc2 button.pc2-sw{background:var(--soft)}
+.pc2-dev .bd p{margin:3px 0 10px;color:var(--muted);font-size:13px;line-height:1.45}
+.pc2-say{display:flex;gap:8px;margin-top:10px}
+.pc2-say .pc2-in{flex:1}
+.pc2-levels{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline;line-height:1.5}
+.pc2-levels b{white-space:nowrap}
+@media (max-width:860px){ .pc2-live{grid-template-columns:minmax(0,1fr)} .pc2-steps{max-height:44vh} .pc2-stopbar{top:4px} }
+@media (max-width:560px){ .pc2-code{font-size:27px} .pc2-stop{flex:1} .pc2-stopbar .who{flex-basis:100%} .pc2-confirm .acts .pc2-btn{flex-basis:100%} }
+@media (prefers-reduced-motion:reduce){ .pc2-mark,.pc2-dot.busy{animation:none} }

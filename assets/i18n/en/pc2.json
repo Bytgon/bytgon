@@ -1,0 +1,533 @@
+{
+ "_": {
+  "area": "pc2",
+  "v": 287,
+  "nota": "Control 2: la página /pc2.html (assets/pc2/app.js) y lo que el servidor dice a la persona sobre una tarea (lib/pc2-core.js: describe(), doing() y los motivos de classify(); errores de api/pc2.js). La barra «Parar» del chat (assets/pc2/barra.js) se traduce ELLA con este mismo archivo: el panel NO carga esta área en la capa, porque sus patrones («abrir (.+)», «Va a (.+)») alcanzarían a todo el panel. El nombre de un aparato, lo que pidió la persona, lo que escribió el modelo y lo leído de una pantalla NO se traducen: van en translate=\"no\" o son la parte capturada de un patrón. Lo que se DICE de viva voz no pasa por aquí (assets/pc2/voz.js trae sus dos idiomas).",
+  "no": [
+   ".pc2-code",
+   ".pc2-qr",
+   ".pc2-step .ms"
+  ]
+ },
+ "t": {
+  "Control · Bytgon": "Control · Bytgon",
+  "Control": "Control",
+  "Inicio de Bytgon": "Bytgon Home",
+  "Secciones": "Sections",
+  "Día / noche": "Day / night",
+  "Cambiar entre día y noche": "Switch between day and night",
+  "Más": "More",
+  "Más opciones": "More options",
+  "Abriendo Control…": "Opening Control…",
+  "Control necesita JavaScript.": "Control needs JavaScript.",
+  "En directo": "Live",
+  "Dispositivos": "Devices",
+  "Historial": "History",
+  "Guía": "Guide",
+  "En directo · Control · Bytgon": "Live · Control · Bytgon",
+  "Dispositivos · Control · Bytgon": "Devices · Control · Bytgon",
+  "Historial · Control · Bytgon": "History · Control · Bytgon",
+  "Guía · Control · Bytgon": "Guide · Control · Bytgon",
+  "Recargar": "Reload",
+  "Parar TODO lo que el agente esté manejando": "Stop EVERYTHING the agent is operating",
+  "Parado todo.": "Everything stopped.",
+  "Pasar a modo día": "Switch to day mode",
+  "Pasar a modo noche": "Switch to night mode",
+  "Ir al chat": "Go to the chat",
+  "Sin conexión con tu Bytgon.": "No connection to your Bytgon.",
+  "No se ha podido.": "It couldn't be done.",
+  "Aquí ves lo que el agente hace en tus aparatos mientras lo hace: qué mira, dónde pulsa, qué te pide. Ahora mismo no hay nada en marcha.": "Here you see what the agent does on your devices while it does it: what it looks at, where it clicks, what it asks you. Nothing is running right now.",
+  "Todavía no has emparejado ningún aparato.": "You haven't paired any device yet.",
+  "Añade uno": "Add one",
+  "y pídele al agente, en el chat, que haga algo en él.": "and ask the agent, in the chat, to do something on it.",
+  "Dispositivo": "Device",
+  "Trabajando": "Working",
+  "Esperando tu respuesta": "Waiting for your answer",
+  "En pausa": "Paused",
+  "Terminada": "Finished",
+  "Parada": "Stopped",
+  "Con fallo": "Failed",
+  "Interrumpida": "Interrupted",
+  "Seguir": "Resume",
+  "Pausar": "Pause",
+  "Parar": "Stop",
+  "Más opciones de esta tarea": "More options for this task",
+  "Ha llegado al tope de acciones o de tiempo de esta tarea.": "It reached this task's limit of actions or time.",
+  "Nadie contestó a su pregunta a tiempo.": "Nobody answered its question in time.",
+  "Has tocado el ratón o el teclado.": "You touched the mouse or the keyboard.",
+  "La has puesto en pausa.": "You paused it.",
+  "Se cerró sola por inactividad.": "It closed by itself after being idle.",
+  "La paraste tú.": "You stopped it.",
+  "La paraste de viva voz.": "You stopped it by voice.",
+  "Se paró en el propio aparato.": "It was stopped on the device itself.",
+  "La paró el agente.": "The agent stopped it.",
+  "Apagaste ese aparato.": "You switched that device off.",
+  "Quitaste ese aparato.": "You removed that device.",
+  "La diste por terminada.": "You marked it as finished.",
+  "El agente la dio por terminada.": "The agent marked it as finished.",
+  "Se paró.": "It was stopped.",
+  "Cargando la imagen…": "Loading the image…",
+  "Todavía no ha mirado la pantalla.": "It hasn't looked at the screen yet.",
+  "Dile algo al agente mientras trabaja…": "Tell the agent something while it works…",
+  "Nota para el agente": "Note for the agent",
+  "Enviar": "Send",
+  "Pasos de la tarea": "Task steps",
+  "Aún no ha hecho ningún paso.": "It hasn't done any step yet.",
+  "no permitido sin nadie delante": "not allowed with nobody present",
+  "has dicho que no": "you said no",
+  "repetido: no se ha hecho": "repeated: not done",
+  "parado": "stopped",
+  "no ha salido": "it failed",
+  "con tu permiso": "with your permission",
+  "Parado.": "Stopped.",
+  "Se lo he pasado: lo leerá entre un paso y el siguiente.": "Passed on: it will read it between one step and the next.",
+  "Anotado. Ahora mismo no está trabajando: lo verá en el registro.": "Noted. It isn't working right now: it will see it in the log.",
+  "Ritmo normal": "Normal pace",
+  "Ritmo pausado (más despacio)": "Slow pace",
+  "Volver a pedirme permiso": "Ask me for permission again",
+  "Confío en esta tarea (30 min)": "I trust this task (30 min)",
+  "¿Confiar en esta tarea durante 30 minutos?": "Trust this task for 30 minutes?",
+  "Dejará de pedirte permiso para enviar, escribir archivos o ejecutar comandos. Para pagar, borrar, publicar o instalar te seguirá preguntando SIEMPRE.": "It will stop asking your permission to send, write files or run commands. To pay, delete, publish or install it will ALWAYS keep asking.",
+  "Confiar 30 minutos": "Trust for 30 minutes",
+  "Cancelar": "Cancel",
+  "Dar la tarea por terminada": "Mark the task as finished",
+  "El agente pide permiso": "The agent is asking for permission",
+  "Está repitiendo lo mismo. ¿Sigue?": "It keeps repeating the same thing. Carry on?",
+  "Necesita tu permiso para algo delicado": "It needs your permission for something sensitive",
+  "Necesita tu permiso": "It needs your permission",
+  "Dice que es para:": "It says this is for:",
+  "Sí, hazlo": "Yes, do it",
+  "Sí a esto durante esta tarea": "Yes to this for the rest of this task",
+  "Sí durante esta tarea": "Yes for this task",
+  "No": "No",
+  "No, y para": "No, and stop",
+  "El agente está manejando un dispositivo": "The agent is operating a device",
+  "Ver": "View",
+  "Ver en directo": "Watch live",
+  "Añadir": "Add",
+  "Los aparatos tuyos que el agente puede manejar. Cada uno tiene su propia credencial: quitar uno no afecta a los demás.": "Your devices that the agent may operate. Each one has its own credential: removing one does not affect the others.",
+  "Ninguno todavía. Pulsa «Añadir» y escribe el código en el Puente del aparato.": "None yet. Press “Add” and type the code into the device's Bridge.",
+  "Código QR para emparejar": "QR code to pair",
+  "conectado": "connected",
+  "sin conexión": "offline",
+  "lo lleva una pestaña": "carried by a tab",
+  "aún no se ha conectado": "it hasn't connected yet",
+  "sabe:": "can:",
+  "ver la pantalla": "see the screen",
+  "pulsar": "click",
+  "escribir": "type",
+  "leer los elementos": "read the elements",
+  "comandos": "commands",
+  "El agente puede manejarlo": "The agent may operate it",
+  "Si lo apagas, no puede ni mirarlo. Lo que estuviera haciendo se para.": "If you switch it off, it can't even look at it. Whatever it was doing stops.",
+  "También en tareas programadas": "Also in scheduled tasks",
+  "Sin nadie delante solo podrá mirar y moverse; nunca enviar, borrar, pagar ni ejecutar comandos.": "With nobody present it may only look and move around; never send, delete, pay or run commands.",
+  "Puede hablar con Bytgon": "It may talk to Bytgon",
+  "Desde ese aparato podrás preguntar a Bytgon y seguir tus conversaciones SIN tener el panel abierto (lo usan los aparatos que saben hablar por su cuenta). El agente solo podrá consultar; lo delicado se sigue confirmando aquí.": "From that device you can ask Bytgon questions and carry on your conversations WITHOUT keeping the panel open (it is for devices that can talk on their own). The agent may only look things up; anything sensitive is still confirmed here.",
+  "Cambiar el nombre": "Rename",
+  "Quitar": "Remove",
+  "Empareja el aparato": "Pair the device",
+  "Abre el Puente de Bytgon (o su app) en ese aparato y escribe este código, o apunta su cámara al dibujo. Vale una sola vez y caduca en 10 minutos.": "Open the Bytgon Bridge (or its app) on that device and type this code, or point its camera at the picture. It works only once and expires in 10 minutes.",
+  "Código de emparejado": "Pairing code",
+  "Copiar": "Copy",
+  "Copiado": "Copied",
+  "Selecciona el texto y cópialo a mano.": "Select the text and copy it by hand.",
+  "El Puente de este equipo": "This computer's Bridge",
+  "Este navegador ya tiene conectado el Puente de este equipo (el de «Control del PC»). Ese Puente no sabe salir a internet: si quieres usarlo con Control, esta pestaña le lleva las órdenes mientras esté abierta.": "This browser already has this computer's Bridge connected (the “PC Control” one). That Bridge cannot reach the internet by itself: if you want to use it with Control, this tab carries its orders while it stays open.",
+  "Usar este equipo con Control": "Use this computer with Control",
+  "Encendido": "On",
+  "Apagado.": "Off.",
+  "esperando órdenes": "waiting for orders",
+  "trabajando": "working",
+  "conectando…": "connecting…",
+  "reintentando…": "retrying…",
+  "no ve el Puente": "it can't see the Bridge",
+  "sin credencial": "no credential",
+  "apagado": "off",
+  "El Puente no reconoce el código de este navegador: conéctalo otra vez en Control del PC.": "The Bridge doesn't recognise this browser's code: connect it again in PC Control.",
+  "No veo el Puente en este equipo. ¿Está abierto?": "I can't see the Bridge on this computer. Is it open?",
+  "La credencial de esta pestaña ya no vale.": "This tab's credential is no longer valid.",
+  "Nombre del dispositivo": "Device name",
+  "Guardar": "Save",
+  "Quitado.": "Removed.",
+  "Su credencial deja de valer en el acto y lo que el agente estuviera haciendo en él se para. Para volver a usarlo habrá que emparejarlo otra vez.": "Its credential stops working at once and whatever the agent was doing on it stops. To use it again you will have to pair it again.",
+  "Las últimas tareas, con todo lo que se hizo en cada una. Lo tecleado en campos de contraseña no se guarda.": "The latest tasks, with everything that was done in each one. What is typed into password fields is not stored.",
+  "Tarea sin describir": "Undescribed task",
+  "Aún no hay ninguna.": "None yet.",
+  "Cómo funciona": "How it works",
+  "Qué es.": "What it is.",
+  "Con Control, el agente maneja un aparato tuyo —tu ordenador, tu navegador, tu teléfono— como lo harías tú: mira la pantalla, pulsa, escribe. Tú se lo pides en el chat y aquí lo ves mientras lo hace.": "With Control, the agent operates a device of yours —your computer, your browser, your phone— the way you would: it looks at the screen, clicks, types. You ask for it in the chat and you watch it here while it works.",
+  "Una cosa cada vez.": "One thing at a time.",
+  "Cada acción espera a que termine la anterior y deja una pausa antes de la siguiente. Si repite lo mismo y la pantalla no cambia, a la tercera se le corta; si insiste, te pregunta a ti.": "Each action waits for the previous one to finish and leaves a pause before the next. If it repeats the same thing and the screen doesn't change, the third time it is cut off; if it insists, it asks you.",
+  "Parar.": "Stop.",
+  "El botón rojo corta lo que esté haciendo el aparato, suelta teclas y botones y cierra la tarea. Funciona desde cualquier pantalla donde tengas tu Bytgon abierto, también desde el teléfono.": "The red button cuts whatever the device is doing, releases keys and buttons and closes the task. It works from any screen where your Bytgon is open, also from your phone.",
+  "Lo que pide permiso.": "What asks for permission.",
+  "Mirar": "Look",
+  "Ver la pantalla, leer un archivo o la lista de programas: no pregunta.": "Seeing the screen, reading a file or the list of programs: it doesn't ask.",
+  "Moverse": "Move around",
+  "Mover el ratón, desplazarse, pulsar o escribir donde no hay señal de riesgo, abrir un programa o una web: no pregunta.": "Moving the mouse, scrolling, clicking or typing where there is no sign of risk, opening a program or a website: it doesn't ask.",
+  "Cambiar": "Change",
+  "Enviar algo, escribir o mover archivos, cerrar programas, ejecutar un comando: te pregunta, salvo que digas «confío en esta tarea» (30 minutos como mucho).": "Sending something, writing or moving files, closing programs, running a command: it asks you, unless you say “I trust this task” (30 minutes at most).",
+  "Crítico": "Critical",
+  "Pagar o comprar, borrar, publicar, instalar: te pregunta SIEMPRE.": "Paying or buying, deleting, publishing, installing: it ALWAYS asks you.",
+  "Lo que no puede saberse.": "What cannot be known.",
+  "Cuando el aparato solo da la imagen de la pantalla, no hay certeza de qué hay bajo un clic: por eso la pregunta te enseña el punto exacto. Con un aparato que da la lista de elementos, manda el nombre del botón.": "When the device only gives the picture of the screen, there is no certainty about what lies under a click: that is why the question shows you the exact spot. With a device that gives the list of elements, the button's name rules.",
+  "Sin nadie delante.": "With nobody present.",
+  "En una tarea programada el agente solo puede mirar (y moverse, si lo permites para ese aparato).": "In a scheduled task the agent may only look (and move around, if you allow it for that device).",
+  "Tus aparatos.": "Your devices.",
+  "Cada uno se empareja con un código de un solo uso y recibe su propia credencial. Puedes apagarlo o quitarlo cuando quieras.": "Each one is paired with a single-use code and gets its own credential. You can switch it off or remove it whenever you like.",
+  "mirando la pantalla": "looking at the screen",
+  "leyendo lo que hay en pantalla": "reading what is on screen",
+  "leyendo un elemento": "reading an element",
+  "mirando los programas abiertos": "checking the open programs",
+  "pulsando": "clicking",
+  "manteniendo pulsado": "pressing and holding",
+  "moviendo el ratón": "moving the mouse",
+  "arrastrando": "dragging",
+  "soltando": "releasing",
+  "desplazando": "scrolling",
+  "escribiendo": "typing",
+  "pulsando teclas": "pressing keys",
+  "soltando teclas": "releasing keys",
+  "soltando teclas y botones": "releasing keys and buttons",
+  "abriendo un programa": "opening a program",
+  "abriendo una web": "opening a website",
+  "ordenando ventanas": "arranging windows",
+  "usando el portapapeles": "using the clipboard",
+  "cerrando un programa": "closing a program",
+  "ejecutando un comando": "running a command",
+  "con tus archivos": "working with your files",
+  "eligiendo": "choosing",
+  "esperando": "waiting",
+  "mirar la pantalla": "look at the screen",
+  "leer los elementos de la pantalla": "read the elements on screen",
+  "leer un elemento": "read an element",
+  "ver qué programas hay abiertos": "see which programs are open",
+  "pulsar un elemento": "click an element",
+  "elegir una opción": "choose an option",
+  "pulsar y mantener el botón": "press and hold the button",
+  "soltar el botón": "release the button",
+  "bajar con la rueda": "scroll down",
+  "subir con la rueda": "scroll up",
+  "desplazar con la rueda": "scroll",
+  "escribir un dato secreto (no se muestra)": "type a secret (not shown)",
+  "escribir un dato secreto (no se muestra) y enviar": "type a secret (not shown) and submit",
+  "soltar todas las teclas y botones": "release all keys and buttons",
+  "leer el portapapeles": "read the clipboard",
+  "copiar al portapapeles un dato secreto (no se muestra)": "copy a secret (not shown) to the clipboard",
+  "Borra del disco (no va a la papelera).": "It deletes from the disk (it does not go to the bin).",
+  "Escribe un archivo (si existe, lo sustituye).": "It writes a file (if it exists, it replaces it).",
+  "Mueve o cambia de nombre un archivo.": "It moves or renames a file.",
+  "Crea una carpeta.": "It creates a folder.",
+  "Cierra una ventana: lo que no esté guardado se puede perder.": "It closes a window: anything unsaved may be lost.",
+  "Cierra un programa: lo que no esté guardado se puede perder.": "It closes a program: anything unsaved may be lost.",
+  "Ejecuta un comando en la consola del equipo.": "It runs a command in the computer's console.",
+  "El comando borra o sobrescribe.": "The command deletes or overwrites.",
+  "El comando instala, desinstala o ejecuta algo bajado de internet.": "The command installs, uninstalls or runs something downloaded from the internet.",
+  "El comando publica fuera del equipo.": "The command publishes outside the computer.",
+  "El comando cambia el sistema (apagar, matar procesos, permisos, registro…).": "The command changes the system (shut down, kill processes, permissions, registry…).",
+  "Abre un instalador o un ejecutable por su ruta.": "It opens an installer or an executable by its path.",
+  "Abre un guion: equivale a ejecutar un comando.": "It opens a script: that amounts to running a command.",
+  "Abre un programa con argumentos.": "It opens a program with arguments.",
+  "Pulsa el botón de encendido.": "It presses the power button.",
+  "Escribe un dato secreto (una contraseña).": "It types a secret (a password).",
+  "Enter después de escribir: envía lo escrito.": "Enter after typing: it sends what was typed.",
+  "El texto lleva saltos de línea: en muchos sitios, cada salto ENVÍA.": "The text has line breaks: in many places, each break SENDS.",
+  "Escribe y envía el formulario.": "It types and submits the form.",
+  "El agente dice que con esto va a pagar o comprar.": "The agent says that with this it is going to pay or buy.",
+  "El agente dice que con esto va a borrar.": "The agent says that with this it is going to delete.",
+  "El agente dice que con esto va a publicar.": "The agent says that with this it is going to publish.",
+  "El agente dice que con esto va a instalar o desinstalar.": "The agent says that with this it is going to install or uninstall.",
+  "El agente dice que con esto inicia sesión.": "The agent says that with this it signs in.",
+  "El agente dice que con esto envía.": "The agent says that with this it sends.",
+  "Acción desconocida.": "Unknown action.",
+  "Control está apagado en esta instalación.": "Control is switched off on this installation.",
+  "Control solo se maneja desde tu propio Bytgon.": "Control can only be operated from your own Bytgon.",
+  "Esa pregunta ya no es la que está abierta.": "That question is no longer the open one.",
+  "Esa pregunta ya no está abierta (se contestó en otra pantalla o caducó).": "That question is no longer open (it was answered on another screen or it expired).",
+  "Esa tarea no está en pausa.": "That task is not paused.",
+  "Esa tarea no tiene ninguna imagen.": "That task has no image.",
+  "Esa tarea ya está cerrada.": "That task is already closed.",
+  "Esa tarea ya no está abierta.": "That task is no longer open.",
+  "Ese dispositivo no existe.": "That device does not exist.",
+  "Falta el texto.": "The text is missing.",
+  "Falta lo dicho.": "What was said is missing.",
+  "Hace falta la sesión del dueño.": "The owner's session is required.",
+  "Respuesta desconocida.": "Unknown answer.",
+  "Ritmo desconocido.": "Unknown pace.",
+  "Se espera JSON.": "JSON expected.",
+  "Una tarea sin nadie delante no admite confianza.": "A task with nobody present cannot be trusted.",
+  "Falta el nombre.": "The name is missing.",
+  "Hay demasiados dispositivos emparejados: quita alguno.": "Too many devices are paired: remove one.",
+  "Ya hay cinco códigos de emparejado abiertos: usa uno o espera a que caduquen.": "There are already five pairing codes open: use one or wait for them to expire.",
+  "ahora": "just now",
+  "traer al frente": "bring to the front",
+  "minimizar": "minimize",
+  "maximizar": "maximize",
+  "restaurar": "restore",
+  "cerrar": "close",
+  "poniendo el foco": "focusing",
+  "mirando las pantallas": "checking the screens",
+  "poner el foco en un elemento": "focus an element",
+  "ver qué pantallas hay": "see which screens there are",
+  "lo lleva otra pestaña de este navegador": "another tab of this browser is carrying it"
+ },
+ "p": [
+  [
+   "Va a pulsar «(.+)»\\.",
+   "It is about to click “$1”."
+  ],
+  [
+   "Enter con el foco en «(.+)»\\.",
+   "Enter with the focus on “$1”."
+  ],
+  [
+   "Sería la (\\d+)\\.ª vez que intenta lo mismo y la pantalla no cambia\\.",
+   "This would be attempt no. $1 at the same thing, and the screen does not change."
+  ],
+  [
+   "Sería la (\\d+)\\.ª vez que intenta lo mismo sin mirar la pantalla entre medias\\.",
+   "This would be attempt no. $1 at the same thing, without looking at the screen in between."
+  ],
+  [
+   "Va a (.+)",
+   "About to $t1"
+  ],
+  [
+   "leer «(.+)»",
+   "read “$1”"
+  ],
+  [
+   "poner el foco en «(.+)»",
+   "focus “$1”"
+  ],
+  [
+   "hacer doble clic «(.+)»",
+   "double-click “$1”"
+  ],
+  [
+   "hacer doble clic en \\((-?\\d+), (-?\\d+)\\)",
+   "double-click at ($1, $2)"
+  ],
+  [
+   "pulsar con el botón derecho «(.+)»",
+   "right-click “$1”"
+  ],
+  [
+   "pulsar con el botón derecho en \\((-?\\d+), (-?\\d+)\\)",
+   "right-click at ($1, $2)"
+  ],
+  [
+   "pulsar y mantener el botón en \\((-?\\d+), (-?\\d+)\\)",
+   "press and hold the button at ($1, $2)"
+  ],
+  [
+   "pulsar «(.+)»",
+   "click “$1”"
+  ],
+  [
+   "pulsar en \\((-?\\d+), (-?\\d+)\\)",
+   "click at ($1, $2)"
+  ],
+  [
+   "mantener pulsado «(.+)»",
+   "press and hold “$1”"
+  ],
+  [
+   "mantener pulsado en \\((-?\\d+), (-?\\d+)\\)",
+   "press and hold at ($1, $2)"
+  ],
+  [
+   "elegir «(.+?)» en «(.+)»",
+   "choose “$1” in “$2”"
+  ],
+  [
+   "elegir una opción en «(.+)»",
+   "choose an option in “$1”"
+  ],
+  [
+   "elegir «(.+)»",
+   "choose “$1”"
+  ],
+  [
+   "mover el ratón en \\((-?\\d+), (-?\\d+)\\)",
+   "move the mouse to ($1, $2)"
+  ],
+  [
+   "arrastrar de \\((-?\\d+), (-?\\d+)\\) a \\((-?\\d+), (-?\\d+)\\)",
+   "drag from ($1, $2) to ($3, $4)"
+  ],
+  [
+   "soltar el botón en \\((-?\\d+), (-?\\d+)\\)",
+   "release the button at ($1, $2)"
+  ],
+  [
+   "bajar con la rueda en \\((-?\\d+), (-?\\d+)\\)",
+   "scroll down at ($1, $2)"
+  ],
+  [
+   "subir con la rueda en \\((-?\\d+), (-?\\d+)\\)",
+   "scroll up at ($1, $2)"
+  ],
+  [
+   "desplazar con la rueda en \\((-?\\d+), (-?\\d+)\\)",
+   "scroll at ($1, $2)"
+  ],
+  [
+   "escribir un dato secreto \\(no se muestra\\) en «(.+)» y enviar",
+   "type a secret (not shown) into “$1” and submit"
+  ],
+  [
+   "escribir un dato secreto \\(no se muestra\\) en «(.+)»",
+   "type a secret (not shown) into “$1”"
+  ],
+  [
+   "escribir «(.+?)» en «(.+)» y enviar",
+   "type “$1” into “$2” and submit"
+  ],
+  [
+   "escribir «(.+?)» en «(.+)»",
+   "type “$1” into “$2”"
+  ],
+  [
+   "escribir «(.+)» y enviar",
+   "type “$1” and submit"
+  ],
+  [
+   "escribir «(.+)»",
+   "type “$1”"
+  ],
+  [
+   "mantener la tecla (\\S+)",
+   "hold the $1 key"
+  ],
+  [
+   "soltar la tecla (\\S+)",
+   "release the $1 key"
+  ],
+  [
+   "(traer al frente|minimizar|maximizar|restaurar|cerrar) la ventana del proceso (\\d+)",
+   "$t1 the window of process $2"
+  ],
+  [
+   "(traer al frente|minimizar|maximizar|restaurar|cerrar) la ventana (.+)",
+   "$t1 the window $2"
+  ],
+  [
+   "copiar al portapapeles «(.+)»",
+   "copy “$1” to the clipboard"
+  ],
+  [
+   "cerrar el proceso (\\d+)",
+   "close process $1"
+  ],
+  [
+   "cerrar (.+)",
+   "close $1"
+  ],
+  [
+   "ejecutar «(.+)»",
+   "run “$1”"
+  ],
+  [
+   "ver la carpeta (.+)",
+   "list the folder $1"
+  ],
+  [
+   "añadir a (.+)",
+   "append to $1"
+  ],
+  [
+   "crear la carpeta (.+)",
+   "create the folder $1"
+  ],
+  [
+   "mover (.+) → (.+)",
+   "move $1 → $2"
+  ],
+  [
+   "BORRAR (.+)",
+   "DELETE $1"
+  ],
+  [
+   "esperar (\\d+(?:,\\d+)?) s",
+   "wait $1 s"
+  ],
+  [
+   "pulsar ([^\\s«(]\\S*)",
+   "press $1"
+  ],
+  [
+   "abrir (.+)",
+   "open $1"
+  ],
+  [
+   "leer (.+)",
+   "read $1"
+  ],
+  [
+   "mirar (.+)",
+   "check $1"
+  ],
+  [
+   "escribir (.+)",
+   "write $1"
+  ],
+  [
+   "le quedan (\\d+) acciones y (\\d+) min",
+   "$1 actions and $2 min left"
+  ],
+  [
+   "le queda 1 acción y (\\d+) min",
+   "1 action and $1 min left"
+  ],
+  [
+   "(\\d+) acciones",
+   "$1 actions"
+  ],
+  [
+   "(\\d+) conectados?",
+   "$1 connected"
+  ],
+  [
+   "Imagen de (.+)",
+   "Image from $t1"
+  ],
+  [
+   "visto (.+)",
+   "seen $t1"
+  ],
+  [
+   "hace (\\d+) s",
+   "$1 s ago"
+  ],
+  [
+   "hace (\\d+) min",
+   "$1 min ago"
+  ],
+  [
+   "hace (\\d+) h",
+   "$1 h ago"
+  ],
+  [
+   "hace (\\d+) días",
+   "$1 days ago"
+  ],
+  [
+   "Lo último que ha visto el agente en el aparato",
+   "The last thing the agent saw on the device"
+  ],
+  [
+   "Lo último que ha visto el agente en (.+)",
+   "The last thing the agent saw on $1"
+  ],
+  [
+   "¿Quitar «(.+)»\\?",
+   "Remove “$1”?"
+  ],
+  [
+   "Ese enlace es para el Puente del aparato que quieres emparejar: escribe allí el código ([A-Z0-9]{4}-[A-Z0-9]{4})\\.",
+   "That link is for the Bridge of the device you want to pair: type the code $1 there."
+  ]
+ ]
+}

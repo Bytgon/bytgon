@@ -67,6 +67,7 @@
     /* ── labs ── */
     { id: 'files', g: 'labs', t: 'Files Lab', d: 'archivos, GitHub, VPS', i: 'folder-tree', href: '/files-lab.html', star: 1, k: 'archivos carpetas subir explorador' },
     { id: 'terminal', g: 'labs', t: 'Terminal', d: 'en directo, sesiones que no se cortan', i: 'square-terminal', href: '/terminal.html', star: 1, k: 'consola shell comandos ssh vps servidor claude code tareas' },   /* v219 · Terminal 2 */
+    { id: 'control', g: 'labs', t: 'Control', d: 'en directo: mira, confirma y para lo que Bytgon hace en tus aparatos', i: 'mouse-pointer-click', href: '/pc2.html', k: 'control pc ordenador portatil movil telefono navegador dispositivos emparejar parar pantalla raton teclado voz en directo' },   /* v287 · Control 2 */
     { id: 'launch', g: 'labs', t: 'Launch Lab', d: 'deploys en tu VPS', i: 'rocket', href: '/deploy-lab.html', k: 'desplegar dominios apps' },
     { id: 'tasks', g: 'labs', t: 'Task Lab', d: 'calendario y tablero', i: 'calendar-days', href: '/task-lab.html', star: 1, k: 'tareas programadas cron agenda recordatorios' },
     { id: 'memoria', g: 'labs', t: 'Memoria', d: 'esencial, recuerdos, cerebro y notas', i: 'book-open', href: '/brain.html', star: 1, k: 'recuerdos notas cerebro' },

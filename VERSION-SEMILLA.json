@@ -1,14 +1,14 @@
 {
   "semilla": 1,
   "publica": true,
-  "version": "286",
-  "fecha": "2026-12-24T12:00:00.000Z",
+  "version": "288",
+  "fecha": "2026-12-28T12:00:00.000Z",
   "preset": "clean",
   "sanitize": true,
   "licencia": "Apache-2.0",
   "credit": "Bytgon",
   "capa": "integrado",
-  "base": "286",
+  "base": "288",
   "grupos": {
     "companion": true,
     "docs": true,
@@ -23,7 +23,7 @@
     "desarrollo": false,
     "flujos": false
   },
-  "archivos": 1417,
-  "bytes": 53594824,
+  "archivos": 1443,
+  "bytes": 54139106,
   "manifest": 252
 }

@@ -215,7 +215,7 @@
     'admin.html', 'files-lab.html', 'files-lab-classic.html', /* v218 · Files Lab 2 (el de siempre queda como «versión clásica») */ 'deploy-lab.html', 'deploy-lab-classic.html', /* v229 · Launch Lab 2 (la de siempre queda como «versión clásica») */ 'plataformas.html', /* v236 · Mis plataformas */ 'base-lab.html', 'base-lab-classic.html', /* v230 · Base Lab 2 (la de siempre queda como «versión clásica») */ 'seed-lab.html', 'seed-lab-classic.html', /* v227 · Semilla Lab 2 (la de siempre queda como «versión clásica») */
     'task-lab.html', 'nexus.html', /* v207 */ 'motor.html', /* v204 */ 'avatar-lab.html', 'pixel-lab.html', 'brain.html', 'brain-classic.html', /* v205 */ 'browser-lab.html',
     'image-studio.html', 'music-studio.html', 'video-studio.html', '3d-studio.html', 'analytics.html', 'blog.html', 'gestoria.html', 'gestoria-firma.html', /* v201 */
-    'mobile-pair.html', 'setup.html', 'pase.html', 'shield.html', 'diagnostico.html', 'home.html', /* v216 · Inicio */ 'terminal.html', /* v219 · Terminal 2 */ 'avatar-lab-classic.html', /* v220 · Avatar Lab 2: el laboratorio de antes (niveles y medallas) */ 'carta.html', /* v221 · la carta viva del avatar (pública por enlace) */ 'legal.html', /* v252 · avisos legales: licencia, atribución, sin garantía y dónde está el código (página estática) */
+    'mobile-pair.html', 'setup.html', 'pase.html', 'shield.html', 'diagnostico.html', 'home.html', /* v216 · Inicio */ 'terminal.html', /* v219 · Terminal 2 */ 'pc2.html', /* v287 · Control 2: ver y manejar tus aparatos */ 'avatar-lab-classic.html', /* v220 · Avatar Lab 2: el laboratorio de antes (niveles y medallas) */ 'carta.html', /* v221 · la carta viva del avatar (pública por enlace) */ 'legal.html', /* v252 · avisos legales: licencia, atribución, sin garantía y dónde está el código (página estática) */
     'admin-check.html', 'admin-iconos.html', 'files-lab-iconos.html', 'preview-iconos-fase1.html',
     'dragon-editor.html', 'dragon-player.html', 'dragon-pixel.html',
   ];
@@ -238,6 +238,7 @@
     'assets/launch', /* v229 · Launch Lab 2 (la página nueva; las apps viven fuera del árbol) */
     'assets/panel', /* v234 · Panel 2 (la hoja del sidebar del chat; sus preferencias viven en data/panel) */
     'assets/companion', /* v280 · Companion 2: el puente del panel con la extensión (assets/companion/puente.js; lo carga admin.html). La extensión en sí es el grupo opcional «companion» */
+    'assets/pc2', /* v287 · Control 2: la página /pc2.html, la barra «Parar» que enlaza admin.html (assets/pc2/barra.js) y la pestaña que lleva un Puente local. Los aparatos y el registro de tareas viven en data/pc2 */
     'assets/i18n', /* v255 · Idiomas: diccionarios de la capa de traducción (assets/i18n/en/*.json); el idioma elegido vive en data/i18n */
     'assets/plataformas', /* v236 · Mis plataformas (la página; la clave del chat vive en el .env y las miniaturas en data/plataformas) */
     'assets/llamada', /* v235 · Llamada (hablar con el agente dentro del chat: núcleo de audio, barra y capturador) */
