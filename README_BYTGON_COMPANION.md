@@ -1,4 +1,4 @@
-# Bytgon Companion — la extensión del navegador (2.4)
+# Bytgon Companion — la extensión del navegador (2.5)
 
 Bytgon en tu navegador: una mascota en cada web con un mini-chat, y la posibilidad de que tu agente haga tareas en
 **tu navegador de verdad** (con tus sesiones abiertas), paso a paso y a la vista.
@@ -149,6 +149,58 @@ guarda en ella. «Volver a la de mi panel» sigue ahí.
 | `assets/companion/puente.js` | dos operaciones más para la extensión: `lista` (el catálogo, ligero) y `abrir` (esa conversación, en este panel) |
 | `scripts/c4-patch-casa.py`, `c4-patch-panel.py` | los parches de esta versión (`--check`) |
 
+## La voz: dictado y llamada (v286 · extensión 2.5)
+
+En el chat del Companion hay dos botones más, con el enlace hecho: un **micrófono** junto a la caja y un **teléfono** arriba.
+
+- **Dictar** (el micrófono): hablas y lo dicho se ESCRIBE en la caja, detrás de lo que hubiera. No se envía solo: lo revisas y lo envías
+  tú. Termina al pulsar otra vez, con «Terminar de dictar», a los 25 segundos sin voz o a los cinco minutos.
+- **Llamar** (el teléfono): hablas con normalidad; cada frase se pasa a texto, se envía a la conversación enlazada (queda guardada en
+  ella, como si la escribieras) y lo que Bytgon contesta se dice en voz alta, por frases. De viva voz: **«para»** corta de verdad lo que
+  esté haciendo (lo mismo que el botón Parar) y lo dice; **«cállate»** o «espera» solo lo hacen callar; **«repite»**; **«cuelga»**. Hablarle
+  encima lo corta. Lo que dices mientras piensa queda en cola y se pregunta después. Cuelga sola a los cinco minutos de silencio.
+- **Siempre se ve.** Con el micrófono abierto hay una barra propia en el chat («Micrófono abierto · Dictando / En llamada»), con qué está
+  pasando (te escucho, entendiendo, pensando, hablando) y su botón para terminar o colgar. Si cierras el chat, el micrófono se suelta. El
+  micrófono es uno: no se abre en dos pestañas a la vez.
+
+Cómo está hecho, y por qué:
+
+- **Dónde se graba.** En un documento fuera de pantalla de la propia extensión (`voz-captura.html`): ni en el marco metido en la web ni
+  en la página que visitas, que no oye nada ni sabe que el micrófono está abierto.
+- **El permiso se da una vez, a la extensión.** La primera vez se abre una pestaña suya (`permiso.html`) que lo explica en dos líneas;
+  al aceptar se cierra sola y lo que habías pedido empieza sin volver a pulsar.
+- **Quién entiende el audio.** Tu Bytgon: cada frase va, como WAV de 16 kHz, a la pestaña del chat de tu Bytgon, que la manda con tu
+  sesión a su servidor (`/api/transcribe`). La extensión sigue sin llaves, y no guarda ni el audio ni lo dictado. Por eso la voz pide,
+  como el resto del chat, tener tu Bytgon abierto en una pestaña.
+- **Qué gasta.** Lo mismo que la voz a texto de tu panel, con el motor que tu Bytgon tenga (Bytgon Router → Groq → OpenAI → el motor
+  local): la barra dice cuál es y quién lo paga ANTES de que hables. Sin ningún motor, el micrófono no llega a abrirse y se dice qué
+  falta. Aquí no hay ningún gasto nuevo.
+- **Quién habla.** La voz del navegador (`chrome.tts`), gratis: una voz del propio aparato para tu idioma si la hay; si solo hay voces
+  en línea del navegador, se usa la que él elija y la barra lo dice (lo que te contesta viaja a ese servicio para sonar). Sin ninguna
+  voz instalada, contesta por escrito. La voz natural de pago del panel no se usa aquí.
+- **Con una tarea en la página.** Pedir algo de viva voz es como escribirlo: una tarea empieza con sus permisos de siempre (lo delicado
+  sigue pidiendo tu clic) y la llamada dice que la hace y cómo pararla. Lo que dices con una tarea en marcha entra como nota para su
+  siguiente paso. «Para» la para.
+- **Si algo falla, se dice por qué** y el micrófono se suelta: sin permiso, sin micrófono, sin sonido, sin motor, sin saldo, sin tu
+  Bytgon, o un Bytgon que aún no sabe de la voz («actualiza tu Bytgon»).
+
+Límites: la voz del navegador no pasa por el cancelador de eco, así que con altavoces el micrófono puede oír al propio Bytgon; lo
+reconoce y no se contesta a sí mismo, y a la tercera vez deja de escuchar mientras habla (se le corta tocando la barra). Con cascos no
+pasa. Lo que suena cerca del micrófono durante una llamada entra como si lo dijeras tú: lo delicado sigue pidiendo tu clic. Si la
+página cambia (también cuando la cambia una tarea), el chat de esa pestaña se cierra y con él el micrófono: la llamada se cuelga y hay
+que volver a llamar. Así nunca hay un micrófono abierto sin su barra a la vista.
+
+| Pieza | Qué hace |
+|---|---|
+| `extension/bytgon-companion/voz-fondo.js` | la voz vista desde el fondo: abrir y soltar el micrófono, entender frase a frase por tu Bytgon, el dictado y la política de la llamada |
+| `extension/bytgon-companion/voz-captura.html` · `voz-captura.js` | el documento fuera de pantalla: el único sitio donde se abre el micrófono; parte lo que oye en frases |
+| `extension/bytgon-companion/voz-nucleo.js` · `voz-worklet.js` | el núcleo de la llamada de la casa y su captura, copiados tal cual de `assets/llamada/` |
+| `extension/bytgon-companion/permiso.html` · `permiso.js` | la pestaña donde se da el permiso del micrófono, una vez |
+| `extension/bytgon-companion/hilo.html` · `hilo.css` · `hilo.js` | los dos botones y la barra del micrófono abierto |
+| `extension/bytgon-companion/background.js` | engancha la voz: la operación `voz` del marco, lo que llega del documento del micrófono y soltarlo si el chat se cierra o el fondo renace |
+| `assets/companion/puente.js` | dos operaciones más para la extensión: `transcribir` (el audio → su texto, por tu servidor) y `voz-motores` (qué motor hay; no gasta) |
+| `scripts/c5-patch-casa.py`, `c5-patch-panel.py` | los parches de esta versión (`--check`) |
+
 ## Idiomas
 
 Lo que el Companion pinta **en tu panel** (la barra, la pregunta, la tarjeta, el menú y las burbujas de la mascota) sale en el idioma de
@@ -164,6 +216,10 @@ mundo de pega: veinte casos de «no sé con qué conversación está enlazado»)
 
 Elegir conversación (v285): `node scripts/c4-test.mjs` (las piezas) y `node scripts/c4-escenas.mjs` (la lista, buscar, elegir, abrirla en el
 panel, las del archivo, un Bytgon sin catálogo, el teclado…, con el fondo, el puente y el marco de verdad); la sección 13 del banco de Chrome.
+
+La voz (v286): `node scripts/c5-test.mjs` (las piezas) y `node scripts/c5-escenas.mjs` (dictar y llamar de punta a punta con el fondo, el
+documento del micrófono, el puente y el marco de verdad, y un micrófono, una voz y un servidor de pega); las secciones 14 y 15 del banco
+de Chrome, con un micrófono simulado.
 
 ```bash
 node scripts/cp-test.mjs       # núcleos, servidor, pestaña, panel (lo que hace y lo que PINTA, en español y en inglés) e idiomas

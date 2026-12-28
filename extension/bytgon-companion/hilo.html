@@ -8,11 +8,12 @@
 <link rel="stylesheet" href="hilo.css">
 </head>
 <body>
-<!-- El chat del Companion (extensión 2.4). Esta página es de la EXTENSIÓN: cuando va dentro de una web, esa web no puede leerla ni pulsar en ella. -->
+<!-- El chat del Companion (extensión 2.5). Esta página es de la EXTENSIÓN: cuando va dentro de una web, esa web no puede leerla ni pulsar en ella. -->
 <header id="cab">
 <img id="logo" src="icons/bytgon-mark.svg" alt="" width="26" height="26">
 <div id="tit"><b id="marca">Bytgon</b><span id="sub" role="status" aria-live="polite"></span></div>
 <button type="button" id="parar" class="parar" hidden></button>
+<button type="button" id="llamar" class="redondo voz" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
 <button type="button" id="nueva" class="redondo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
 <button type="button" id="cerrar" class="redondo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </header>
@@ -23,6 +24,12 @@
 <button type="button" id="enlaceCambiar" class="suave conIcono" aria-expanded="false" aria-controls="lista" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8h12l-3-3M17 16H5l3 3"/></svg><span id="enlaceCambiarTxt"></span></button>
 <button type="button" id="enlaceOtro" class="suave menor" hidden></button>
 <button type="button" id="enlaceOtro2" class="suave menor" hidden></button>
+</section>
+<section id="voz" role="status" aria-live="polite" hidden>
+<span class="onda" aria-hidden="true"></span>
+<button type="button" id="vozCallar" class="vtxt"><b id="vozTit"></b><span id="vozSub" translate="no"></span><span id="vozMotor"></span></button>
+<button type="button" id="vozSilenciar" class="redondo" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg></button>
+<button type="button" id="vozColgar" class="parar" hidden></button>
 </section>
 <section id="lista" aria-labelledby="listaTit" hidden>
 <div id="listaCab">
@@ -44,6 +51,7 @@
 <div id="atajos"></div>
 <div id="caja">
 <textarea id="texto" rows="1"></textarea>
+<button type="button" id="dictar" class="redondo voz" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 <button type="button" id="enviar" class="principal"></button>
 </div>
 <script type="module" src="hilo-arranque.js"></script>

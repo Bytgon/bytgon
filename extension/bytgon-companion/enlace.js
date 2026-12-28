@@ -1,4 +1,4 @@
-/* extension/bytgon-companion/enlace.js — EL ENLACE del Companion con una conversación de tu Bytgon (extensión 2.4 · núcleo PURO)
+/* extension/bytgon-companion/enlace.js — EL ENLACE del Companion con una conversación de tu Bytgon (extensión 2.5 · núcleo PURO)
  * ============================================================================================================
  * Encargo del 23-dic-2026: «a veces no sé bien cómo enlazarlo con la conversación de mi panel».
  *
@@ -24,6 +24,8 @@
  *   · filaValida() · listaVista() · cuando()   la lista: saneada, buscada por título, las muy cortas aparte, y cuándo fue cada una;
  *   · mismaConv()     ¿son la misma conversación? (el identificador de un navegador y el de la central no se escriben igual).
  * La lista NO se guarda en ningún sitio: pasa del panel al marco del chat y vive solo mientras la lista está abierta.
+ *
+ * LA 2.5 (v286) · LA VOZ: aquí solo van sus FRASES (TEXTOS.*.voz), en español y en inglés; lo que hace la voz está en voz-fondo.js.
  * ========================================================================================================== */
 
 /** Lo que esta extensión sabe pedirle al puente del panel (assets/companion/puente.js lo anuncia en «carrier-ready»: { enlace: 2 }). */
@@ -278,6 +280,29 @@ export const TEXTOS = {
       cambiando: 'Cambiando de conversación…', abriendo: 'Abriéndola en tu panel…',
       hoy: 'hoy', ayer: 'ayer', meses: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
     },
+    voz: {
+      dictar: 'Dictar: hablas y se escribe', dictando: 'Terminar de dictar', llamar: 'Llamar a Bytgon: le hablas y te contesta hablando', colgar: 'Colgar',
+      silenciar: 'Silenciar el micrófono', reanudar: 'Volver a escuchar', callar: 'Toca para que deje de hablar', region: 'Micrófono del Companion',
+      abierto: 'Micrófono abierto', dictado: 'Dictando', llamada: 'En llamada',
+      abriendo: 'Abriendo el micrófono…', escucha: 'Te escucho…', oyendo: 'Te oigo…', entendiendo: 'Entendiendo…', pensando: 'Pensando…', hablando: 'Hablando…', silencio: 'Micrófono en silencio',
+      tu: 'Tú: ', cola: 'En cola, para cuando termine: ', pista: 'Habla con normalidad. Puedes decir «para», «repite» o «cuelga».', pistaDictado: 'Lo que digas se escribe en la caja. Revísalo y envíalo tú.',
+      paro: 'Vale, paro.', callo: 'Vale, me callo.', escrito: 'Te lo he dejado escrito en el chat.',
+      colgadoSilencio: 'He colgado: llevábamos un rato en silencio.', perdido: 'El micrófono se ha desconectado y lo he soltado.',
+      sinVoz: 'Este navegador no tiene ninguna voz instalada: te contesto por escrito.', medio: 'Mientras hablo no te oigo (el micrófono me oía a mí). Para cortarme, toca aquí.',
+      ruido: 'Hay ruido de fondo y no te distingo: he silenciado el micrófono. Tócalo para seguir.',
+      permiso: 'Falta darle permiso al micrófono: se ha abierto una pestaña para ello. Al aceptar, sigue solo.',
+      sinMicro: 'No encuentro ningún micrófono en este aparato.', noPuede: 'El navegador no ha dejado a la extensión abrir el micrófono.',
+      sinMotor: 'No hay ningún motor de voz a texto disponible en tu Bytgon: conecta el Bytgon Router (o una clave propia) en Proveedores.',
+      sinSaldo: 'La voz a texto se ha quedado sin saldo: recarga el Bytgon Router o usa otro motor.',
+      sttFallo: 'No he podido entender el audio (ha fallado la voz a texto). Sigo escuchando.', sinPanel: 'No he podido llegar a tu Bytgon. Mira arriba: te dice qué falta.',
+      antigua: 'Para usar la voz aquí, actualiza tu Bytgon.', ocupada: 'El micrófono ya se está usando en el chat de otra pestaña.', enOtra: 'El micrófono está abierto en el chat de otra pestaña.',
+      motor: 'Voz a texto: ', motores: { router: 'Bytgon Router (gasta tu saldo del Router)', groq: 'Groq (lo paga tu cuenta de Groq)', openai: 'OpenAI (lo paga tu cuenta de OpenAI)', local: 'el motor local de tu Bytgon (gratis, en tu equipo)' },
+      sinAudio: 'El micrófono se ha abierto, pero no llega sonido. Mira que no esté silenciado en tu aparato y prueba otra vez.',
+      tarea: 'Lo hago en la página: lo irás viendo en el chat. Di «para» si quieres que pare.', vozEnLinea: 'la voz que oyes es una voz en línea del navegador',
+      pTitulo: 'Bytgon quiere usar tu micrófono', pTexto1: 'Es para dictar y para llamar a Bytgon desde cualquier web.',
+      pTexto2: 'Lo que digas va a tu Bytgon, no a la página que estés visitando, y solo mientras lo tengas encendido.', pBoton: 'Permitir el micrófono',
+      pListo: 'Listo. Ya puedes volver a donde estabas.', pNo: 'No se ha dado el permiso. Permítelo desde el icono de la barra de direcciones y vuelve a pulsar.', pSin: 'No encuentro ningún micrófono en este aparato.'
+    },
     nueva: 'Conversación nueva', nuevaAria: 'Empezar una conversación nueva en tu Bytgon',
     causa: {
       'sin-panel': 'No he podido llegar a tu Bytgon. Mira arriba: te dice qué falta.',
@@ -334,6 +359,29 @@ export const TEXTOS = {
       tarea: 'There is a task running in this browser. Stop it or wait for it to finish to change conversation.', noContesta: 'The extension did not answer. Try again.',
       cambiando: 'Changing conversation…', abriendo: 'Opening it in your panel…',
       hoy: 'today', ayer: 'yesterday', meses: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    },
+    voz: {
+      dictar: 'Dictate: you speak and it is written', dictando: 'Stop dictating', llamar: 'Call Bytgon: you talk and it answers out loud', colgar: 'Hang up',
+      silenciar: 'Mute the microphone', reanudar: 'Listen again', callar: 'Tap to make it stop talking', region: 'Companion microphone',
+      abierto: 'Microphone open', dictado: 'Dictating', llamada: 'On a call',
+      abriendo: 'Opening the microphone…', escucha: 'Listening…', oyendo: 'I hear you…', entendiendo: 'Understanding…', pensando: 'Thinking…', hablando: 'Speaking…', silencio: 'Microphone muted',
+      tu: 'You: ', cola: 'Queued for when it finishes: ', pista: 'Speak normally. You can say “stop”, “repeat” or “hang up”.', pistaDictado: 'What you say is written in the box. Check it and send it yourself.',
+      paro: 'OK, stopping.', callo: 'OK, I will be quiet.', escrito: 'I have left it written in the chat.',
+      colgadoSilencio: 'I hung up: we had been silent for a while.', perdido: 'The microphone was disconnected and I released it.',
+      sinVoz: 'This browser has no voice installed: I will answer in writing.', medio: 'While I speak I cannot hear you (the microphone was hearing me). To cut me off, tap here.',
+      ruido: 'There is background noise and I cannot make you out: I have muted the microphone. Tap it to continue.',
+      permiso: 'The microphone needs permission: a tab has been opened for it. Once you accept, it continues by itself.',
+      sinMicro: 'I cannot find any microphone on this device.', noPuede: 'The browser did not let the extension open the microphone.',
+      sinMotor: 'There is no speech-to-text engine available in your Bytgon: connect the Bytgon Router (or your own key) in Providers.',
+      sinSaldo: 'Speech-to-text has run out of credit: top up the Bytgon Router or use another engine.',
+      sttFallo: 'I could not understand the audio (speech-to-text failed). Still listening.', sinPanel: 'I could not reach your Bytgon. Look above: it tells you what is missing.',
+      antigua: 'To use voice here, update your Bytgon.', ocupada: 'The microphone is already in use in the chat of another tab.', enOtra: 'The microphone is open in the chat of another tab.',
+      motor: 'Speech-to-text: ', motores: { router: 'Bytgon Router (spends your Router balance)', groq: 'Groq (billed to your Groq account)', openai: 'OpenAI (billed to your OpenAI account)', local: 'the local engine of your Bytgon (free, on your machine)' },
+      sinAudio: 'The microphone opened, but no sound is coming in. Check it is not muted on your device and try again.',
+      tarea: 'I will do it on the page: you will see it in the chat. Say “stop” if you want me to stop.', vozEnLinea: 'the voice you hear is one of the online voices of the browser',
+      pTitulo: 'Bytgon wants to use your microphone', pTexto1: 'It is for dictating and for calling Bytgon from any website.',
+      pTexto2: 'What you say goes to your Bytgon, not to the page you are visiting, and only while you have it switched on.', pBoton: 'Allow the microphone',
+      pListo: 'Done. You can go back to where you were.', pNo: 'Permission was not given. Allow it from the icon in the address bar and press again.', pSin: 'I cannot find any microphone on this device.'
     },
     nueva: 'New conversation', nuevaAria: 'Start a new conversation in your Bytgon',
     causa: {

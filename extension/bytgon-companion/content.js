@@ -29,7 +29,7 @@
   const NACIO_UNIDO = (() => { try { return !!chrome.runtime.id; } catch { return false; } })();
   const vivo = () => { if (!NACIO_UNIDO) return true; try { return !!chrome.runtime.id; } catch { return false; } };
 
-  const VERSION = '2.4.0';
+  const VERSION = '2.5.0';
   const CARGADA = Date.now();                 /* cuándo nació este guion en esta página (para saber si una acción pudo llegar) */
   const PARADO = '__bytgon_parado__';
   const trim = (s, n) => { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };

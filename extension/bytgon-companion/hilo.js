@@ -1,4 +1,4 @@
-/* extension/bytgon-companion/hilo.js — EL CHAT DEL COMPANION, en su marco propio (extensión 2.4)
+/* extension/bytgon-companion/hilo.js — EL CHAT DEL COMPANION, en su marco propio (extensión 2.5)
  * ============================================================================================================
  * Esta página es de la EXTENSIÓN (otro origen): cuando va metida en una web, esa web no puede leer lo que enseña, ni lo que se teclea,
  * ni pulsar por la persona. Por eso aquí —y solo aquí— se pinta lo que es tuyo: con qué conversación estás enlazado y su hilo.
@@ -8,6 +8,10 @@
  *                   { t: 'lista', id, ok, error, fuente, preparando, panel, enlazada, filas }   ·   { t: 'elegida', id, ok, error }
  *   marco → fondo   { op: 'hola' | 'enviar' | 'refrescar' | 'enlazar' | 'seguir' | 'nueva' | 'parar' | 'cerrar' | 'ver' }
  *                   { op: 'lista', id }   ·   { op: 'elegir', id, conv, titulo }   ·   { op: 'enPanel', id, conv?, ref?, titulo? }
+ * LA VOZ (2.5): el botón del micrófono (dictar: lo dicho se escribe en la caja, para que lo revises y lo envíes tú) y el del teléfono (llamar:
+ * hablas y te contesta hablando). Aquí NO se abre el micrófono (este marco va metido en una web): se le pide al fondo, que lo abre en un
+ * documento propio de la extensión. Con el micrófono abierto hay SIEMPRE una barra que lo dice, con su botón de colgar.
+ *   marco → fondo   { op: 'voz', que: 'dictar' | 'llamar' | 'parar' | 'silenciar' | 'callar' }      fondo → marco   vista.voz · { t: 'dictado', texto | fin }
  * ELEGIR CONVERSACIÓN (2.4): el botón «Cambiar» de la línea del enlace abre la lista de tus conversaciones (ocupa el sitio del hilo). Se
  * pide al abrirla, se pinta solo aquí, y al cerrarla se tira: ni se guarda ni sale de este marco. Elegir una = el Companion habla con
  * ESA (lo dice arriba); una que solo está en el archivo pide permiso para abrirla en tu panel, que es donde se reanuda.
@@ -23,14 +27,16 @@ import E from './enlace.js';
 export function arranca({ W, chrome }) {
   const D = W.document, $ = (id) => D.getElementById(id);
   const sirve = (() => { try { const n = Number(new URLSearchParams(String(W.location.search || '')).get('tab')); return Number.isInteger(n) && n > 0 ? n : 0; } catch { return 0; } })();
-  const S = { v: null, idioma: '', puerto: null, reloj: null, ultima: 0, n: 0, espera: null, firma: '', cabecera: '', linea: '', aviso: '', lista: null, alPanel: null };
+  const S = { v: null, idioma: '', puerto: null, reloj: null, ultima: 0, n: 0, espera: null, firma: '', cabecera: '', linea: '', aviso: '', lista: null, alPanel: null, vozF: '' };
   const el = { hilo: $('hilo'), texto: $('texto'), enviar: $('enviar'), parar: $('parar'), nueva: $('nueva'), cerrar: $('cerrar'), sub: $('sub'), enlace: $('enlace'), tit: $('enlaceTit'), subE: $('enlaceSub'), btn: $('enlaceBtn'), otro: $('enlaceOtro'), atajos: $('atajos'), caja: $('caja'),
     cambiar: $('enlaceCambiar'), cambiarTxt: $('enlaceCambiarTxt'), otro2: $('enlaceOtro2'), lista: $('lista'), lTit: $('listaTit'), lCerrar: $('listaCerrar'), buscar: $('listaBuscar'),
-    lAviso: $('listaAviso'), lAvisoTxt: $('listaAvisoTxt'), lReintentar: $('listaReintentar'), lNueva: $('listaNueva'), lNuevaTxt: $('listaNuevaTxt'), filas: $('listaFilas'), lCuenta: $('listaCuenta'), lNota: $('listaNota') };
+    lAviso: $('listaAviso'), lAvisoTxt: $('listaAvisoTxt'), lReintentar: $('listaReintentar'), lNueva: $('listaNueva'), lNuevaTxt: $('listaNuevaTxt'), filas: $('listaFilas'), lCuenta: $('listaCuenta'), lNota: $('listaNota'),
+    dictar: $('dictar'), llamar: $('llamar'), voz: $('voz'), vTit: $('vozTit'), vSub: $('vozSub'), vMotor: $('vozMotor'), vCallar: $('vozCallar'), vSil: $('vozSilenciar'), vColgar: $('vozColgar') };
   const t = () => E.T(S.idioma || 'es');
   const ahora = () => Date.now();
   const pon = (nodo, texto) => { if (nodo && nodo.textContent !== texto) nodo.textContent = texto; };
   const attr = (nodo, n, v) => { if (nodo && nodo.getAttribute(n) !== v) nodo.setAttribute(n, v); };
+  const sinAttr = (nodo, n) => { if (nodo && nodo.getAttribute(n) != null) nodo.removeAttribute(n); };
   const oculta = (nodo, si) => { if (nodo && !!nodo.hidden !== !!si) nodo.hidden = !!si; };
 
   /* ── el puerto con el fondo: se abre al cargar y se vuelve a abrir solo si hace falta (Chrome duerme el fondo cuando quiere) ── */
@@ -62,6 +68,9 @@ export function arranca({ W, chrome }) {
     attr(el.hilo, 'aria-label', x.chat);
     el.atajos.textContent = '';
     x.atajos.forEach((a) => { const b = D.createElement('button'); b.setAttribute('type', 'button'); b.textContent = a[0]; b.addEventListener('click', () => enviar(a[1])); el.atajos.appendChild(b); });
+    /* la voz */
+    attr(el.dictar, 'aria-label', x.voz.dictar); attr(el.dictar, 'title', x.voz.dictar); attr(el.llamar, 'aria-label', x.voz.llamar); attr(el.llamar, 'title', x.voz.llamar);
+    attr(el.voz, 'aria-label', x.voz.region); S.vozF = '';
     /* la lista de conversaciones */
     attr(el.cambiar, 'aria-label', x.lista.abrir); attr(el.cambiar, 'title', x.lista.abrir);
     pon(el.lTit, x.lista.titulo);
@@ -94,6 +103,7 @@ export function arranca({ W, chrome }) {
     if (S.lista && en.codigo !== 'enlazado') cierraLista(false);                  /* sin enlace no hay lista: arriba dice qué falta */
     /* con la lista abierta, sus sellos siguen a lo que pasa: con cuál hablas y cuál tiene abierta tu panel AHORA */
     if (S.lista && S.lista.estado === 'lista') { const con = (v.hilo && v.hilo.conv) || '', pan = en.panel || ''; if (con !== S.lista.enlazada || pan !== S.lista.panel) { S.lista.enlazada = con; S.lista.panel = pan; pintaLista(); } }
+    pintaVoz(v.voz || null, en.codigo === 'enlazado');
     /* la cabecera: qué está haciendo, y «Parar» si hay algo que parar */
     const sub = tarea ? x.trabajando + (tarea.ronda ? ' · ' + tarea.ronda + '/' + tarea.rondas : '') : (pensando ? x.pensando : '');
     const fc = sub + '|' + (tarea || pensando ? 1 : 0);
@@ -124,6 +134,35 @@ export function arranca({ W, chrome }) {
     else if (aire && aire.estado === 'error') el.hilo.appendChild(burbuja('e', String(aire.texto || x.causa.otro)));
     if (S.aviso) el.hilo.appendChild(burbuja('e', S.aviso));
     if (abajo || eraOtra) { try { el.hilo.scrollTop = el.hilo.scrollHeight || 0; } catch {} }
+  }
+
+  /* ══════════════ la voz: dictado y llamada ══════════════ */
+  /** La barra del micrófono. Con el micrófono abierto está SIEMPRE a la vista: dice qué hace y lleva el botón de colgar. */
+  function pintaVoz(vz, enlazado) {
+    const x = t().voz, modo = (vz && vz.modo) || '', nota = (vz && vz.nota) || '';
+    const f = JSON.stringify([S.idioma, enlazado, vz]);
+    if (f === S.vozF) return;
+    S.vozF = f;
+    oculta(el.dictar, !enlazado); oculta(el.llamar, !enlazado);
+    attr(el.dictar, 'aria-pressed', modo === 'dictado' ? 'true' : 'false'); attr(el.llamar, 'aria-pressed', modo === 'llamada' ? 'true' : 'false');
+    attr(el.dictar, 'aria-label', modo === 'dictado' ? x.dictando : x.dictar); attr(el.llamar, 'aria-label', modo === 'llamada' ? x.colgar : x.llamar);
+    oculta(el.voz, !modo && !nota);
+    const clase = (modo ? '' : 'nota') + (vz && vz.mal ? ' mal' : ''); if (el.voz.className !== clase.trim()) el.voz.className = clase.trim();
+    if (!modo) { pon(el.vTit, nota); pon(el.vSub, vz && vz.enOtra ? x.enOtra : ''); pon(el.vMotor, ''); oculta(el.vSil, true); oculta(el.vColgar, true); sinAttr(el.vCallar, 'title'); return; }
+    pon(el.vTit, x.abierto + ' · ' + (modo === 'dictado' ? x.dictado : x.llamada));
+    const estado = x[vz.estado] || '', pista = vz.estado === 'escucha' ? (modo === 'dictado' ? x.pistaDictado : (vz.medio ? x.medio : x.pista)) : '';
+    pon(el.vSub, nota || (vz.tu ? x.tu + vz.tu : '') || [estado, pista].filter(Boolean).join(' '));
+    pon(el.vMotor, [vz.motor ? x.motor + vz.motor : '', vz.sinVoz && modo === 'llamada' ? x.sinVoz : '', vz.vozEnLinea && modo === 'llamada' && !vz.sinVoz ? x.vozEnLinea : ''].filter(Boolean).join(' · '));
+    if (vz.estado === 'hablando') attr(el.vCallar, 'title', x.callar); else sinAttr(el.vCallar, 'title');      /* (su nombre para quien no ve es lo que dice la barra: no se tapa con una etiqueta) */
+    oculta(el.vSil, modo !== 'llamada'); attr(el.vSil, 'aria-pressed', vz.silenciado ? 'true' : 'false'); attr(el.vSil, 'aria-label', vz.silenciado ? x.reanudar : x.silenciar); attr(el.vSil, 'title', vz.silenciado ? x.reanudar : x.silenciar);
+    oculta(el.vColgar, false); pon(el.vColgar, modo === 'dictado' ? x.dictando : x.colgar);
+  }
+  /** Lo dictado cae en la caja (detrás de lo que hubiera), para revisarlo: no se envía solo. */
+  function llegaDictado(m) {
+    if (typeof m.texto !== 'string' || !m.texto) return;
+    const antes = String(el.texto.value || '');
+    el.texto.value = (antes && !/\s$/.test(antes) ? antes + ' ' : antes) + m.texto.slice(0, 4000);
+    borrador(el.texto.value);
   }
 
   /* ══════════════ elegir conversación ══════════════ */
@@ -299,6 +338,7 @@ export function arranca({ W, chrome }) {
       if (m.ok && el.texto.value === e.texto) { el.texto.value = ''; borrador(''); }       /* recibido: ahora sí se vacía la caja */
       return;
     }
+    if (m.t === 'dictado') return llegaDictado(m);
     if (m.t === 'lista') return llegaLista(m);
     if (m.t === 'elegida') return llegaElegida(m);
     if (m.t !== 'vista') return;
@@ -332,6 +372,12 @@ export function arranca({ W, chrome }) {
   el.otro.addEventListener('click', () => { S.aviso = ''; cierraLista(false); di({ op: 'seguir' }); });
   el.otro2.addEventListener('click', () => { cierraLista(false); abreEnPanel(); });      /* (con la lista cerrada: lo que pase se dice en el hilo) */
   el.cambiar.addEventListener('click', () => { if (S.lista) cierraLista(true); else abreLista(); });
+  /* la voz: todo se le pide al fondo (aquí no se toca el micrófono) */
+  el.dictar.addEventListener('click', () => { cierraLista(false); di({ op: 'voz', que: 'dictar' }); });
+  el.llamar.addEventListener('click', () => { cierraLista(false); di({ op: 'voz', que: 'llamar' }); });
+  el.vColgar.addEventListener('click', () => di({ op: 'voz', que: 'parar' }));
+  el.vSil.addEventListener('click', () => di({ op: 'voz', que: 'silenciar' }));
+  el.vCallar.addEventListener('click', () => { const vz = S.v && S.v.voz; if (vz && vz.modo === 'llamada' && vz.estado === 'hablando') di({ op: 'voz', que: 'callar' }); else if (vz && !vz.modo && vz.nota) di({ op: 'voz', que: 'parar' }); });
   el.lCerrar.addEventListener('click', () => cierraLista(true));
   el.lNueva.addEventListener('click', () => { S.aviso = ''; cierraLista(false); di({ op: 'nueva' }); });
   el.lReintentar.addEventListener('click', () => { const L = S.lista; if (!L) return; L.filas = []; L.veces = 0; pideLista(); pintaLista(); });

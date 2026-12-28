@@ -32,6 +32,9 @@
  *  /api/conversaciones; sin él, el índice de siempre) y que este panel ABRA una (solo desde un botón del Companion, y nunca con el chat
  *  trabajando). La lista se le da al marco propio del chat de la extensión: no se guarda ni pasa por la página que estés visitando.
  *
+ * LA VOZ (extensión 2.5): la extensión graba en un documento suyo (nunca en la página que visitas) y esta pestaña manda cada frase a TU
+ *  servidor, con tu sesión, para pasarla a texto (/api/transcribe). Aquí no se graba nada ni se guarda el audio.
+ *
  * La parte de arriba (NUCLEO) no toca el navegador: se prueba tal cual en Node.
  * ========================================================================================================== */
 (function (raiz, fabrica) {
@@ -409,6 +412,25 @@
       contesta(id, ok ? { ok: true, conv: ahora } : { ok: false, error: 'no-abre' });
     }, function () { contesta(id, { ok: false, error: 'no-abre' }); });
   }
+  /* ── LA VOZ (extensión 2.5): el audio que graba la extensión se pasa a texto en TU servidor, con tu sesión ── */
+  /** Una frase grabada (WAV de 16 kHz, en base64) → su texto. La extensión no tiene llaves: lo manda esta pestaña. Lo que falle se dice con su causa. */
+  function opTranscribir(id, q, tok) {
+    var b64 = String(q.audio || '');
+    if (!b64 || b64.length > 6000000) return contesta(id, { ok: false, error: b64 ? 'grande' : 'vacio' });
+    return raiz.fetch('/api/transcribe', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'X-Bytgon-Source': 'companion-extension' }, body: JSON.stringify({ audio_base64: b64, mime: 'audio/wav', lang: String(q.lang || '').slice(0, 5) }) })
+      .then(function (r) { return r.json().then(function (j) { return j; }, function () { return {}; }).then(function (j) {
+        if (r.ok && j && j.ok) return contesta(id, { ok: true, texto: String(j.text || '').slice(0, 4000), motor: String(j.engine || '').slice(0, 30) });
+        var cod = j && j.code;
+        contesta(id, { ok: false, error: r.status === 401 ? 'sin-sesion' : (cod === 'no-engine' ? 'sin-motor' : (cod === 'no-credit' ? 'sin-saldo' : 'fallo')) });
+      }); });
+  }
+  /** Qué motores de voz a texto tiene listos tu Bytgon (y si alguno es de pago), para decirlo antes de abrir el micrófono. No gasta nada. */
+  function opMotores(id, q, tok) {
+    return pide('GET', '/api/transcribe?action=engines', tok).then(function (j) {
+      var ms = ((j && j.engines) || []).filter(function (e) { return e && e.ready; }).map(function (e) { return { id: String(e.id || '').slice(0, 20), label: String(e.label || e.id || '').slice(0, 40), pays: String(e.pays || '').slice(0, 40) }; });
+      contesta(id, { ok: true, motores: ms });
+    });
+  }
   function operar(q) {
     var id = String((q && q.id) || ''); if (!id) return;
     sesionPaciente().then(function (tok) {
@@ -417,6 +439,8 @@
       if (q.op === 'anexar') return opAnexar(id, q, tok);
       if (q.op === 'lista') return opLista(id, q, tok);
       if (q.op === 'abrir') return opAbrir(id, q);
+      if (q.op === 'transcribir') return opTranscribir(id, q, tok);
+      if (q.op === 'voz-motores') return opMotores(id, q, tok);
       return contesta(id, { ok: false, error: 'no-se' });
     }).catch(function (e) { var st = e && e.estado; contesta(id, { ok: false, error: st === 401 ? 'sin-sesion' : (st >= 500 ? 'servidor' : (st ? 'no-permitido' : 'red')), message: String((e && e.message) || '').slice(0, 120) }); });
   }
@@ -636,7 +660,7 @@
     return true;
   }
 
-  var api = { iniciar: iniciar, parar: parar, estado: function () { return { extension: E.ext ? E.ext.v : '', emparejada: E.emparejada, pendiente: E.pendiente, tarea: E.tarea, vigia: !!E.reloj, enlace: ENLACE, lista: 1, conv: E.convDicha }; }, nucleo: nucleo, _pon: pon, _ponAttr: ponAttr };
+  var api = { iniciar: iniciar, parar: parar, estado: function () { return { extension: E.ext ? E.ext.v : '', emparejada: E.emparejada, pendiente: E.pendiente, tarea: E.tarea, vigia: !!E.reloj, enlace: ENLACE, lista: 1, voz: 1, conv: E.convDicha }; }, nucleo: nucleo, _pon: pon, _ponAttr: ponAttr };
   for (var k in nucleo) if (!(k in api)) api[k] = nucleo[k];
   return api;
 });

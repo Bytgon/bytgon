@@ -26,8 +26,10 @@
  * ========================================================================================================== */
 import G from './guardia.js';
 import E from './enlace.js';
+import * as NUCLEO_VOZ from './voz-nucleo.js';
+import { creaVoz } from './voz-fondo.js';
 
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const HISTORY_CAP = 300;
 const MODEL_MSG_CAP = 30;        // mensajes del hilo que se le pasan al modelo
 const MODEL_CHAR_CAP = 1400;     // recorte por mensaje
@@ -371,7 +373,7 @@ async function vistaPara(tabId) {
   const antiguo = visto.codigo === 'antiguo', hilo = await getHilo(), t = await tareaViva();
   const fichas = antiguo ? E.cola(await getHistory(), E.TOPES.HILO) : E.visibles(hilo.fichas);
   return { t: 'vista', v: VERSION, idioma: await idioma(), enlace: visto, hilo: { conv: antiguo ? '' : hilo.conv, fichas, mas: !antiguo && (hilo.total || 0) > fichas.length },
-    aire: _aire.get(tabId) || null, extras: _extras.get(tabId) || [], tarea: t ? { id: t.id, ronda: t.ronda, rondas: t.rondas, fase: t.fase, aqui: t.pestana === tabId } : null };
+    voz: VOZ.vista(tabId), aire: _aire.get(tabId) || null, extras: _extras.get(tabId) || [], tarea: t ? { id: t.id, ronda: t.ronda, rondas: t.rondas, fase: t.fase, aqui: t.pestana === tabId } : null };
 }
 let _pub = null;
 function publicar() {
@@ -849,14 +851,20 @@ async function preguntaDesde(tabId, texto, acusa) {
   acusa(true);
   try {
     const ctx = await collectCtx(tabId);                        /* la página desde la que se escribe la lee la extensión: no se le pide a la página */
-    await chat(texto, ctx, tabId, listo);
-    _aire.delete(tabId);
+    const dado = await chat(texto, ctx, tabId, listo);
+    _aire.delete(tabId); publicar();
+    return dado;
   } catch (x) {
     const cod = (x && x.codigo) || 'otro', det = x && x.detalle ? ' (' + trim(String(x.detalle).replace(/\s+/g, ' '), 160) + ')' : '';
     _aire.set(tabId, { estado: 'error', codigo: cod, texto: E.causa(cod, idi) + (cod === 'otro' || cod === 'servidor' ? det : '') });
   }
   publicar();
 }
+/* ── LA VOZ (2.5): dictado y llamada. Lo que hace está en voz-fondo.js; el micrófono se abre en un documento fuera de pantalla de la extensión ── */
+const VOZ = creaVoz({ chrome, deps: { E, C: NUCLEO_VOZ, op, portador: () => portador(), esNuevo, preguntar: (tabId, texto) => preguntaDesde(tabId, texto, () => {}),
+  parar: (porque) => pararTodo(porque), aire: (tabId) => _aire.get(tabId) || null, idioma: () => idioma(), publicar: () => publicar(), ahora: () => now(),
+  alMarco: (tabId, m) => { for (const pt of (_marcos.get(tabId) || [])) { try { pt.postMessage(m); } catch { /* ese marco ya no está */ } } } } });
+VOZ.arranque().catch(() => {});      /* si quedó un micrófono de una vida anterior del fondo, se suelta */
 async function alMarco(port, m, dame, pon) {
   if (!m || typeof m !== 'object') return;
   if (m.op === 'hola') {
@@ -928,7 +936,8 @@ async function alMarco(port, m, dame, pon) {
       if (!E.mismaConv(h.conv, nueva)) await adelanta({ ...HILO_VACIO(), conv: nueva, de: 'panel', titulo: trim(m.titulo || '', 120), vacia: false, porCargar: true });
       dice(true); await alDiaFresco({ despertar: false }); return;
     }
-    case 'parar': await pararTodo('botón Parar del chat'); if ((_aire.get(tabId) || {}).estado === 'pensando') _aire.delete(tabId); publicar(); return;
+    case 'voz': await VOZ.orden(tabId, m); return;              /* dictar · llamar · parar · silenciar · callar */
+    case 'parar': VOZ.orden(tabId, { que: 'callar' }).catch(() => {}); await pararTodo('botón Parar del chat'); if ((_aire.get(tabId) || {}).estado === 'pensando') _aire.delete(tabId); publicar(); return;
     case 'cerrar': try { chrome.tabs.sendMessage(tabId, { type: 'hilo-cerrar' }, () => void chrome.runtime.lastError); } catch {} return;
     case 'ver': {
       const o = await origenCasa(), h = await getHilo(), p = await portadorApuntado(); if (!o) return;
@@ -942,7 +951,7 @@ try {
   chrome.runtime.onConnect.addListener((port) => {
     if (!port || port.name !== 'bytgon-hilo') return;
     let tabId = null;
-    const suelta = () => { if (tabId == null) return; const s = _marcos.get(tabId); if (s) { s.delete(port); if (!s.size) _marcos.delete(tabId); } };
+    const suelta = () => { if (tabId == null) return; const s = _marcos.get(tabId); if (s) { s.delete(port); if (!s.size) { _marcos.delete(tabId); VOZ.sinMarco(tabId).catch(() => {}); } } };
     const pon = (id) => { suelta(); tabId = id; let s = _marcos.get(id); if (!s) _marcos.set(id, s = new Set()); s.add(port); };
     port.onDisconnect.addListener(() => { void chrome.runtime.lastError; suelta(); });
     port.onMessage.addListener((m) => { alMarco(port, m, () => tabId, pon).catch((x) => console.warn('[Bytgon] marco', m && m.op, x)); });
@@ -961,6 +970,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
     try {
       const senderTabId = sender?.tab?.id;
+      if (msg && (msg.type === 'voz-ev' || msg.type === 'voz-permiso')) { VOZ.llega(msg, sender).catch((x) => console.warn('[Bytgon] voz', x)); return sendResponse({ ok: true }); }      /* (solo valen de páginas propias de la extensión: lo mira voz-fondo.js) */
       const deLaExtension = G.deLaExtension(sender, RAIZ_EXT, YO);   /* su ventana, o esa misma página abierta en una pestaña («Ajustes»): nunca una web */
       switch (msg.type) {
         case 'ping': return sendResponse({ pong: true, v: VERSION });
