@@ -41,13 +41,14 @@
   function opciones(vivo) { return { t: t, ico: ico, medio: medio, extiende: extiende, hosts: [location.host.toLowerCase(), location.hostname.toLowerCase()], fiables: fiables(), vivo: !!vivo }; }
 
   /* ── pintar ── */
-  var MEMO = new Map(), OPC = {};
+  var MEMO = new Map(), OPC = {}, PRE = {};   /* v289 · PRE: las preguntas de cada respuesta */
   function html(txt, i) {
     txt = String(txt == null ? '' : txt);
     var r = MEMO.get(txt);
     if (!r) { r = N.render(txt, opciones(false)); r.k = huella(txt); r.html = r.html.replace('<div class="rp"', '<div class="rp" data-rp-k="' + r.k + '"'); if (MEMO.size > 400) MEMO.clear(); MEMO.set(txt, r); }
     if (TXT.size > 600) TXT.clear(); TXT.set(r.k, txt);
     if (i != null) OPC[i] = r.opciones || null;
+    if (i != null) PRE[i] = r.preguntas || null;
     return r.html;
   }
   function vivo(txt) { return N.render(String(txt == null ? '' : txt), opciones(true)).html; }
@@ -322,10 +323,13 @@
   function respuestasRapidas(chat) {
     try {
       chat.querySelectorAll('.rp-opc').forEach(function (x) { x.remove(); });
+      if (window.BytgonPreguntas) window.BytgonPreguntas.quita(chat);   /* v289 */
       if (D.getElementById('_thinkingPh')) return;
       var filas = chat.querySelectorAll('.msg-row'), ult = null; for (var i = filas.length - 1; i >= 0; i--) { var f = filas[i]; if (f.classList.contains('kb-paso-vacio') || f.style.display === 'none') continue; ult = f; break; }
       if (!ult || !ult.classList.contains('assistant') || ult.classList.contains('error') || ult.classList.contains('kb-vivo')) return;
-      var bc = ult.querySelector('[data-copy]'), idx = bc ? bc.getAttribute('data-copy') : null, op = idx != null ? OPC[idx] : null; if (!op || !op.length) return;
+      var bc = ult.querySelector('[data-copy]'), idx = bc ? bc.getAttribute('data-copy') : null, op = idx != null ? OPC[idx] : null, pq = idx != null ? PRE[idx] : null;
+      if (pq && pq.length && window.BytgonPreguntas) { var b0 = ult.querySelector('.msg-bubble'); if (b0 && window.BytgonPreguntas.monta(chat, ult, b0, pq)) return; }   /* v289 · con preguntas, la ficha «Tus respuestas» en vez de la fila de un toque */
+      if (!op || !op.length) return;
       var burbuja = ult.querySelector('.msg-bubble'); if (!burbuja) return;
       var h = '<div class="rp-opc rp-ui" role="group" aria-label="' + esc(t('Responder con un toque')) + '"><span class="rp-opc-t">' + ico('corner-down-left') + '<span>' + esc(t('Responder:')) + '</span></span>';
       op.forEach(function (o) { h += '<button type="button" class="rp-btn' + (o.si ? ' rp-btn-p' : '') + '" data-rp="opcion" data-rp-r="' + esc(o.si || o.no ? t(o.r) : o.r) + '"' + (o.si || o.no ? '' : ' translate="no"') + '><span>' + esc(o.si || o.no ? t(o.e) : o.e) + '</span></button>'; });

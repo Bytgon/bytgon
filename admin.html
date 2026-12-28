@@ -109,7 +109,7 @@ html.kb-suelto.kb-guion body[data-chatmode="1"] .app{transform:translate3d(0,var
 html.kb-suelto.kb-guion:has(body[data-chatmode="1"]){overscroll-behavior:none}
 </style>
 <meta name="robots" content="noindex,nofollow,noarchive" />
-<script src="/assets/bytgon-i18n.js?v=288"></script>
+<script src="/assets/bytgon-i18n.js?v=289"></script>
 <script>/* v255 · ?ask= es un PEDIDO de la interfaz: con la interfaz en inglés se escribe y se manda en inglés (BytgonI18n.pedido); lo que
    escribió la persona no coincide con ningún pedido y sale tal cual. No toca la dirección (el guion de la v237 ya la repasó, con su testigo de
    un solo uso) ni el bloque de la v216 que rellena el cuadro: actúa sobre el cuadro cuando ese bloque lo rellena y, si se envía antes de que
@@ -1451,6 +1451,7 @@ html:not([data-bytheme="night"]) .nx-kchip{background:rgba(12,54,173,.07)}
 .cc-plan-note.warn{color:var(--warn-ink,#9a5b00)}
 html[data-bytheme="night"] .cc-plan-note{color:#bcd0ff}html[data-bytheme="night"] .cc-plan-note.warn{color:#f5c542}
 </style>
+<link rel="stylesheet" href="/assets/panel/preguntas.css?v=289"><!-- v289 «Preguntas»: la ficha «Tus respuestas» bajo la última respuesta del agente -->
 <link rel="stylesheet" href="/assets/panel/respuesta.css?v=288"><!-- v288 «Respuestas»: cómo se ven las respuestas del agente (va delante de la hoja de la casa, que es la última) -->
 <link rel="stylesheet" href="/assets/bytgon-casa.css?v=285">
 </head>
@@ -11396,7 +11397,8 @@ window.addEventListener('beforeunload', (e) => {
 <!-- v38.3 sync+search -->
 <script src="assets/conv-sync.js?v=265" defer></script><!-- v170: lotes sin keepalive + reintentos + verificación -->
 <script src="assets/panel/conversaciones.js?v=278" defer></script><!-- v277 «Conversaciones 3»: lista única del servidor + abrir por un solo camino (lo de siempre queda de reserva) -->
-<script src="/assets/panel/respuesta-core.js?v=288" defer></script><script src="/assets/panel/respuesta.js?v=288" defer></script><!-- v288 «Respuestas»: el pintor de las respuestas del agente (si no carga, el chat pinta como antes) -->
+<script src="/assets/panel/respuesta-core.js?v=289" defer></script><script src="/assets/panel/respuesta.js?v=289" defer></script><!-- v288 «Respuestas»: el pintor de las respuestas del agente (si no carga, el chat pinta como antes) -->
+<script src="/assets/panel/preguntas.js?v=289" defer></script><!-- v289 «Preguntas»: marcar las respuestas en el mensaje, guardarlas y enviarlas -->
 <script src="assets/conv-live.js?v=204" defer></script><!-- v170: canal en vivo multi-dispositivo + indicador «Guardado en tu VPS» -->
 <script src="assets/context-panel.js?v=256" defer></script><!-- v170: 🧠 Contexto — automático / mínimo / a medida, con previsualización real -->
 <script src="assets/whisper-sr.js?v=215" defer></script><!-- v48.1: voz por Whisper (Desktop/Firefox) -->

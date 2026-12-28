@@ -492,6 +492,138 @@
     return null;
   }
 
+  /* ── v289 · las preguntas que el agente deja para la persona ──────────────────────────────────────────────────────────────────
+     Devuelve [{ q, tipo: 'una' | 'varias' | 'sino' | 'libre', ops: [{ t, rec, e, nota, k }], libre }] o null. Prudente a propósito: ante la
+     duda no hay ficha (y el chat se queda como en la v288). k = qué casilla del mensaje es esa opción (para poder marcarla ahí mismo).
+       A · en la parte final del mensaje: una pregunta (o una línea de elegir que acaba en «:») seguida de una LISTA DE TAREAS sin marcar
+           (- [ ]) → la lista son sus opciones. «(recomendada)» señala la que propone el agente; otro paréntesis al final de una opción
+           es su nota (lo que cuesta, si no se puede deshacer…); «puedes marcar varias» en la pregunta deja marcar más de una; un
+           elemento «___» (u «Otra») pide respuesta escrita. Una lista con algo ya marcado es un plan, no opciones.
+       B · al FINAL del mensaje (solo puede seguirle una despedida corta), hacia atrás mientras todo sean preguntas:
+           · una lista cuyos elementos son preguntas → una pregunta por elemento (con su sublista como opciones, si la trae);
+           · una pregunta de elegir con una lista corta justo detrás, o «¿cuál prefieres?» con la lista justo delante → sus opciones;
+           · preguntas sueltas («¿…?»; en otros idiomas, frases que acaban en «?») → sí o no, «A o B», o escrita.
+         Una pregunta a la que le sigue una frase en su mismo párrafo se la contesta el propio agente, una entre comillas es una
+         cita y «¿algo más?» es cortesía: no cuentan. Una sola pregunta abierta («¿qué nombre le pongo?») tampoco da ficha: para eso
+         está la caja de escribir. */
+  var RE_REC = /\s*[\(\[]\s*(?:recomendad[oa]s?|lo recomiendo|recommended|sugerid[oa])\s*[\)\]]\s*/i;
+  var RE_VARIAS = /(?:puedes (?:marcar|elegir|escoger|seleccionar) (?:varias|m[aá]s de una)|varias opciones|una o varias|todas las que|select all|all that apply|one or more|more than one)/i;
+  var RE_HUECO = /^(?:_{2,}|\.{3,}|…+|(?:otr[oa]s?|other|escribe|write|tu respuesta|your answer)\b.{0,40}?(?:_{2,}|\.{3,}|…|:)\s*)$/i;
+  var RE_OTRA = /^(?:otr[oa]s?(?: cosa| opci[oó]n| respuesta)?|other|something else)$/i;
+  var RE_ABIERTA = /^¿?\s*(?:qu[eé]|cu[aá]l(?:es)?|cu[aá]nt[oa]s?|c[oó]mo|d[oó]nde|cu[aá]ndo|qui[eé]n(?:es)?|por qu[eé]|para qu[eé]|a qu[eé]|con qu[eé]|en qu[eé]|what|which|how|where|when|who|why)(?=[\s,:;?]|$)/i;
+  var RE_ELIGE = /(?:cu[aá]l(?:es)?|prefier|elig|elij|escog|escoj|opci[oó]n|opciones|camino|which|choose|prefer|option|pick)/i;
+  var RE_ELIGE2 = /(?:elig|elij|escog|escoj|marca|selecciona|opci[oó]n|opciones|prefier|choose|pick|select|tick|option)/i;
+  var RE_DECIDE = /(?:cu[aá]l(?:es)?|prefier|quier|elig|elij|escog|escoj|decid|opci[oó]n|opciones|camino|te (?:parece|gusta|va|viene)|(?:^|[\s¿])(?:hago|pongo|dejo|uso|sigo|seguimos|empiezo|publico|instalo|lanzo|activo|borro|cambio|aplico|quito|muevo|recargo|reinicio|mando|guardo|creo|compro|pago)(?=[\s,?]|$)|which|choose|prefer|option|pick|do you|would you|should i|shall i|want)/i;
+  var RE_RETORICA = /^¿?\s*(?:sab[ií]as|te imaginas|y sabes|adivina|qui[eé]n lo dir[ií]a|did you know|guess what)/i;
+  var RE_CORTESIA = /(?:algo m[aá]s|alguna otra cosa|otra cosa en la que|en qu[eé] (?:m[aá]s|otra cosa)|qu[eé] m[aá]s (?:necesitas|quieres|puedo)|te ayudo con|puedo ayudarte|te puedo ayudar|alguna duda|anything else|what else|help you with|any questions)/i;
+  var RE_NO_CIERRE = /^(?:s[ií]|no|nada|todo|todos|todas|solo|s[oó]lo|ningun[oa]?|yes|nothing|all|only|none)(?=[\s,.:;!]|$)/i;
+  var PQ_MAX = 8, PQ_COLA = 12;
+  function fraseLimpia(s) { return plano1(String(s || '').replace(/\n/g, ' ')).replace(/\s+/g, ' ').trim(); }
+  function ultimaLinea(t) { return String(t || '').trim().split('\n').pop().trim(); }
+  function sinCola(t) { return ultimaLinea(t).replace(/(?:\*\*|__)\s*$/, '').trim().replace(/\s*[\(\[][^()\[\]]{1,70}[\)\]]\s*$/, '').replace(/(?:\*\*|__)\s*$/, '').trim(); }   /* sin la negrita ni un paréntesis final */
+  function esPregunta(t) { return /\?$/.test(sinCola(t)); }
+  function mayus(s) { s = String(s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function esLista(b) { return !!b && (b.t === 'ul' || b.t === 'ol'); }
+  function esCierre(c) { var t = fraseLimpia(c); return t.length <= 90 && !/[?¿:]/.test(t) && !RE_NO_CIERRE.test(t); }     /* «Un abrazo.», «Dime y sigo.» */
+  function opsDeLista(L) {
+    if (!esLista(L) || !L.items.length || L.items.length > 9) return null;
+    var o = [], hueco = false, tareas = 0, hechas = 0, hk = [];
+    function hay(it) { hueco = true; if (typeof it.k === 'number') hk.push(it.k); }
+    for (var i = 0; i < L.items.length; i++) {
+      var it = L.items[i]; if (it.tarea !== null) tareas++; if (it.tarea === true) hechas++;
+      if (!it.c.length) { hay(it); continue; }
+      if (it.c.length === 1 && it.c[0].t === 'hr') { hay(it); continue; }           /* «___» solo: el analizador lo da como una raya */
+      if (it.c.length > 1 || it.c[0].t !== 'p') return null;
+      var t = fraseLimpia(it.c[0].c); if (!t || RE_HUECO.test(t)) { hay(it); continue; }
+      if (t.length > 140) return null;
+      var rec = RE_REC.test(t); if (rec) t = t.replace(RE_REC, ' ').replace(/\s+/g, ' ').trim();
+      if (/^(?:⭐|✅|👉)\s*/.test(t)) { rec = true; t = t.replace(/^(?:⭐|✅|👉)\s*/, ''); }
+      if (!t || RE_OTRA.test(t)) { hay(it); continue; }
+      var op = { t: t, rec: rec }, mn = /^(.{1,110}?)\s*\(([^()]{2,70})\)$/.exec(t);                /* «Opción (nota)»: e = lo que se lee en el botón · nota = su aclaración */
+      if (mn && mn[1].trim()) { op.e = mn[1].trim(); op.nota = mn[2].trim(); }
+      if (typeof it.k === 'number') op.k = it.k;
+      o.push(op);
+    }
+    return { ops: o, hueco: hueco, tareas: tareas === L.items.length, hechas: hechas, hk: hk };
+  }
+  function sonOpciones(r) { return !!r && r.ops.length >= 2 && r.ops.length <= 7 && !r.ops.every(function (o) { return /\?$/.test(o.t); }); }
+  /** las preguntas directas que hay dentro de un texto (sin juzgarlas) */
+  function preguntasEn(texto) {
+    var t = String(texto || '').replace(/\n/g, ' '), out = [], m, re = /¿[^¿?]{3,400}\?/g;
+    while ((m = re.exec(t))) out.push(m[0]);
+    if (!out.length && /\?/.test(t) && !/¿/.test(t)) { var re2 = /[^.!?]{4,400}\?/g; while ((m = re2.exec(t))) out.push(m[0].trim()); }
+    return out;
+  }
+  /** las preguntas de un párrafo que de verdad esperan respuesta: nada detrás (o solo una entradilla hacia la siguiente) y sin comillas */
+  function sueltasEn(texto) {
+    var t = String(texto || '').replace(/\n/g, ' '), L = [], out = [], m, re = /¿/.test(t) ? /¿[^¿?]{3,400}\?/g : /[^.!?]{4,400}\?/g;
+    while ((m = re.exec(t))) L.push({ q: m[0].trim(), a: m.index + (m[0].length - m[0].replace(/^\s+/, '').length), b: m.index + m[0].length });
+    for (var i = 0; i < L.length; i++) {
+      var cola = plano1(t.slice(L[i].b, i + 1 < L.length ? L[i + 1].a : t.length)).replace(/^[\s)\]*_]+/, '').trim();
+      if (/[«"“'‘]\s*(?:\*\*|__)?\s*$/.test(t.slice(0, L[i].a)) || /^[»"”'’]/.test(cola)) continue;                    /* una cita, no una pregunta suya */
+      if (cola && (cola.length > 90 || /[.!…]$/.test(cola))) continue;                                              /* se la contesta él mismo */
+      if (RE_RETORICA.test(L[i].q) || RE_CORTESIA.test(L[i].q)) continue;
+      out.push(L[i].q);
+    }
+    return out;
+  }
+  function preguntasDe(B) {
+    var out = [], usados = {}, i, j, n = B.length, kk = 0;
+    (function anda(bs) { for (var a = 0; a < bs.length; a++) if (esLista(bs[a])) for (var c = 0; c < bs[a].items.length; c++) { var it = bs[a].items[c]; if (it.tarea !== null) it.k = kk++; anda(it.c || []); } })(B);   /* las casillas, en el orden en que se pintan (las de una cita no cuentan) */
+    function mete(pos, q, tipo, ops, libre, hk, ab) {
+      q = fraseLimpia(q); if (tipo === 'varias') q = q.replace(/\s*[\(\[][^()\[\]]{1,70}[\)\]]\s*$/, function (m) { return RE_VARIAS.test(m) ? '' : m; }).trim();   /* «(puedes marcar varias)» lo dice la ficha */
+      if (!q || q.length > 400) return; q = q.replace(/^¿\s*([a-zñáéíóú])/, function (_, c) { return '¿' + c.toUpperCase(); });
+      for (var k = 0; k < out.length; k++) if (out[k].q === q) return;
+      out.push({ pos: pos, q: q, tipo: tipo, ops: ops || [], libre: !!libre, hk: hk && hk.length ? hk : null, ab: !!ab });
+    }
+    function suelta(pos, q, sub) {
+      var t = fraseLimpia(q), r = sub ? opsDeLista(sub) : null;
+      if (r && (r.ops.length >= 2 || (r.hueco && !r.ops.length))) return mete(pos, t, r.ops.length ? (RE_VARIAS.test(t) ? 'varias' : 'una') : 'libre', r.ops, r.hueco, r.hk);
+      var pr = t.lastIndexOf('¿') >= 0 ? t.slice(t.lastIndexOf('¿')) : t, siNo = SI_NO.test(pr) || SI_NO_EN.test(pr), conO = /\s(?:o|u|or)\s/i.test(pr);
+      if (RE_ABIERTA.test(pr)) return mete(pos, t, 'libre', [], true, null, true);
+      if (conO && siNo) return mete(pos, t, 'libre', [], true);                 /* «¿quieres A o B?»: ni sí ni no */
+      if (conO) {                                                               /* «¿A o B?», «¿A, o B?» → A y B (si se parten limpio) */
+        var pa = pr.replace(/^¿\s*/, '').replace(/\?$/, '').split(/,?\s+(?:o|u|or)\s+/i), par = function (x) { return (x.match(/[«(]/g) || []).length === (x.match(/[»)]/g) || []).length && (x.match(/"/g) || []).length % 2 === 0; };
+        if (pa.length === 2 && pa[0].trim().length >= 2 && pa[1].trim().length >= 2 && pa[0].length <= 110 && pa[1].length <= 110 && !/[;:]/.test(pr) && par(pa[0]) && par(pa[1])) return mete(pos, t, 'una', [{ t: mayus(pa[0].trim()), rec: false }, { t: mayus(pa[1].trim()), rec: false }], false);
+        return mete(pos, t, 'libre', [], true);
+      }
+      mete(pos, t, 'sino', [], false);
+    }
+    /** una pregunta con su lista de opciones: de su párrafo se queda con la última pregunta (lo de antes es contexto) */
+    function conLista(pos, p, r) { var ul = ultimaLinea(p.c), fq = esPregunta(p.c) ? preguntasEn(ul) : []; mete(pos, fq.length ? fq[fq.length - 1] : ul, r.ops.length ? (RE_VARIAS.test(p.c) ? 'varias' : 'una') : 'libre', r.ops, r.hueco, r.hk); }
+    /* A · pregunta + lista de tareas sin marcar, en la parte final */
+    for (i = Math.max(0, n - PQ_COLA); i < n - 1; i++) {
+      var p = B[i], L = B[i + 1]; if ((p.t !== 'p' && p.t !== 'h') || !esLista(L)) continue;
+      var r = opsDeLista(L); if (!r || !r.tareas || r.hechas || (!r.ops.length && !r.hueco)) continue;
+      if (!esPregunta(p.c) && !(/:\s*(?:\*\*|__)?\s*$/.test(String(p.c).trim()) && RE_ELIGE2.test(ultimaLinea(p.c)))) continue;
+      if (r.ops.length && r.ops.every(function (o) { return /\?$/.test(o.t); })) continue;       /* son preguntas, no opciones */
+      conLista(i, p, r); usados[i] = usados[i + 1] = 1;
+    }
+    /* B · el final del mensaje, hacia atrás mientras todo sean preguntas */
+    var fin = n - 1;
+    if (fin > 0 && !usados[fin] && B[fin].t === 'p' && !preguntasEn(B[fin].c).length && esCierre(B[fin].c)) fin--;   /* una despedida corta */
+    for (i = fin; i >= 0 && i >= n - PQ_COLA; i--) {
+      var b = B[i]; if (usados[i] || b.t === 'hr') continue;
+      if (esLista(b)) {
+        var pr2 = [], bien = true, cu = 0;                                                          /* ¿una lista de preguntas? */
+        for (j = 0; j < b.items.length; j++) { var c0 = b.items[j].c[0]; if (!c0 || c0.t !== 'p') { bien = false; break; } pr2.push({ q: c0.c, sub: b.items[j].c[1] || null, es: esPregunta(String(c0.c).split('\n')[0]) || esPregunta(c0.c) }); if (pr2[j].es) cu++; }
+        if (bien && cu && cu >= Math.ceil(pr2.length * 0.6)) { for (j = 0; j < pr2.length; j++) if (pr2[j].es) { var fq = preguntasEn(pr2[j].q); suelta(i + j / 100, fq.length ? fq[fq.length - 1] : pr2[j].q, pr2[j].sub); } usados[i] = 1; continue; }
+        var pa = B[i - 1], ro = opsDeLista(b);                                                      /* ¿las opciones de la pregunta de elegir que va justo delante? */
+        if (i > 0 && !usados[i - 1] && pa && (pa.t === 'p' || pa.t === 'h') && esPregunta(pa.c) && RE_DECIDE.test(ultimaLinea(pa.c)) && sonOpciones(ro) && !ro.hechas) { conLista(i - 1, pa, ro); usados[i] = usados[i - 1] = 1; i--; continue; }
+        break;
+      }
+      if (b.t !== 'p') break;
+      var fr = sueltasEn(b.c); if (!fr.length) break;
+      var pl = B[i - 1], rl = fr.length === 1 && i > 0 && !usados[i - 1] && esLista(pl) && RE_ELIGE.test(fr[0]) ? opsDeLista(pl) : null;   /* «(lista corta) ¿Cuál prefieres?» */
+      if (sonOpciones(rl) && !rl.hechas) { mete(i, fr[0], RE_VARIAS.test(fr[0]) ? 'varias' : 'una', rl.ops, rl.hueco, rl.hk); usados[i] = usados[i - 1] = 1; i--; continue; }
+      for (j = 0; j < fr.length; j++) suelta(i + j / 100, fr[j], null);
+      usados[i] = 1;
+    }
+    if (!out.length || (out.length === 1 && out[0].ab && !out[0].ops.length && !out[0].hk)) return null;   /* una sola pregunta abierta: se contesta escribiendo, sin ficha */
+    out.sort(function (a, b) { return a.pos - b.pos; }); if (out.length > PQ_MAX) out = out.slice(out.length - PQ_MAX);
+    return out.map(function (x) { var y = { q: x.q, tipo: x.tipo, ops: x.ops, libre: x.libre }; if (x.hk) y.hk = x.hk; return y; });
+  }
+
   var DEF = { t: null, ico: null, medio: null, extiende: null, hosts: [], fiables: [], vivo: false };
   function lineasDe(t) { return String(t == null ? '' : t).replace(/\r\n?/g, '\n').replace(/\u0000/g, '').split('\n'); }
   /** el texto del agente → { html, refs, titulos, opciones, n } */
@@ -505,7 +637,8 @@
       ind += '</nav>';
     }
     var op = null; if (!O.vivo) { try { op = opcionesDe(B); } catch (e) { op = null; } }
-    return { html: '<div class="rp' + (O.vivo ? ' rp-vivo' : '') + '" data-rp-v="' + BUILD + '">' + ind + cuerpo + '</div>', refs: C.refs, titulos: C.tit, opciones: op, n: C.n };
+    var pq = null; if (!O.vivo) { try { pq = preguntasDe(B); } catch (e2) { pq = null; } }   /* v289 · las preguntas que deja para la persona */
+    return { html: '<div class="rp' + (O.vivo ? ' rp-vivo' : '') + '" data-rp-v="' + BUILD + '">' + ind + cuerpo + '</div>', refs: C.refs, titulos: C.tit, opciones: op, preguntas: pq, n: C.n };
   }
   /** el mismo contenido, como texto limpio (sin asteriscos ni almohadillas) */
   function plano(texto) {
@@ -524,5 +657,5 @@
     return de(bloques(lineasDe(texto), new Ctx(DEF), 0), '').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  G.BytgonRespuestaCore = { BUILD: BUILD, rutaDe: rutaDe, render: render, plano: plano, resalta: resalta, refDe: refDe, claseDe: claseDe, nombreDe: nombreDe, hrefSeguro: hrefSeguro, esc: esc, ICO: ICO, ENTREGABLE: ENTREGABLE, _bloques: function (t) { return bloques(lineasDe(t), new Ctx(DEF), 0); } };
+  G.BytgonRespuestaCore = { BUILD: BUILD, rutaDe: rutaDe, render: render, plano: plano, resalta: resalta, refDe: refDe, claseDe: claseDe, nombreDe: nombreDe, hrefSeguro: hrefSeguro, esc: esc, ICO: ICO, ENTREGABLE: ENTREGABLE, PQ: 289, _preguntas: function (t) { return preguntasDe(bloques(lineasDe(t), new Ctx(DEF), 0)); }, _bloques: function (t) { return bloques(lineasDe(t), new Ctx(DEF), 0); } };
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

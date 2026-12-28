@@ -1,7 +1,7 @@
 {
  "_": {
   "area": "panel",
-  "v": 288,
+  "v": 289,
   "nota": "El panel del chat: admin.html y sus módulos (sidebar, actividad, llamada, medios, conectores, redes, modelos locales…). Lo que escribe el usuario o el agente no se traduce: \"_\".no; las piezas de interfaz dentro de esas zonas: \"_\".si.",
   "no": [
    ".msg-row.user .msg-bubble",
@@ -2403,7 +2403,33 @@
   "Sí, adelante": "Yes, go ahead",
   "No, espera": "No, wait",
   "Sí, adelante.": "Yes, go ahead.",
-  "No, espera.": "No, wait."
+  "No, espera.": "No, wait.",
+  "Tus respuestas": "Your answers",
+  "Decide tú": "You decide",
+  "Otra…": "Other…",
+  "Escribe tu respuesta…": "Type your answer…",
+  "Enviar respuestas": "Send answers",
+  "Aceptar lo recomendado": "Accept the recommended ones",
+  "Decide tú en todo": "You decide everything",
+  "recomendada": "recommended",
+  "puedes marcar varias": "you can pick several",
+  "Guardadas: irán con tu próximo mensaje.": "Saved: they will go with your next message.",
+  "Tus respuestas irán con tu próximo mensaje": "Your answers will go with your next message",
+  "Enviar ahora": "Send now",
+  "No adjuntarlas": "Don't attach them",
+  "Mis respuestas:": "My answers:",
+  "(aún sin decidir)": "(not decided yet)",
+  "además:": "also:",
+  "Marca al menos una respuesta.": "Mark at least one answer.",
+  "El agente está trabajando: se quedan guardadas e irán con tu próximo mensaje.": "The agent is working: they stay saved and will go with your next message.",
+  "No se pudo enviar ahora: se quedan guardadas.": "Couldn't send right now: they stay saved.",
+  "No se adjuntarán. Puedes enviarlas con «Enviar respuestas».": "They won't be attached. You can send them with “Send answers”.",
+  "Enviar respuesta": "Send answer",
+  "Explícamelo mejor": "Explain it to me",
+  "El agente está trabajando: espera a que termine para pedírselo.": "The agent is working: wait until it finishes to ask.",
+  "No se pudo enviar ahora.": "Could not send right now.",
+  "Antes de decidir lo que falta, explícamelo con palabras sencillas: qué gano y qué pierdo con cada opción y cuál me recomiendas. Después vuelve a preguntármelo.": "Before I decide the rest, explain it to me in plain words: what I gain and what I lose with each option and which one you recommend. Then ask me again.",
+  "Antes de decidir, explícame estas preguntas con palabras sencillas: qué gano y qué pierdo con cada opción y cuál me recomiendas. Después vuelve a preguntármelas.": "Before I decide, explain these questions to me in plain words: what I gain and what I lose with each option and which one you recommend. Then ask me again."
  },
  "p": [
   [
